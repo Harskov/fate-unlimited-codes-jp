@@ -30,7 +30,17 @@ typedef struct Obj_001EC070 {
 
 extern s32 D_0051F9D0[];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC010);
+void func_001EC010(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
+{
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        if (arg1 == arg0->unk_1C[i].unk_8) {
+            arg0->unk_1C[i].unk_4 &= ~arg2;
+            break;
+        }
+    }
+}
 
 void func_001EC070(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
 {
@@ -44,7 +54,17 @@ void func_001EC070(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC0D0);
+void func_001EC0D0(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
+{
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        if (arg1 == arg0->unk_1C[i].unk_8) {
+            arg0->unk_1C[i].unk_4 = arg2 | (arg0->unk_1C[i].unk_4 & 0x03000000);
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC130);
 

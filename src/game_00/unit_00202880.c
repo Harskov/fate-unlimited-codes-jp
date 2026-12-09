@@ -10,8 +10,13 @@ void func_00310208();
 
 void func_002036C0(s32 arg0, s32 arg1, f32 fparg2);
 
+typedef struct Sub_00203AB0 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+} Sub_00203AB0;
+
 typedef struct Obj_00203230 {
-    s32 unk_0;
+    /* 0x00 */ struct Sub_00203AB0 *unk_0;
     s32 unk_4;
     /* 0x08 */ struct Obj_00203230 *next;
 } Obj_00203230;
@@ -85,7 +90,7 @@ void func_00203230(void)
 
     if ((D_00523AFC[0] & 0x10) && D_0051D968[0] == 0) {
         p = D_0052006C[0];
-        while (p->unk_0 != 1) {
+        while (p->unk_0 != (Sub_00203AB0 *)1) {
             func_00203010(p->unk_0);
             p = p->next;
         }
@@ -128,7 +133,29 @@ void func_00203A30(f32 fparg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203A40);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203AB0);
+/* Walks the list at D_0052006C up to the entry whose first word is 1 and returns 1 when
+   every entry's object has bit 0x1 set at +0xC. */
+s32 func_00203AB0(void)
+{
+    Obj_00203230 *node;
+    s32 total;
+    s32 flagged;
+    Sub_00203AB0 *item;
+
+    node = D_0052006C[0];
+    flagged = 0;
+    item = node->unk_0;
+    total = 0;
+    while (item != (Sub_00203AB0 *)1) {
+        total++;
+        if (item->unk_C & 1) {
+            flagged++;
+        }
+        node = node->next;
+        item = node->unk_0;
+    }
+    return total == flagged;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203B00);
 

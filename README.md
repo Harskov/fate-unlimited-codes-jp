@@ -27,7 +27,7 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 
 ## Progress
 
-**1665 of 3745 game functions are matched** (32,518 of 366,070 instructions, 8.88 %). 8 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 699 types, 199 of 1904 members the matched code reaches, 20 of 1147 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**1699 of 3745 game functions are matched** (33,289 of 366,070 instructions, 9.09 %). 8 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 723 types, 199 of 1943 members the matched code reaches, 20 of 1150 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
@@ -35,11 +35,11 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 | M2 Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
 | M3 Platform boundary | current | 128/442 platform functions matched; PLATFORM.md present |
 | M4 Core | later | 59/90 core functions matched; FORMATS.md missing |
-| M5 Gameplay | later | 1478/3213 gameplay functions matched |
-| M6 Complete | later | 1665/3745 game functions matched; check ok=True |
-| M7 Documented | later | docs.py check on the tree as it stands: 47 gap(s), first: 1665 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0']; last recorded ok=None (never run) |
+| M5 Gameplay | later | 1512/3213 gameplay functions matched |
+| M6 Complete | later | 1699/3745 game functions matched; check ok=True |
+| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 1699 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0']; last recorded ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 10; named types with two layouts: 0 |
+| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 37; named types with two layouts: 0 |
 | M10 Designed | later | no design document yet |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
@@ -56,8 +56,9 @@ for the operator's model, `Assisted-by: <model> (batch)` for the batch lane). A 
 or a global — is written only after a script has checked each fact it cites against the code (a string, an SDK prototype, a
 library symbol, a checked caller, what the matched code does with a member) and every word of the name against those facts;
 otherwise the systematic placeholder stays. [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence, so each one can
-be checked again. A function marked `// !FAKE:` matches
-through an implausible form and is listed as readability debt in [ROADMAP.md](ROADMAP.md).
+be checked again. Where the only source that matches is one a programmer would not have written, the function carries a
+`// !FAKE:` comment that says what is forced and why, and [ROADMAP.md](ROADMAP.md) counts these functions under
+"Readability debt".
 
 ## Platform: PlayStation 2 (Metrowerks CodeWarrior)
 

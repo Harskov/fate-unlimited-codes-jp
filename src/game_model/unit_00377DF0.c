@@ -83,6 +83,30 @@ typedef struct Obj_00379550 {
     /* 0x02C */ f32 unk_2C;
 } Obj_00379550;
 
+typedef struct Sub_00378DE0 {
+    u8 pad_0[0x10];
+    u8 unk_10[0x10];
+} Sub_00378DE0;
+
+typedef struct Obj_00378DE0_180 {
+    u8 pad_0[0x60];
+    u8 unk_60[0x84];
+    s8 unk_E4;
+} Obj_00378DE0_180;
+
+typedef struct Obj_00378DE0 {
+    u8 pad_0[8];
+    /* 0x08 */ Sub_00378DE0 *unk_8;
+    u8 pad_C[0x44];
+    /* 0x50 */ u8 unk_50[0x40];
+    /* 0x90 */ u8 unk_90[0xF0];
+    /* 0x180 */ Obj_00378DE0_180 *unk_180;
+} Obj_00378DE0;
+
+extern void func_0020D040(u8 *arg0, u8 *arg1);
+
+extern void func_0036B3A0(u8 *arg0, u8 *arg1, u8 *arg2, s8 arg3);
+
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00377DF0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00377F50);
@@ -103,7 +127,29 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378980);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378D90);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378DE0);
+// tests dst against zero twice, as the bytes do; probably two null-check macros around the same pointer
+s32 func_00378DE0(Obj_00378DE0 *arg0)
+{
+    Sub_00378DE0 *base;
+    u8 *dst;
+    Obj_00378DE0_180 *v;
+
+    if (arg0 != 0) {
+        base = arg0->unk_8;
+        if (base == 0)
+            return 0;
+        dst = base->unk_10;
+        if (dst == 0)
+            return 0;
+        if (dst == 0)
+            return 0;
+        func_0020D040(arg0->unk_50, dst);
+        v = arg0->unk_180;
+        func_0036B3A0(arg0->unk_90, dst, v->unk_60, v->unk_E4);
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_00378E60(Obj_00378F40 *arg0)
 {

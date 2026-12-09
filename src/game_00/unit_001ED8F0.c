@@ -79,7 +79,17 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001F0660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001F08A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001F0A70);
+void func_001F0A70(Obj_001F0BD0 *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    p->unk_0 = 3;
+    p->unk_4 = arg4 | 3;
+    p->unk_8 = arg1;
+    func_0015D130(p->unk_C, arg2);
+    func_0015D130(&p->unk_18, arg3);
+    if (arg1 == 0) {
+        p->unk_4 |= 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001F0AF0);
 

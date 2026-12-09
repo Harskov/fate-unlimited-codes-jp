@@ -1,7 +1,9 @@
 #include "common.h"
 
 typedef struct Obj_001C2AD0 {
-    u8 unk_0[0x1E0];
+    u8 unk_0[0xC];
+    s32 unk_C;
+    u8 unk_10[0x1D0];
     /* 0x1E0 */ u32 flags;
     /* 0x1E4 */ u32 flags_1E4;
     u8 unk_1E8[0x27C];
@@ -35,6 +37,8 @@ typedef struct Obj_001C12C0 {
     u8 unk_0[0x2448];
     Elem_001C12C0 *unk_2448;
 } Obj_001C12C0;
+
+s32 func_001BB560(Obj_001C2AD0 *arg0);
 
 s32 func_001C12C0(Obj_001C12C0 *arg0)
 {
@@ -157,7 +161,30 @@ s32 func_001C2B50(Obj_001C2AD0 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C12C0", func_001C2D40);
+s32 func_001C2D40(Obj_001C2AD0 *arg0)
+{
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg0->unk_C == 6 && func_001BB560(arg0) != 0 && arg0->unk_53C == 0xAE) {
+        return 1;
+    }
+    switch (arg0->unk_53C) {
+    case 0:
+    case 0xE:
+        return 1;
+    case 0x62:
+    case 0x63:
+    case 0x33:
+    case 0x35:
+    case 0x34:
+        if (!(arg0->flags & 0x800000)) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C12C0", func_001C2E30);
 

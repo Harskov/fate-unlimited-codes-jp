@@ -107,7 +107,15 @@ void func_00329650(int i, int v)
     r->unk_0 = v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329670);
+s32 func_00329670(int i)
+{
+    s32 v = D_005319A0[i * 3];
+
+    if (v != 0) {
+        return v + 8;
+    }
+    return D_005319A4[i * 3] + 8;
+}
 
 s32 func_003296C0(int i, int v)
 {

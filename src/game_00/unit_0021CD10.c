@@ -65,7 +65,32 @@ extern int D_00527800[];
 
 void func_00220FE0(int *arg0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021CD10);
+typedef struct Sub_0021CD10 {
+    u8 unk_0[0x20];
+    s32 **unk_20;
+    s32 unk_24;
+} Sub_0021CD10;
+
+typedef struct Obj_0021CD10 {
+    u8 unk_0[0x18];
+    Sub_0021CD10 *unk_18;
+} Obj_0021CD10;
+
+Obj_0021CD10 *func_0021CD10(Obj_0021CD10 *arg0, s32 *arg1)
+{
+    Sub_0021CD10 *sub;
+    s32 count;
+    s32 i;
+
+    sub = arg0->unk_18;
+    count = sub->unk_24;
+    for (i = 0; i < count; i++) {
+        if (sub->unk_20[i] != 0 && *sub->unk_20[i] != 0) {
+            *arg1 += 1;
+        }
+    }
+    return arg0;
+}
 
 void func_0021CD70(int arg0)
 {

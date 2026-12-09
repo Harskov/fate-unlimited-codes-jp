@@ -54,7 +54,14 @@ int func_0019CFF0(Obj *p)
     return p->unk_24FC;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019CB40", func_0019D000);
+int func_0019D000(int i)
+{
+    Node *n = D_0051C858[i];
+
+    if (n != 0 && n->link_C != 0)
+        return *(int *)n->link_C;
+    return 0;
+}
 
 int *func_0019D0B0(int i);
 

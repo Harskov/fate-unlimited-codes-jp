@@ -50,6 +50,19 @@ extern int func_002E6C10(int v);
 
 extern int func_0020CE80(int v);
 
+typedef struct Elem_0016D1E0 {
+    unsigned char unk_0[8];
+    int unk_8[1];
+    unsigned char unk_C[0x2C];
+    unsigned int unk_38;
+} Elem_0016D1E0;
+
+typedef struct Obj_0016D1E0 {
+    unsigned char unk_0[0xC];
+    unsigned int unk_C;
+    Elem_0016D1E0 *unk_10[1];
+} Obj_0016D1E0;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00166E80);
 
 void func_00166F20(void)
@@ -152,7 +165,17 @@ void func_0016D0B0(Vec4 *dst, Vec4 *a, Vec4 *b)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_0016D100);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_0016D1E0);
+int func_0016D1E0(Obj_0016D1E0 *arg0, unsigned int arg1, unsigned int arg2)
+{
+    Elem_0016D1E0 *elem;
+
+    if (arg1 >= arg0->unk_C)
+        arg1 = 0;
+    elem = arg0->unk_10[arg1];
+    if (arg2 >= elem->unk_38)
+        arg2 = 0;
+    return elem->unk_8[arg2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_0016D230);
 

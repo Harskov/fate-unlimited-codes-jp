@@ -151,7 +151,21 @@ void *func_0020F180(void *, s32);
 
 void *func_0020EC40(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E51D0);
+void func_0020F230(void *, void *);
+
+extern char D_00501460[];
+
+void func_001E51D0(void)
+{
+    if (D_0051F178[0] != 0) {
+        func_0020F230(D_00522DB0, D_0051F178[0]);
+        D_0051F178[0] = 0;
+    }
+    if (D_0051F180[0] != 0) {
+        func_0020F230(D_00522DB0, D_0051F180[0]);
+        D_0051F180[0] = 0;
+    }
+}
 
 void func_001E5230(void)
 {
@@ -222,7 +236,19 @@ void func_001E5430(char *arg0)
     func_00200A90(buf, 8, 0x04000000, -1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5470);
+s32 func_001E5470(char *arg0, s32 arg1)
+{
+    s32 flags = (arg1 | 8) & 0xDFFFFFFF;
+    Obj001FF000 *obj;
+
+    if (func_001FF000(arg0, flags) == 0)
+    {
+        return 0;
+    }
+    obj = func_001FF000(arg0, flags);
+    func_001E53C0(arg0, obj->unk_3C, (int)D_00501460);
+    return obj->unk_3C;
+}
 
 s32 func_001E54E0(void *arg0, s32 arg1)
 {

@@ -23,6 +23,18 @@ typedef struct Obj_005361A0 {
     /* 0x17C */ s32 unk_17C;
 } Obj_005361A0;
 
+typedef struct Sub_0037E710 {
+    s32 unk_0;
+    s32 unk_4;
+} Sub_0037E710;
+
+typedef struct Obj_0037E710 {
+    u8 pad_0[0x38];
+    Sub_0037E710 *unk_38;
+} Obj_0037E710;
+
+extern Obj_0037E710 *func_001FF000(s32 arg0, s32 arg1);
+
 f32 func_0037E310(u16 arg0)
 {
     union {
@@ -60,7 +72,22 @@ Entry_0037E6F0 *func_0037E6F0(Obj_0037E6F0 *arg0, s32 arg1)
     return table + arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E710);
+// stores zero at address 1 when bit 0 of sub->unk_4 is set; the unaligned store faults,
+// so this is probably an assert that stops the game
+Sub_0037E710 *func_0037E710(s32 arg0, s32 arg1)
+{
+    Obj_0037E710 *obj;
+    Sub_0037E710 *sub;
+
+    obj = func_001FF000(arg0, arg1 | 0x80000);
+    if (obj == 0)
+        return 0;
+    sub = obj->unk_38;
+    if (sub->unk_4 & 1) {
+        *(long long *)1 = 0;
+    }
+    return sub;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E760);
 

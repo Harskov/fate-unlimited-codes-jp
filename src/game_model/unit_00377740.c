@@ -74,6 +74,13 @@ typedef struct Sub_00377960 {
     f32 unk_2C;
 } Sub_00377960;
 
+typedef struct Sub_003779D0 {
+    u8 pad_0[0x34];
+    s8 unk_34;
+    u8 pad_35[0x1CF];
+    s8 unk_204;
+} Sub_003779D0;
+
 s32 func_00377740(Obj_00377740 *arg0, s32 arg1)
 {
     if (arg0 == 0)
@@ -135,7 +142,16 @@ void func_00377960(Obj_00377740 *arg0, s32 arg1, s32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377740", func_003779D0);
+// arg0 is tested twice; probably a validity macro around a second test of the same pointer
+void func_003779D0(Obj_00377740 *arg0, s32 arg1, s8 arg2)
+{
+    if (arg0 != 0 && arg0 != 0 && arg1 < 4) {
+        if (arg0->unk_23EC[arg1] != 0) {
+            ((Sub_003779D0 *)arg0->unk_23EC[arg1])->unk_204 = arg2;
+            ((Sub_003779D0 *)arg0->unk_23EC[arg1])->unk_34 = arg2;
+        }
+    }
+}
 
 void func_00377A20(Obj_00377740 *arg0, s32 arg1)
 {

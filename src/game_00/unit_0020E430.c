@@ -145,7 +145,15 @@ s32 func_0020E850(s32 arg0, s32 arg1)
     return arg0 + ((u32)((((u32)seed >> 16) & 0xFFFF) * (arg1 - arg0)) >> 16);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020E430", func_0020E8C0);
+// steps the random seed by seed * 214013 + 2531011 and returns the seed's upper 16 bits
+s32 func_0020E8C0(void)
+{
+    s32 seed;
+
+    seed = (u32)D_00522D80[0] * 214013LL + 2531011;
+    D_00522D80[0] = seed;
+    return ((u32)seed >> 16) & 0xFFFF;
+}
 
 // builds the sine, arccosine and arctangent tables, then passes func_0020E720 a sum of the disc clock's bytes.
 // 0.017453292f is pi / 180; 10430.378f is 65536 / (2 * pi), radians to 16-bit angle units.

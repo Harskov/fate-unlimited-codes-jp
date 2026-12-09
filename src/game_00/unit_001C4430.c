@@ -72,6 +72,13 @@ typedef struct Obj_001C48A0 {
     s32 *unk_23E8;
 } Obj_001C48A0;
 
+typedef struct Obj_001C49A0 {
+    u8 unk_0[0x244C];
+    s32 *unk_244C;
+} Obj_001C49A0;
+
+s32 func_0015A520(s32 arg0);
+
 s32 func_001C4430(Obj *arg0, s32 arg1)
 {
     arg0->unk_14C &= arg1;
@@ -189,4 +196,19 @@ int func_001C4990(void)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C49A0);
+s32 func_001C49A0(Obj_001C49A0 *arg0, s32 arg1)
+{
+    s32 *table;
+    s32 entry;
+
+    if (arg0 != 0) {
+        table = arg0->unk_244C;
+        if (table != 0) {
+            entry = table[arg1];
+            if (entry != 0) {
+                return func_0015A520(entry);
+            }
+        }
+    }
+    return 0;
+}

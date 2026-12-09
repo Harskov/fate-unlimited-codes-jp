@@ -51,6 +51,8 @@ typedef struct Obj_0017F3F0 {
 
 void *func_0017ECC0();
 
+extern u16 D_003D6AC8[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CC60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CD10);
@@ -64,7 +66,18 @@ f32 func_0017E770(Obj_0017E770 *arg0)
     return arg0->unk_B8 * func_0015DED0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017E7A0);
+s32 func_0017E7A0(void)
+{
+    s32 n;
+
+    n = D_003D6AC8[0] + 1;
+    D_003D6AC8[0] = n;
+    if ((n & 0xFFFF) < 0x100) {
+        n = 0x100;
+        D_003D6AC8[0] = n;
+    }
+    return n & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017E7E0);
 

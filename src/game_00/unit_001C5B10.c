@@ -28,7 +28,9 @@ extern Sub_001C6720 *D_0051C858[];
 void func_001C6580();
 
 typedef struct Obj_001C66C0 {
-    u8 pad_0[0x2448];
+    u8 pad_0[0x2440];
+    s32 unk_2440;
+    u8 pad_2444[4];
     s32 unk_2448;
 } Obj_001C66C0;
 
@@ -79,7 +81,18 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C6440);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C64A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C6530);
+s32 *func_001C6530(Obj_001C66C0 *arg0)
+{
+    if (arg0 == 0) {
+        return D_0051D7F0;
+    }
+    if (arg0 != 0) {
+        if (arg0->unk_2448 != 0 && arg0->unk_2440 != 0) {
+            return (s32 *)(arg0->unk_2448 + 0x14);
+        }
+    }
+    return D_0051D7F0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C6580);
 

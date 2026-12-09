@@ -51,9 +51,41 @@ void func_00178060();
 
 void func_0020D070(f32 (*)[4]);
 
+typedef struct Elem_001F4B00 {
+    u8 unk_0[0x2C];
+    s32 unk_2C;
+} Elem_001F4B00;
+
+typedef struct Sub_001F4B00 {
+    Elem_001F4B00 *unk_0;
+    u8 pad_4[4];
+    struct Sub_001F4B00 *unk_8;
+} Sub_001F4B00;
+
+typedef struct Obj_001F4B00 {
+    u8 unk_0[0x28];
+    Sub_001F4B00 *unk_28;
+} Obj_001F4B00;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4AB0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4B00);
+void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
+{
+    Sub_001F4B00 *link;
+    Elem_001F4B00 *elem;
+
+    if (arg1 == 0)
+        return arg0;
+    link = arg0->unk_28;
+    elem = link->unk_0;
+    while (elem != (Elem_001F4B00 *)1) {
+        if (elem->unk_2C == arg1)
+            return elem;
+        link = link->unk_8;
+        elem = link->unk_0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4B50);
 

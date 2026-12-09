@@ -137,4 +137,11 @@ void func_00205760(s32 arg0, s32 arg1)
     D_00522BBC[0] = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_002057B0);
+// compares the result of func_0020FA40 with 2 and does nothing with it; the body under
+// the test is probably a debug call left out of this build
+void func_002057B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (func_0020FA40() >= 2) {
+        return;
+    }
+}

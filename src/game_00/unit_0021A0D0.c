@@ -149,7 +149,18 @@ void func_0021A210(s32 arg0)
     func_0021A870(&D_00525960[arg0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A290);
+void func_0021A290(s32 arg0)
+{
+    s32 i;
+    Unk_0021A870 *e;
+
+    for (i = 0, e = D_00525960; i < 0x100; i++, e++) {
+        if (arg0 == e->unk_0 && e->unk_4 != 0) {
+            func_0021A210(i);
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A2F0);
 

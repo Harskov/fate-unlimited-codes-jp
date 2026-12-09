@@ -13,6 +13,12 @@ void func_00220670(s32 arg0);
 
 extern void DeleteSema(s32);
 
+typedef struct Obj_00220730 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+} Obj_00220730;
+
 void func_0021FC00(Obj0021FC00 *obj)
 {
     WaitSema(obj->semaId);
@@ -77,4 +83,10 @@ void func_002206D0(s32 arg0)
     EIntr();
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_00220730);
+u32 func_00220730(Obj_00220730 *arg0, s32 arg1)
+{
+    if (arg1 == func_0021DC70(arg0->unk_4 + (arg0->unk_8 + 1) * 0x10)) {
+        return 0;
+    }
+    return (u32)(arg1 - arg0->unk_0) >> 11;
+}

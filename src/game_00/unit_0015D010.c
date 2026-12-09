@@ -327,7 +327,16 @@ void func_0015E5F0(s32 arg0, s32 arg1, u32 arg2, u32 arg3)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E650);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E6F0);
+void func_0015E6F0(s32 arg0, s32 arg1)
+{
+    Obj_0015E5F0 *p;
+
+    for (p = D_0051AD48[0]; p != 0; p = p->next) {
+        if (p->unk_9C == arg0 && p->unk_9F == arg1) {
+            func_0015E7E0(p);
+        }
+    }
+}
 
 void func_0015E760(u32 arg0, u32 arg1)
 {

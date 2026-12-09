@@ -32,6 +32,23 @@ typedef struct Obj_00531B60 {
 
 extern Obj_00531B60 D_00531B60[];
 
+typedef struct Sub_00332AD0 {
+    /* 0x00 */ s32 unk_0;
+    u8 unk_4[0x4];
+    /* 0x08 */ struct Sub_00332AD0 *unk_8;
+} Sub_00332AD0;
+
+typedef struct Obj_00332AD0 {
+    u8 unk_0[0x10];
+    /* 0x10 */ Sub_00332AD0 *unk_10;
+} Obj_00332AD0;
+
+extern s32 D_0051A8A8[];
+
+void func_0015D710();
+
+void func_00210D60(Obj_00332AD0 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_003303B0);
 
 /* Copies a four-float value from arg3 to arg4; with bit 0x100000 of the flag word set, adds an offset read from
@@ -80,7 +97,16 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_003325F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332770);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332AD0);
+void func_00332AD0(Obj_00332AD0 *arg0)
+{
+    Sub_00332AD0 *cur = arg0->unk_10;
+
+    while (cur->unk_0 != 1) {
+        func_0015D710(D_0051A8A8[0], cur->unk_0);
+        cur = cur->unk_8;
+    }
+    func_00210D60(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332B40);
 

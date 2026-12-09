@@ -16,7 +16,16 @@ int func_00211760(const char *arg0)
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_002117D0);
+char *func_002117D0(int arg0)
+{
+    if (arg0 >= 0x4D) {
+        return 0;
+    }
+    if (arg0 < 0) {
+        return 0;
+    }
+    return D_003DEED0[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211810);
 

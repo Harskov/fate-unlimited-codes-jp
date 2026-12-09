@@ -47,7 +47,19 @@ typedef struct Holder_005247D0 {
 
 extern Holder_005247D0 D_005247D0;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00218F20);
+void func_0020F230(s32 *arg0, u8 *arg1);
+
+void func_00218F20(void)
+{
+    u8 *p;
+
+    p = (u8 *)D_00524800[0];
+    if (p != 0) {
+        func_0020F230(D_00522DB0, p);
+        D_00524800[0] = 0;
+        D_00524804[0] = 0;
+    }
+}
 
 void func_00218F60(s32 arg0)
 {
@@ -93,7 +105,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00219330);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00219980);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00219CF0);
+void func_00219CF0(void)
+{
+    if (D_005247D0.unk_0 == 0)
+        return;
+    D_005247D0.unk_0->unk_18 = 0;
+    D_005247D0.unk_0->unk_16 = 0;
+}
 
 void func_00219D20(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4)
 {
