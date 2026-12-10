@@ -1,7 +1,8 @@
 #include "common.h"
 #include "libc.h"
+#include "game_00/unit_001FE660.h"
 
-void func_00204740();
+void *func_00204740(void *arg0, s32 arg1, s32 arg2);
 
 extern s32 D_003D7B18[];
 
@@ -78,6 +79,13 @@ void func_002E6D18();
 
 void func_002C1A78();
 
+typedef struct Obj_00204740 {
+    u8 pad_0[0x38];
+    void *unk_38;
+} Obj_00204740;
+
+void func_002ED940(void *arg0);
+
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
 {
@@ -150,16 +158,39 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_002044A0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204650);
 
-void func_00204730(s32 arg0, s32 arg1)
+void *func_00204730(void *arg0, s32 arg1)
 {
-    func_00204740(arg0, arg1, 1);
+    return func_00204740(arg0, arg1, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204740);
-
-void func_002047D0(int arg0, int arg1)
+// looks the object up with bit 2 added to the flags; arg2 selects the result:
+// 0 returns the object's unk_38, 1 the object itself
+void *func_00204740(void *arg0, s32 arg1, s32 arg2)
 {
-    func_00204740(arg0, arg1, 0);
+    Obj_00204740 *obj;
+    void *result = 0;
+
+    obj = func_001FF000(arg0, arg1 | 4);
+    if (obj == 0) {
+        return 0;
+    }
+    if (obj->unk_38 != 0) {
+        func_002ED940(obj->unk_38);
+    }
+    switch (arg2) {
+    case 0:
+        result = obj->unk_38;
+        break;
+    case 1:
+        result = obj;
+        break;
+    }
+    return result;
+}
+
+void *func_002047D0(void *arg0, s32 arg1)
+{
+    return func_00204740(arg0, arg1, 0);
 }
 
 int func_002047E0(void)

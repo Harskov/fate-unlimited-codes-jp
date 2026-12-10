@@ -8,13 +8,15 @@ void func_001F1CA0();
 
 typedef struct Obj_001F1F50 {
     /* 0x00 */ s32 flags;
-    u8 pad_4[0x10];
+    u8 pad_4[0xC];
+    s32 unk_10;
     s32 unk_14;
     u8 pad_18[0xC];
     s32 unk_24;
     u8 pad_28[0xC];
     s32 unk_34;
-    u8 pad_38[0x18];
+    u32 unk_38;
+    u8 pad_3C[0x14];
     s32 unk_50;
     f32 unk_54;
     f32 unk_58;
@@ -63,7 +65,20 @@ void func_001F1F50(Obj_001F1F50 *arg0);
 
 void func_00203630();
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0DD0);
+void func_002B5EE0(s32, f32 *);
+
+// unpacks the three 8-bit channels of unk_38, scales each by unk_54 and unk_58 into the range 0 to 1,
+// and passes them with a fourth value of 1 to func_002B5EE0
+void func_001F0DD0(Obj_001F1F50 *arg0)
+{
+    f32 color[4];
+
+    color[0] = arg0->unk_58 * ((f32)(arg0->unk_38 & 0xFF) * arg0->unk_54) / 255.0f;
+    color[1] = arg0->unk_58 * ((f32)((arg0->unk_38 >> 8) & 0xFF) * arg0->unk_54) / 255.0f;
+    color[2] = arg0->unk_58 * ((f32)((arg0->unk_38 >> 16) & 0xFF) * arg0->unk_54) / 255.0f;
+    color[3] = 1.0f;
+    func_002B5EE0(arg0->unk_10, color);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0F00);
 

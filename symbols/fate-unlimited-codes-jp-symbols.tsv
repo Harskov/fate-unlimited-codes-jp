@@ -3949,7 +3949,7 @@ func_001F0C80	unit_001ED8F0	function	matched	gameplay/game_00.006	call-graph com
 func_001F0CC0	unit_001ED8F0	function	matched	gameplay/game_00.006	call-graph community of 163 function(s) from func_0015BB60
 func_001F0CF0	unit_001ED8F0	function	matched	gameplay/game_00.006	call-graph community of 163 function(s) from func_0015BB60
 func_001F0D10	unit_001ED8F0	function	asm	platform	calls func_002E64E0
-func_001F0DD0	unit_001F0DD0	function	asm	platform	calls func_002B5EE0
+func_001F0DD0	unit_001F0DD0	function	matched	platform	calls func_002B5EE0
 func_001F0F00	unit_001F0DD0	function	wip	gameplay/game_00.006	call-graph community of 163 function(s) from func_0015BB60
 func_001F0F50	unit_001F0DD0	function	wip	platform	calls func_002C42A0
 func_001F0FA0	unit_001F0DD0	function	wip	platform	calls func_002C4200
@@ -4228,7 +4228,7 @@ func_00204420	unit_00204010	function	wip	platform	calls func_00302020
 func_002044A0	unit_00204010	function	wip	gameplay/game_00.008	call-graph community of 156 function(s) from func_0015BF70
 func_00204650	unit_00204010	function	wip	platform	calls func_002ED4C0, func_002ED940
 func_00204730	unit_00204010	function	matched	gameplay/game_00.008	call-graph community of 156 function(s) from func_0015BF70
-func_00204740	unit_00204010	function	asm	platform	calls func_002ED940
+func_00204740	unit_00204010	function	matched	platform	calls func_002ED940
 func_002047D0	unit_00204010	function	matched	gameplay/game_00.003	call-graph community of 52 function(s) from func_0015A260
 func_002047E0	unit_00204010	function	matched	gameplay/game_00.003	call-graph community of 52 function(s) from func_0015A260
 func_002047F0	unit_00204010	function	matched	gameplay/game_00.003	call-graph community of 52 function(s) from func_0015A260
@@ -4746,7 +4746,7 @@ func_0021FA90	unit_0021F160	function	asm	gameplay/game_00.028	call-graph communi
 func_0021FC00	unit_0021FC00	function	matched	platform	calls SignalSema, WaitSema
 func_0021FC50	unit_0021FC00	function	matched	platform	calls SignalSema, WaitSema
 func_0021FCA0	unit_0021FC00	function	matched	platform	calls DeleteSema
-func_0021FCF0	unit_0021FC00	function	asm	platform	calls SignalSema, WaitSema
+func_0021FCF0	unit_0021FC00	function	wip	platform	calls SignalSema, WaitSema
 func_00220020	unit_0021FC00	function	wip	platform	calls SignalSema, WaitSema
 func_002200E0	unit_0021FC00	function	wip	platform	calls SignalSema, WaitSema
 func_002202F0	unit_0021FC00	function	wip	platform	calls SignalSema, WaitSema
