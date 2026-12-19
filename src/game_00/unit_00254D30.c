@@ -63,6 +63,34 @@ extern s32 D_00523BD0[];
 
 extern s32 D_00523BD4[];
 
+extern s32 D_003DF908[];
+
+extern s32 D_003DF910[];
+
+extern s32 D_003DF918[];
+
+extern s32 D_003DF920[];
+
+extern s32 D_003DF928[];
+
+extern char D_00503E70[];
+
+extern char D_00503E90[];
+
+extern char D_00503EB0[];
+
+extern char D_00503ED0[];
+
+extern char D_00503EF0[];
+
+extern s32 D_003DF900[];
+
+extern char D_00503F10[];
+
+int func_002533B0(void);
+
+s32 func_00252AD0(s32 arg0, s32 arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254D30);
 
 void func_00254DE0(void)
@@ -117,7 +145,16 @@ void func_00255450(int *result, const char *arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_002554A0);
+/* loads LIBSD, MODHSYN, MODMIDI, MODMSIN and SDRDRV.IRX from the disc, then calls sceSdRemoteInit */
+void func_002554A0(void)
+{
+    func_00255450(D_003DF908, D_00503E70);
+    func_00255450(D_003DF910, D_00503E90);
+    func_00255450(D_003DF918, D_00503EB0);
+    func_00255450(D_003DF920, D_00503ED0);
+    func_00255450(D_003DF928, D_00503EF0);
+    sceSdRemoteInit();
+}
 
 void func_00255520(void)
 {
@@ -125,7 +162,15 @@ void func_00255520(void)
     func_00255290(1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00255550);
+/* loads TSNDDRVC.IRX from the disc when arg0 is 0 */
+void func_00255550(s32 arg0)
+{
+    if (arg0 == 0) {
+        func_00255450(D_003DF900, D_00503F10);
+    }
+    func_002533B0();
+    func_00252AD0(0x10, 0x800);
+}
 
 s32 func_00255590(void)
 {

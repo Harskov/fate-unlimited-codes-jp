@@ -25,6 +25,8 @@ s32 *func_001EBD90(s32 *arg0);
 
 s32 func_001EBDC0(s32 arg0);
 
+s32 func_001EBCC0(s32 arg0);
+
 void func_001EB6C0(Obj_001EB6C0 *arg0, s32 arg1)
 {
     s32 i;
@@ -80,7 +82,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EB6C0", func_001EB830);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EB6C0", func_001EBC20);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EB6C0", func_001EBC70);
+// returns item number arg1 (from 0) of those func_002B1E28 passes to func_001EBCC0 for arg0, or 0 when there are fewer
+s32 func_001EBC70(void *arg0, s32 arg1)
+{
+    D_0051F9B8[0] = 0;
+    D_0051F9B0[0] = 0;
+    D_0051F9A8[0] = arg1;
+    func_002B1E28(arg0, func_001EBCC0, 0);
+    return D_0051F9B8[0];
+}
 
 s32 func_001EBCC0(s32 arg0)
 {

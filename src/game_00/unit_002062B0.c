@@ -257,17 +257,34 @@ void func_00206B80(void)
     DelayThread(0x40D8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00206B90);
+// returns the size of a file under the development host's data folder (the prefix is "host0:data/"), or 0 when it does not open
+s32 func_00206B90(char *name)
+{
+    char path[260];
+    s32 fd;
+    s32 size;
 
-s32 func_00206C20(void)
+    strcpy(path, D_00501948);
+    strcat(path, name);
+    fd = sceOpen(path, 1);
+    if (fd < 0) {
+        return 0;
+    }
+    sceLseek(fd, 0, 0);
+    size = sceLseek(fd, 0, 2);
+    sceClose(fd);
+    return size;
+}
+
+s32 func_00206C20(char *name)
 {
     switch (D_00522C40[0]) {
     case 3:
-        return func_00207010();
+        return func_00207010(name);
     case 0:
-        return func_00206B90();
+        return func_00206B90(name);
     case 1:
-        return func_00206430();
+        return func_00206430(name);
     default:
         return 0;
     }

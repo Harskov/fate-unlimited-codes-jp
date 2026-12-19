@@ -22,7 +22,7 @@ typedef struct Obj {
     int unk_A8;
 } Obj;
 
-extern void func_0021FC50();
+extern int func_0021FC50();
 
 typedef struct Obj00220DD0 {
     u8 pad[0x48];
@@ -74,6 +74,10 @@ typedef struct Obj002208D0 {
     s64 unk_10;
 } Obj002208D0;
 
+int sceMpegIsRefBuffEmpty(void *mp);
+
+int func_00220DD0(Obj00220DD0 *o);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220790);
 
 int func_002208D0(void *arg0, Obj002208D0 *arg1)
@@ -116,13 +120,17 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_002209F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220C20);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220C90);
+// returns 1 once no stream data is left (probably what func_00220DD0 counts) and the decoder's reference buffers are empty
+int func_00220C90(Obj00220DD0 *o)
+{
+    return func_00220DD0(o) == 0 && sceMpegIsRefBuffEmpty(o) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220CD0);
 
-void func_00220DD0(Obj00220DD0 *o)
+int func_00220DD0(Obj00220DD0 *o)
 {
-    func_0021FC50(&o->unk_48);
+    return func_0021FC50(&o->unk_48);
 }
 
 void func_00220DE0(Obj00220DE0 *o, s64 arg1, s64 arg2, s32 arg3, s32 arg4)

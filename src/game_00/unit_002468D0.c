@@ -97,6 +97,20 @@ typedef struct Obj_00249A90 {
     /* 0x04 */ Sub_00249A90 unk_4;
 } Obj_00249A90;
 
+typedef struct Sub_00249A40 {
+    /* 0x00 */ u8 unk_0[0x8];
+    /* 0x08 */ s32 unk_8;
+} Sub_00249A40;
+
+typedef struct Obj_00249A40 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_00249A40 *unk_18;
+} Obj_00249A40;
+
+void *func_002B53E0();
+
+Obj_00249A90 *func_00249A90(Obj_00249A90 *arg0, Sub_00249A90 *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002468D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002469B0);
@@ -340,7 +354,16 @@ Obj_00249A20 *func_00249A20(Obj_00249A20 *a0, s32 a1)
     return a0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249A40);
+// sets bit 0x40 of the object at 0x18, then has func_002B53E0 call func_00249A90 to copy
+// the four bytes at arg1 into each element of that object's list
+Obj_00249A40 *func_00249A40(Obj_00249A40 *arg0, Sub_00249A90 *arg1)
+{
+    Sub_00249A40 *sub = arg0->unk_18;
+
+    sub->unk_8 |= 0x40;
+    func_002B53E0(sub, func_00249A90, arg1);
+    return arg0;
+}
 
 Obj_00249A90 *func_00249A90(Obj_00249A90 *arg0, Sub_00249A90 *arg1)
 {

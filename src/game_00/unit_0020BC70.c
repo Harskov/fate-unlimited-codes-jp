@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game_00/unit_0020D0D0.h"
+#include "game_00/unit_0020C4F0.h"
 
 void func_002DC248(void);
 
@@ -26,7 +27,22 @@ void func_0020CFD0(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
 extern f32 *D_00522D98[];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020BC70);
+extern char D_00501A60[];
+
+void *func_0020CE80(Obj_0020CE80 *o);
+
+void *func_0020CEA0(Obj_0020CE80 *o);
+
+void *func_0020CEB0(void *arg0);
+
+// prints the first three floats of each row of a 4x4 matrix, one "[%4.2f,%4.2f,%4.2f]" line a row
+void func_0020BC70(Obj_0020CE80 *arg0)
+{
+    func_002052F0(D_00501A60, ((Vec4 *)func_0020CEB0(arg0))->x, ((Vec4 *)func_0020CEB0(arg0))->y, ((Vec4 *)func_0020CEB0(arg0))->z);
+    func_002052F0(D_00501A60, ((Vec4 *)func_0020CEA0(arg0))->x, ((Vec4 *)func_0020CEA0(arg0))->y, ((Vec4 *)func_0020CEA0(arg0))->z);
+    func_002052F0(D_00501A60, func_0020CE90(arg0)->x, func_0020CE90(arg0)->y, func_0020CE90(arg0)->z);
+    func_002052F0(D_00501A60, ((Vec4 *)func_0020CE80(arg0))->x, ((Vec4 *)func_0020CE80(arg0))->y, ((Vec4 *)func_0020CE80(arg0))->z);
+}
 
 void func_0020BDE0(void)
 {

@@ -49,6 +49,31 @@ void func_002C4108();
 
 extern void *func_002E9FB0();
 
+typedef struct Elem_00203F50 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ u8 unk_4[4];
+} Elem_00203F50;
+
+typedef struct Sub_00203F50 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ Elem_00203F50 **unk_20;
+} Sub_00203F50;
+
+typedef struct Obj_00203F50 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_00203F50 *unk_18;
+} Obj_00203F50;
+
+extern char D_00501918[];
+
+s32 func_002AB3B0(s32, s32);
+
+s32 func_002AB3E0(void *);
+
+s8 *func_002ABCA0(s32, s32);
+
+char *strstr(const char *, const char *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202880);
 
 void func_00202A80(s32 arg0)
@@ -189,4 +214,27 @@ s32 func_00203E30(s32 arg0, s32 *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203EA0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203F50);
+// with arg1 set, tests whether the first element's bytes at 4 are 0, 255, 0, 255 (probably an opaque
+// green); otherwise tests whether the string func_002ABCA0 returns contains "KAGEShape" (kage: shadow)
+s32 func_00203F50(Obj_00203F50 *arg0, s32 arg1)
+{
+    Sub_00203F50 *sub = arg0->unk_18;
+
+    if (arg1 != 0) {
+        Elem_00203F50 *elem = sub->unk_20[0];
+
+        if (elem != 0) {
+            u8 *bytes = elem->unk_4;
+
+            if (bytes[0] == 0 && bytes[1] == 0xFF && bytes[2] == 0 && bytes[3] == 0xFF) {
+                return 1;
+            }
+        }
+    } else {
+        if (func_002AB3E0(sub) != 0 &&
+            strstr((char *)func_002ABCA0(func_002AB3B0((s32)sub, 0), 0), D_00501918) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
