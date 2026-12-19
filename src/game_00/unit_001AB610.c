@@ -25,9 +25,37 @@ typedef struct Obj {
     int unk_3C;
     unsigned char unk_40[0x1DC - 0x3C - 4];
     /* 0x1DC */ int flags;
-    unsigned char unk_1E0[0x484 - 0x1DC - 4];
+    /* 0x1E0 */ int unk_1E0;
+    /* 0x1E4 */ int unk_1E4;
+    unsigned char unk_1E8[4];
+    /* 0x1EC */ int unk_1EC;
+    unsigned char unk_1F0[4];
+    /* 0x1F4 */ int unk_1F4;
+    unsigned char unk_1F8[0x460 - 0x1F8];
+    /* 0x460 */ f32 unk_460[3];
+    /* 0x46C */ f32 unk_46C[3];
+    /* 0x478 */ f32 unk_478[3];
     int unk_484;
-    unsigned char unk_488[0x238C - 0x484 - 4];
+    unsigned char unk_488[0x490 - 0x488];
+    /* 0x490 */ int unk_490;
+    unsigned char unk_494[0x49C - 0x494];
+    /* 0x49C */ f32 unk_49C;
+    /* 0x4A0 */ int unk_4A0;
+    unsigned char unk_4A4[4];
+    /* 0x4A8 */ int unk_4A8;
+    unsigned char unk_4AC[0x4C8 - 0x4AC];
+    /* 0x4C8 */ f32 unk_4C8;
+    /* 0x4CC */ f32 unk_4CC;
+    unsigned char unk_4D0[0x4FC - 0x4D0];
+    /* 0x4FC */ int unk_4FC;
+    /* 0x500 */ f32 unk_500[3];
+    /* 0x50C */ f32 unk_50C[3];
+    /* 0x518 */ f32 unk_518[3];
+    unsigned char unk_524[0x5C0 - 0x524];
+    /* 0x5C0 */ f32 unk_5C0;
+    unsigned char unk_5C4[0x1470 - 0x5C4];
+    /* 0x1470 */ int unk_1470;
+    unsigned char unk_1474[0x238C - 0x1474];
     int field_238C;
     unsigned char pad2[0x2398 - 0x238C - 4];
     int field_2398;
@@ -42,6 +70,28 @@ typedef struct Obj {
 } Obj;
 
 s64 func_001E9250(int arg0);
+
+f32 fabsf(f32);
+
+f32 func_00166F20(f32 *);
+
+void func_0017A230(f32 *, f32 *, f32 *, f32);
+
+int func_00199850(int, int);
+
+void func_0015EE20(f32 *, f32, f32, f32);
+
+void func_0015D130(f32 *, f32 *);
+
+f32 func_00167D10(f32 *, f32 *);
+
+void func_00167D40(Obj *);
+
+f32 func_001A47A0(Obj *);
+
+void func_001E98F0(int);
+
+void func_0020CDB0(int *, int, f32 *);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AB610);
 
@@ -80,7 +130,60 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ABA50);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ABC50);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ABFD0);
+/* Does nothing while bit 0x80 of flags is set; otherwise refreshes the vectors at
+   +0x500..+0x518 from the one at +0x460 with its y dropped and from (0, 1, 0). */
+void func_001ABFD0(Obj *p)
+{
+    f32 *v;
+    f32 *m;
+    f32 a[3];
+    f32 b[3];
+    f32 f;
+    int r;
+
+    v = p->unk_460;
+    if (p->flags & 0x80)
+        return;
+
+    p->unk_4FC = 0;
+    func_0015EE20(a, v[0], 0.0f, v[2]);
+    func_0015EE20(b, 0.0f, 1.0f, 0.0f);
+    func_0015D130(p->unk_50C, a);
+    if (!(p->unk_1E4 & 4) && !(p->unk_1E0 & 0x2600008)) {
+        if (v[1] <= a[1])
+            r = 0;
+        else if (fabsf(v[1] - a[1]) > 0.39999998f)
+            r = 1;
+        else
+            r = 0;
+        if (r != 0) {
+            p->unk_1F4 |= 2;
+            p->unk_1E4 |= 4;
+            if (func_00167D10(v, p->unk_46C) > 1e-5f) {
+                f = func_00166F20(p->unk_478);
+                if (f > 0.099999994f)
+                    f = 0.099999994f;
+                p->unk_4CC = f;
+                /* probably an angle in 1/65536 turns, taken to degrees */
+                p->unk_4C8 = (360.0f / 65536.0f) * (f32)p->unk_484;
+                p->unk_490 = 0;
+                p->unk_4A0 = 0;
+                p->unk_4A8 = 0;
+            }
+        }
+    } else if ((p->unk_1E4 & 4) && fabsf(p->unk_49C) < 1e-4f && !(p->unk_1EC & 0x40000000)) {
+        p->unk_49C = -0.0098f;
+    }
+    if (!(p->unk_1E0 & 0x2600008) && !(p->unk_1E4 & 4))
+        func_0015D130(p->unk_500, a);
+    p->unk_5C0 = func_001A47A0(p);
+    func_001E98F0(p->unk_3C);
+    func_0015D130(p->unk_518, b);
+    func_00167D40(p);
+    m = (f32 *)func_00199850(p->unk_3C, 0x12);
+    func_0017A230(a, m, (f32 *)func_00199850(p->unk_3C, 0x15), 0.5f);
+    func_0020CDB0(&p->unk_1470, 3, a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AC240);
 

@@ -10,6 +10,10 @@ void func_0016CFD0(f32 *arg0, f32 *arg1, f32 arg2);
 
 void func_0016E9E0(void *arg0, void *arg1, f32 *arg2);
 
+void func_00173550(f32 *arg0, f32 *arg1);
+
+f32 sqrtf(f32 x);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001723B0", func_001723B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001723B0", func_001727B0);
@@ -47,7 +51,20 @@ void func_001734F0(void *arg0, f32 *arg1)
 
     if (zero == arg1[0] && zero == arg1[1] && zero == arg1[2])
         arg1[0] = 0.0001f;
-    func_00173550();
+    func_00173550(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001723B0", func_00173550);
+void func_00173550(f32 *arg0, f32 *arg1)
+{
+    f32 zero = 0.0f;
+    f32 len = sqrtf(arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2]);
+
+    if (zero != len) {
+        f32 inv = 1.0f / len;
+
+        arg0[0] = arg1[0] * inv;
+        arg0[1] = arg1[1] * inv;
+        arg0[2] = arg1[2] * inv;
+        arg0[3] = zero;
+    }
+}

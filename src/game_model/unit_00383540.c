@@ -1,8 +1,6 @@
 #include "common.h"
 #include "game_model/obj_0036EBE0.h"
 
-void func_0036D830(void);
-
 extern s32 D_004DCB60[];
 
 extern s32 D_004E1D70[];
@@ -55,9 +53,9 @@ extern s32 D_004E1AC0[];
 
 extern s32 D_005083A8[];
 
-void func_00383540(void)
+s32 func_00383540(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383540", func_00383550);
@@ -67,9 +65,9 @@ void func_00383650(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDF, D_004DCB60, D_004E1D70, D_004E1DD0, D_004E1DE0, 0, D_00508380);
 }
 
-void func_003836B0(void)
+s32 func_003836B0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383540", func_003836C0);
@@ -86,9 +84,9 @@ void func_00383940(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xD3, D_004DCB60, D_004E1C30, D_004E1C90, D_004E1CA0, 0, D_00508390);
 }
 
-void func_003839A0(void)
+s32 func_003839A0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383540", func_003839B0);
@@ -98,9 +96,9 @@ void func_00383AB0(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDC, D_004DCB60, D_004E1B90, D_004E1BF0, D_004E1C00, 0, D_00508398);
 }
 
-void func_00383B10(void)
+s32 func_00383B10(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383540", func_00383B20);
@@ -110,9 +108,9 @@ void func_00383C30(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xD6, D_004DCB60, D_004E1AF0, D_004E1B50, D_004E1B60, 0, D_005083A0);
 }
 
-void func_00383C90(void)
+s32 func_00383C90(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383540", func_00383CA0);

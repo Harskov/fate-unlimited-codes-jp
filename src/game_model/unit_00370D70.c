@@ -1,7 +1,4 @@
 #include "common.h"
-
-void func_0036D830(void);
-
 #include "game_model/obj_0036EBE0.h"
 
 extern s32 D_004DCB60[];
@@ -42,9 +39,9 @@ extern s32 D_00507A60[];
 
 void func_0036CE00();
 
-void func_00370D70(void)
+s32 func_00370D70(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_00370D80(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -60,9 +57,9 @@ void func_00370DC0(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD1, D_004DCB60, D_004DDDA0, D_004DDDD0, D_004DDDD8, 0, D_00507A48);
 }
 
-void func_00370E20(void)
+s32 func_00370E20(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_00370E30(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -78,9 +75,9 @@ void func_00370E70(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD4, D_004DCB60, D_004DDD50, D_004DDD80, D_004DDD88, 0, D_00507A50);
 }
 
-void func_00370ED0(void)
+s32 func_00370ED0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_00370EE0(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -96,9 +93,9 @@ void func_00370F20(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD1, D_004DCB60, D_004DDD00, D_004DDD30, D_004DDD38, 0, D_00507A58);
 }
 
-void func_00370F80(void)
+s32 func_00370F80(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_00370F90(Obj_0036EBE0_A *arg0, s32 *arg1)

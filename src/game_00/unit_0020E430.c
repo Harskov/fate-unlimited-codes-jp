@@ -128,7 +128,7 @@ void func_0020E720(s32 arg0)
     if (arg0 == 0)
         arg0 += 1;
     D_00522D80[0] = arg0;
-    srand();
+    srand(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020E430", func_0020E740);

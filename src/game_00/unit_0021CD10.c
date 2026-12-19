@@ -10,8 +10,6 @@ extern int D_00527588[];
 
 void sceSdRemote();
 
-void func_0021D380(void);
-
 typedef struct Obj_0021D1C0 {
     u8 unk_0[0x48];
     s32 unk_48;
@@ -55,9 +53,11 @@ typedef struct Obj_0021D510 {
     s32 unk_58;
 } Obj_0021D510;
 
+void func_0021D380(Obj_0021D510 *arg0);
+
 void func_0010B810();
 
-void func_0021D450(void);
+void func_0021D450(Obj_0021D510 *arg0);
 
 extern int D_00527590[];
 
@@ -149,7 +149,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021D260);
 
 void func_0021D320(Obj_0021D510 *arg0)
 {
-    func_0021D450();
+    func_0021D450(arg0);
     arg0->unk_0 = 0;
     arg0->unk_2C = 0;
     arg0->unk_34 = 0;
@@ -160,9 +160,9 @@ void func_0021D320(Obj_0021D510 *arg0)
     arg0->unk_50 = 0;
 }
 
-void func_0021D370(void)
+void func_0021D370(Obj_0021D510 *arg0)
 {
-    func_0021D380();
+    func_0021D380(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021D380);

@@ -140,7 +140,7 @@ void *func_00222370(void *arg0)
     u128 buf;
     Obj_00222370 *o;
 
-    o = func_002B06A8();
+    o = func_002B06A8(arg0);
     func_0015D130(&buf, o);
     func_001E7960(&buf, 0xFF00FFFF, o->unk_C);
     func_001E7960(&buf, -1, 0.001f);

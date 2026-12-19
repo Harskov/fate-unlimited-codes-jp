@@ -45,10 +45,10 @@ typedef struct Obj_001C4FE0 {
 
 typedef struct Obj_001C4B60 {
     unsigned char unk_0[0x460];
-    int unk_460;
+    /* 0x460 */ f32 unk_460[3];
 } Obj_001C4B60;
 
-int func_001C4BA0(int *arg0, int *arg1);
+int func_001C4BA0(f32 *arg0, f32 *arg1);
 
 typedef struct Sub_001C4E70 {
     unsigned char unk_0[0x24];
@@ -62,6 +62,8 @@ typedef struct Obj_001C4E70 {
     /* 0x2448 */ Sub_001C4E70 *unk_2448;
 } Obj_001C4E70;
 
+f32 atan2f(f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C49F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4AA0);
@@ -69,12 +71,18 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4AA0);
 int func_001C4B60(Obj_001C4B60 *arg0, Obj_001C4B60 *arg1)
 {
     if (arg0 != 0 && arg1 != 0) {
-        return func_001C4BA0(&arg0->unk_460, &arg1->unk_460);
+        return func_001C4BA0(arg0->unk_460, arg1->unk_460);
     }
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4BA0);
+int func_001C4BA0(f32 *arg0, f32 *arg1)
+{
+    if (arg0 != 0 && arg1 != 0) {
+        return (s32)((180.0f * atan2f(arg1[2] - arg0[2], arg1[0] - arg0[0])) / 3.1415927f);
+    }
+    return 0;
+}
 
 int func_001C4C20(Obj *p)
 {

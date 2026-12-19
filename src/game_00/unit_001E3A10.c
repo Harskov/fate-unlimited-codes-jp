@@ -61,8 +61,8 @@ typedef struct Obj_001E50E0 {
     s32 unk_4;
     s16 unk_8;
     s16 unk_A;
-    s32 unk_C;
-    s32 unk_10;
+    struct Obj_001E50E0 *unk_C;
+    struct Obj_001E50E0 *unk_10;
     u8 pad_14[0xC];
     u8 unk_20[0xC];
     f32 unk_2C;
@@ -80,16 +80,16 @@ s32 func_001E4FA0(s32 arg0);
 
 typedef struct Obj_001E4470 {
     u8 pad_0[0xBC];
-    s32 unk_BC;
+    Obj_001E50E0 *unk_BC;
 } Obj_001E4470;
 
-s32 func_001E4FE0(s32 arg0);
+Obj_001E50E0 *func_001E4FE0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3);
 
 s32 func_001E4BF0();
 
-void func_001E4E60(s32 arg0);
+void func_001E4E60(Obj_001E50E0 *node);
 
-s32 func_001E4EC0(s32 arg0);
+s32 func_001E4EC0(Obj_001E50E0 *arg0, Obj_001E50E0 *arg1);
 
 void func_0015D710(s32 arg0, void *arg1);
 
@@ -195,14 +195,14 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E3FF0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4330);
 
-void func_001E43B0(Obj_001E4470 *arg0)
+void func_001E43B0(Obj_001E4470 *arg0, s32 arg1)
 {
-    Obj_001E3CC0 *p = (Obj_001E3CC0 *)arg0->unk_BC;
-    s32 saved;
+    Obj_001E50E0 *p = arg0->unk_BC;
+    Obj_001E50E0 *saved;
 
     if (p != 0) {
         saved = p->unk_C;
-        if (func_001E4BF0(p) == 2) {
+        if (func_001E4BF0(p, arg1) == 2) {
             arg0->unk_BC = saved;
         }
     }
@@ -214,18 +214,19 @@ void func_001E4400(Obj_001E4470 *arg0)
     arg0->unk_BC = 0;
 }
 
-void func_001E4430(Obj_001E4470 *arg0, Obj_001E3CC0 *arg1)
+void func_001E4430(Obj_001E4470 *arg0, Obj_001E50E0 *arg1)
 {
-    s32 saved = arg1->unk_C;
+    Obj_001E50E0 *saved = arg1->unk_C;
 
-    if (func_001E4EC0(arg0->unk_BC) == 2) {
+    if (func_001E4EC0(arg0->unk_BC, arg1) == 2) {
         arg0->unk_BC = saved;
     }
 }
 
-void func_001E4470(Obj_001E4470 *arg0)
+// both callers pass 0 as arg4, which nothing reads
+Obj_001E50E0 *func_001E4470(Obj_001E4470 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
 {
-    arg0->unk_BC = func_001E4FE0(arg0->unk_BC);
+    return arg0->unk_BC = func_001E4FE0(arg0->unk_BC, arg1, arg2, arg3);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E44A0);
@@ -264,9 +265,10 @@ f32 func_001E4B60(f32 a, f32 b, f32 c, f32 d, f32 e)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4BF0);
 
-void func_001E4CD0(Obj_001E3CC0 *arg0)
+// the caller passes 0 as arg4, which nothing reads
+Obj_001E50E0 *func_001E4CD0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
 {
-    arg0->unk_10 = func_001E4FE0(arg0->unk_10);
+    return arg0->unk_10 = func_001E4FE0(arg0->unk_10, arg1, arg2, arg3);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4D00);
@@ -296,19 +298,17 @@ void func_001E4E20(Obj_001E4E00 *arg0, s16 arg1, f32 arg2)
     }
 }
 
-void func_001E4E60(s32 arg0)
+void func_001E4E60(Obj_001E50E0 *node)
 {
-    Obj_001E3CC0 *node;
-    Obj_001E3CC0 *cur;
+    Obj_001E50E0 *cur;
 
-    node = (Obj_001E3CC0 *)arg0;
     if (node != 0) {
         do {
             if (node->unk_10 != 0) {
                 func_001E4E60(node->unk_10);
             }
             cur = node;
-            node = (Obj_001E3CC0 *)node->unk_C;
+            node = node->unk_C;
             func_0015D710(D_0051F180[0], cur);
         } while (node != 0);
     }
@@ -324,9 +324,37 @@ s32 func_001E4FA0(s32 arg0)
     return D_0051F190[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4FE0);
+/* the 0x4000 sibling of func_001E50E0: the vectors at +0x20 and +0x30 are copied
+   from the arguments when given, zeroed otherwise */
+Obj_001E50E0 *func_001E4FE0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3)
+{
+    Obj_001E50E0 *p;
 
-Obj_001E50E0 *func_001E50E0(s32 arg0, void *arg1, s16 arg2, f32 arg3)
+    p = func_0015D810(D_0051F180[0]);
+    if (p == 0) {
+        return 0;
+    }
+    p->unk_4 = 0x4000;
+    p->unk_A = arg3;
+    p->unk_10 = 0;
+    if (arg1 != 0) {
+        func_0015D130(p->unk_20, arg1);
+    } else {
+        func_0015EE20(p->unk_20, 0, 0, 0);
+    }
+    if (arg2 != 0) {
+        func_0015D130(p->unk_30, arg2);
+    } else {
+        func_0015EE20(p->unk_30, 0, 0, 0);
+    }
+    p->unk_C = arg0;
+    memset(p->unk_40, 0, 0x20);
+    p->unk_8 = D_0051F190[0];
+    func_001E4FA0(1);
+    return p;
+}
+
+Obj_001E50E0 *func_001E50E0(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3)
 {
     Obj_001E50E0 *p;
 

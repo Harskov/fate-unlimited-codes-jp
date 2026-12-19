@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 851 of 8234 (7383 placeholders, 0 awaiting evidence) |
-| Types | 4 of 730 (726 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 199 of 1963 (1764 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 20 of 1164 (1144 placeholders, 0 awaiting evidence) |
+| Types | 4 of 713 (709 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 195 of 2079 (1884 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 20 of 1168 (1148 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -1021,7 +1021,7 @@ Classes of evidence:
 | `Obj_0020F0E0.link_0` | 0x0 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
 | `Obj_0020F0E0.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
 | `Obj_0020FC50.counter` | 0xA | behavioural | counter — checked: func_0020FC50 steps it by a constant |
-| `Obj_00210CB0@unit_0015B6A0.callback` | 0x8 | behavioural | callback — checked: func_0015BD90 calls through it |
+| `Obj_00210CB0.callback` | 0x8 | behavioural | callback — checked: func_0015BD90 calls through it |
 | `Obj_00210D40.link_0` | 0x0 | behavioural | self-link — checked: it points to another Obj_00210D40 |
 | `Obj_00210D40.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00210D40 |
 | `Obj_0021AF20.counter_17B8` | 0x17B8 | behavioural | counter — checked: func_0021AF20 steps it by a constant |
@@ -1055,11 +1055,7 @@ Classes of evidence:
 | `Obj_0035FAD0.counter_BE50` | 0xBE50 | behavioural | counter — checked: func_0035F810 steps it by a constant |
 | `Obj_00360350.counter_1C20` | 0x1C20 | behavioural | counter — checked: func_00360350 steps it by a constant |
 | `Obj_00360350.counter_1D10` | 0x1D10 | behavioural | counter — checked: func_00360350 steps it by a constant |
-| `Obj_0036F7F0@unit_0036EB30.flags` | 0x0 | behavioural | mask-test — checked: func_0036EDB0 tests it against 0x1, 0x2 |
-| `Obj_0036F7F0@unit_0036F780.flags` | 0x0 | behavioural | mask-test — checked: func_0036F7F0 tests it against 0x1, 0x2 |
-| `Obj_0036F7F0@unit_00370610.flags` | 0x0 | behavioural | mask-test — checked: func_00370A10 tests it against 0x1, 0x2 |
-| `Obj_0036F7F0@unit_00371690.flags` | 0x0 | behavioural | mask-test — checked: func_00371710 tests it against 0x1, 0x2; func_00371810 tests it against 0x1, 0x2; func_00371910 tests it against 0x1, 0x2 |
-| `Obj_00371610.flags` | 0x0 | behavioural | mask-test — checked: func_00371610 tests it against 0x1, 0x2 |
+| `Obj_0036F7F0.flags` | 0x0 | behavioural | mask-test: the code tests bits 0x1 and 0x2 of the word — checked: func_0036F7F0 tests it against 0x1, 0x2; func_00371610 tests it against 0x1, 0x2 |
 | `Obj_00377630.flags` | 0x0 | behavioural | mask-test — checked: func_003773D0 tests it against 0x1, 0x2; func_00377500 tests it against 0x1, 0x2 |
 | `Obj_0037AF70.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x1000000 |
 | `Obj_0037AF70.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x80, 0x400000 |

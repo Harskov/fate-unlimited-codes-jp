@@ -1,7 +1,84 @@
 #include "common.h"
 
 typedef struct Obj_001CC220 {
-    u8 unk_0[0x2E8];
+    s32 unk_0;
+    f32 unk_4;
+    f32 unk_8;
+    f32 unk_C;
+    f32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2C;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    s32 unk_44;
+    s32 unk_48;
+    f32 unk_4C;
+    f32 unk_50;
+    f32 unk_54;
+    s32 unk_58;
+    s32 unk_5C;
+    f32 unk_60;
+    f32 unk_64;
+    s32 unk_68;
+    s32 unk_6C;
+    s32 unk_70;
+    s32 unk_74;
+    f32 unk_78;
+    f32 unk_7C;
+    f32 unk_80;
+    f32 unk_84;
+    f32 unk_88;
+    f32 unk_8C;
+    f32 unk_90;
+    f32 unk_94;
+    f32 unk_98;
+    f32 unk_9C;
+    f32 unk_A0;
+    s32 unk_A4;
+    s32 unk_A8;
+    s32 unk_AC;
+    f32 unk_B0[3];
+    s32 unk_BC;
+    s32 unk_C0;
+    s32 unk_C4;
+    s32 unk_C8;
+    s32 unk_CC;
+    s32 unk_D0;
+    s32 unk_D4;
+    s32 unk_D8;
+    s32 unk_DC;
+    s32 unk_E0;
+    s32 unk_E4;
+    s32 unk_E8;
+    s32 unk_EC;
+    s32 unk_F0;
+    s32 unk_F4;
+    s32 unk_F8;
+    s32 unk_FC;
+    s32 unk_100;
+    s32 unk_104;
+    s32 unk_108;
+    s32 unk_10C;
+    s32 unk_110;
+    s32 unk_114;
+    s32 unk_118;
+    s32 unk_11C;
+    u8 pad_120[0x8];
+    s32 unk_128[16];
+    s32 unk_168[16];
+    s32 unk_1A8[16];
+    s32 unk_1E8[16];
+    s32 unk_228[16];
+    s32 unk_268[16];
+    s32 unk_2A8[16];
     s32 unk_2E8;
     s32 unk_2EC;
     s32 unk_2F0;
@@ -24,6 +101,12 @@ typedef struct Obj_001CC010 {
 
 void func_001CC010();
 
+void func_001CBF00(f32 *arg0, s32 arg1, s32 arg2);
+
+void func_001CA550(Obj_001CC220 *arg0);
+
+void *memset(void *, int, unsigned int);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB1F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB2C0);
@@ -36,9 +119,102 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBB60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBBB0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBC70);
+// Keeps four of the current values at +0x2E8, then puts the object back to its defaults.
+// Some constants are one float step below the round decimal (0.099999994f for 0.1f), as in the original.
+void func_001CBC70(Obj_001CC220 *arg0)
+{
+    arg0->unk_2E8 = arg0->unk_24;
+    arg0->unk_2EC = arg0->unk_28;
+    arg0->unk_2F0 = arg0->unk_2C;
+    arg0->unk_2F4 = arg0->unk_34;
 
-void func_001CBF00(s32 arg0, s32 arg1, s32 arg2)
+    arg0->unk_0 = 0;
+    arg0->unk_4 = -1.0f;
+    arg0->unk_8 = -1.0f;
+    arg0->unk_C = -1.0f;
+    arg0->unk_10 = -1.0f;
+    arg0->unk_14 = -1;
+    arg0->unk_18 = -1;
+    arg0->unk_1C = -1.0f;
+    arg0->unk_20 = -1.0f;
+    arg0->unk_24 = 0;
+    arg0->unk_28 = 0;
+    arg0->unk_2C = 0;
+    arg0->unk_30 = 0;
+    arg0->unk_34 = 0;
+    arg0->unk_38 = 0;
+    arg0->unk_3C = 0;
+    arg0->unk_40 = 0;
+    arg0->unk_44 = 0;
+    arg0->unk_48 = 100;
+    arg0->unk_4C = 0.95f;
+    arg0->unk_50 = 1.0f;
+    arg0->unk_54 = 0.125f;
+    arg0->unk_58 = -1;
+    arg0->unk_5C = 0;
+    arg0->unk_60 = 1.0f;
+    arg0->unk_64 = -1.0f;
+    arg0->unk_68 = 0;
+    arg0->unk_6C = 0;
+    arg0->unk_70 = 0;
+    arg0->unk_74 = 0;
+    arg0->unk_78 = -0.089999996f;
+    arg0->unk_7C = 0.012999999f;
+    arg0->unk_80 = -0.08f;
+    arg0->unk_84 = 0.008f;
+    arg0->unk_88 = 0.099999994f;
+    arg0->unk_8C = 0.0098f;
+    arg0->unk_90 = 0.049999997f;
+    arg0->unk_94 = 0.0075f;
+    arg0->unk_98 = 0.0f;
+    arg0->unk_9C = 0.19999999f;
+    arg0->unk_A0 = 0.0098f;
+    arg0->unk_A4 = -1;
+    arg0->unk_A8 = 0;
+    arg0->unk_AC = 0;
+
+    func_001CBF00(arg0->unk_B0, 0x4000, 0);
+
+    arg0->unk_BC = 0;
+    arg0->unk_C0 = 0;
+    arg0->unk_C4 = 0;
+    arg0->unk_C8 = 0;
+    arg0->unk_CC = 0;
+    arg0->unk_D0 = 0;
+    arg0->unk_D4 = 0;
+    arg0->unk_D8 = 0;
+    arg0->unk_DC = 0;
+    arg0->unk_E0 = 0;
+    arg0->unk_E4 = -1;
+    arg0->unk_E8 = -1;
+    arg0->unk_EC = -1;
+    arg0->unk_F0 = 2;
+    arg0->unk_100 = 0x10D;
+    arg0->unk_F4 = 5;
+    arg0->unk_104 = 0x112;
+    arg0->unk_F8 = 7;
+    arg0->unk_108 = 0x114;
+    arg0->unk_FC = 2;
+    arg0->unk_10C = 0x10D;
+    arg0->unk_110 = 0x104;
+    arg0->unk_114 = 0;
+    arg0->unk_118 = 0;
+    arg0->unk_11C = 0;
+    arg0->unk_2F8 = 0;
+
+    memset(arg0->unk_128, -1, sizeof(arg0->unk_128));
+    memset(arg0->unk_168, -1, sizeof(arg0->unk_168));
+    memset(arg0->unk_1A8, 0, sizeof(arg0->unk_1A8));
+    memset(arg0->unk_1E8, 0, sizeof(arg0->unk_1E8));
+    memset(arg0->unk_228, -1, sizeof(arg0->unk_228));
+    memset(arg0->unk_268, -1, sizeof(arg0->unk_268));
+    memset(arg0->unk_2A8, 0, sizeof(arg0->unk_2A8));
+
+    func_001CA550(arg0);
+    arg0->unk_0 &= ~1;
+}
+
+void func_001CBF00(f32 *arg0, s32 arg1, s32 arg2)
 {
     func_001CC010(arg0, arg2);
     func_001CBF50(arg0, arg1);
@@ -49,7 +225,6 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBF50);
 
 /* Looks like the sine (+0x0) and cosine (+0x8) of an angle in sixteenths of a turn
    (0x10000 a full turn), read from a table of literals; any other angle clears +0x8 only. */
-// unk_0 and unk_8 take the sine and cosine of the angle, in sixteenths of a turn (0x1000 each)
 void func_001CC010(Obj_001CC010 *arg0, s32 arg1)
 {
     switch (arg1) {
@@ -140,7 +315,7 @@ void func_001CC240(Obj_001CC220 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     arg0->unk_30C = arg4;
     arg0->unk_310 = arg5;
     arg0->unk_314 = arg6;
-    func_001CBC70();
+    func_001CBC70(arg0);
     func_001CC220(arg0);
 }
 
@@ -153,7 +328,7 @@ void func_001CC290(Obj_001CC220 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     arg0->unk_30C = arg4;
     arg0->unk_310 = arg5;
     arg0->unk_314 = arg6;
-    func_001CBC70();
+    func_001CBC70(arg0);
     func_001CC220(arg0);
 }
 

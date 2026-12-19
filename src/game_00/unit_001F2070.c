@@ -84,7 +84,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2D70);
 Obj_001F2EF0 *func_001F2EF0(Obj_001F2EF0 *arg0, Obj16 *arg1)
 {
     if (arg0->flags & 2) {
-        func_002B0538();
+        func_002B0538(arg0);
     }
     arg0->unk_1C = *arg1;
     return arg0;

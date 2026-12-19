@@ -4,7 +4,7 @@
 
 extern u32 D_0051D8A0[];
 
-void func_002E0290(void);
+f32 func_002E0290(f32 *arg0);
 
 void func_0023D4A0(s32 a0, s32 a1, s32 a2, s32 a3);
 
@@ -63,11 +63,13 @@ typedef struct Obj_0016D1E0 {
     Elem_0016D1E0 *unk_10[1];
 } Obj_0016D1E0;
 
+void func_00165EA0(f32 *arg0, f32 *arg1, f32 *arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00166E80);
 
-void func_00166F20(void)
+f32 func_00166F20(f32 *arg0)
 {
-    func_002E0290();
+    return func_002E0290(arg0);
 }
 
 s32 func_00166F30(s32 a0, Obj_00166F30 *a1)
@@ -105,7 +107,13 @@ void func_00167160(s32 a0, s32 a1, s32 a2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00167170);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00167D10);
+f32 func_00167D10(f32 *arg0, f32 *arg1)
+{
+    f32 v[4];
+
+    func_00165EA0(v, arg0, arg1);
+    return func_00166F20(v);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00167D40);
 
@@ -145,7 +153,15 @@ void func_0016D000(Vec4 *dst, float x, float y, float z, float w)
     dst->w = w;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_0016D020);
+Elem_00167DE0 *func_0016D020(Obj_00167DE0 *arg0, int arg1)
+{
+    int i;
+
+    i = func_001619C0(arg0, arg1);
+    if (i < 0)
+        return 0;
+    return arg0->unk_6C + i;
+}
 
 void func_0016D070(Vec4 *dst, Vec4 *src, float s)
 {

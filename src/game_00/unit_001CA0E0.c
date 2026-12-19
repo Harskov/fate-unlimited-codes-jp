@@ -22,13 +22,15 @@ typedef struct Obj_001CAE20 {
 
 s32 func_001CAC30(Obj_001CAE20 *arg0, Obj_001CAE20 *arg1);
 
+void func_001CA300(s32 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA0E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA210);
 
 void func_001CA2D0(s32 *arg0)
 {
-    func_001CA300();
+    func_001CA300(arg0);
     *arg0 |= 0x10;
 }
 

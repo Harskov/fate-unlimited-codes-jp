@@ -1,7 +1,5 @@
 #include "common.h"
 
-void func_0036D830(void);
-
 typedef struct Obj_0037C9E0 {
     u8 pad_0[0x10];
     s32 unk_10;
@@ -70,9 +68,9 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CAC0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CB60);
 
-void func_0037CBB0(void)
+s32 func_0037CBB0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CBC0);
@@ -82,9 +80,9 @@ void func_0037CC60(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xDA, D_004DCB60, D_004E1140, D_004E1170, D_004E1180, 0, D_00507E28);
 }
 
-void func_0037CCC0(void)
+s32 func_0037CCC0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CCD0);
@@ -94,9 +92,9 @@ void func_0037CD70(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD6, D_004DCB60, D_004E10E0, D_004E1110, D_004E1120, 0, D_00507E30);
 }
 
-void func_0037CDD0(void)
+s32 func_0037CDD0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CDE0);
@@ -106,9 +104,9 @@ void func_0037CE80(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD8, D_004DCB60, D_004E1080, D_004E10B0, D_004E10C0, 0, D_00507E38);
 }
 
-void func_0037CEE0(void)
+s32 func_0037CEE0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037C9B0", func_0037CEF0);

@@ -1,6 +1,5 @@
 #include "common.h"
-
-void func_0036D830(void);
+#include "game_model/obj_0036EBE0.h"
 
 extern s32 D_00532048[];
 
@@ -43,16 +42,6 @@ typedef s32 (*Handler_0036E6D0)(Obj_0036E6D0 *, s32);
 extern Handler_0036E6D0 D_004DCB10[];
 
 void func_0036CE00();
-
-typedef struct Sub_0036EAF0 {
-    u8 pad_0[0x3C];
-    u32 unk_3C;
-} Sub_0036EAF0;
-
-typedef struct Obj_0036EAF0 {
-    u32 unk_0;
-    Sub_0036EAF0 *unk_4;
-} Obj_0036EAF0;
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D830);
 
@@ -133,12 +122,12 @@ void func_0036EAC0(void)
     memset(D_00532060, 0, 0x4100);
 }
 
-void func_0036EAE0(void)
+s32 func_0036EAE0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
-void func_0036EAF0(Obj_0036EAF0 *arg0, s32 *arg1)
+void func_0036EAF0(Obj_0036EBE0_A *arg0, s32 *arg1)
 {
     s32 v = *arg1;
     if ((v & 1) && (v & 2)) {

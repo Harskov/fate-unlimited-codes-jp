@@ -10,9 +10,9 @@ typedef struct Obj_001FA530 {
     f32 unk_4;
 } Obj_001FA530;
 
-extern void func_001FA590(f32 arg0);
+extern void func_001FA590(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3);
 
-extern void func_001FAA30(f32 arg0);
+extern void func_001FAA30(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3);
 
 typedef struct Obj_001F9060 {
     /* 0x00 */ f32 x;
@@ -53,13 +53,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F8E30", func_001FA450);
 void func_001FA530(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3)
 {
     f32 base = arg1->unk_4;
-    func_001FA590((arg3 - base) / (arg2->unk_4 - base));
+    func_001FA590(arg0, arg1, arg2, (arg3 - base) / (arg2->unk_4 - base));
 }
 
 void func_001FA560(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3)
 {
     f32 base = arg1->unk_4;
-    func_001FAA30((arg3 - base) / (arg2->unk_4 - base));
+    func_001FAA30(arg0, arg1, arg2, (arg3 - base) / (arg2->unk_4 - base));
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F8E30", func_001FA590);

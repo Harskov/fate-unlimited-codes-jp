@@ -108,7 +108,7 @@ void func_003833C0(Obj_003833C0 *arg0)
 {
     s32 saved;
 
-    func_00382960();
+    func_00382960(arg0);
     saved = arg0->unk_C;
     memset(arg0, 0, 0x2A4);
     arg0->unk_C = saved;

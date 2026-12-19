@@ -178,7 +178,7 @@ void func_001F1CA0(s32 arg0)
 
     obj = (Obj_001F1CA0 *)arg0;
     if (obj != 0) {
-        p = func_002C4378();
+        p = func_002C4378(obj);
         if (p != 0) {
             func_002C42A0(p, obj);
         }

@@ -155,7 +155,7 @@ s32 func_00378E60(Obj_00378F40 *arg0)
 {
     if (arg0 == 0)
         return 1;
-    func_00378980();
+    func_00378980(arg0);
     if (arg0->unk_30[0].unk_0 != arg0->unk_30[1].unk_0)
         func_00378ED0(arg0, &arg0->unk_30[0], 0.5f);
     func_00378ED0(arg0, &arg0->unk_30[1], 1.0f);
@@ -260,7 +260,7 @@ s32 func_003795F0(Obj_003795F0 *arg0)
     if (arg0->unk_4 == 3)
         arg0->unk_14 = arg0->unk_10;
     else
-        func_003784B0();
+        func_003784B0(arg0);
     return 1;
 }
 

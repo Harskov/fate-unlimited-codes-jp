@@ -92,7 +92,7 @@ void func_00200A90();
 
 typedef struct Obj_001E5320_50 {
     u8 unk_0[0x20];
-    s32 unk_20;
+    void *unk_20;
 } Obj_001E5320_50;
 
 typedef struct Obj_001E5320 {
@@ -100,7 +100,7 @@ typedef struct Obj_001E5320 {
     Obj_001E5320_50 *unk_50;
 } Obj_001E5320;
 
-void func_002D1048();
+void func_002D1048(void *arg0, f32 arg1);
 
 typedef struct Obj_001E6240 {
     u32 unk_0;
@@ -206,9 +206,9 @@ int func_001E52F0(Obj_001E5860 *arg0, f32 arg1)
     return 0;
 }
 
-int func_001E5320(Obj_001E5320 *arg0)
+int func_001E5320(Obj_001E5320 *arg0, f32 arg1)
 {
-    func_002D1048(arg0->unk_50->unk_20);
+    func_002D1048(arg0->unk_50->unk_20, arg1);
     return 0;
 }
 

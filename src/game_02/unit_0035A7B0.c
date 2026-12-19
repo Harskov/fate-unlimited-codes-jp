@@ -9,7 +9,7 @@ typedef struct Obj_0035AC10 {
     void *unk_3C;
 } Obj_0035AC10;
 
-s32 *func_0016D020(void *);
+s32 *func_0016D020(void *, s32);
 
 void func_0035AD40(Obj_0035AC10 *, void *);
 
@@ -47,7 +47,7 @@ void func_0035ABA0(Obj_0035AC10 *arg0, s32 arg1)
 
     if (arg0 != 0) {
         if (arg0->unk_3C != 0) {
-            p = func_0016D020(arg0->unk_3C);
+            p = func_0016D020(arg0->unk_3C, arg1);
             if (p != 0 && arg1 >= 0) {
                 *p &= ~0x200000;
                 *p |= 0xE00;
@@ -62,7 +62,7 @@ void func_0035AC10(Obj_0035AC10 *arg0, s32 arg1)
 
     if (arg0 != 0) {
         if (arg0->unk_3C != 0) {
-            p = func_0016D020(arg0->unk_3C);
+            p = func_0016D020(arg0->unk_3C, arg1);
             if (p != 0 && arg1 >= 0) {
                 *p |= 0x200000;
                 *p &= ~0xE00;

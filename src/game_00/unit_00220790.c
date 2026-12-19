@@ -178,14 +178,14 @@ void func_00220E90(Obj00220E90 *o)
     o->unk_A8 = 0;
 }
 
-void func_00220EA0(Obj00220EA0 *o)
+void func_00220EA0(Obj00220EA0 *o, s32 arg1)
 {
-    func_002202F0(&o->unk_48);
+    func_002202F0(&o->unk_48, arg1);
 }
 
-void func_00220EB0(Obj00220EA0 *o)
+void func_00220EB0(Obj00220EA0 *o, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
 {
-    func_00220350(&o->unk_48);
+    func_00220350(&o->unk_48, arg1, arg2, arg3, arg4);
 }
 
 /* evidence: forwards its five arguments unchanged to sceMpegAddStrCallback and returns 1 */

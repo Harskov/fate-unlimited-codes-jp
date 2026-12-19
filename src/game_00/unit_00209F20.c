@@ -87,7 +87,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00209F20", func_0020A110);
 
 s32 func_0020A1B0(s32 arg0)
 {
-    if (func_002E4C78() == 0) {
+    if (func_002E4C78(arg0) == 0) {
         return 0;
     }
     D_00524790[0] &= 0xFFFBFFFF;
@@ -96,7 +96,7 @@ s32 func_0020A1B0(s32 arg0)
 
 s32 func_0020A210(s32 arg0)
 {
-    if (func_002E4C58() == 0) {
+    if (func_002E4C58(arg0) == 0) {
         return 0;
     }
     D_00524790[0] |= 0x40000;

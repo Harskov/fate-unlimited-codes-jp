@@ -1,22 +1,22 @@
 #include "common.h"
 #include "libc.h"
 
-typedef struct Obj_00381E50 {
-    /* 0x000 */ u8 pad_0[0xC];
-    /* 0x00C */ s32 unk_C;
-    /* 0x010 */ u8 pad_10[0x12C];
-} Obj_00381E50;
-
 void func_001A6190();
 
 typedef struct Obj_003812B0 {
-    /* 0x00 */ s32 flags;
-    /* 0x04 */ u8 pad_4[0xC];
-    /* 0x10 */ u8 unk_10[0x7C];
-    /* 0x8C */ u8 unk_8C[4];
+    /* 0x000 */ s32 flags;
+    /* 0x004 */ u8 pad_4[8];
+    /* 0x00C */ s32 unk_C;
+    /* 0x010 */ f32 unk_10[4];
+    /* 0x020 */ u8 pad_20[0x24];
+    /* 0x044 */ f32 unk_44;
+    /* 0x048 */ f32 unk_48;
+    /* 0x04C */ s32 unk_4C;
+    /* 0x050 */ u8 pad_50[0x3C];
+    /* 0x08C */ u8 unk_8C[0xB0];
 } Obj_003812B0;
 
-extern u8 *D_005361B8[];
+extern Obj_003812B0 *D_005361B8[];
 
 typedef struct Obj_00381F90 {
     /* 0x000 */ u8 pad_0[0x1B0];
@@ -30,30 +30,22 @@ extern s32 D_00522DB0[];
 
 extern s32 D_005361C0[];
 
-void func_0020F230(s32 *arg0, u8 *arg1);
+void func_0020F230(s32 *arg0, void *arg1);
 
-u8 *func_0020F180(s32 *arg0, s32 arg1);
+void *func_0020F180(s32 *arg0, s32 arg1);
 
-typedef struct Obj_00380E90 {
-    /* 0x00 */ u8 pad_0[0x44];
-    /* 0x44 */ f32 unk_44;
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ u8 pad_4C[0x40];
-    /* 0x8C */ u8 unk_8C[4];
-} Obj_00380E90;
-
-f32 func_00167D10(u8 *arg0, s32 arg1);
+f32 func_00167D10(f32 *arg0, f32 *arg1);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00380E10);
 
-u8 *func_00380E60(s32 arg0)
+Obj_003812B0 *func_00380E60(s32 arg0)
 {
-    return D_005361B8[0] + arg0 * 316;
+    return D_005361B8[0] + arg0;
 }
 
-void func_00380E90(Obj_00380E90 *arg0, s32 arg1)
+void func_00380E90(Obj_003812B0 *arg0, f32 *arg1)
 {
-    u8 buf[16];
+    f32 buf[4];
     f32 v;
 
     func_001A6190(buf, 0, arg0->unk_8C);
@@ -83,32 +75,27 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003819C0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00381BB0);
 
-typedef struct Obj_00381CD0 {
-    /* 0x00 */ u8 pad_0[0x8C];
-    /* 0x8C */ u8 unk_8C[0xB0];
-} Obj_00381CD0;
-
-void func_00381CD0(Obj_00381CD0 *arg0)
+void func_00381CD0(Obj_003812B0 *arg0)
 {
     memset(arg0->unk_8C, 0, 0xB0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00381CE0);
 
-void func_00381E50(Obj_00381E50 *arg0)
+void func_00381E50(Obj_003812B0 *arg0)
 {
     s32 saved;
 
     saved = arg0->unk_C;
-    memset(arg0, 0, 0x13C);
+    memset(arg0, 0, sizeof(*arg0));
     arg0->unk_C = saved;
 }
 
-Obj_00381E50 *func_00381E90(s32 arg0)
+Obj_003812B0 *func_00381E90(s32 arg0)
 {
-    Obj_00381E50 *p;
+    Obj_003812B0 *p;
 
-    p = &((Obj_00381E50 *)D_005361B8[0])[D_005361C0[0]];
+    p = &D_005361B8[0][D_005361C0[0]];
     p->unk_C = arg0;
     func_00381E50(p);
     D_005361C0[0]++;
@@ -126,7 +113,7 @@ void func_00381F00(void)
 
 void func_00381F40(void)
 {
-    u8 *p;
+    Obj_003812B0 *p;
 
     if (D_005361B8[0] != 0) {
         return;
@@ -160,7 +147,22 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003820A0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00382840);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00382960);
+// Walks the 80 objects func_00380E60 hands out. Each one with bit 0x100 set whose word at +0x4C
+// equals arg0 has that word cleared, is passed to func_00381CD0, and then loses bit 0x1.
+void func_00382960(s32 arg0)
+{
+    Obj_003812B0 *obj;
+    s32 i;
+
+    for (i = 0; i < 0x50; i++) {
+        obj = func_00380E60(i);
+        if ((obj->flags & 0x100) && arg0 == obj->unk_4C) {
+            obj->unk_4C = 0;
+            func_00381CD0(obj);
+            obj->flags &= ~1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003829F0);
 

@@ -11,6 +11,6 @@ int func_0026AAA8(void *arg0)
     int r = 4;
 
     if (arg0 != 0)
-        r = func_002E3438() + 0x10;
+        r = func_002E3438(arg0) + 0x10;
     return r;
 }

@@ -4,15 +4,15 @@ void func_002AA448();
 
 void func_002AA480();
 
-s32 func_002A9D10(void)
+s32 func_002A9D10(void *arg0)
 {
-    func_002AA448();
+    func_002AA448(arg0);
     return 1;
 }
 
-s32 func_002A9D30(void)
+s32 func_002A9D30(void *arg0)
 {
-    func_002AA480();
+    func_002AA480(arg0);
     return 1;
 }
 

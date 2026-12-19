@@ -1,16 +1,15 @@
 #include "common.h"
+#include "libc.h"
 
-void func_002C2C38(void);
+void *func_002C2C38(void *arg0);
 
-void func_00204EE0(void);
+s32 func_00204EE0(void *arg0);
 
 extern s32 D_00522B24[];
 
 extern s16 D_00522B28[];
 
-extern s16 D_00522B2A[];
-
-extern s32 D_00522B2C[];
+extern volatile s16 D_00522B2A[];
 
 extern s32 D_00522B30[];
 
@@ -34,6 +33,19 @@ typedef struct Obj_00205050 {
     Elem_00205050 *unk_4;
 } Obj_00205050;
 
+typedef struct Obj_00204EE0 {
+    struct Obj_00204EE0 *unk_0;
+    Elem_00205050 *unk_4;
+    void *unk_8;
+    s16 unk_C;
+    s16 unk_E;
+    s32 unk_10;
+    s16 unk_14;
+    s16 unk_16;
+} Obj_00204EE0;
+
+extern Obj_00204EE0 *D_00522B2C[];
+
 extern s32 D_00522BB8[];
 
 extern s32 D_00522BBC[];
@@ -49,26 +61,66 @@ typedef struct Obj_00205020 {
     u16 unk_84;
 } Obj_00205020;
 
-typedef struct Sub_00205020 {
-    u8 pad_0[0xE];
-    s16 unk_E;
-    s32 unk_10;
-} Sub_00205020;
+Obj_00205020 *func_00205020(Obj_00205020 *arg0, Obj_00204EE0 *arg1);
+
+s32 func_00205050(s32 arg0, Obj_00205050 *arg1);
+
+extern s32 D_00522DB0[];
+
+void *func_0020F180();
+
+void func_002C2B98();
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204AD0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204D80);
 
-void func_00204E10(void)
+// every caller passes arg1, which nothing reads
+void *func_00204E10(void *arg0, s32 arg1)
 {
-    func_002C2C38();
+    return func_002C2C38(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204E20);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204EE0);
+s32 func_00204EE0(void *arg0)
+{
+    Obj_00204EE0 *o;
+    Obj_00204EE0 *last;
+    Obj_00205050 fill;
 
-Obj_00205020 *func_00205020(Obj_00205020 *arg0, Sub_00205020 *arg1)
+    o = func_0020F180(D_00522DB0, 0x18);
+    if (o == 0)
+        return -1;
+    o->unk_0 = 0;
+    o->unk_8 = arg0;
+    o->unk_4 = 0;
+    o->unk_C = D_00522B2A[0];
+    if (D_00522B2A[0] != 0) {
+        last = D_00522B2C[0];
+        while (last->unk_0 != 0)
+            last = last->unk_0;
+        last->unk_0 = o;
+    } else {
+        D_00522B2C[0] = o;
+    }
+    D_00522B2A[0] = D_00522B2A[0] + 1;
+    o->unk_E = 0;
+    o->unk_10 = 0;
+    o->unk_14 = 0;
+    o->unk_16 = 0;
+    func_002C2B98(arg0, func_00205020, o);
+    o->unk_4 = func_0020F180(D_00522DB0, o->unk_E * 8);
+    if (o->unk_4 != 0) {
+        memset(o->unk_4, 0, o->unk_E * 8);
+        fill.unk_0 = 0;
+        fill.unk_4 = o->unk_4;
+        func_002C2B98(arg0, func_00205050, &fill);
+    }
+    return o->unk_C;
+}
+
+Obj_00205020 *func_00205020(Obj_00205020 *arg0, Obj_00204EE0 *arg1)
 {
     arg1->unk_E = arg1->unk_E + 1;
     arg1->unk_10 = arg1->unk_10 + arg0->unk_84;
@@ -86,9 +138,9 @@ s32 func_00205050(s32 arg0, Obj_00205050 *arg1)
     return arg0;
 }
 
-void func_00205090(void)
+s32 func_00205090(void *arg0)
 {
-    func_00204EE0();
+    return func_00204EE0(arg0);
 }
 
 void func_002050A0(void)

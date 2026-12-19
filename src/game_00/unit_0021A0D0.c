@@ -18,13 +18,30 @@ typedef struct Sub_0021BFD0 {
     Elem_0021BFD0 *unk_0;
 } Sub_0021BFD0;
 
+typedef struct Obj_0021B140 {
+    u8 pad_0[0x4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    u8 pad_C[0x64];
+    /* 0x70 */ f32 unk_70;
+    u8 pad_74[0x28];
+    /* 0x9C */ f32 unk_9C;
+    u8 pad_A0[0x54];
+    /* 0xF4 */ f32 unk_F4;
+    u8 pad_F8[0x1C];
+    /* 0x114 */ f32 unk_114;
+    u8 pad_118[0x5C];
+    /* 0x174 */ f32 unk_174;
+} Obj_0021B140;
+
 typedef struct Obj96 {
-    u8 pad_0[0x40];
-    Sub_0021BFD0 *unk_40;
-    u8 pad_44[8];
+    /* 0x00 */ f32 unk_0[4][4];
+    /* 0x40 */ Sub_0021BFD0 *unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
     /* 0x4C */ s32 flags;
     u8 pad_50[4];
-    Unk_0021A870 *unk_54;
+    /* 0x54 */ Obj_0021B140 *unk_54;
     u8 pad_58[8];
 } Obj96;
 
@@ -128,6 +145,37 @@ typedef struct Elem_0021A4B0 {
 extern u16 D_00525962[];
 
 s32 func_002ED838(s32, s32);
+
+typedef struct Obj_0021A3F0 {
+    u8 pad_0[0x8];
+    /* 0x08 */ s32 unk_8;
+    u8 pad_C[0x14];
+    /* 0x20 */ char *unk_20;
+} Obj_0021A3F0;
+
+extern f32 D_003DF5A8[];
+
+extern f32 D_003DF5AC[];
+
+extern f32 D_003DF5B0[];
+
+extern s16 D_005231C0[];
+
+Obj_0021A3F0 *func_0021A3F0(s32 arg0);
+
+void func_0021BF20(Obj96 *arg0);
+
+Elem_0021BFD0 *func_0026A590(Sub_0021BFD0 *arg0);
+
+void func_0026A3D8(Sub_0021BFD0 *arg0, s32 arg1);
+
+void func_002B6D08(Sub_0021BFD0 *arg0, s32 arg1);
+
+void *func_0020BF30(f32 (*arg0)[4], f32 *arg1, s32 arg2);
+
+void *func_0020C750(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 arg3);
+
+void func_0020D0C0(f32 (*)[4]);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
@@ -278,7 +326,7 @@ void func_0021AF20(Obj_0021AF20 *arg0)
 s32 func_0021B0D0(Obj_0021BFD0 *arg0)
 {
     Obj96 *o;
-    Unk_0021A870 *p;
+    Obj_0021B140 *p;
     s32 i;
 
     for (i = 0; i < arg0->count; i++) {
@@ -292,7 +340,55 @@ s32 func_0021B0D0(Obj_0021BFD0 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021B140);
+// for each entry with an object at +0x54: re-applies the records its keys at +0x4 and +0x8 select when their names differ,
+// then probably rebuilds the entry's matrix from the object's values; flagged entries go to func_0021BF20 while D_005231C0 is clear
+s32 func_0021B140(Obj_0021BFD0 *arg0)
+{
+    f32 vec1[4];
+    f32 vec0[4];
+    Obj_0021B140 *p;
+    Obj_0021A3F0 *q;
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        p = arg0->unk_1690[i].unk_54;
+        if (p != 0) {
+            if (!(arg0->unk_1690[i].flags & 0x4)) {
+                if (p->unk_4 != -1) {
+                    q = func_0021A3F0(p->unk_4);
+                    if (q != 0 && strcmp(arg0->unk_1690[i].unk_40->unk_0->unk_10, q->unk_20) != 0)
+                        func_002B6D08(arg0->unk_1690[i].unk_40, q->unk_8);
+                }
+                if (p->unk_8 != -1) {
+                    q = func_0021A3F0(p->unk_8);
+                    if (q != 0 && strcmp(func_0026A590(arg0->unk_1690[i].unk_40)->unk_10, q->unk_20) != 0)
+                        func_0026A3D8(arg0->unk_1690[i].unk_40, q->unk_8);
+                }
+            }
+            if (!(arg0->unk_1690[i].flags & 0x1) || (arg0->unk_1690[i].flags & 0x2)) {
+                vec1[0] = D_003DF5A8[0];
+                vec1[1] = D_003DF5AC[0];
+                vec1[2] = D_003DF5B0[0];
+                vec0[0] = -0.5f;
+                vec0[1] = -0.5f;
+                vec0[2] = 0.0f;
+                func_0020BF30(arg0->unk_1690[i].unk_0, vec0, 0);
+                func_0020C750(arg0->unk_1690[i].unk_0, vec1, 2, p->unk_174);
+                vec0[0] = 0.5f + p->unk_70 / arg0->unk_1690[i].unk_44;
+                vec0[1] = 0.5f + p->unk_9C / arg0->unk_1690[i].unk_48;
+                func_0020BF30(arg0->unk_1690[i].unk_0, vec0, 2);
+                arg0->unk_1690[i].unk_0[0][0] *= p->unk_F4;
+                arg0->unk_1690[i].unk_0[1][1] *= p->unk_114;
+                func_0020D0C0(arg0->unk_1690[i].unk_0);
+            }
+        }
+        if (D_005231C0[0] == 0) {
+            if ((arg0->unk_1690[i].flags & 0x1) && !(arg0->unk_1690[i].flags & 0x2))
+                func_0021BF20(&arg0->unk_1690[i]);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021B440);
 

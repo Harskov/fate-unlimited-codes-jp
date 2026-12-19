@@ -1,13 +1,8 @@
 #include "common.h"
 
-typedef struct Obj {
-    unsigned char pad[0x78];
-    void *unk_78;
-} Obj;
+void *func_001F4FD0();
 
-void func_001F4FD0();
-
-void func_002D1048();
+void func_002D1048(void *arg0, f32 arg1);
 
 typedef struct Obj_001FE140 {
     u8 pad_0[0x1490];
@@ -60,11 +55,15 @@ typedef struct Obj_001FD200 {
     u8 pad_0[0x78];
     Holder_001FD200 *unk_78;
     u8 pad_7C[0x1514];
-    u8 unk_1590[0x40];
-    u8 unk_15D0[0x10];
+    f32 unk_1590[4][4];
+    f32 unk_15D0[4][4];
 } Obj_001FD200;
 
 s32 func_001619C0();
+
+void func_002CFA30(void *arg0, void *arg1);
+
+void *func_001FDA40(Obj_001FD200 *p, s32 arg1);
 
 void func_0020CFD0();
 
@@ -78,6 +77,10 @@ typedef struct Obj_001FE2C0 {
     s32 unk_1650[2];
     f32 unk_1658[2];
 } Obj_001FE2C0;
+
+void func_0020D040(void *arg0, void *arg1);
+
+void func_0020D070(f32 (*)[4]);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB440);
 
@@ -104,13 +107,19 @@ void func_001FD200(Obj_001FD200 *arg0)
     func_001A2DD0(arg0->unk_78, 0);
 }
 
-s32 func_001FD280(void)
+s32 func_001FD280(void *arg0, f32 arg1)
 {
-    func_002D1048();
+    func_002D1048(arg0, arg1);
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD2A0);
+void func_001FD2A0(void *arg0, void *arg1, f32 arg2)
+{
+    func_002CFA30(arg0, arg1);
+    if (arg2 != 0.0f) {
+        func_002D1048(arg0, arg2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD300);
 
@@ -118,11 +127,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD480);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD500);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FDA00);
-
-void func_001FDA40(Obj *p)
+void func_001FDA00(Obj_001FD200 *arg0)
 {
-    func_001F4FD0(p->unk_78);
+    func_0020D040(arg0->unk_1590, func_001FDA40(arg0, 0));
+    func_0020D070(arg0->unk_15D0);
+}
+
+void *func_001FDA40(Obj_001FD200 *p, s32 arg1)
+{
+    return func_001F4FD0(p->unk_78, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FDA50);

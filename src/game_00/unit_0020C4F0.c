@@ -3,9 +3,9 @@
 
 void func_002DC8B8(f32 (*arg0)[4]);
 
-void func_002DC008(void);
+void *func_002DC008(f32 (*arg0)[4], f32 *arg1, s32 arg2);
 
-void func_002DBC08(void);
+void *func_002DBC08(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4);
 
 typedef struct Obj64 {
     s32 unk_0[16];
@@ -23,18 +23,30 @@ void *func_0020CEB0(void *arg0);
 
 void func_0020D0C0(f32 (*arg0)[4]);
 
+extern f32 *D_00522D98[];
+
+void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C4F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C5C0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C680);
 
-void func_0020C740(void)
+void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4)
 {
-    func_002DBC08();
+    return func_002DBC08(arg0, arg1, arg2, arg3, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C750);
+/* Probably an angle turned into a table lookup: 182.04445f is 65536/360, the shift keeps
+   14 bits for a 0x4000-entry table, and +0x1000 is a quarter turn of it. */
+void *func_0020C750(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 angle)
+{
+    f32 *table = D_00522D98[0];
+    s32 idx = ((s32)(182.04445f * angle) + 2) >> 2;
+
+    return func_0020C740(arg0, arg1, 1.0f - table[(idx + 0x1000) & 0x3FFF], table[idx & 0x3FFF], arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C7B0);
 
@@ -117,9 +129,9 @@ void func_0020CF00(s32 arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020CF80);
 
-void func_0020CFC0(void)
+void *func_0020CFC0(f32 (*arg0)[4], f32 *arg1, s32 arg2)
 {
-    func_002DC008();
+    return func_002DC008(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020CFD0);

@@ -19,7 +19,7 @@ typedef struct Obj_0036CE00 {
     /* 0x04 */ void *unk_4;
 } Obj_0036CE00;
 
-void func_0036D0B0(void *arg0);
+void func_0036D0B0(void *arg0, int arg1);
 
 void func_0036CEB0(Obj_0036CE00 *arg0, int arg1, void *arg2, int arg3, int arg4);
 
@@ -222,7 +222,7 @@ int func_0036CE00(Obj_0036CE00 *arg0, int arg1, int arg2, int arg3)
     sub = arg0->unk_4;
     if (sub == 0)
         return 0;
-    func_0036D0B0(sub);
+    func_0036D0B0(sub, arg1);
     func_0036CEB0(arg0, arg1, sub, arg2, arg3);
     func_0036CFD0(sub, arg2, arg0, arg1, arg3);
     return 1;

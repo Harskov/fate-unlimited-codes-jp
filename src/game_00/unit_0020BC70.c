@@ -2,8 +2,7 @@
 #include "game_00/unit_0020D0D0.h"
 #include "game_00/unit_0020C4F0.h"
 
-void func_002DC248(void);
-
+void *func_002DC248(f32 (*arg0)[4], f32 *arg1, s32 arg2);
 
 f32 fabsf(f32);
 
@@ -66,9 +65,9 @@ void func_0020BF20(f32 *arg0)
     func_0020DBB0(arg0[2], arg0[0]);
 }
 
-void func_0020BF30(void)
+void *func_0020BF30(f32 (*arg0)[4], f32 *arg1, s32 arg2)
 {
-    func_002DC248();
+    return func_002DC248(arg0, arg1, arg2);
 }
 
 /* Probably builds a rotation of angle arg2 about axis arg1 (0, 1, 2) and applies it to arg0.

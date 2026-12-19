@@ -3,7 +3,7 @@
 
 extern s32 D_00522C78[];
 
-void func_00207CE0(void);
+s32 func_00207CE0(char *arg0, s32 arg1);
 
 extern s16 D_00522C80[];
 
@@ -45,16 +45,18 @@ typedef struct Obj_00208200 {
     u8 unk_0[0x10];
     s32 unk_10;
     s32 unk_14;
+    s32 unk_18;
+    char unk_1C[4];
 } Obj_00208200;
 
-extern Obj_00208200 *func_00208200(void);
+extern Obj_00208200 *func_00208200(char *arg0);
 
 typedef struct Obj_00207830 {
     u8 unk_0[0x2C];
     s32 unk_2C;
 } Obj_00207830;
 
-extern Obj_00207830 *func_00207830(void);
+extern Obj_00207830 *func_00207830(char *arg0);
 
 s32 func_00208700(void *arg0, s32 arg1, s32 arg2);
 
@@ -72,6 +74,16 @@ typedef struct Obj_002084F0 {
     u8 unk_14[8];
     u8 unk_1C;
 } Obj_002084F0;
+
+typedef struct Sub_00208200 {
+    Obj_00208200 *unk_0;
+    s32 unk_4;
+    struct Sub_00208200 *unk_8;
+} Sub_00208200;
+
+extern Sub_00208200 *D_00522C98[];
+
+int func_00208410(char *arg0, char *arg1);
 
 s32 func_002076B0(char *arg0)
 {
@@ -132,11 +144,11 @@ int func_002077F0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207830);
 
-s32 func_00207940(void)
+s32 func_00207940(char *arg0)
 {
     Obj_00207830 *p;
 
-    p = func_00207830();
+    p = func_00207830(arg0);
     if (p != 0)
         return (p->unk_2C + 0x1F) & ~0x1F;
     return 0;
@@ -148,9 +160,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207AC0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207B70);
 
-void func_00207CD0(void)
+s32 func_00207CD0(char *arg0, s32 arg1)
 {
-    func_00207CE0();
+    return func_00207CE0(arg0, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207CE0);
@@ -183,9 +195,9 @@ s16 *func_00207F80(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207F90);
 
-s32 func_00208120(s32 arg0, void *arg1, s32 arg2, s32 arg3)
+s32 func_00208120(char *arg0, void *arg1, s32 arg2, s32 arg3)
 {
-    Obj_00208200 *p = func_00208200();
+    Obj_00208200 *p = func_00208200(arg0);
     if (p != 0) {
         func_00208700(arg1, p->unk_10 + arg2, arg3);
         return arg3;
@@ -193,9 +205,9 @@ s32 func_00208120(s32 arg0, void *arg1, s32 arg2, s32 arg3)
     return 0;
 }
 
-s32 func_00208180(s32 arg0, void *arg1)
+s32 func_00208180(char *arg0, void *arg1)
 {
-    Obj_00208200 *p = func_00208200();
+    Obj_00208200 *p = func_00208200(arg0);
     if (p != 0) {
         func_00208700(arg1, p->unk_10, p->unk_14);
         return p->unk_14;
@@ -203,15 +215,26 @@ s32 func_00208180(s32 arg0, void *arg1)
     return 0;
 }
 
-s32 func_002081D0(void)
+s32 func_002081D0(char *arg0)
 {
-    Obj_00208200 *p = func_00208200();
+    Obj_00208200 *p = func_00208200(arg0);
     if (p != 0)
         return p->unk_14;
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208200);
+Obj_00208200 *func_00208200(char *arg0)
+{
+    Sub_00208200 *node = D_00522C98[0];
+    Obj_00208200 *p = node->unk_0;
+    while (p != (Obj_00208200 *)1) {
+        if (func_00208410(p->unk_1C, arg0) == 0)
+            return p;
+        node = node->unk_8;
+        p = node->unk_0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208280);
 

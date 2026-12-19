@@ -112,6 +112,14 @@ void func_002D9D18(void *a0, int a1, int a2);
 
 void func_002D9210(void *a0, int a1, f32 a2);
 
+void func_00178060();
+
+void func_00179450();
+
+void *func_002112D0();
+
+void func_001795F0(void *arg0, void *arg1, Node *arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_00179310);
 
 void func_00179380(Link *n)
@@ -143,7 +151,17 @@ void func_001793E0(Link *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_00179450);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_00179570);
+Node *func_00179570(s32 arg0, Ent0051AC78 *arg1)
+{
+    Node *node = func_002112D0(arg0, func_00179450, D_0051AC68[0]);
+
+    if (node != 0) {
+        memset(node, 0, 0x18);
+        func_00178060(node);
+        func_001795F0(arg1, &arg1->unk_10, node);
+    }
+    return node;
+}
 
 void func_001795F0(void *arg0, void *arg1, Node *arg2)
 {

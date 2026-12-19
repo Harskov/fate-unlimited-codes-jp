@@ -156,7 +156,7 @@ void func_00200650(Obj_00200650 *arg0)
 {
     arg0->counter--;
     if (arg0->counter <= 0)
-        func_00200690();
+        func_00200690(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200690);

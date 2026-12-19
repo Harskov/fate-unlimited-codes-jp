@@ -217,9 +217,9 @@ u64 func_0021D870(u64 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021D890);
 
-u64 func_0021DC70(u64 arg0)
+u32 func_0021DC70(u32 arg0)
 {
-    return (arg0 << 36) >> 36;
+    return arg0 & 0x0FFFFFFF;
 }
 
 void func_0021DC80(s32 r, s32 g, s32 b, s32 w, s32 h)

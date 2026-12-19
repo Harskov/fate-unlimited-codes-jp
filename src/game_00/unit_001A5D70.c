@@ -56,11 +56,11 @@ int func_001A6390(Obj8 *p)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A63A0);
 
-int func_001A6680(void)
+int func_001A6680(void *arg0, void *arg1, void *arg2, void *arg3)
 {
     int r;
 
-    r = func_001B7CC0();
+    r = func_001B7CC0(arg0, arg1, arg2, arg3);
     if (r != 0)
         return r;
     return 0;

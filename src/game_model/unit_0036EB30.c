@@ -1,7 +1,4 @@
 #include "common.h"
-
-void func_0036D830(void);
-
 #include "game_model/obj_0036EBE0.h"
 
 extern s32 D_004DCB60[];
@@ -36,13 +33,6 @@ void func_0036CE00();
 
 void func_0036A830();
 
-typedef struct Obj_0036F7F0 {
-    /* 0x00 */ s32 flags;
-    /* 0x04 */ s32 unk_4;
-    /* 0x08 */ s32 unk_8;
-    /* 0x0C */ s32 unk_C;
-} Obj_0036F7F0;
-
 extern s32 D_004DCD20[];
 
 extern s32 D_004DCD50[];
@@ -64,9 +54,9 @@ void func_0036EB30(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCF, D_004DCB60, D_004DCD20, D_004DCD50, D_004DCD58, 0, D_00507988);
 }
 
-void func_0036EB90(void)
+s32 func_0036EB90(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_0036EBA0(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -82,9 +72,9 @@ void func_0036EBE0(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCB, D_004DCB60, D_004DCCD0, D_004DCD00, D_004DCD08, 0, D_00507990);
 }
 
-void func_0036EC40(void)
+s32 func_0036EC40(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_0036EC50(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -100,9 +90,9 @@ void func_0036EC90(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCD, D_004DCB60, D_004DCC80, D_004DCCB0, D_004DCCB8, 0, D_00507998);
 }
 
-void func_0036ECF0(void)
+s32 func_0036ECF0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_0036ED00(Obj_0036EBE0_A *arg0, s32 *arg1)
@@ -118,9 +108,9 @@ void func_0036ED40(Obj_0036EBE0_A *arg0, s32 arg1)
     func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xC9, D_004DCB60, D_004DCC30, D_004DCC60, D_004DCC68, 0, D_005079A0);
 }
 
-void func_0036EDA0(void)
+s32 func_0036EDA0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
-    func_0036D830();
+    return func_0036D830(arg0, arg1);
 }
 
 void func_0036EDB0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)

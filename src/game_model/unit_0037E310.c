@@ -10,7 +10,14 @@ typedef struct Obj_0037E6F0 {
     s32 unk_14;
 } Obj_0037E6F0;
 
-extern s16 *func_0037E6A0();
+typedef struct Rec_0037E6A0 {
+    /* 0x00 */ s16 unk_0[4];
+    /* 0x08 */ s32 unk_8[4];
+} Rec_0037E6A0;
+
+Rec_0037E6A0 *func_0037E6A0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2);
+
+Entry_0037E6F0 *func_0037E6F0(Obj_0037E6F0 *arg0, s32 arg1);
 
 extern s32 D_005361A0[];
 
@@ -48,23 +55,26 @@ f32 func_0037E310(u16 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E330);
 
-s16 func_0037E4A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+s16 func_0037E4A0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    s16 *table = func_0037E6A0();
-    return table[arg3];
+    return func_0037E6A0(arg0, arg1, arg2)->unk_0[arg3];
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E4D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E5B0);
 
-s32 func_0037E660(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 func_0037E660(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    s32 *table = (s32 *)func_0037E6A0();
-    return arg0 + table[arg3 + 2];
+    Rec_0037E6A0 *rec = func_0037E6A0(arg0, arg1, arg2);
+    return (s32)arg0 + rec->unk_8[arg3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E6A0);
+Rec_0037E6A0 *func_0037E6A0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2)
+{
+    Entry_0037E6F0 *entry = func_0037E6F0(arg0, arg1);
+    return (Rec_0037E6A0 *)((u32)arg0 + entry->unk_4) + arg2;
+}
 
 Entry_0037E6F0 *func_0037E6F0(Obj_0037E6F0 *arg0, s32 arg1)
 {

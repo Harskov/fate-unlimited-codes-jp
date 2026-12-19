@@ -34,7 +34,7 @@ typedef struct Obj_0037B4A0 {
     f32 unk_74;
 } Obj_0037B4A0;
 
-f32 func_001A40B0(void);
+f32 func_001A40B0(void *arg0);
 
 void func_0037C170(void *arg0);
 
@@ -133,7 +133,7 @@ s32 func_0037B4A0(void *arg0, Obj_0037B4A0 *arg1)
 {
     f32 v;
 
-    v = func_001A40B0();
+    v = func_001A40B0(arg0);
     if (v < arg1->unk_74) {
         func_0037C170(arg1);
     }

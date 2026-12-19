@@ -25,7 +25,7 @@ typedef struct Obj_00210F70 {
     /* 0x0C */ s32 unk_C;
 } Obj_00210F70;
 
-void func_00210FB0();
+s32 func_00210FB0();
 
 typedef struct Obj_00210E10 {
     /* 0x00 */ u8 unk_0[0x10];
@@ -128,9 +128,9 @@ void func_00210F70(Obj_00210F70 *o)
     o->unk_C = -1;
 }
 
-void func_00210F90(s32 arg0)
+s32 func_00210F90(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_00210FB0(D_005231F0[0] + arg0 * 48);
+    return func_00210FB0(D_005231F0[0] + arg0 * 48, arg1, arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00210C10", func_00210FB0);

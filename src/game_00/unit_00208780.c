@@ -35,7 +35,7 @@ extern s32 D_00522D08[];
 
 extern Obj_00208CB0 *D_00522D14[];
 
-s32 *func_002087C0(void);
+s32 *func_002087C0(char *arg0);
 
 extern s16 D_00522D00[];
 
@@ -54,6 +54,8 @@ typedef struct Obj_00208A00 {
     u8 unk_3C;
 } Obj_00208A00;
 
+int func_002088B0(char *a, char *b);
+
 // registers the table at D_00522DB0 with the size 0x1C8000 and keeps the result
 void func_00208780(void)
 {
@@ -61,7 +63,20 @@ void func_00208780(void)
     D_00522C70[0] = func_0020F180(D_00522DB0, 0x1C8000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_002087C0);
+s32 *func_002087C0(char *arg0)
+{
+    Obj_00208CB0 *node = D_00522D14[0];
+    s32 *entry = node->flags;
+
+    while (entry != (s32 *)1) {
+        if (func_002088B0((char *)&((Obj_00208A00 *)entry)->unk_3C, arg0) == 0) {
+            return entry;
+        }
+        node = node->next;
+        entry = node->flags;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_00208840);
 
@@ -108,12 +123,12 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_00208A80);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_00208B50);
 
-s32 *func_00208BF0(void)
+s32 *func_00208BF0(char *arg0)
 {
     s32 *p;
     s32 flags;
 
-    p = func_002087C0();
+    p = func_002087C0(arg0);
     if (p == 0)
         return 0;
     flags = *p;
