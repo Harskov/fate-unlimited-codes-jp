@@ -59,7 +59,7 @@ typedef struct Elem_001F4B00 {
 typedef struct Sub_001F4B00 {
     Elem_001F4B00 *unk_0;
     u8 pad_4[4];
-    struct Sub_001F4B00 *unk_8;
+    /* 0x08 */ struct Sub_001F4B00 *next;
 } Sub_001F4B00;
 
 typedef struct Obj_001F4B00 {
@@ -81,7 +81,7 @@ void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
     while (elem != (Elem_001F4B00 *)1) {
         if (elem->unk_2C == arg1)
             return elem;
-        link = link->unk_8;
+        link = link->next;
         elem = link->unk_0;
     }
     return 0;

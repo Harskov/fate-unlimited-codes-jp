@@ -15,7 +15,7 @@ void func_0015EE20(f32 *, f32, f32, f32);
 extern f32 *D_00522D98[];
 
 typedef struct Obj_00257050 {
-    /* 0x00 */ u32 unk_0;
+    /* 0x00 */ u32 flags;
     /* 0x04 */ u8 pad_4[0x2C];
     /* 0x30 */ f32 unk_30;
 } Obj_00257050;
@@ -43,7 +43,7 @@ void func_00257050(Obj_00257050 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg
     f32 vec[3];
     f32 f;
 
-    if (!(arg0->unk_0 & 0x100000)) {
+    if (!(arg0->flags & 0x100000)) {
         arg4[0] = arg3[0];
         arg4[1] = arg3[1];
         arg4[2] = arg3[2];

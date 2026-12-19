@@ -8,8 +8,8 @@ typedef struct Node_002113E0 { struct Node_002113E0 *next; } Node_002113E0;
 /* the 0x30-byte header of a list element; func_00210CA0 hands out the address after it, and the
    slots of the table at D_005231F0 are headers too */
 typedef struct Obj_00211370 {
-    /* 0x00 */ struct Obj_00211370 *unk_0;
-    /* 0x04 */ struct Obj_00211370 *unk_4;
+    /* 0x00 */ struct Obj_00211370 *link_0;
+    /* 0x04 */ struct Obj_00211370 *link_4;
     /* 0x08 */ s32 (*unk_8)();
     /* 0x0C */ Node_002113E0 **unk_C;
     /* 0x10 */ u8 unk_10[0x10];
@@ -93,7 +93,7 @@ void *func_002112D0(s32 arg0, s32 (*arg1)(), Node_002113E0 **arg2)
 
 void *func_00211360(Obj_00211370 *p, Obj_00211370 *arg1, s32 (*arg2)())
 {
-    return func_00211370(p->unk_4, arg1, arg2);
+    return func_00211370(p->link_4, arg1, arg2);
 }
 
 /* Links arg1 in right after arg0, probably a circular doubly linked list
@@ -101,12 +101,12 @@ void *func_00211360(Obj_00211370 *p, Obj_00211370 *arg1, s32 (*arg2)())
    state, and returns the address after the header. */
 void *func_00211370(Obj_00211370 *arg0, Obj_00211370 *arg1, s32 (*arg2)())
 {
-    Obj_00211370 *first = arg0->unk_0;
+    Obj_00211370 *first = arg0->link_0;
 
-    arg1->unk_0 = first;
-    arg1->unk_4 = arg0;
-    first->unk_4 = arg1;
-    arg0->unk_0 = arg1;
+    arg1->link_0 = first;
+    arg1->link_4 = arg0;
+    first->link_4 = arg1;
+    arg0->link_0 = arg1;
     arg1->unk_8 = arg2;
     arg1->unk_C = 0;
     arg1->unk_21 = 0;

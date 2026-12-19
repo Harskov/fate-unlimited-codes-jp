@@ -20,7 +20,7 @@ void func_0020F230();
 typedef struct Node_0017B990 {
     /* 0x00 */ int *unk_0;
     /* 0x04 */ struct Node_0017B990 *unk_4;
-    /* 0x08 */ struct Node_0017B990 *unk_8;
+    /* 0x08 */ struct Node_0017B990 *link;
 } Node_0017B990;
 
 typedef struct Obj_0017B990 {
@@ -79,7 +79,7 @@ int *func_0017B990(int a, int b)
     while (e != (int *)1) {
         if (e[1] == a && e[2] == b)
             return e;
-        node = node->unk_8;
+        node = node->link;
         e = node->unk_0;
     }
     return 0;

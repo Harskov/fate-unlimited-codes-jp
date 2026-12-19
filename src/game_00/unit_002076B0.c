@@ -78,7 +78,7 @@ typedef struct Obj_002084F0 {
 typedef struct Sub_00208200 {
     Obj_00208200 *unk_0;
     s32 unk_4;
-    struct Sub_00208200 *unk_8;
+    /* 0x08 */ struct Sub_00208200 *next;
 } Sub_00208200;
 
 extern Sub_00208200 *D_00522C98[];
@@ -230,7 +230,7 @@ Obj_00208200 *func_00208200(char *arg0)
     while (p != (Obj_00208200 *)1) {
         if (func_00208410(p->unk_1C, arg0) == 0)
             return p;
-        node = node->unk_8;
+        node = node->next;
         p = node->unk_0;
     }
     return 0;

@@ -25,10 +25,10 @@ typedef struct Obj {
     int unk_3C;
     unsigned char unk_40[0x1DC - 0x3C - 4];
     /* 0x1DC */ int flags;
-    /* 0x1E0 */ int unk_1E0;
-    /* 0x1E4 */ int unk_1E4;
+    /* 0x1E0 */ int flags_1E0;
+    /* 0x1E4 */ int flags_1E4;
     unsigned char unk_1E8[4];
-    /* 0x1EC */ int unk_1EC;
+    /* 0x1EC */ int flags_1EC;
     unsigned char unk_1F0[4];
     /* 0x1F4 */ int unk_1F4;
     unsigned char unk_1F8[0x460 - 0x1F8];
@@ -149,7 +149,7 @@ void func_001ABFD0(Obj *p)
     func_0015EE20(a, v[0], 0.0f, v[2]);
     func_0015EE20(b, 0.0f, 1.0f, 0.0f);
     func_0015D130(p->unk_50C, a);
-    if (!(p->unk_1E4 & 4) && !(p->unk_1E0 & 0x2600008)) {
+    if (!(p->flags_1E4 & 4) && !(p->flags_1E0 & 0x2600008)) {
         if (v[1] <= a[1])
             r = 0;
         else if (fabsf(v[1] - a[1]) > 0.39999998f)
@@ -158,7 +158,7 @@ void func_001ABFD0(Obj *p)
             r = 0;
         if (r != 0) {
             p->unk_1F4 |= 2;
-            p->unk_1E4 |= 4;
+            p->flags_1E4 |= 4;
             if (func_00167D10(v, p->unk_46C) > 1e-5f) {
                 f = func_00166F20(p->unk_478);
                 if (f > 0.099999994f)
@@ -171,10 +171,10 @@ void func_001ABFD0(Obj *p)
                 p->unk_4A8 = 0;
             }
         }
-    } else if ((p->unk_1E4 & 4) && fabsf(p->unk_49C) < 1e-4f && !(p->unk_1EC & 0x40000000)) {
+    } else if ((p->flags_1E4 & 4) && fabsf(p->unk_49C) < 1e-4f && !(p->flags_1EC & 0x40000000)) {
         p->unk_49C = -0.0098f;
     }
-    if (!(p->unk_1E0 & 0x2600008) && !(p->unk_1E4 & 4))
+    if (!(p->flags_1E0 & 0x2600008) && !(p->flags_1E4 & 4))
         func_0015D130(p->unk_500, a);
     p->unk_5C0 = func_001A47A0(p);
     func_001E98F0(p->unk_3C);

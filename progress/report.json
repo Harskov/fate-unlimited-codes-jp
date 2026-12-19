@@ -8057,7 +8057,7 @@
      }
     },
     {
-     "name": "func_00135450",
+     "name": "ADXB_DecodeHeaderAdx",
      "size": 748,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -8857,7 +8857,7 @@
      }
     },
     {
-     "name": "func_00138EB8",
+     "name": "adxf_ChkPrmPt",
      "size": 72,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9089,7 +9089,7 @@
      }
     },
     {
-     "name": "func_00139A90",
+     "name": "adxf_GetPtStat",
      "size": 1176,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9121,7 +9121,7 @@
      }
     },
     {
-     "name": "func_00139FD8",
+     "name": "adxf_CreateAdxFs",
      "size": 148,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9129,7 +9129,7 @@
      }
     },
     {
-     "name": "func_0013A070",
+     "name": "adxf_SetFileInfoEx",
      "size": 172,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9337,7 +9337,7 @@
      }
     },
     {
-     "name": "func_0013ACD8",
+     "name": "adxf_ReadSj32",
      "size": 140,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9369,7 +9369,7 @@
      }
     },
     {
-     "name": "func_0013AE30",
+     "name": "adxf_ReadNw32",
      "size": 520,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9385,7 +9385,7 @@
      }
     },
     {
-     "name": "func_0013B090",
+     "name": "adxf_ReadNw",
      "size": 60,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9401,7 +9401,7 @@
      }
     },
     {
-     "name": "func_0013B108",
+     "name": "adxf_Stop",
      "size": 236,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9417,7 +9417,7 @@
      }
     },
     {
-     "name": "func_0013B230",
+     "name": "adxf_StopNw",
      "size": 196,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9457,7 +9457,7 @@
      }
     },
     {
-     "name": "func_0013B520",
+     "name": "adxf_Seek",
      "size": 308,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9489,7 +9489,7 @@
      }
     },
     {
-     "name": "func_0013B6F8",
+     "name": "adxf_GetFsizeSct",
      "size": 144,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9513,7 +9513,7 @@
      }
     },
     {
-     "name": "func_0013B800",
+     "name": "adxf_GetFsizeByte64",
      "size": 104,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9537,7 +9537,7 @@
      }
     },
     {
-     "name": "func_0013B910",
+     "name": "adxf_GetNumReqSct",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9553,7 +9553,7 @@
      }
     },
     {
-     "name": "func_0013B998",
+     "name": "adxf_GetNumReadSct",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9569,7 +9569,7 @@
      }
     },
     {
-     "name": "func_0013BA00",
+     "name": "adxf_GetStat",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9945,7 +9945,7 @@
      }
     },
     {
-     "name": "func_0013C698",
+     "name": "ADXT_Finish",
      "size": 336,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -9985,7 +9985,7 @@
      }
     },
     {
-     "name": "func_0013C8B8",
+     "name": "adxt_EntryFnameRange",
      "size": 112,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10001,7 +10001,7 @@
      }
     },
     {
-     "name": "func_0013C978",
+     "name": "adxt_EntryAfs",
      "size": 200,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10017,7 +10017,7 @@
      }
     },
     {
-     "name": "func_0013CA70",
+     "name": "adxt_StartSeamless",
      "size": 172,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10033,7 +10033,7 @@
      }
     },
     {
-     "name": "func_0013CB60",
+     "name": "adxt_SetSeamlessLp",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10065,7 +10065,7 @@
      }
     },
     {
-     "name": "func_0013CC50",
+     "name": "adxt_StartFnameRangeLp",
      "size": 172,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10081,7 +10081,7 @@
      }
     },
     {
-     "name": "func_0013CD50",
+     "name": "adxt_StartAfsLp",
      "size": 172,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10105,7 +10105,7 @@
      }
     },
     {
-     "name": "func_0013CE40",
+     "name": "adxt_GetNumFiles",
      "size": 56,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -10121,7 +10121,7 @@
      }
     },
     {
-     "name": "func_0013CEA8",
+     "name": "adxt_ResetEntry",
      "size": 64,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -11321,7 +11321,7 @@
      }
     },
     {
-     "name": "func_0013FAA0",
+     "name": "adxsjd_decode_prep",
      "size": 876,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -11337,7 +11337,7 @@
      }
     },
     {
-     "name": "func_0013FF30",
+     "name": "adxsjd_decexec_start",
      "size": 1172,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -12129,7 +12129,7 @@
      }
     },
     {
-     "name": "func_00141F98",
+     "name": "adxstmf_stat_exec",
      "size": 760,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -12841,7 +12841,7 @@
      }
     },
     {
-     "name": "func_00143338",
+     "name": "adxt_Create",
      "size": 808,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -12897,7 +12897,7 @@
      }
     },
     {
-     "name": "func_001437A8",
+     "name": "adxt_Destroy",
      "size": 468,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -12961,7 +12961,7 @@
      }
     },
     {
-     "name": "func_00143C60",
+     "name": "adxt_StartSj",
      "size": 132,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -12993,7 +12993,7 @@
      }
     },
     {
-     "name": "func_00143DE8",
+     "name": "adxt_Stop",
      "size": 192,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13009,7 +13009,7 @@
      }
     },
     {
-     "name": "func_00143EE0",
+     "name": "adxt_GetStat",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13081,7 +13081,7 @@
      }
     },
     {
-     "name": "func_00144278",
+     "name": "adxt_GetTime",
      "size": 756,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13113,7 +13113,7 @@
      }
     },
     {
-     "name": "func_00144630",
+     "name": "adxt_GetNumSmpl",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13129,7 +13129,7 @@
      }
     },
     {
-     "name": "func_001446B8",
+     "name": "adxt_GetSfreq",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13145,7 +13145,7 @@
      }
     },
     {
-     "name": "func_00144740",
+     "name": "adxt_GetNumChan",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13161,7 +13161,7 @@
      }
     },
     {
-     "name": "func_001447C8",
+     "name": "adxt_GetHdrLen",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13177,7 +13177,7 @@
      }
     },
     {
-     "name": "func_00144850",
+     "name": "adxt_GetFmtBps",
      "size": 76,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13193,7 +13193,7 @@
      }
     },
     {
-     "name": "func_001448F0",
+     "name": "adxt_SetOutPan",
      "size": 356,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13209,7 +13209,7 @@
      }
     },
     {
-     "name": "func_00144AA0",
+     "name": "adxt_GetOutPan",
      "size": 60,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13225,7 +13225,7 @@
      }
     },
     {
-     "name": "func_00144B20",
+     "name": "adxt_SetOutBalance",
      "size": 132,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13241,7 +13241,7 @@
      }
     },
     {
-     "name": "func_00144BE0",
+     "name": "adxt_GetOutBalance",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13257,7 +13257,7 @@
      }
     },
     {
-     "name": "func_00144C50",
+     "name": "adxt_SetOutVol",
      "size": 112,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13273,7 +13273,7 @@
      }
     },
     {
-     "name": "func_00144CF8",
+     "name": "adxt_GetOutVol",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13401,7 +13401,7 @@
      }
     },
     {
-     "name": "func_00144FC8",
+     "name": "adxt_SetSvrFreq",
      "size": 56,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13417,7 +13417,7 @@
      }
     },
     {
-     "name": "func_00145060",
+     "name": "adxt_SetReloadTime",
      "size": 176,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13433,7 +13433,7 @@
      }
     },
     {
-     "name": "func_00145140",
+     "name": "adxt_ResetReloadTime",
      "size": 124,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13449,7 +13449,7 @@
      }
     },
     {
-     "name": "func_00145200",
+     "name": "adxt_SetReloadSct",
      "size": 88,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13473,7 +13473,7 @@
      }
     },
     {
-     "name": "func_00145298",
+     "name": "adxt_GetNumSctIbuf",
      "size": 96,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13489,7 +13489,7 @@
      }
     },
     {
-     "name": "func_00145340",
+     "name": "adxt_GetNumSmplObuf",
      "size": 104,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13505,7 +13505,7 @@
      }
     },
     {
-     "name": "func_001453E8",
+     "name": "adxt_GetIbufRemainTime",
      "size": 228,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13553,7 +13553,7 @@
      }
     },
     {
-     "name": "func_001455F8",
+     "name": "adxt_IsCompleted",
      "size": 84,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13617,7 +13617,7 @@
      }
     },
     {
-     "name": "func_00145898",
+     "name": "adxt_GetErrCode",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13633,7 +13633,7 @@
      }
     },
     {
-     "name": "func_001458F8",
+     "name": "adxt_ClearErrCode",
      "size": 60,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13649,7 +13649,7 @@
      }
     },
     {
-     "name": "func_00145970",
+     "name": "adxt_GetLpCnt",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13665,7 +13665,7 @@
      }
     },
     {
-     "name": "func_001459E0",
+     "name": "adxt_SetLpFlg",
      "size": 300,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13681,7 +13681,7 @@
      }
     },
     {
-     "name": "func_00145B48",
+     "name": "adxt_GetInputSj",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13697,7 +13697,7 @@
      }
     },
     {
-     "name": "func_00145BB8",
+     "name": "adxt_SetWaitPlayStart",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13713,7 +13713,7 @@
      }
     },
     {
-     "name": "func_00145C20",
+     "name": "adxt_IsReadyPlayStart",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13729,7 +13729,7 @@
      }
     },
     {
-     "name": "func_00145C90",
+     "name": "adxt_Pause",
      "size": 300,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -13745,7 +13745,7 @@
      }
     },
     {
-     "name": "func_00145DF8",
+     "name": "adxt_GetStatPause",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14057,7 +14057,7 @@
      }
     },
     {
-     "name": "func_001464B8",
+     "name": "adxt_GetDecNumSmpl",
      "size": 56,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14073,7 +14073,7 @@
      }
     },
     {
-     "name": "func_00146528",
+     "name": "adxt_GetDecDtLen",
      "size": 56,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14145,7 +14145,7 @@
      }
     },
     {
-     "name": "func_001469B0",
+     "name": "adxt_SetKeyString",
      "size": 48,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14241,7 +14241,7 @@
      }
     },
     {
-     "name": "func_00146BB8",
+     "name": "adxt_StartAfs",
      "size": 248,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14257,7 +14257,7 @@
      }
     },
     {
-     "name": "func_00146D10",
+     "name": "adxt_StartFnameRange",
      "size": 184,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14305,7 +14305,7 @@
      }
     },
     {
-     "name": "func_00146ED0",
+     "name": "adxt_StartMem2",
      "size": 216,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14321,7 +14321,7 @@
      }
     },
     {
-     "name": "func_00146FF8",
+     "name": "adxt_StartMemIdx",
      "size": 368,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14353,7 +14353,7 @@
      }
     },
     {
-     "name": "func_001472E0",
+     "name": "adxt_trap_entry",
      "size": 408,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14385,7 +14385,7 @@
      }
     },
     {
-     "name": "func_00147920",
+     "name": "adxt_stat_decinfo",
      "size": 1092,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -14473,7 +14473,7 @@
      }
     },
     {
-     "name": "func_00148708",
+     "name": "adxt_ExecHndl",
      "size": 196,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -15897,7 +15897,7 @@
      }
     },
     {
-     "name": "func_0014D498",
+     "name": "DTX_Init",
      "size": 240,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16001,7 +16001,7 @@
      }
     },
     {
-     "name": "func_0014DAC8",
+     "name": "dvCiGetFileSize",
      "size": 192,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16025,7 +16025,7 @@
      }
     },
     {
-     "name": "func_0014DBE0",
+     "name": "dvCiOpen",
      "size": 376,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16057,7 +16057,7 @@
      }
     },
     {
-     "name": "func_0014DE80",
+     "name": "dvCiReqRd",
      "size": 420,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16289,7 +16289,7 @@
      }
     },
     {
-     "name": "func_0014ED58",
+     "name": "dvCiLoadDirInfo",
      "size": 380,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16497,7 +16497,7 @@
      }
     },
     {
-     "name": "func_0014F820",
+     "name": "htCiOpen",
      "size": 368,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16529,7 +16529,7 @@
      }
     },
     {
-     "name": "func_0014FB00",
+     "name": "htCiReqRd",
      "size": 400,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -16737,7 +16737,7 @@
      }
     },
     {
-     "name": "func_00150A20",
+     "name": "htCiLoadDirInfo",
      "size": 344,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17305,7 +17305,7 @@
      }
     },
     {
-     "name": "func_00152220",
+     "name": "mfci_get_adr_size",
      "size": 200,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17369,7 +17369,7 @@
      }
     },
     {
-     "name": "func_00152468",
+     "name": "mfCiOpen",
      "size": 160,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17401,7 +17401,7 @@
      }
     },
     {
-     "name": "func_00152648",
+     "name": "mfCiReqRd",
      "size": 392,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17449,7 +17449,7 @@
      }
     },
     {
-     "name": "func_00152948",
+     "name": "mfCiOpenEntry",
      "size": 132,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17729,7 +17729,7 @@
      }
     },
     {
-     "name": "func_00153790",
+     "name": "ps2rna_init_psj",
      "size": 760,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -17777,7 +17777,7 @@
      }
     },
     {
-     "name": "func_00153F70",
+     "name": "PS2RNA_Init",
      "size": 716,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -19161,7 +19161,7 @@
      }
     },
     {
-     "name": "func_00158838",
+     "name": "SJX_Init",
      "size": 408,
      "fuzzy_match_percent": 0.0,
      "metadata": {
@@ -50087,7 +50087,7 @@
      }
     },
     {
-     "name": "func_002CD260",
+     "name": "PS2AllMatProcessInitData",
      "size": 1128,
      "fuzzy_match_percent": 0.0,
      "metadata": {

@@ -6,7 +6,7 @@ typedef struct Obj0021FC00 {
     /* 0x04 */ u32 unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
-    /* 0x10 */ s32 unk_10;
+    /* 0x10 */ s32 counter;
     /* 0x14 */ s32 unk_14;
     u8 pad_18[4];
     /* 0x1C */ u32 unk_1C;
@@ -45,7 +45,7 @@ int func_0021FC50(Obj0021FC00 *arg0)
     int result;
 
     WaitSema(arg0->semaId);
-    result = arg0->unk_14 + (arg0->unk_10 << 11);
+    result = arg0->unk_14 + (arg0->counter << 11);
     SignalSema(arg0->semaId);
     return result;
 }
@@ -91,9 +91,9 @@ int func_0021FCF0(Obj0021FC00 *obj)
         id = (obj->unk_1C == obj->unk_0 || obj->unk_1C == obj->unk_0 + obj->unk_8 * 0x800) ? 0 : 3;
         chcr = (obj->unk_28 & 0x0FFFFFFF) | (id << 28) | 0x100;
         index = (obj->unk_8 - obj->unk_C) % obj->unk_8;
-        if (!(0 <= index && index < obj->unk_10)) {
+        if (!(0 <= index && index < obj->counter)) {
             obj->unk_C = obj->unk_8 - 1;
-            obj->unk_10++;
+            obj->counter++;
         }
     } else {
         cur = func_00220730(obj, obj->unk_1C);
@@ -102,12 +102,12 @@ int func_0021FCF0(Obj0021FC00 *obj)
             tadr = func_0021DC70(obj->unk_4 + cur * 16);
             qwc = (obj->unk_0 + cur * 0x800 - madr) >> 4;
             id = (obj->unk_0 + (obj->unk_1C - obj->unk_0) % (obj->unk_8 * 0x800)
-                  == obj->unk_0 + (obj->unk_C + obj->unk_10) % obj->unk_8 * 0x800) ? 0 : 3;
+                  == obj->unk_0 + (obj->unk_C + obj->counter) % obj->unk_8 * 0x800) ? 0 : 3;
             chcr = (obj->unk_28 & 0x0FFFFFFF) | (id << 28) | 0x100;
             index = (prev + obj->unk_8 - obj->unk_C) % obj->unk_8;
-            if (!(0 <= index && index < obj->unk_10)) {
+            if (!(0 <= index && index < obj->counter)) {
                 obj->unk_C = prev;
-                obj->unk_10++;
+                obj->counter++;
             }
         }
     }
@@ -117,7 +117,7 @@ int func_0021FCF0(Obj0021FC00 *obj)
         *(volatile u32 *)0x1000B020 = obj->unk_30;
         func_002206D0(obj->unk_34 | 0x100);
     }
-    if (obj->unk_10 != 0) {
+    if (obj->counter != 0) {
         while (*(volatile s32 *)0x10002010 < 0) {
         }
         *(volatile u32 *)0x10002000 = bitPos;
@@ -127,7 +127,7 @@ int func_0021FCF0(Obj0021FC00 *obj)
     *(volatile u32 *)0x1000B410 = madr;
     *(volatile u32 *)0x1000B430 = tadr;
     *(volatile u32 *)0x1000B420 = qwc;
-    if (obj->unk_10 != 0) {
+    if (obj->counter != 0) {
         func_00220670(chcr);
     }
     *(volatile u32 *)0x10002010 = obj->unk_3C;

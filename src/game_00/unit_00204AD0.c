@@ -34,7 +34,7 @@ typedef struct Obj_00205050 {
 } Obj_00205050;
 
 typedef struct Obj_00204EE0 {
-    struct Obj_00204EE0 *unk_0;
+    /* 0x00 */ struct Obj_00204EE0 *link;
     Elem_00205050 *unk_4;
     void *unk_8;
     s16 unk_C;
@@ -92,15 +92,15 @@ s32 func_00204EE0(void *arg0)
     o = func_0020F180(D_00522DB0, 0x18);
     if (o == 0)
         return -1;
-    o->unk_0 = 0;
+    o->link = 0;
     o->unk_8 = arg0;
     o->unk_4 = 0;
     o->unk_C = D_00522B2A[0];
     if (D_00522B2A[0] != 0) {
         last = D_00522B2C[0];
-        while (last->unk_0 != 0)
-            last = last->unk_0;
-        last->unk_0 = o;
+        while (last->link != 0)
+            last = last->link;
+        last->link = o;
     } else {
         D_00522B2C[0] = o;
     }

@@ -68,7 +68,7 @@ void func_00220FE0(int *arg0);
 typedef struct Sub_0021CD10 {
     u8 unk_0[0x20];
     s32 **unk_20;
-    s32 unk_24;
+    /* 0x24 */ s32 count;
 } Sub_0021CD10;
 
 typedef struct Obj_0021CD10 {
@@ -83,7 +83,7 @@ Obj_0021CD10 *func_0021CD10(Obj_0021CD10 *arg0, s32 *arg1)
     s32 i;
 
     sub = arg0->unk_18;
-    count = sub->unk_24;
+    count = sub->count;
     for (i = 0; i < count; i++) {
         if (sub->unk_20[i] != 0 && *sub->unk_20[i] != 0) {
             *arg1 += 1;

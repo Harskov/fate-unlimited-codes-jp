@@ -35,7 +35,7 @@ extern Obj_00531B60 D_00531B60[];
 typedef struct Sub_00332AD0 {
     /* 0x00 */ s32 unk_0;
     u8 unk_4[0x4];
-    /* 0x08 */ struct Sub_00332AD0 *unk_8;
+    /* 0x08 */ struct Sub_00332AD0 *next;
 } Sub_00332AD0;
 
 typedef struct Obj_00332AD0 {
@@ -103,7 +103,7 @@ void func_00332AD0(Obj_00332AD0 *arg0)
 
     while (cur->unk_0 != 1) {
         func_0015D710(D_0051A8A8[0], cur->unk_0);
-        cur = cur->unk_8;
+        cur = cur->next;
     }
     func_00210D60(arg0);
 }

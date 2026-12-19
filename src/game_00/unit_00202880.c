@@ -12,7 +12,7 @@ void func_002036C0(s32 arg0, s32 arg1, f32 fparg2);
 
 typedef struct Sub_00203AB0 {
     /* 0x00 */ u8 unk_0[0xC];
-    /* 0x0C */ s32 unk_C;
+    /* 0x0C */ s32 flags;
 } Sub_00203AB0;
 
 typedef struct Obj_00203230 {
@@ -173,7 +173,7 @@ s32 func_00203AB0(void)
     total = 0;
     while (item != (Sub_00203AB0 *)1) {
         total++;
-        if (item->unk_C & 1) {
+        if (item->flags & 1) {
             flagged++;
         }
         node = node->next;

@@ -61,7 +61,7 @@ typedef struct Obj_001E50E0 {
     s32 unk_4;
     s16 unk_8;
     s16 unk_A;
-    struct Obj_001E50E0 *unk_C;
+    /* 0x0C */ struct Obj_001E50E0 *link;
     struct Obj_001E50E0 *unk_10;
     u8 pad_14[0xC];
     u8 unk_20[0xC];
@@ -201,7 +201,7 @@ void func_001E43B0(Obj_001E4470 *arg0, s32 arg1)
     Obj_001E50E0 *saved;
 
     if (p != 0) {
-        saved = p->unk_C;
+        saved = p->link;
         if (func_001E4BF0(p, arg1) == 2) {
             arg0->unk_BC = saved;
         }
@@ -216,7 +216,7 @@ void func_001E4400(Obj_001E4470 *arg0)
 
 void func_001E4430(Obj_001E4470 *arg0, Obj_001E50E0 *arg1)
 {
-    Obj_001E50E0 *saved = arg1->unk_C;
+    Obj_001E50E0 *saved = arg1->link;
 
     if (func_001E4EC0(arg0->unk_BC, arg1) == 2) {
         arg0->unk_BC = saved;
@@ -308,7 +308,7 @@ void func_001E4E60(Obj_001E50E0 *node)
                 func_001E4E60(node->unk_10);
             }
             cur = node;
-            node = node->unk_C;
+            node = node->link;
             func_0015D710(D_0051F180[0], cur);
         } while (node != 0);
     }
@@ -347,7 +347,7 @@ Obj_001E50E0 *func_001E4FE0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3)
     } else {
         func_0015EE20(p->unk_30, 0, 0, 0);
     }
-    p->unk_C = arg0;
+    p->link = arg0;
     memset(p->unk_40, 0, 0x20);
     p->unk_8 = D_0051F190[0];
     func_001E4FA0(1);
@@ -372,7 +372,7 @@ Obj_001E50E0 *func_001E50E0(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3)
     }
     func_0015EE20(p->unk_30, 0, 0, 0);
     p->unk_2C = arg3;
-    p->unk_C = arg0;
+    p->link = arg0;
     memset(p->unk_40, 0, 0x20);
     p->unk_8 = D_0051F190[0];
     func_001E4FA0(1);

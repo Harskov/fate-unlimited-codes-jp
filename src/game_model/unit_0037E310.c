@@ -32,7 +32,7 @@ typedef struct Obj_005361A0 {
 
 typedef struct Sub_0037E710 {
     s32 unk_0;
-    s32 unk_4;
+    /* 0x04 */ s32 flags;
 } Sub_0037E710;
 
 typedef struct Obj_0037E710 {
@@ -93,7 +93,7 @@ Sub_0037E710 *func_0037E710(s32 arg0, s32 arg1)
     if (obj == 0)
         return 0;
     sub = obj->unk_38;
-    if (sub->unk_4 & 1) {
+    if (sub->flags & 1) {
         *(long long *)1 = 0;
     }
     return sub;
