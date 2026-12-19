@@ -634,7 +634,7 @@ Every function whose code carries COP2 instructions, matched or not. The matched
 
 | File | Line | Kind |
 |---|---|---|
-| `src/game_00/unit_0015B6A0.c` | 124 | inline asm |
+| `src/game_00/unit_0015B6A0.c` | 130 | inline asm |
 | `src/game_00/unit_0015EE30.c` | 40 | u128 |
 | `src/game_00/unit_001DCFB0.c` | 47 | u128 |
 | `src/game_00/unit_001E6380.c` | 88 | u128 |

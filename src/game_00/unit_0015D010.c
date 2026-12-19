@@ -5,6 +5,19 @@ typedef struct Obj_0015E5C0 {
     /* 0x04 */ unsigned int flags;
 } Obj_0015E5C0;
 
+typedef struct Obj_0015E5F0 {
+    /* 0x00 */ struct Obj_0015E5F0 *next;
+    u8 pad_4[4];
+    /* 0x08 */ s32 unk_8;
+    u8 pad_C[0x84];
+    /* 0x90 */ f32 unk_90;
+    u32 unk_94;
+    u8 unk_98[4];
+    u8 unk_9C;
+    u8 unk_9D[2];
+    u8 unk_9F;
+} Obj_0015E5F0;
+
 typedef struct Obj_0015D700 {
     unsigned char pad[0xD4];
     s32 unk_D4;
@@ -85,16 +98,6 @@ void func_0015DA30();
 
 void func_0015DAF0();
 
-typedef struct Obj_0015E5F0 {
-    /* 0x00 */ struct Obj_0015E5F0 *next;
-    u8 unk_4[0x90];
-    u32 unk_94;
-    u8 unk_98[4];
-    u8 unk_9C;
-    u8 unk_9D[2];
-    u8 unk_9F;
-} Obj_0015E5F0;
-
 extern Obj_0015E5F0 *D_0051AD48[];
 
 typedef struct Sub_0015D400 {
@@ -113,7 +116,7 @@ extern s32 D_00522DB0[];
 
 void func_0020F230(s32 *, void *);
 
-void func_0015E7E0();
+void func_0015E7E0(Obj_0015E5F0 *p);
 
 extern Link_0015D710 *D_0051A9C0[];
 
@@ -349,6 +352,11 @@ void func_0015E760(u32 arg0, u32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E7E0);
+void func_0015E7E0(Obj_0015E5F0 *p)
+{
+    p->unk_8 = 0;
+    p->unk_90 = -1.0f;
+    func_0015E5C0((Obj_0015E5C0 *)p);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E7F0);

@@ -11,6 +11,8 @@ typedef struct Obj64 {
     s32 unk_0[16];
 } Obj64;
 
+void func_0020D040(Obj64 *arg0, Obj64 *arg1);
+
 void func_0015D130();
 
 void func_0020D0C0(f32 (*)[4]);
@@ -26,6 +28,8 @@ void func_0020D0C0(f32 (*arg0)[4]);
 extern f32 *D_00522D98[];
 
 void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4);
+
+Obj64 *func_002DBE90(Obj64 *arg0, Obj64 *arg1);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C4F0);
 
@@ -127,7 +131,13 @@ void func_0020CF00(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020CF80);
+void func_0020CF80(Obj64 *arg0, Obj64 *arg1)
+{
+    Obj64 buf;
+
+    func_002DBE90(&buf, arg1);
+    func_0020D040(arg0, &buf);
+}
 
 void *func_0020CFC0(f32 (*arg0)[4], f32 *arg1, s32 arg2)
 {

@@ -8,7 +8,7 @@ typedef struct Obj0021FC00 {
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 counter;
     /* 0x14 */ s32 unk_14;
-    u8 pad_18[4];
+    /* 0x18 */ s32 unk_18;
     /* 0x1C */ u32 unk_1C;
     /* 0x20 */ u32 unk_20;
     /* 0x24 */ u32 unk_24;
@@ -136,7 +136,26 @@ int func_0021FCF0(Obj0021FC00 *obj)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_00220020);
+int func_00220020(Obj0021FC00 *obj)
+{
+    WaitSema(obj->semaId);
+    obj->unk_44 = 0;
+    func_00220670(5);
+    obj->unk_1C = *(volatile u32 *)0x1000B410;
+    obj->unk_20 = *(volatile u32 *)0x1000B430;
+    obj->unk_24 = *(volatile u32 *)0x1000B420;
+    obj->unk_28 = *(volatile u32 *)0x1000B400;
+    while (*(volatile u32 *)0x10002010 & 0xF0) {
+    }
+    func_002206D0(0);
+    obj->unk_2C = *(volatile u32 *)0x1000B010;
+    obj->unk_30 = *(volatile u32 *)0x1000B020;
+    obj->unk_34 = *(volatile u32 *)0x1000B000;
+    obj->unk_38 = *(volatile u32 *)0x10002020;
+    obj->unk_3C = *(volatile u32 *)0x10002010;
+    SignalSema(obj->semaId);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_002200E0);
 

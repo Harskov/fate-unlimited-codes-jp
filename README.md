@@ -27,19 +27,19 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 
 ## Progress
 
-**1735 of 3745 game functions are matched** (35,145 of 366,070 instructions, 9.6 %). 8 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 713 types, 211 of 2079 members the matched code reaches, 20 of 1168 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**1741 of 3745 game functions are matched** (35,314 of 366,070 instructions, 9.65 %). 8 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 715 types, 211 of 2083 members the matched code reaches, 20 of 1168 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
 | M1 Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
 | M2 Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
-| M3 Platform boundary | current | 144/442 platform functions matched; PLATFORM.md present |
+| M3 Platform boundary | current | 149/442 platform functions matched; PLATFORM.md present |
 | M4 Core | later | 62/90 core functions matched; FORMATS.md missing |
-| M5 Gameplay | later | 1529/3213 gameplay functions matched |
-| M6 Complete | later | 1735/3745 game functions matched; check ok=True |
-| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 1735 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
+| M5 Gameplay | later | 1530/3213 gameplay functions matched |
+| M6 Complete | later | 1741/3745 game functions matched; check ok=True |
+| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 1741 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
+| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 5; named types with two layouts: 0 |
 | M10 Designed | later | no design document yet |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
@@ -49,10 +49,10 @@ The same reports are tracked on [ByteMatch](https://bytematch.dev/Harskov/fate-u
 ## How the source was made, and the AI disclosure
 
 The source here was written function by function and accepted only when the pinned toolchain rebuilt it to match the
-original under the project's criterion (the compiled code must be byte for byte the original's). Much of it was drafted with AI assistance (Claude, and the
+original under the project's criterion (the compiled code must be byte for byte the original's). Much of it was drafted with AI assistance (Claude, gpt-6.3-astra in codex, and the
 batch lane's models); every accepted function was rebuilt and compared by the tooling on the maintainer's machine, and
 the commit that adds a function carries a credit line naming who wrote it (`Co-Authored-By: Claude <noreply@anthropic.com>`
-for the operator's model, `Assisted-by: <model> (batch)` for the batch lane). A name — of a function, a type, a struct member
+for the operator's model, `Assisted-by: <model> (batch)` for the batch lane, `Assisted-by: <model> (<program>)` for the others named here). A name — of a function, a type, a struct member
 or a global — is written only after a script has checked each fact it cites against the code (a string, an SDK prototype, a
 library symbol, a checked caller, what the matched code does with a member) and every word of the name against those facts;
 otherwise the systematic placeholder stays. [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence, so each one can

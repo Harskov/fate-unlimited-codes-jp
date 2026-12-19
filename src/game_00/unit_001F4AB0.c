@@ -33,7 +33,21 @@ typedef struct Obj_001F5AD0 {
     s16 *unk_24;
 } Obj_001F5AD0;
 
-void func_001F51B0();
+typedef struct Sub_001F4FA0 {
+    u8 pad_0[0xC];
+    s32 unk_C;
+} Sub_001F4FA0;
+
+typedef struct Obj_001AD460 {
+    int unk_0;
+    u8 unk_4[8];
+    Sub_001F4FA0 *unk_C;
+    u8 unk_10[0x20];
+    u8 unk_30[0x10];
+} Obj_001AD460;
+
+Obj_001AD460 *func_001F51B0(s32, s32);
+Obj_001AD460 *func_001F5AD0(Obj_001F5AD0 *arg0, s32 arg1, s32 arg2);
 
 typedef struct Obj_001F5980 {
     s32 unk_0;
@@ -67,6 +81,8 @@ typedef struct Obj_001F4B00 {
     Sub_001F4B00 *unk_28;
 } Obj_001F4B00;
 
+int func_002E6C10(int);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4AB0);
 
 void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
@@ -95,7 +111,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4C80);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4E20);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4FA0);
+s32 func_001F4FA0(s32 arg0, s32 arg1)
+{
+    Obj_001AD460 *p;
+
+    p = func_001F51B0(arg0, arg1);
+    if (p != 0)
+        return func_002E6C10(p->unk_C->unk_C);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4FD0);
 
@@ -188,9 +212,17 @@ void func_001F5A60(void)
     func_0020D070(D_0051FA40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F5AA0);
+s32 func_001F5AA0(Obj_001F5AD0 *arg0, s32 arg1, s32 arg2)
+{
+    Obj_001AD460 *p;
 
-void func_001F5AD0(Obj_001F5AD0 *arg0, s32 arg1, s32 arg2)
+    p = func_001F5AD0(arg0, arg1, arg2);
+    if (p != 0)
+        return func_002E6C10(p->unk_C->unk_C);
+    return 0;
+}
+
+Obj_001AD460 *func_001F5AD0(Obj_001F5AD0 *arg0, s32 arg1, s32 arg2)
 {
     s16 *table;
 
@@ -202,5 +234,5 @@ void func_001F5AD0(Obj_001F5AD0 *arg0, s32 arg1, s32 arg2)
     if (arg2 < table[0]) {
         arg2 = table[arg2 + 1];
     }
-    func_001F51B0(arg1, arg2);
+    return func_001F51B0(arg1, arg2);
 }

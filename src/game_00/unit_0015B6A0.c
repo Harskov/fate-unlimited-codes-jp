@@ -113,6 +113,12 @@ s32 func_00210CA0(Obj_00210CB0 *arg0);
 
 Obj_00210CB0 *func_00210CB0(s32 arg0);
 
+extern void func_00139070();
+
+extern void func_00139298();
+
+extern s32 func_00139A58();
+
 void func_0015B6A0(void)
 {
     sceGsSyncVCallback(func_0015B6B0);
@@ -198,7 +204,27 @@ void func_0015B6E0(void)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015B6A0", func_0015B9D0);
+void func_0015B9D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 size;
+    s32 r;
+
+    if (arg1 >= 0x8000000) {
+        size = (((arg2 + 1) * 4) + 0x11C) & ~3;
+        D_0051A500[arg0] = func_0020F180(D_00522DB0, size);
+        memset((void *)D_0051A500[arg0], 0, size);
+        func_00139298(arg0, arg3, 0, D_0051A500[arg0]);
+    } else {
+        size = (((arg2 + 1) * 2) + 0x11A) & ~3;
+        D_0051A500[arg0] = func_0020F180(D_00522DB0, size);
+        memset((void *)D_0051A500[arg0], 0, size);
+        func_00139070(arg0, arg3, 0, D_0051A500[arg0]);
+    }
+    while ((r = func_00139A58(arg0)) != 3) {
+        if (r == 4)
+            break;
+    }
+}
 
 Rec0051A424 *func_0015BB20(s32 arg0)
 {
