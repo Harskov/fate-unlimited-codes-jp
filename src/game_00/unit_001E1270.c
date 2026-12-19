@@ -5,7 +5,7 @@ extern s32 D_0051F130[];
 
 void func_001E1AD0();
 
-void func_002112D0();
+void *func_002112D0();
 
 
 extern s32 D_00522DB0[];
@@ -43,9 +43,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E1270", func_001E1920);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E1270", func_001E1AD0);
 
-void func_001E2800(void)
+void *func_001E2800(void)
 {
-    func_002112D0(0x12, func_001E1AD0, D_0051F130[0]);
+    return func_002112D0(0x12, func_001E1AD0, D_0051F130[0]);
 }
 
 void func_001E2820(void)

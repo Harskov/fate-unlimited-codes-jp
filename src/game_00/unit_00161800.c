@@ -70,6 +70,8 @@ typedef struct Elem_00161970 {
 
 int func_002E6C10();
 
+void func_00165EE0(float *arg0, float *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00161800);
 
 int func_00161970(Holder *arg0, int arg1)
@@ -132,7 +134,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00162370);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00162380);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00165E40);
+void func_00165E40(float *arg0, float *arg1)
+{
+    float zero = 0.0f;
+
+    if (zero == arg1[0] && zero == arg1[1] && zero == arg1[2]) {
+        arg1[0] = 0.001f;
+    }
+    func_00165EE0(arg0, arg1);
+}
 
 void func_00165EA0(float *arg0, float *arg1, float *arg2)
 {

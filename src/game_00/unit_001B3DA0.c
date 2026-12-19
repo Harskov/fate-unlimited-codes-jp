@@ -57,9 +57,66 @@ s32 func_001B3DA0(Entry *e, u32 v)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B3DA0", func_001B3E30);
+/* Buckets byte 1 of the argument through func_001B3F70 and sets one bit of the
+   entry's word at +0x20 for each band of buckets; bucket 0 and the top two set nothing. */
+s32 func_001B3E30(Entry *e, u32 v)
+{
+    switch (func_001B3F70((v >> 8) & 0xFF)) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        e->unk_20 |= 0x100000;
+        break;
+    case 6:
+        e->unk_20 |= 0x200000;
+        break;
+    case 7:
+        e->unk_20 |= 0x400000;
+        break;
+    case 8:
+    case 9:
+        break;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B3DA0", func_001B3EC0);
+/* Buckets the low byte of the argument through func_001B3F70 and sets one bit of the
+   entry's word at +0x20 for each of buckets 5 to 9; bucket 10 (no band reached) sets
+   0x100, and the low buckets set nothing. */
+s32 func_001B3EC0(Entry *e, u32 v)
+{
+    switch (func_001B3F70((u8)v)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        break;
+    case 5:
+        e->unk_20 |= 0x200;
+        break;
+    case 6:
+        e->unk_20 |= 0x400;
+        break;
+    case 7:
+        e->unk_20 |= 0x800;
+        break;
+    case 8:
+        e->unk_20 |= 0x1000;
+        break;
+    case 9:
+        e->unk_20 |= 0x2000;
+        break;
+    default:
+        e->unk_20 |= 0x100;
+        break;
+    }
+    return 0;
+}
 
 s32 func_001B3F70(s32 arg0)
 {

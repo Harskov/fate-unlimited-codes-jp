@@ -97,7 +97,10 @@ void func_00210D40(Obj_00210D40 *arg0)
     a->link_4 = b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00210C10", func_00210D60);
+void func_00210D60(void *arg0)
+{
+    func_00210CC0((Obj_00210D40 *)func_00210CB0(arg0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00210C10", func_00210D90);
 

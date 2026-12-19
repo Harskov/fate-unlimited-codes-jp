@@ -5,9 +5,14 @@
    (values 1, 2, 3) and pass the object to a per-variant function that tests, clears or
    sets bits 0x1 and 0x2 of the word at +0x4. func_001CBA10 passes one pointer to both
    func_001A6300 and func_001AA2A0 and updates +0x4 of it itself, so the variants in
-   unit_001A5D70 and unit_001AA110 work on the same object. */
-typedef struct Obj8 {
+   unit_001A5D70 and unit_001AA110 work on the same object. It is one 0x1C-byte element of the arrays
+   at +0x10EC and +0x12AC of the object func_001AA250 walks: func_001BF920 passes the
+   element at +0x10EC to func_001A6300 and func_001A6290. */
+typedef struct Obj28 {
     /* 0x00 */ int unk_0;
-    unsigned int flags;
-} Obj8;
+    /* 0x04 */ unsigned int flags;
+    /* 0x08 */ int unk_8;
+    /* 0x0C */ int unk_C;
+    unsigned char pad_10[0xC];
+} Obj28;
 #endif

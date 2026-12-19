@@ -85,6 +85,22 @@ extern Sub_00208200 *D_00522C98[];
 
 int func_00208410(char *arg0, char *arg1);
 
+typedef struct Obj_00208280 {
+    u8 pad_0[4];
+    /* 0x04 */ s32 unk_4[3];
+    /* 0x10 */ s32 unk_10;
+    u8 pad_14[8];
+    /* 0x1C */ char unk_1C[0x20];
+} Obj_00208280;
+
+extern s32 D_00522C90[];
+
+void *func_00177B00(void **head);
+
+void func_001795F0(void *arg0, void *arg1, void *arg2);
+
+void func_00208470(char *dst, char *src);
+
 s32 func_002076B0(char *arg0)
 {
     char *found = strstr(arg0, D_003D7BB0[0]);
@@ -236,7 +252,17 @@ Obj_00208200 *func_00208200(char *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208280);
+Obj_00208280 *func_00208280(s32 arg0, char *arg1)
+{
+    Obj_00208280 *p;
+
+    D_00522C80[0]++;
+    p = func_00177B00(D_00522C8C[0]);
+    func_001795F0(p, p->unk_4, D_00522C90);
+    func_00208470(p->unk_1C, arg1);
+    p->unk_10 = arg0;
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208300);
 

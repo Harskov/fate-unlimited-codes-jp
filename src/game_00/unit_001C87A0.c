@@ -19,9 +19,7 @@ typedef struct Obj_0051D8B0 {
 
 extern Obj_0051D8B0 D_0051D8B0;
 
-extern s32 D_0051E444[];
-
-s32 func_0019A9A0(s32);
+#include "game_00/tbl_0051E444.h"
 
 void func_001EC6A0(s32);
 

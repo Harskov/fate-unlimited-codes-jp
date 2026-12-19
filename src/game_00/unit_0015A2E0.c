@@ -7,25 +7,23 @@ s32 GetThreadId(void);
 
 s32 ChangeThreadPriority(s32 threadId, s32 priority);
 
-typedef struct Node_0015A410 {
-    unsigned char pad_0[0x4];
-    /* 0x04 */ struct Node_0015A410 *next;
-} Node_0015A410;
-
-typedef struct Node_0015A3D0 {
-    unsigned char pad_0[0x8];
-    /* 0x08 */ struct Node_0015A3D0 *next;
-} Node_0015A3D0;
+/* the 16-byte entry of the 0x200-entry table at D_00518420, linked both ways while in use */
+typedef struct Obj_0015A360 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ struct Obj_0015A360 *link_4;
+    /* 0x08 */ struct Obj_0015A360 *link_8;
+    /* 0x0C */ s32 unk_C;
+} Obj_0015A360;
 
 extern s32 D_00518410[];
 
-extern s32 D_00518420[];
+extern Obj_0015A360 D_00518420[];
 
-void func_0015A590();
+void func_0015A590(Obj_0015A360 *arg0);
 
-Node_0015A410 *func_0015A410(Node_0015A410 *arg0);
+Obj_0015A360 *func_0015A410(Obj_0015A360 *arg0);
 
-void func_0015A310(Node_0015A410 *arg0);
+void func_0015A310(Obj_0015A360 *arg0);
 
 typedef struct Sub_0015AA40 {
     unsigned char pad_0[0x38];
@@ -81,31 +79,26 @@ void func_0015A810();
 
 void func_003844F0();
 
-typedef struct Obj_0015A360 {
-    unsigned char pad_0[0x4];
-    /* 0x04 */ struct Obj_0015A360 *link_4;
-    /* 0x08 */ struct Obj_0015A360 *link_8;
-} Obj_0015A360;
+Obj_0015A360 *func_0015A5B0(void);
 
-typedef struct Obj_0015A4F0 {
-    unsigned char pad_0[0x4];
-    /* 0x04 */ s32 unk_4;
-    /* 0x08 */ s32 unk_8;
-    /* 0x0C */ s32 unk_C;
-} Obj_0015A4F0;
+Obj_0015A360 *func_0015A4F0(void);
 
-Obj_0015A4F0 *func_0015A5B0(void);
-
-Obj_0015A4F0 *func_0015A4F0(void);
-
-void func_0015A2E0(Node_0015A410 *arg0)
+void func_0015A2E0(Obj_0015A360 *arg0)
 {
     if (arg0 != 0) {
         func_0015A310(func_0015A410(arg0));
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015A2E0", func_0015A310);
+void func_0015A310(Obj_0015A360 *arg0)
+{
+    if (arg0 != 0) {
+        if (arg0->link_8 != 0) {
+            func_0015A310(arg0->link_8);
+        }
+        func_0015A590(arg0);
+    }
+}
 
 Obj_0015A360 *func_0015A360(Obj_0015A360 *arg0)
 {
@@ -126,58 +119,70 @@ Obj_0015A360 *func_0015A360(Obj_0015A360 *arg0)
     return 0;
 }
 
-Node_0015A3D0 *func_0015A3D0(Node_0015A3D0 *arg0)
+Obj_0015A360 *func_0015A3D0(Obj_0015A360 *arg0)
 {
-    Node_0015A3D0 *node;
+    Obj_0015A360 *node;
 
     if (arg0 == 0)
         return 0;
-    node = arg0->next;
+    node = arg0->link_8;
     while (node != 0) {
         arg0 = node;
-        node = node->next;
+        node = node->link_8;
     }
     return arg0;
 }
 
-Node_0015A410 *func_0015A410(Node_0015A410 *arg0)
+Obj_0015A360 *func_0015A410(Obj_0015A360 *arg0)
 {
-    Node_0015A410 *node;
+    Obj_0015A360 *node;
 
     if (arg0 == 0)
         return 0;
-    node = arg0->next;
+    node = arg0->link_4;
     while (node != 0) {
         arg0 = node;
-        node = node->next;
+        node = node->link_4;
     }
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015A2E0", func_0015A450);
-
-Obj_0015A4F0 *func_0015A4A0(Node_0015A410 *arg0)
+Obj_0015A360 *func_0015A450(Obj_0015A360 *arg0)
 {
-    Obj_0015A4F0 *obj;
-    Node_0015A410 *node;
+    Obj_0015A360 *obj;
+    Obj_0015A360 *node;
 
     obj = func_0015A4F0();
     if (arg0 != 0 && obj != 0) {
-        node = func_0015A410(arg0);
-        obj->unk_8 = (s32)node;
-        node->next = (Node_0015A410 *)obj;
+        node = func_0015A3D0(arg0);
+        obj->link_4 = node;
+        node->link_8 = obj;
     }
     return obj;
 }
 
-Obj_0015A4F0 *func_0015A4F0(void)
+Obj_0015A360 *func_0015A4A0(Obj_0015A360 *arg0)
 {
-    Obj_0015A4F0 *obj;
+    Obj_0015A360 *obj;
+    Obj_0015A360 *node;
+
+    obj = func_0015A4F0();
+    if (arg0 != 0 && obj != 0) {
+        node = func_0015A410(arg0);
+        obj->link_8 = node;
+        node->link_4 = obj;
+    }
+    return obj;
+}
+
+Obj_0015A360 *func_0015A4F0(void)
+{
+    Obj_0015A360 *obj;
 
     obj = func_0015A5B0();
     if (obj != 0) {
-        obj->unk_4 = 0;
-        obj->unk_8 = 0;
+        obj->link_4 = 0;
+        obj->link_8 = 0;
         obj->unk_C = 0;
     }
     return obj;
@@ -189,36 +194,36 @@ void func_0015A580(void)
 {
 }
 
-void func_0015A590(s32 *arg0)
+void func_0015A590(Obj_0015A360 *arg0)
 {
-    arg0[0] = 0;
-    arg0[1] = 0xAAAAAAAA;
-    arg0[2] = 0xAAAAAAAA;
-    arg0[3] = 0xAAAAAAAA;
+    arg0->unk_0 = 0;
+    arg0->link_4 = (Obj_0015A360 *)0xAAAAAAAA;
+    arg0->link_8 = (Obj_0015A360 *)0xAAAAAAAA;
+    arg0->unk_C = 0xAAAAAAAA;
 }
 
 // probably an allocator over a ring of 512 four-word entries: scans from the cursor
 // for an entry whose first word is zero, marks it and advances the cursor past it
-Obj_0015A4F0 *func_0015A5B0(void)
+Obj_0015A360 *func_0015A5B0(void)
 {
-    s32 *entry;
+    Obj_0015A360 *entry;
     s32 index;
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (D_00518420[D_00518410[0] * 4] == 0)
+        if (D_00518420[D_00518410[0]].unk_0 == 0)
             break;
         D_00518410[0] = (D_00518410[0] + 1) % 0x200;
     }
     if (i != 0x200) {
         index = D_00518410[0];
-        entry = &D_00518420[index * 4];
-        entry[0] = 1;
-        entry[1] = 0;
-        entry[2] = 0;
-        entry[3] = 0;
+        entry = &D_00518420[index];
+        entry->unk_0 = 1;
+        entry->link_4 = 0;
+        entry->link_8 = 0;
+        entry->unk_C = 0;
         D_00518410[0] = (index + 1) % 0x200;
-        return (Obj_0015A4F0 *)entry;
+        return entry;
     }
     func_0015A580();
     return 0;
@@ -227,12 +232,12 @@ Obj_0015A4F0 *func_0015A5B0(void)
 void func_0015A690(void)
 {
     s32 i;
-    s32 *p;
+    Obj_0015A360 *p;
 
     p = D_00518420;
     for (i = 0; i < 0x200; i++) {
         func_0015A590(p);
-        p += 4;
+        p++;
     }
     D_00518410[0] = 0;
 }

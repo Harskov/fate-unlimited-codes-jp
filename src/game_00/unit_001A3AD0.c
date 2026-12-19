@@ -2,20 +2,6 @@
 #include "game_00/tbl_0051C858.h"
 #include "game_00/arr220.h"
 
-typedef struct Obj {
-    unsigned char unk_0[0x1F0];
-    /* 0x1F0 */ int flags;
-    unsigned char unk_1F4[0x24C0 - 0x1F4];
-    int unk_24C0;
-} Obj;
-
-typedef struct Obj_001A3EA0 {
-    unsigned char unk_0[0x1F4];
-    /* 0x1F4 */ int flags;
-    unsigned char unk_1F8[0x24BC - 0x1F8];
-    int unk_24BC;
-} Obj_001A3EA0;
-
 typedef struct Obj_001A3AD0 {
     unsigned char pad[0xC];
     /* 0x0C */ float unk_C;
@@ -26,17 +12,7 @@ typedef struct Obj_001A47A0 {
     /* 0x40 */ Obj_001A3AD0 *unk_40;
 } Obj_001A47A0;
 
-typedef struct Obj_001A44A0 {
-    unsigned char unk_0[0x1DC];
-    /* 0x1DC */ int flags;
-    unsigned char unk_1E0[0x234 - 0x1E0];
-    int unk_234;
-    int unk_238;
-    int unk_23C;
-    int unk_240;
-} Obj_001A44A0;
-
-Obj_001A44A0 *func_0019CFF0();
+Obj_0019D1E0 *func_0019CFF0(Obj_0019D1E0 *p);
 
 int func_0020E5F0();
 
@@ -54,9 +30,21 @@ typedef struct Sub_001A5550 {
 
 void func_00332EA0(Obj_001A5550 *, int);
 
+f32 func_00333420(Arr220 *a);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A3AD0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A3BA0);
+void func_001A3BA0(Obj_0019D1E0 *o)
+{
+    int f = o->flags_1F4;
+
+    if ((f & 0x18000) == 0)
+        return;
+    o->flags_1F4 = f & ~0x78000;
+    o->unk_24BC = 0x78;
+    func_00333770(func_00333720(o, 1));
+    func_0019C7F0(0xF, o->unk_0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A3C10);
 
@@ -64,9 +52,9 @@ int func_001A3E30(Ctx0051C858 *c)
 {
     Node0051C858 *n;
 
-    for (n = D_0051C858[c->unk_8]->unk_C; n != 0; n = n->next) {
-        Obj *o = (Obj *)n->unk_0;
-        if (o->flags & 0x10)
+    for (n = D_0051C858[c->unk_8]->next; n != 0; n = n->next) {
+        Obj_0019D1E0 *o = n->unk_0;
+        if (o->flags_1F0 & 0x10)
             return 0;
         if (o->unk_24C0 > 0)
             return 0;
@@ -78,9 +66,9 @@ int func_001A3EA0(Ctx0051C858 *c)
 {
     Node0051C858 *n;
 
-    for (n = D_0051C858[c->unk_8]->unk_C; n != 0; n = n->next) {
-        Obj_001A3EA0 *o = (Obj_001A3EA0 *)n->unk_0;
-        if (o->flags & 0x18000)
+    for (n = D_0051C858[c->unk_8]->next; n != 0; n = n->next) {
+        Obj_0019D1E0 *o = n->unk_0;
+        if (o->flags_1F4 & 0x18000)
             return 0;
         if (o->unk_24BC > 0)
             return 0;
@@ -94,9 +82,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A40B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A4120);
 
-void func_001A44A0(Obj_001A44A0 *arg0, int arg1)
+void func_001A44A0(Obj_0019D1E0 *arg0, int arg1)
 {
-    if (arg0->flags & 0x20)
+    if (arg0->flags_1DC & 0x20)
         arg0 = func_0019CFF0(arg0);
     arg0->unk_240 += arg1;
 }
@@ -105,23 +93,23 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A44F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A45B0);
 
-void func_001A4640(Obj_001A44A0 *arg0, int arg1)
+void func_001A4640(Obj_0019D1E0 *arg0, int arg1)
 {
-    if (arg0->flags & 0x20)
+    if (arg0->flags_1DC & 0x20)
         arg0 = func_0019CFF0(arg0);
-    arg0->unk_23C = func_0020E5F0(arg0->unk_234 - arg1, 0, arg0->unk_238, arg0->unk_234);
+    arg0->unk_23C = func_0020E5F0(arg0->unk_220.unk_14 - arg1, 0, arg0->unk_238, arg0->unk_220.unk_14);
     arg0->unk_240 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A46A0);
 
-float func_001A4730(Obj_001A44A0 *arg0)
+float func_001A4730(Obj_0019D1E0 *arg0)
 {
     float v;
 
-    if (arg0->flags & 0x20)
+    if (arg0->flags_1DC & 0x20)
         arg0 = func_0019CFF0(arg0);
-    v = (float)(arg0->unk_234 - arg0->unk_23C);
+    v = (float)(arg0->unk_220.unk_14 - arg0->unk_23C);
     if (v < 0.0f)
         return 0.0f;
     return v;
@@ -136,13 +124,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A47D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A4870);
 
-unsigned char *func_001A4960(Arr220 *a, int i)
+Elem220 *func_001A4960(Arr220 *a, int i)
 {
     Sub220 *s = &a->unk_220;
 
     if (i >= s->unk_8)
         return 0;
-    return s->unk_4 + i * 28;
+    return &s->unk_4[i];
 }
 
 void func_001A49A0(Arr220 *a, int i)
@@ -153,14 +141,20 @@ void func_001A49A0(Arr220 *a, int i)
         return;
 
     s->unk_A = i;
-    s->unk_C = s->unk_4 + i * 28;
+    s->unk_C = &s->unk_4[i];
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A49E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A5130);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A53F0);
+void func_001A53F0(Arr220 *a)
+{
+    Sub220 *s = &a->unk_220;
+    int n = s->unk_C->unk_0;
+
+    s->unk_14 = (int)((f32)n * func_00333420(a));
+}
 
 void func_001A5450(Arr220 *a, int i, int val)
 {
@@ -177,7 +171,7 @@ void func_001A5450(Arr220 *a, int i, int val)
     }
 
     for (; i < end; i++)
-        ((Elem220 *)s->unk_4)[i].unk_18 = val;
+        s->unk_4[i].unk_18 = val;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A54C0);

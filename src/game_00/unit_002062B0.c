@@ -103,7 +103,7 @@ int func_002062E0(void)
     return 0;
 }
 
-void func_002062F0(void)
+void func_002062F0(s32 arg0, s32 arg1)
 {
 }
 

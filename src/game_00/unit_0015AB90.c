@@ -11,7 +11,7 @@ void func_00144F88();
 
 int func_00145938();
 
-void func_00145DC0();
+s32 func_00145DC0();
 
 void func_00145C50();
 
@@ -116,9 +116,9 @@ s32 func_0015B240(s32 arg0)
     return 0;
 }
 
-void func_0015B2C0(s32 i)
+s32 func_0015B2C0(s32 i)
 {
-    func_00145DC0(D_0051A420[i].unk_4);
+    return func_00145DC0(D_0051A420[i].unk_4);
 }
 
 void func_0015B2E0(s32 i)

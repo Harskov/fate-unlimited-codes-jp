@@ -59,7 +59,7 @@ void func_00117230();
 
 void func_0021FCA0();
 
-extern void func_0021F960();
+extern int func_0021F960();
 
 typedef struct Obj00220DE0 {
     u8 pad[0x48];
@@ -133,7 +133,7 @@ int func_00220DD0(Obj00220DD0 *o)
     return func_0021FC50(&o->unk_48);
 }
 
-void func_00220DE0(Obj00220DE0 *o, s64 arg1, s64 arg2, s32 arg3, s32 arg4)
+int func_00220DE0(Obj00220DE0 *o, s64 arg1, s64 arg2, s32 arg3, s32 arg4)
 {
     struct {
         s64 unk_0;
@@ -146,7 +146,7 @@ void func_00220DE0(Obj00220DE0 *o, s64 arg1, s64 arg2, s32 arg3, s32 arg4)
     buf.unk_8 = arg2;
     buf.unk_10 = arg3 - o->unk_48;
     buf.unk_14 = arg4;
-    func_0021F960(D_005278C8, &buf);
+    return func_0021F960(D_005278C8, &buf);
 }
 
 s32 func_00220E20(Obj00220E20 *o, s32 value)

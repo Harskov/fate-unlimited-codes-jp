@@ -73,6 +73,33 @@ typedef struct Obj_00213C60 {
 // !FAKE: the global is read again for every record, after the store before it; a volatile read is the plain C that keeps the load in the loop
 extern volatile f32 D_00525120[];
 
+/* the kind-1 record, beside the kind-2 one func_00213C60 builds and the larger ones of Obj_00215AF0 */
+typedef struct Obj_00217920 {
+    u8 unk_0;
+    u8 pad_1[7];
+    f32 unk_8;
+    f32 unk_C;
+    u8 unk_10[0x20];
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    s32 unk_44;
+    s32 unk_48;
+    s32 unk_4C;
+    f32 unk_50;
+    f32 unk_54;
+    s32 unk_58;
+    s32 unk_5C;
+    s32 unk_60;
+    s32 unk_64;
+    s16 unk_68;
+    u8 pad_6A[2];
+    s32 unk_6C;
+    s32 unk_70;
+} Obj_00217920;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213210);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213420);
@@ -287,7 +314,40 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217560);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217680);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217920);
+void func_00217920(void *arg0, void *arg1, s16 arg2, s32 *arg3, f32 a, f32 b, f32 c, f32 d, int arg4, int arg5, int arg6)
+{
+    Obj_00217920 *p;
+
+    p = (Obj_00217920 *)func_002190A0(sizeof(Obj_00217920));
+    if (p != 0) {
+        func_00218090(arg6, (Obj_00215AF0 *)p);
+        p->unk_0 = 1;
+        p->unk_8 = a;
+        p->unk_C = b;
+        p->unk_50 = c;
+        p->unk_54 = d;
+        p->unk_70 = arg4;
+        p->unk_6C = arg5;
+        p->unk_68 = arg2;
+        p->unk_58 = arg3[0];
+        p->unk_5C = arg3[1];
+        p->unk_60 = arg3[2];
+        p->unk_64 = arg3[3];
+        memcpy(p->unk_10, arg0, 0x20);
+        if (arg1 != 0) {
+            memcpy(&p->unk_30, arg1, 0x20);
+        } else {
+            p->unk_30 = 0;
+            p->unk_34 = 0;
+            p->unk_38 = 0;
+            p->unk_3C = 0;
+            p->unk_40 = 0;
+            p->unk_44 = 0;
+            p->unk_48 = 0;
+            p->unk_4C = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217A70);
 

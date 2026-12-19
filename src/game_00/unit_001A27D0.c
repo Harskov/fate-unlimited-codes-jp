@@ -46,7 +46,7 @@ void func_001B7BF0(Vec4 *v, float *p);
 
 int func_001A2C70();
 
-void func_001A2940();
+int func_001A2940();
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A27D0);
 
@@ -59,14 +59,14 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2940);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2A50);
 
-void func_001A2BF0(int arg0, int arg1, int arg2, int arg3)
+int func_001A2BF0(int arg0, int arg1, int arg2, int arg3)
 {
     float b[16];
     Vec4 a[12];
     int n;
 
     n = func_001A2C70(arg0, arg1, a, b);
-    func_001A2940(arg0, arg1, arg2, arg3, n, a, b, 0);
+    return func_001A2940(arg0, arg1, arg2, arg3, n, a, b, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2C70);

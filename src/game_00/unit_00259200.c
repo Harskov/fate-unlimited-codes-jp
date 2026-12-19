@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00210D60(void);
+void func_00210D60(void *arg0);
 
 typedef struct Obj12 {
     /* 0x00 */ float x;
@@ -34,9 +34,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00259200", func_0025AAF0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00259200", func_0025AF20);
 
-void func_0025B380(void)
+void func_0025B380(void *arg0)
 {
-    func_00210D60();
+    func_00210D60(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00259200", func_0025B390);

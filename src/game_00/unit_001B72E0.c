@@ -7,13 +7,25 @@ extern s32 D_0051D77C[];
 extern f32 D_003D6E30[];
 
 typedef struct Blk0051D750 {
-    unsigned char unk_0[0x50];
-    s16 unk_50[4];
+    /* 0x00 */ s32 unk_0;
+    unsigned char pad_4[0x28];
+    /* 0x2C */ void *unk_2C[4];
+    unsigned char pad_3C[0x14];
+    /* 0x50 */ s16 unk_50[4];
+    /* 0x58 */ void *unk_58[4];
 } Blk0051D750;
 
 extern Blk0051D750 D_0051D750;
 
-void func_001B7E70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 func_001B7E70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+
+extern s32 D_0051D754[];
+
+extern s32 D_0051D7B8[];
+
+extern s32 D_00522DB0[];
+
+void *func_0020F180(s32 *arg0, s32 arg1);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B72E0);
 
@@ -48,7 +60,27 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B76F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7760);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7820);
+void func_001B7820(s32 arg0)
+{
+    s32 i;
+
+    if (arg0 <= 0)
+        arg0 = 8;
+    D_0051D750.unk_0 = 0;
+    D_0051D754[0] = arg0;
+    for (i = 0; i < 4; i++) {
+        D_0051D750.unk_2C[i] = func_0020F180(D_00522DB0, arg0 * 0x30);
+        if (D_0051D750.unk_2C[i] != 0)
+            memset(D_0051D750.unk_2C[i], 0, 0x30);
+    }
+    for (i = 0; i < 4; i++) {
+        D_0051D750.unk_50[i] = 0;
+        D_0051D750.unk_58[i] = func_0020F180(D_00522DB0, arg0 * 0x14);
+        if (D_0051D750.unk_58[i] != 0)
+            memset(D_0051D750.unk_58[i], 0, 0x14);
+    }
+    memset(D_0051D7B8, 0, 0x2C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7950);
 
@@ -68,7 +100,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7C70);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7CC0);
 
-void func_001B7E60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+s32 func_001B7E60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-    func_001B7E70(arg0, arg1, arg2, arg3, 9, arg4, 1);
+    return func_001B7E70(arg0, arg1, arg2, arg3, 9, arg4, 1);
 }

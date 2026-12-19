@@ -12,9 +12,9 @@ typedef struct Obj001FF000 {
     s32 unk_38;
 } Obj001FF000;
 
-void func_00175F60();
+u32 *func_00175F60();
 
-void func_002235A0();
+u32 *func_002235A0();
 
 typedef struct Obj_002367E0 {
     u8 unk_0[0x74];
@@ -22,6 +22,11 @@ typedef struct Obj_002367E0 {
 } Obj_002367E0;
 
 s32 func_001A27C0(void *arg0, s32 arg1);
+
+typedef struct Obj_00230340 {
+    u8 pad_0[0x3C];
+    /* 0x3C */ s32 unk_3C;
+} Obj_00230340;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FD00);
 
@@ -32,12 +37,12 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FE80);
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FEE0);
 
 // the fifth argument chooses the callee; the first four are handed on unchanged
-void func_0022FF80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+u32 *func_0022FF80(s32 arg0, s32 arg1, void *arg2, u32 *arg3, s32 arg4)
 {
     if (arg4 != 0) {
-        func_00175F60(arg0, arg1, arg2, arg3);
+        return func_00175F60(arg0, arg1, arg2, arg3);
     } else {
-        func_002235A0(arg0, arg1, arg2, arg3);
+        return func_002235A0(arg0, arg1, arg2, arg3);
     }
 }
 
@@ -49,7 +54,18 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230150);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230240);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230340);
+// reads two operands of the command stream at arg2 through func_0022FF80, the second from where
+// the first one ends; the word at +0x3C of the object the second names is stored where the first points
+void func_00230340(s32 arg0, s32 arg1, u32 *arg2, s32 arg3)
+{
+    s32 *dst;
+    Obj_00230340 **src;
+    u32 *next;
+
+    next = func_0022FF80(arg0, arg1, &dst, arg2, arg3);
+    func_0022FF80(arg0, arg1, &src, next, arg3);
+    *dst = (*src)->unk_3C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_002303C0);
 

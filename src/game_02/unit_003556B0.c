@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00210D60(void);
+void func_00210D60(void *arg0);
 
 typedef struct Obj_003575A0 {
     unsigned char unk_0[0x9C];
@@ -75,9 +75,9 @@ void func_003560E0(Obj_003560E0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_003556B0", func_003562B0);
 
-void func_003565A0(void)
+void func_003565A0(void *arg0)
 {
-    func_00210D60();
+    func_00210D60(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_003556B0", func_003565B0);

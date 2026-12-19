@@ -1,12 +1,13 @@
 #include "common.h"
 #include "game_00/tbl_0051E444.h"
 #include "game_00/vec.h"
+#include "libc.h"
 
 extern u32 D_0051D8A0[];
 
 f32 func_002E0290(f32 *arg0);
 
-void func_0023D4A0(s32 a0, s32 a1, s32 a2, s32 a3);
+u32 *func_0023D4A0(s32 a0, s32 a1, u32 *a2, s32 a3);
 
 void func_0015D130();
 
@@ -65,6 +66,45 @@ typedef struct Obj_0016D1E0 {
 
 void func_00165EA0(f32 *arg0, f32 *arg1, f32 *arg2);
 
+typedef struct Obj_00166F90 {
+    u8 unk_0[0x78];
+    Obj12 unk_78;
+} Obj_00166F90;
+
+typedef union Sub_00166F90 {
+    f32 f0;
+    f32 *w0;
+    u8 b0[0xC];
+} Sub_00166F90;
+
+typedef struct Elem_00166F90 {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    Obj12 unk_10;
+    s32 unk_1C;
+    u8 unk_20;
+    u8 unk_21;
+    u8 pad_22[2];
+    s32 unk_24;
+    Sub_00166F90 unk_28;
+    Sub_00166F90 unk_34;
+    s32 unk_40;
+    s32 unk_44;
+    s32 unk_48;
+    f32 unk_4C;
+    f32 unk_50;
+} Elem_00166F90;
+
+extern s32 D_0051AC60[];
+
+void *func_0015D810(s32 a0);
+
+double pow(double x, double y);
+
+Obj12 *func_00167130(s32 a0, Obj12 *a1, Obj12 *a2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00166E80);
 
 f32 func_00166F20(f32 *arg0)
@@ -88,7 +128,47 @@ int func_00166F60(void)
     return D_00524798[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00166F90);
+/* Takes a 0x54-byte record from func_0015D810 (probably a pool at D_0051AC60), clears it,
+   links it and fills it from the arguments; the mode in a4 says whether the two values at
+   0x28 and 0x34 are copied, kept by pointer, or copied through func_0015D130. */
+Elem_00166F90 *func_00166F90(Obj_00166F90 *a0, s32 a1, s32 a2, u8 a3, u8 a4, s32 a5, f32 *a6, f32 *a7, f32 a8)
+{
+    Elem_00166F90 *p;
+
+    p = func_0015D810(D_0051AC60[0]);
+    if (p == 0)
+        return 0;
+    memset(p, 0, sizeof(Elem_00166F90));
+    func_00167130((s32)p, &p->unk_10, &a0->unk_78);
+    p->unk_8 = a1;
+    p->unk_4 = 0xF;
+    p->unk_C = a2;
+    p->unk_20 = a3;
+    p->unk_21 = a4;
+    p->unk_24 = a5;
+    switch (a4) {
+    case 0:
+        p->unk_28.f0 = *a6;
+        p->unk_34.f0 = *a7;
+        break;
+    case 1:
+        p->unk_28.w0 = a6;
+        p->unk_34.w0 = a7;
+        break;
+    case 2:
+        p->unk_28.w0 = a6;
+        p->unk_34.w0 = a7;
+        break;
+    case 3:
+        func_0015D130(&p->unk_28, a6);
+        func_0015D130(&p->unk_34, a7);
+        break;
+    }
+    p->unk_44 = a2;
+    p->unk_4C = a8;
+    p->unk_50 = 1.0 / pow((f32)a2, a8);
+    return p;
+}
 
 Obj12 *func_00167130(s32 a0, Obj12 *a1, Obj12 *a2)
 {
@@ -100,9 +180,9 @@ Obj12 *func_00167130(s32 a0, Obj12 *a1, Obj12 *a2)
     return a1;
 }
 
-void func_00167160(s32 a0, s32 a1, s32 a2)
+u32 *func_00167160(s32 a0, s32 a1, u32 *a2)
 {
-    func_0023D4A0(a0, a1, a2, 1);
+    return func_0023D4A0(a0, a1, a2, 1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00167170);

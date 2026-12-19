@@ -12,7 +12,7 @@ extern s32 D_00522E10[];
 
 extern s32 D_005231F0[];
 
-void func_00210C10(s32 a, s32 b);
+s32 func_00210C10(s32 a, s32 b);
 
 typedef struct Obj_0020FC50 {
     u8 pad_0[0xA];
@@ -124,7 +124,7 @@ void func_00210BB0(s16 arg0)
     }
 }
 
-void func_00210C00(s32 arg0)
+s32 func_00210C00(s32 arg0)
 {
-    func_00210C10(D_005231F0[0], arg0);
+    return func_00210C10(D_005231F0[0], arg0);
 }

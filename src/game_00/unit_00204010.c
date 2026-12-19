@@ -193,7 +193,7 @@ void *func_002047D0(void *arg0, s32 arg1)
     return func_00204740(arg0, arg1, 0);
 }
 
-int func_002047E0(void)
+int func_002047E0(void *arg0)
 {
     return 0;
 }

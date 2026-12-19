@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001F2D70();
+void func_001F2D70(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 
 typedef struct Obj_001F27D0 {
     u8 unk_0[0x38];
@@ -64,19 +64,19 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F28B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2CA0);
 
-void func_001F2D40(s32 arg0, s32 arg1)
+void func_001F2D40(s32 arg0, s32 arg1, f32 arg2)
 {
-    func_001F2D70(arg0, arg1, 2);
+    func_001F2D70(arg0, arg1, 2, arg2);
 }
 
-void func_001F2D50(s32 arg0, s32 arg1)
+void func_001F2D50(s32 arg0, s32 arg1, f32 arg2)
 {
-    func_001F2D70(arg0, arg1, 1);
+    func_001F2D70(arg0, arg1, 1, arg2);
 }
 
-void func_001F2D60(int arg0, int arg1)
+void func_001F2D60(s32 arg0, s32 arg1, f32 arg2)
 {
-    func_001F2D70(arg0, arg1, 0);
+    func_001F2D70(arg0, arg1, 0, arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2D70);

@@ -16,13 +16,26 @@ typedef struct Obj_00378F78 {
     s32 unk_3C;
 } Obj_00378F78;
 
+typedef struct Sub_00378DE0 {
+    u8 pad_0[0x10];
+    u8 unk_10[0x10];
+} Sub_00378DE0;
+
+typedef struct Obj_00378DE0_180 {
+    u8 pad_0[0x60];
+    u8 unk_60[0x84];
+    s8 unk_E4;
+} Obj_00378DE0_180;
+
 typedef struct Elem_00378F40 {
     /* 0x000 */ s32 unk_0;
     /* 0x004 */ u8 unk_4;
     u8 pad_5[3];
-    /* 0x008 */ s32 unk_8;
-    u8 pad_C[0x174];
-    /* 0x180 */ s32 *unk_180;
+    /* 0x008 */ Sub_00378DE0 *unk_8;
+    u8 pad_C[0x44];
+    /* 0x050 */ u8 unk_50[0x40];
+    /* 0x090 */ u8 unk_90[0xF0];
+    /* 0x180 */ Obj_00378DE0_180 *unk_180;
     u8 pad_184[0x4C];
 } Elem_00378F40;
 
@@ -37,7 +50,7 @@ typedef struct Obj_00378F40 {
     /* 0x01C */ s32 unk_1C;
     /* 0x020 */ s32 unk_20;
     /* 0x024 */ s32 unk_24;
-    /* 0x028 */ s32 unk_28;
+    /* 0x028 */ f32 unk_28;
     /* 0x02C */ f32 unk_2C;
     /* 0x030 */ Elem_00378F40 unk_30[2];
     /* 0x3D0 */ f32 unk_3D0;
@@ -83,29 +96,15 @@ typedef struct Obj_00379550 {
     /* 0x02C */ f32 unk_2C;
 } Obj_00379550;
 
-typedef struct Sub_00378DE0 {
-    u8 pad_0[0x10];
-    u8 unk_10[0x10];
-} Sub_00378DE0;
-
-typedef struct Obj_00378DE0_180 {
-    u8 pad_0[0x60];
-    u8 unk_60[0x84];
-    s8 unk_E4;
-} Obj_00378DE0_180;
-
-typedef struct Obj_00378DE0 {
-    u8 pad_0[8];
-    /* 0x08 */ Sub_00378DE0 *unk_8;
-    u8 pad_C[0x44];
-    /* 0x50 */ u8 unk_50[0x40];
-    /* 0x90 */ u8 unk_90[0xF0];
-    /* 0x180 */ Obj_00378DE0_180 *unk_180;
-} Obj_00378DE0;
-
 extern void func_0020D040(u8 *arg0, u8 *arg1);
 
 extern void func_0036B3A0(u8 *arg0, u8 *arg1, u8 *arg2, s8 arg3);
+
+void func_00377CC0(Elem_00378F40 *arg0);
+
+void func_00377D20(Elem_00378F40 *arg0, f32 arg1);
+
+void func_00377DF0(Obj_00378F40 *arg0, Elem_00378F40 *arg1, f32 arg2);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00377DF0);
 
@@ -128,7 +127,7 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378980);
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378D90);
 
 // tests dst against zero twice, as the bytes do; probably two null-check macros around the same pointer
-s32 func_00378DE0(Obj_00378DE0 *arg0)
+s32 func_00378DE0(Elem_00378F40 *arg0)
 {
     Sub_00378DE0 *base;
     u8 *dst;
@@ -162,7 +161,13 @@ s32 func_00378E60(Obj_00378F40 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378ED0);
+void func_00378ED0(Obj_00378F40 *arg0, Elem_00378F40 *arg1, f32 arg2)
+{
+    func_00378DE0(arg1);
+    func_00377DF0(arg0, arg1, arg0->unk_3D0 * arg2);
+    func_00377D20(arg1, arg0->unk_28);
+    func_00377CC0(arg1);
+}
 
 /* sets up both halves of the object from the source's handle; 1 when an input is missing */
 s32 func_00378F40(Obj_00378F40 *arg0, Obj_00378F78 *arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 arg8)
@@ -190,7 +195,7 @@ s32 func_00378F40(Obj_00378F40 *arg0, Obj_00378F78 *arg1, s32 arg2, u8 arg3, s32
     arg0->unk_1C = arg7;
     arg0->unk_20 = 0x3C;
     arg0->unk_24 = 0;
-    arg0->unk_28 = 0;
+    arg0->unk_28 = 0.0f;
     arg0->unk_2C = 1.0f / (f32)arg7;
     arg0->unk_3DC = 0;
     arg0->unk_3D8 = 0;
@@ -200,12 +205,12 @@ s32 func_00378F40(Obj_00378F40 *arg0, Obj_00378F78 *arg1, s32 arg2, u8 arg3, s32
     arg0->unk_3F8 = 0;
 
     arg0->unk_30[0].unk_0 = arg4;
-    arg0->unk_30[0].unk_8 = func_00171E40(h, arg4);
-    arg0->unk_30[0].unk_180 = func_0016D020(h, arg4);
+    arg0->unk_30[0].unk_8 = (Sub_00378DE0 *)func_00171E40(h, arg4);
+    arg0->unk_30[0].unk_180 = (Obj_00378DE0_180 *)func_0016D020(h, arg4);
     arg0->unk_30[0].unk_4 = arg3;
     arg0->unk_30[1].unk_0 = arg5;
-    arg0->unk_30[1].unk_8 = func_00171E40(h, arg5);
-    arg0->unk_30[1].unk_180 = func_0016D020(h, arg5);
+    arg0->unk_30[1].unk_8 = (Sub_00378DE0 *)func_00171E40(h, arg5);
+    arg0->unk_30[1].unk_180 = (Obj_00378DE0_180 *)func_0016D020(h, arg5);
     arg0->unk_30[1].unk_4 = arg3;
     arg0->unk_3E8 = 0;
     arg0->unk_3E4 = 0;

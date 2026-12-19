@@ -16,14 +16,6 @@ typedef struct Node {
     void *unk_4;
 } Node;
 
-typedef struct Obj {
-    unsigned char unk_0[0xC0];
-    /* 0xC0 */ struct Obj *link;
-    /* 0xC4 */ u16 counter;
-    unsigned char unk_C6[0xA];
-    /* 0xD0 */ struct Obj *next;
-} Obj;
-
 typedef struct Ent0051AC78 {
     struct Ent0051AC78 *next;
     int unk_4;
@@ -33,12 +25,22 @@ typedef struct Ent0051AC78 {
     /* 0x28 */ Vec3 unk_28;
     unsigned char unk_34[0xC0 - 0x34];
     int unk_C0;
-    short unk_C4;
+    /* 0xC4 */ u16 counter;
     short unk_C6;
     char unk_C8;
     char unk_C9;
     char unk_CA;
 } Ent0051AC78;
+
+/* holds up to two counted references to entries of the D_0051AC78 list */
+typedef struct Obj_0017A4E0 {
+    unsigned char pad_0[0xC0];
+    /* 0xC0 */ Ent0051AC78 *unk_C0;
+    unsigned char pad_C4[0xC];
+    /* 0xD0 */ Ent0051AC78 *unk_D0;
+} Obj_0017A4E0;
+
+void func_0017A610(Ent0051AC78 *arg0);
 
 void func_00167130();
 
@@ -239,21 +241,34 @@ void func_0017A420(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_0017A460);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_0017A4E0);
-
-int func_0017A550(Obj *arg0, Obj *arg1)
+/* the counterpart of func_0017A590: detach the linked object and drop its count;
+   the last release hands it to func_0017A610 */
+int func_0017A4E0(Obj_0017A4E0 *arg0)
 {
-    if (arg1 == 0 || arg0 == 0 || arg0->link != 0)
+    int n;
+
+    if (arg0->unk_D0 == 0)
         return -1;
-    arg0->link = arg1;
+    n = --arg0->unk_D0->counter;
+    if (n == 0)
+        func_0017A610(arg0->unk_D0);
+    arg0->unk_D0 = 0;
+    return n;
+}
+
+int func_0017A550(Obj_0017A4E0 *arg0, Ent0051AC78 *arg1)
+{
+    if (arg1 == 0 || arg0 == 0 || arg0->unk_C0 != 0)
+        return -1;
+    arg0->unk_C0 = arg1;
     return ++arg1->counter;
 }
 
-int func_0017A590(Obj *arg0, Obj *arg1)
+int func_0017A590(Obj_0017A4E0 *arg0, Ent0051AC78 *arg1)
 {
-    if (arg1 == 0 || arg0 == 0 || arg0->next != 0)
+    if (arg1 == 0 || arg0 == 0 || arg0->unk_D0 != 0)
         return -1;
-    arg0->next = arg1;
+    arg0->unk_D0 = arg1;
     return ++arg1->counter;
 }
 
@@ -280,7 +295,7 @@ Ent0051AC78 *func_0017A670(char kind, short id)
     if (e != 0) {
         D_0051AC78[0] = e->next;
         e->next = 0;
-        e->unk_C4 = 1;
+        e->counter = 1;
         e->unk_C9 = 0;
         e->unk_C8 = kind;
         e->unk_10.x = e->unk_10.y = e->unk_10.z = 0.0f;

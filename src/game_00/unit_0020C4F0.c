@@ -31,6 +31,16 @@ void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4);
 
 Obj64 *func_002DBE90(Obj64 *arg0, Obj64 *arg1);
 
+/* Probably an angle turned into a table lookup: 182.04445f is 65536/360, the shift keeps
+   14 bits for a 0x4000-entry table, and +0x1000 is a quarter turn of it. */
+void *func_0020C750(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 angle);
+
+void *func_0020CFC0(f32 (*arg0)[4], f32 *arg1, s32 arg2);
+
+void func_002DC540(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
+
+void func_0020D0C0(f32 (*arg0)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C4F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C5C0);
@@ -144,7 +154,15 @@ void *func_0020CFC0(f32 (*arg0)[4], f32 *arg1, s32 arg2)
     return func_002DC008(arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020CFD0);
+void func_0020CFD0(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4])
+{
+    Obj64 result;
+
+    func_0020D0C0(arg1);
+    func_0020D0C0(arg2);
+    func_002DC540(&result, arg1, arg2);
+    func_0020D040(arg0, &result);
+}
 
 void func_0020D040(Obj64 *arg0, Obj64 *arg1)
 {

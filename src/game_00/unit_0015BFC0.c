@@ -42,6 +42,8 @@ extern s32 D_0051A63C[][19];
 
 s32 func_002ED838(s32, s32);
 
+s32 *func_00204730(s32, s32);
+
 void func_0015BFC0(s32 *arg0)
 {
     Obj_0015BFC0 *obj;
@@ -90,7 +92,16 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C2E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C360);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C450);
+void func_0015C450(s32 *arg0, s32 arg1, s32 arg2)
+{
+    s32 *r;
+
+    if (arg0 != 0) {
+        r = func_00204730(arg2, 0x200000);
+        arg0[arg1 + 3] = r[14];
+        arg0[arg1 + 11] = (s32)r;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C4A0);
 

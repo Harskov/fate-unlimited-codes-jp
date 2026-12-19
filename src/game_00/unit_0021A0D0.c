@@ -177,6 +177,16 @@ void *func_0020C750(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 arg3);
 
 void func_0020D0C0(f32 (*)[4]);
 
+char *strstr(const char *, const char *);
+
+extern char D_00501E08[];
+
+extern char D_00501E38[];
+
+s32 func_0026A1E8(Sub_0021BFD0 *arg0);
+
+Elem_0021BFD0 *func_0026A810(Sub_0021BFD0 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A140);
@@ -428,7 +438,35 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C190);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C240);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C360);
+/* stores arg1 at +0x54 of each entry whose string equals arg2; failing that, the value
+   func_0026A1E8 returns (6 or 2) picks another string to search for a fixed substring */
+void func_0021C360(Obj_0021BFD0 *arg0, Obj_0021B140 *arg1, char *arg2)
+{
+    s32 i;
+    Elem_0021BFD0 *elem;
+
+    for (i = 0; i < arg0->count; i++) {
+        if (arg0->unk_1690[i].unk_40 != 0) {
+            if (strcmp(arg2, arg0->unk_1690[i].unk_40->unk_0->unk_10) == 0) {
+                arg0->unk_1690[i].unk_54 = arg1;
+            } else {
+                switch (func_0026A1E8(arg0->unk_1690[i].unk_40)) {
+                case 6:
+                    elem = func_0026A810(arg0->unk_1690[i].unk_40);
+                    if (strstr(elem->unk_10, D_00501E38) != 0)
+                        arg0->unk_1690[i].unk_54 = arg1;
+                    else if (strcmp(arg2, elem->unk_10) == 0)
+                        arg0->unk_1690[i].unk_54 = arg1;
+                    break;
+                case 2:
+                    if (strstr(func_0026A590(arg0->unk_1690[i].unk_40)->unk_10, D_00501E08) != 0)
+                        arg0->unk_1690[i].unk_54 = arg1;
+                    break;
+                }
+            }
+        }
+    }
+}
 
 void func_0021C4F0(Obj_0021C4F0 *arg0)
 {

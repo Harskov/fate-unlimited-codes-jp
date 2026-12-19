@@ -25,6 +25,8 @@ s32 func_002ADB48(void *item);
 
 s32 func_0020E850(s32, s32);
 
+s32 func_0020E4A0(s32, s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022D3C0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022E120);
@@ -80,9 +82,123 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022F930);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022F990);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022FAC0);
+// maps func_0020E850's result 0..15 to a multiple of 0x100; for any other result the
+// return value is left unset, as the original leaves it
+s32 func_0022FAC0(s32 arg0, s32 arg1)
+{
+    s32 result;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022FB90);
+    switch (func_0020E850(arg0, arg1)) {
+    case 0:
+        result = 0;
+        break;
+    case 1:
+        result = 0x100;
+        break;
+    case 2:
+        result = 0x200;
+        break;
+    case 3:
+        result = 0x300;
+        break;
+    case 4:
+        result = 0x400;
+        break;
+    case 5:
+        result = 0x500;
+        break;
+    case 6:
+        result = 0x600;
+        break;
+    case 7:
+        result = 0x700;
+        break;
+    case 8:
+        result = 0x800;
+        break;
+    case 9:
+        result = 0x900;
+        break;
+    case 10:
+        result = 0xA00;
+        break;
+    case 11:
+        result = 0xB00;
+        break;
+    case 12:
+        result = 0xC00;
+        break;
+    case 13:
+        result = 0xD00;
+        break;
+    case 14:
+        result = 0xE00;
+        break;
+    case 15:
+        result = 0xF00;
+        break;
+    }
+    return result;
+}
+
+// maps func_0020E850's result, wrapped into 0..15 by func_0020E4A0, to a multiple of 0x1000 that falls
+// from 0x7000 to 0 and then from 0xF000 to 0x8000; any other value is left unset, as the original leaves it
+s32 func_0022FB90(s32 arg0, s32 arg1)
+{
+    s32 result;
+
+    switch (func_0020E4A0(func_0020E850(arg0, arg1), 0, 0, 0xF)) {
+    case 0:
+        result = 0x7000;
+        break;
+    case 1:
+        result = 0x6000;
+        break;
+    case 2:
+        result = 0x5000;
+        break;
+    case 3:
+        result = 0x4000;
+        break;
+    case 4:
+        result = 0x3000;
+        break;
+    case 5:
+        result = 0x2000;
+        break;
+    case 6:
+        result = 0x1000;
+        break;
+    case 7:
+        result = 0;
+        break;
+    case 8:
+        result = 0xF000;
+        break;
+    case 9:
+        result = 0xE000;
+        break;
+    case 10:
+        result = 0xD000;
+        break;
+    case 11:
+        result = 0xC000;
+        break;
+    case 12:
+        result = 0xB000;
+        break;
+    case 13:
+        result = 0xA000;
+        break;
+    case 14:
+        result = 0x9000;
+        break;
+    case 15:
+        result = 0x8000;
+        break;
+    }
+    return result;
+}
 
 // maps func_0020E850's result 0..8 to a multiple of 0x1000; for any other result the
 // return value is left unset, as the original leaves it

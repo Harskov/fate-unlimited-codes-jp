@@ -1,5 +1,5 @@
 #include "common.h"
-#include "game_00/obj2524.h"
+#include "game_00/obj_0019D1E0.h"
 
 int func_00333630(void *arg0, int arg1);
 
@@ -7,7 +7,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BAF60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB0F0);
 
-int func_001BB140(Obj2524 *arg0)
+int func_001BB140(Obj_0019D1E0 *arg0)
 {
     Sub2524 *p;
 
@@ -25,15 +25,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB180);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB1D0);
 
-int func_001BB220(Obj2524 *arg0)
+int func_001BB220(Obj_0019D1E0 *arg0)
 {
-    Obj53C *p;
+    Obj_0019D1E0 *p;
 
     if (arg0 == 0)
         return 0;
     if (arg0->unk_C != 0xD)
         return 0;
-    p = arg0->unk_2508;
+    p = arg0->link_2508;
     if (p == 0)
         return 0;
     if (arg0->unk_C == 0xD && p->unk_53C == 0x10FA)
@@ -41,7 +41,7 @@ int func_001BB220(Obj2524 *arg0)
     return 0;
 }
 
-int func_001BB270(Obj2524 *arg0)
+int func_001BB270(Obj_0019D1E0 *arg0)
 {
     Sub2524 *p;
 
@@ -55,7 +55,7 @@ int func_001BB270(Obj2524 *arg0)
     return 0;
 }
 
-int func_001BB2B0(Obj2524 *arg0)
+int func_001BB2B0(Obj_0019D1E0 *arg0)
 {
     Sub2524 *p;
     int v;
@@ -75,7 +75,7 @@ int func_001BB2B0(Obj2524 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB2F0);
 
-int func_001BB380(Obj2524 *arg0)
+int func_001BB380(Obj_0019D1E0 *arg0)
 {
     Sub220 *p;
     int v;
@@ -92,16 +92,16 @@ int func_001BB380(Obj2524 *arg0)
     return 0;
 }
 
-int func_001BB3C0(Obj2524 *arg0)
+int func_001BB3C0(Obj_0019D1E0 *arg0)
 {
-    Obj53C *p;
+    Obj_0019D1E0 *p;
     int v;
 
     if (arg0 == 0)
         return 0;
     if (arg0->unk_C != 7)
         return 0;
-    p = arg0->unk_2508;
+    p = arg0->link_2508;
     if (p == 0)
         return 0;
     v = p->unk_53C;
@@ -112,9 +112,9 @@ int func_001BB3C0(Obj2524 *arg0)
 
 /* A func_001BB* predicate: true for state 6 when the +0x2508 object's +0x53C
    is 0x10F0 or 0x10ED, or when func_00333630 accepts that object with 0x100. */
-int func_001BB420(Obj2524 *arg0)
+int func_001BB420(Obj_0019D1E0 *arg0)
 {
-    Obj53C *p;
+    Obj_0019D1E0 *p;
     int c;
 
     if (arg0 == 0)
@@ -122,7 +122,7 @@ int func_001BB420(Obj2524 *arg0)
     c = arg0->unk_C;
     if (c != 6)
         return 0;
-    p = arg0->unk_2508;
+    p = arg0->link_2508;
     if (p == 0)
         return 0;
     /* the state is tested a second time here; probably a guard the author's
@@ -143,7 +143,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB4B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB560);
 
-int func_001BB5B0(Obj2524 *arg0)
+int func_001BB5B0(Obj_0019D1E0 *arg0)
 {
     Sub2524 *p;
     int v;

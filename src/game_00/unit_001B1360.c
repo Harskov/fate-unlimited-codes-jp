@@ -73,7 +73,7 @@ typedef struct Obj_001B24C0 {
 
 extern s32 D_0051D970[];
 
-extern s32 D_0051E444[];
+#include "game_00/tbl_0051E444.h"
 
 extern s32 D_00523EB4[];
 
@@ -82,8 +82,6 @@ extern s32 D_00523EB8[];
 void func_001EC6E0(s32, f32, f32, s32);
 
 void func_00211130(s32);
-
-void func_0019B390(s32, s32, s32, f32, f32);
 
 void func_001A3890(Obj *, s32, s32, s32);
 

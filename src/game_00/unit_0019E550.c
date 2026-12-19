@@ -6,19 +6,28 @@ typedef struct Obj {
     /* 0x1E4 */ s32 flags_1E4;
     u8 pad_1E8[0x4];
     /* 0x1EC */ s32 flags_1EC;
-    u8 pad_1F0[0x4];
+    /* 0x1F0 */ s32 unk_1F0;
     /* 0x1F4 */ s32 flags_1F4;
-    u8 pad_1F8[0x53C - 0x1F8];
-    s32 unk_53C;
+    /* 0x1F8 */ s32 unk_1F8;
+    u8 pad_1FC[0x45C - 0x1FC];
+    /* 0x45C */ s32 unk_45C;
+    u8 pad_460[0x53C - 0x460];
+    /* 0x53C */ s32 unk_53C;
     s32 unk_540;
-    u8 pad_544[0x14B8 - 0x544];
+    u8 pad_544[0x560 - 0x544];
+    /* 0x560 */ u8 unk_560[0x60];
+    u8 pad_5C0[0x14B8 - 0x5C0];
     s32 unk_14B8;
     s32 unk_14BC;
     u8 pad_14C0[0x14CC - 0x14C0];
     /* 0x14CC */ s32 flags_14CC;
     u8 pad_14D0[0x14E0 - 0x14D0];
     /* 0x14E0 */ s32 flags_14E0;
-    u8 pad_14E4[0x2518 - 0x14E4];
+    u8 pad_14E4[0x2454 - 0x14E4];
+    /* 0x2454 */ s32 unk_2454;
+    u8 pad_2458[0x2508 - 0x2458];
+    /* 0x2508 */ struct Obj *unk_2508;
+    u8 pad_250C[0x2518 - 0x250C];
     /* 0x2518 */ struct Obj *next;
 } Obj;
 
@@ -48,6 +57,10 @@ typedef struct Obj_001A2620 {
 extern s32 D_0051D8A0[];
 
 void func_0019DA00(Obj *o);
+
+s32 func_0020E850(s32 a, s32 b);
+
+s32 func_00333630(Obj *o, s32 mask);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_0019E550);
 
@@ -180,7 +193,38 @@ s32 func_001A1270(Obj *o)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_001A1350);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_001A17A0);
+void func_001A17A0(Obj *o)
+{
+    Obj *p;
+
+    o->flags_1E4 &= ~0x480;
+    o->flags_1F4 &= ~0x10;
+    o->unk_1F0 &= ~0x800020;
+    if (o->unk_53C == 0 || o->unk_53C == 8) {
+        if ((o->flags_1E4 & 0x100000) || o->unk_2454 <= 0)
+            memset(o->unk_560, -1, 0x60);
+    }
+    o->unk_45C = func_0020E850(0, 2);
+    if ((o->flags_1E0 & 0xCFFFE020) || (o->flags_1EC & 0x10000000) || func_00333630(o, 0x800) != 0) {
+        o->flags_1E4 &= ~1;
+        return;
+    }
+    o->flags_1E4 |= 1;
+    o->flags_1E4 &= ~2;
+    o->flags_1EC &= ~0x200;
+    o->unk_1F0 &= ~0x80;
+    o->flags_1F4 &= ~0x400;
+    o->unk_1F8 &= ~0x40;
+    if (o->unk_53C != 9 && o->unk_53C != 0xB) {
+        if (o->flags_1E0 & 8) {
+            p = o->unk_2508;
+            if (p != 0 && !(p->flags_1E0 & 0x100000))
+                o->flags_1E4 &= ~0xC00000;
+        } else {
+            o->flags_1E4 &= ~0xC00000;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_001A1980);
 

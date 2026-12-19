@@ -3,6 +3,7 @@
 #include "game_00/unit_0020D0D0.h"
 
 #include "types.h"
+
 #include "game_00/unit_002240B0.h"
 
 extern char gFormat_5022E8[];
@@ -243,7 +244,3 @@ int *func_00229500(int *base, int i)
 {
     return &base[i * 2 + 1];
 }
-
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00227080", sys_bp);
-
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00227080", func_00229800);

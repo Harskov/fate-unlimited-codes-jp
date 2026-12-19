@@ -4,7 +4,7 @@ extern s32 D_0051A894[];
 
 extern s32 D_0051A89C[];
 
-void func_003115F8();
+s32 func_003115F8();
 
 typedef struct Obj_0018BE30 {
     s32 unk_0;
@@ -97,9 +97,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001873A0", func_00189120);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001873A0", func_00189810);
 
-void func_00189BC0(s32 arg0, s32 arg1)
+s32 func_00189BC0(s32 arg0, s32 arg1)
 {
-    func_003115F8(D_0051A89C[0], D_0051A894[0], arg0, arg1);
+    return func_003115F8(D_0051A89C[0], D_0051A894[0], arg0, arg1);
 }
 
 void func_00189BE0(void)

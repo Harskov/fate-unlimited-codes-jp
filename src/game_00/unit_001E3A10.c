@@ -93,6 +93,8 @@ s32 func_001E4EC0(Obj_001E50E0 *arg0, Obj_001E50E0 *arg1);
 
 void func_0015D710(s32 arg0, void *arg1);
 
+Obj_001E50E0 *func_001E50E0(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E3A10);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E3AA0);
@@ -229,7 +231,10 @@ Obj_001E50E0 *func_001E4470(Obj_001E4470 *arg0, f32 *arg1, f32 *arg2, s32 arg3, 
     return arg0->unk_BC = func_001E4FE0(arg0->unk_BC, arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E44A0);
+Obj_001E50E0 *func_001E44A0(Obj_001E4470 *arg0, void *arg1, s16 arg2, f32 arg3)
+{
+    return arg0->unk_BC = func_001E50E0(arg0->unk_BC, arg1, arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E44D0);
 
@@ -271,7 +276,10 @@ Obj_001E50E0 *func_001E4CD0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, 
     return arg0->unk_10 = func_001E4FE0(arg0->unk_10, arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4D00);
+Obj_001E50E0 *func_001E4D00(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3)
+{
+    return arg0->unk_10 = func_001E50E0(arg0->unk_10, arg1, arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E3A10", func_001E4D30);
 

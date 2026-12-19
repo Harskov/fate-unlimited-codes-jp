@@ -14,11 +14,6 @@ typedef struct Obj_001AB030 {
     float unk_5C8;
 } Obj_001AB030;
 
-typedef struct Obj_001AB2B0 {
-    unsigned char unk_0[0x23FC];
-    int unk_23FC;
-} Obj_001AB2B0;
-
 typedef struct Obj_001AA740 {
     unsigned char unk_0[0xB4];
     int unk_B4;
@@ -197,17 +192,17 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AA740", func_001AB1D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AA740", func_001AB200);
 
-void func_001AB230(int arg0)
+int func_001AB230(int arg0)
 {
     int total;
 
     total = 0;
     total += func_001CF030(D_0051D894[0], D_0051D8D8[0]);
     total += D_00531B8C[arg0 * 29];
-    func_0020E5F0(total, 0, 0, 0xFF);
+    return func_0020E5F0(total, 0, 0, 0xFF);
 }
 
-void func_001AB2B0(Obj_001AB2B0 *obj)
+void func_001AB2B0(Obj_0019D1E0 *obj)
 {
     Obj_001AA740 *cfg;
     Node0051C858 *n;
@@ -223,8 +218,8 @@ void func_001AB2B0(Obj_001AB2B0 *obj)
         obj->unk_23FC = v;
     } else {
         for (i = 0; i < 2; i++) {
-            for (n = D_0051C858[i]->unk_C; n != 0; n = n->next) {
-                ((Obj_001AB2B0 *)n->unk_0)->unk_23FC = v;
+            for (n = D_0051C858[i]->next; n != 0; n = n->next) {
+                n->unk_0->unk_23FC = v;
             }
         }
     }

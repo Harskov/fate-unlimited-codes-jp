@@ -27,6 +27,18 @@ extern int sprintf(char *, const char *, ...);
 
 void func_00206B50();
 
+void func_002062F0(s32 arg0, s32 arg1);
+
+void func_00207E70();
+
+void func_00208660();
+
+void func_00208780();
+
+void func_00208A80();
+
+char *func_002073D0(void);
+
 s32 func_00207310(void)
 {
     return D_00522C40[0];
@@ -47,7 +59,16 @@ void func_00207320(s32 arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00207310", func_00207380);
+void func_00207380(s32 arg0)
+{
+    func_00207320(arg0);
+    func_002062F0(0x10, 0x200);
+    func_00207E70(0x10);
+    func_00208660(0x10);
+    func_00208780();
+    func_00208A80(0x20);
+    func_002073D0();
+}
 
 char *func_002073D0(void)
 {

@@ -1,7 +1,16 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_005361A8[];
+/* the 0x3C-byte object func_00380DB0 allocates and func_00380D90 clears */
+typedef struct Obj_00380DB0 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[0xC];
+    /* 0x10 */ s32 unk_10;
+    u8 pad_14[0x24];
+    /* 0x38 */ s32 unk_38;
+} Obj_00380DB0;
+
+extern Obj_00380DB0 *D_005361A8[];
 
 extern s32 D_00522DB0[];
 
@@ -13,7 +22,7 @@ void func_00381F00();
 
 void func_00383470();
 
-s32 func_0020F180();
+void *func_0020F180();
 
 void func_003834B0();
 
@@ -41,25 +50,25 @@ s64 func_003808C0(void)
     return v;
 }
 
-// !FAKE: the word at D_005361A8 holds a pointer the unit declares as s32; read as a pointer the store through it may reach the global, so the second statement reloads it as the reference does
+// !FAKE: the pointer is loaded again for the second statement; the plain D_005361A8[0]->unk_0 shares one load, the volatile view forces the reload
 void func_00380900(s32 arg0)
 {
-    ((s32 **)D_005361A8)[0][14] = arg0;
-    ((s32 **)D_005361A8)[0][0] |= 0x100;
+    (*(Obj_00380DB0 *volatile *)D_005361A8)->unk_38 = arg0;
+    (*(Obj_00380DB0 *volatile *)D_005361A8)->unk_0 |= 0x100;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380720", func_00380930);
 
 void func_00380C60(s32 arg0)
 {
-    ((s32 *)D_005361A8[0])[4] = func_0020E5F0(((s32 *)D_005361A8[0])[4], arg0, 0, 0x98967F);
+    D_005361A8[0]->unk_10 = func_0020E5F0(D_005361A8[0]->unk_10, arg0, 0, 0x98967F);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380720", func_00380CA0);
 
 void func_00380D30(void)
 {
-    s32 v = D_005361A8[0];
+    Obj_00380DB0 *v = D_005361A8[0];
 
     if (v == 0) {
         return;
@@ -71,22 +80,22 @@ void func_00380D30(void)
     func_00383470();
 }
 
-s32 func_00380D80(void)
+Obj_00380DB0 *func_00380D80(void)
 {
     return D_005361A8[0];
 }
 
 void func_00380D90(void)
 {
-    memset(D_005361A8[0], 0, 0x3C);
+    memset(D_005361A8[0], 0, sizeof(Obj_00380DB0));
 }
 
-s32 func_00380DB0(void)
+Obj_00380DB0 *func_00380DB0(void)
 {
     if (D_005361A8[0] != 0) {
         return D_005361A8[0];
     }
-    D_005361A8[0] = func_0020F180(D_00522DB0, 0x3C);
+    D_005361A8[0] = func_0020F180(D_00522DB0, sizeof(Obj_00380DB0));
     func_00380D90();
     func_003834B0();
     func_00381F40();

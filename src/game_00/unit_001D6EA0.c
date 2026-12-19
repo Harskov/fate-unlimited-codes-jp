@@ -1,11 +1,5 @@
 #include "common.h"
-
-typedef struct Obj_001DC510 {
-    u8 unk_0[0x1E4];
-    s32 unk_1E4;
-    u8 pad_1E8[0x23E8 - 0x1E8];
-    s32 *unk_23E8;
-} Obj_001DC510;
+#include "game_00/obj_0019D1E0.h"
 
 typedef struct Obj_001D7310 {
     u8 unk_0[0x88];
@@ -64,10 +58,10 @@ typedef struct Obj_001D7090 {
     s32 unk_42C;
     s32 unk_430;
     s32 unk_434;
-    s32 unk_438;
-    s32 unk_43C;
-    s32 unk_440;
-    s32 unk_444;
+    f32 unk_438;
+    f32 unk_43C;
+    f32 unk_440;
+    f32 unk_444;
 } Obj_001D7090;
 
 s32 func_001E3800(s32 arg0);
@@ -88,7 +82,7 @@ void func_001DBD10();
 
 void func_001DC020();
 
-void func_001DC080();
+void func_001DC080(Obj_0019D1E0 *arg0);
 
 typedef struct Obj_001D9AE0 {
     u8 unk_0[0x1C];
@@ -96,11 +90,6 @@ typedef struct Obj_001D9AE0 {
     u8 pad_20[0xAA4 - 0x20];
     s32 unk_AA4;
 } Obj_001D9AE0;
-
-typedef struct Obj_001DC4D0 {
-    u8 unk_0[0x150];
-    s32 unk_150;
-} Obj_001DC4D0;
 
 typedef struct Obj_001D7E70 {
     u8 unk_0[0x3E8];
@@ -119,6 +108,10 @@ typedef struct Obj_001D77F0 {
     s32 unk_30;
 } Obj_001D77F0;
 
+void func_001D8810(Node23E8 *arg0, Obj_0019D1E0 *arg1, s32 arg2);
+
+s32 func_001DC510(Obj_0019D1E0 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001D6EA0);
 
 void func_001D7090(Obj_001D7090 *arg0)
@@ -126,14 +119,31 @@ void func_001D7090(Obj_001D7090 *arg0)
     arg0->unk_42C = -1;
     arg0->unk_430 = 0;
     arg0->unk_434 = 0;
-    arg0->unk_438 = 0;
-    arg0->unk_43C = 0;
-    arg0->unk_440 = 0;
-    arg0->unk_444 = 0;
+    arg0->unk_438 = 0.0f;
+    arg0->unk_43C = 0.0f;
+    arg0->unk_440 = 0.0f;
+    arg0->unk_444 = 0.0f;
     arg0->unk_10 &= ~0x110;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001D70D0);
+// sets up a ratio from the counts at +0x42C and +0x430
+void func_001D70D0(Obj_001D7090 *arg0)
+{
+    if (arg0->unk_42C <= 0) {
+        arg0->unk_10 &= ~0x10;
+    } else {
+        arg0->unk_440 = arg0->unk_438;
+        arg0->unk_444 = -fabsf(arg0->unk_438 / ((f32)arg0->unk_42C / 2.0f + (f32)arg0->unk_430));
+        if (arg0->unk_430 != 0) {
+            f32 total = (f32)arg0->unk_42C;
+            f32 sum = total / 2.0f + (f32)arg0->unk_430;
+            f32 diff = total - sum;
+            arg0->unk_43C = ((arg0->unk_444 * (sum * sum)) / 2.0f) / ((diff * diff) / 2.0f);
+            arg0->unk_10 |= 0x20;
+        }
+        arg0->unk_10 |= 0x10;
+    }
+}
 
 /* Copies each pending block of values at +0x394.. into its live place when its bit in
    the word at +0x38C is set, clearing the bit; bit 0x80000 of +0x8C survives the copy. */
@@ -314,7 +324,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DBD10);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DC020);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DC080);
+// unless func_001DC510 finds the list at unk_23E0 empty, hands the list to func_001D8810
+void func_001DC080(Obj_0019D1E0 *arg0)
+{
+    if (func_001DC510(arg0) == 1)
+        return;
+    func_001D8810(&arg0->unk_23E0, arg0, 0);
+}
 
 void func_001DC0C0(void)
 {
@@ -328,37 +344,37 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DC110);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DC240);
 
-void func_001DC450(Obj_001DC510 *arg0)
+void func_001DC450(Obj_0019D1E0 *arg0)
 {
-    s32 *node;
+    Node23E8 *node;
 
     if (arg0 != 0) {
         arg0->unk_1E4 &= 0xE7FFFFFF;
-        node = arg0->unk_23E8;
-        while (*node != 1) {
-            func_001DC240(arg0, *node);
-            node = (s32 *)node[2];
+        node = arg0->unk_23E0.next;
+        while ((s32)node->unk_0 != 1) {
+            func_001DC240(arg0, node->unk_0);
+            node = node->next;
         }
     }
 }
 
-s32 func_001DC4D0(Obj_001DC510 *arg0, s32 arg1)
+s32 func_001DC4D0(Obj_0019D1E0 *arg0, s32 arg1)
 {
-    s32 *node;
+    Node23E8 *node;
     s32 count;
 
     count = 0;
-    node = arg0->unk_23E8;
-    while (*node != 1) {
-        if (((Obj_001DC4D0 *)*node)->unk_150 == arg1) {
+    node = arg0->unk_23E0.next;
+    while ((s32)node->unk_0 != 1) {
+        if (node->unk_0->unk_150 == arg1) {
             count++;
         }
-        node = (s32 *)node[2];
+        node = node->next;
     }
     return count;
 }
 
-s32 func_001DC510(Obj_001DC510 *arg0)
+s32 func_001DC510(Obj_0019D1E0 *arg0)
 {
-    return *arg0->unk_23E8 == 1;
+    return (s32)arg0->unk_23E0.next->unk_0 == 1;
 }

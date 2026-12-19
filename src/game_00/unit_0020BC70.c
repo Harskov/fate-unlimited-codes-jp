@@ -34,6 +34,20 @@ void *func_0020CEA0(Obj_0020CE80 *o);
 
 void *func_0020CEB0(void *arg0);
 
+void *func_0020BF30(f32 (*arg0)[4], f32 *arg1, s32 arg2);
+
+/* Probably builds a rotation of angle arg2 about axis arg1 (0, 1, 2) and applies it to arg0.
+   The table at D_00522D98 holds 0x4000 entries; the entry a quarter turn on (+0x1000) is
+   read as the cosine (c) of the one at i (s). Each case fills the matrix a column at a time. */
+void func_0020BF40(f32 (*arg0)[4], s32 arg1, s32 arg2);
+
+/* Probably builds three rows from arg2 and a reference axis (x when arg2's y is near
+   vertical, else y), each derived row passed through func_00165EE0; arg1 picks which
+   row lands where, and any other value takes the deliberate fault. */
+void func_0020C340(f32 (*arg0)[4], s32 arg1, f32 *arg2, s32 arg3);
+
+f32 sqrtf(f32 x);
+
 // prints the first three floats of each row of a 4x4 matrix, one "[%4.2f,%4.2f,%4.2f]" line a row
 void func_0020BC70(Obj_0020CE80 *arg0)
 {
@@ -58,11 +72,14 @@ void func_0020BE50(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020BE60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020BEF0);
-
-void func_0020BF20(f32 *arg0)
+s32 func_0020BEF0(f32 *arg0)
 {
-    func_0020DBB0(arg0[2], arg0[0]);
+    return func_0020DBB0(arg0[1], sqrtf(arg0[0] * arg0[0] + arg0[2] * arg0[2]));
+}
+
+s32 func_0020BF20(f32 *arg0)
+{
+    return func_0020DBB0(arg0[2], arg0[0]);
 }
 
 void *func_0020BF30(f32 (*arg0)[4], f32 *arg1, s32 arg2)

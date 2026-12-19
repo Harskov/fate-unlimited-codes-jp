@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00210D60(void);
+void func_00210D60(void *arg0);
 
 f32 fabsf(f32);
 
@@ -28,9 +28,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00256A90);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00256B20);
 
-void func_00256FA0(void)
+void func_00256FA0(void *arg0)
 {
-    func_00210D60();
+    func_00210D60(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00256FB0);
@@ -87,9 +87,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00258750);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00258B80);
 
-void func_00259000(void)
+void func_00259000(void *arg0)
 {
-    func_00210D60();
+    func_00210D60(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00259010);

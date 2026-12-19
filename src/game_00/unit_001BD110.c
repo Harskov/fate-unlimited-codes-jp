@@ -1,5 +1,5 @@
 #include "common.h"
-#include "game_00/obj2524.h"
+#include "game_00/obj_0019D1E0.h"
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BD110", func_001BD110);
 
@@ -19,7 +19,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BD110", func_001BDFA0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BD110", func_001BE2D0);
 
-int func_001BE4F0(Obj2524 *arg0)
+int func_001BE4F0(Obj_0019D1E0 *arg0)
 {
     if (arg0 == 0)
         return 0;

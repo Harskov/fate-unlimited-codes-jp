@@ -5,7 +5,7 @@ typedef struct Obj {
     int unk_14E0;
 } Obj;
 
-void func_001C4C30();
+int func_001C4C30();
 
 typedef struct Sub_2448 {
     unsigned char unk_0[0x7C];
@@ -113,9 +113,9 @@ int func_001C4E70(Obj_001C4E70 *p, int arg1)
     return 0;
 }
 
-void func_001C4EE0(int arg0)
+int func_001C4EE0(int arg0)
 {
-    func_001C4C30(arg0, -1, 0x80);
+    return func_001C4C30(arg0, -1, 0x80);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4EF0);

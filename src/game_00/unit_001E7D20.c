@@ -14,9 +14,9 @@ extern s32 D_0051F34C[];
 
 s32 func_001F1520();
 
-void func_001E7590();
+s32 func_001E7590();
 
-void func_002B20D8();
+s32 func_002B20D8();
 
 typedef struct Obj_001E83E0 {
     u8 unk_0[0x60];
@@ -42,7 +42,7 @@ typedef struct Obj_001E8DE0 {
     s32 unk_C[8];
 } Obj_001E8DE0;
 
-void func_001E8AF0(s32 *arg0, s32 arg1, s32 arg2);
+s32 func_001E8AF0(s32 *arg0, s32 arg1, s32 arg2);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E7D20);
 
@@ -84,23 +84,25 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8700);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8870);
 
-void func_001E8AF0(s32 *arg0, s32 arg1, s32 arg2)
+s32 func_001E8AF0(s32 *arg0, s32 arg1, s32 arg2)
 {
     s32 flags = *arg0;
+    s32 ret;
 
     if (flags & 0x40000000) {
         if (flags & 0x80000000) {
             if (arg2 != 0) {
-                func_001E7590(arg1, 2);
+                ret = func_001E7590(arg1, 2);
             } else {
-                func_001E7590(arg1, 1);
+                ret = func_001E7590(arg1, 1);
             }
         } else {
-            func_001E7590(arg1, 0);
+            ret = func_001E7590(arg1, 0);
         }
     } else {
-        func_002B20D8(arg1);
+        ret = func_002B20D8(arg1);
     }
+    return ret;
 }
 
 // stores one result into five globals, the last one first

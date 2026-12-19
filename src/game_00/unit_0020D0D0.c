@@ -10,6 +10,8 @@ f32 func_0016E8F0();
 
 extern u16 *D_00522D88[];
 
+s32 func_0020DDA0(f32 x);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020D0D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020D1C0);
@@ -88,9 +90,47 @@ f32 func_0020D9E0(f32 arg0, f32 arg1)
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020DBB0);
+/* Probably an atan2 in a 16-bit angle (0x4000 a quarter turn): each octant
+   divides the smaller magnitude by the larger and looks the ratio up in
+   func_0020DDA0's table. */
+s32 func_0020DBB0(f32 x, f32 y)
+{
+    f32 zero = 0.0f;
+    f32 n;
 
-u16 func_0020DDA0(f32 x)
+    if (x >= zero) {
+        if (y >= zero) {
+            if (x >= y) {
+                if (zero == x)
+                    return 0;
+                return 0x4000 - func_0020DDA0(y / x);
+            }
+            if (zero == y)
+                return 0x4000;
+            return func_0020DDA0(x / y);
+        }
+        n = -y;
+        if (x >= n) {
+            if (zero == x)
+                return 0;
+            return func_0020DDA0(n / x) + 0x4000;
+        }
+        return 0x8000 - func_0020DDA0(x / n);
+    }
+    if (y >= zero) {
+        if (zero == y)
+            return -0x4000;
+        n = -x;
+        if (n >= y)
+            return func_0020DDA0(y / n) - 0x4000;
+        return -func_0020DDA0(n / y);
+    }
+    if (x <= y)
+        return -0x4000 - func_0020DDA0(y / x);
+    return func_0020DDA0(x / y) - 0x8000;
+}
+
+s32 func_0020DDA0(f32 x)
 {
     f32 v = 2048.0f * x;
     s32 i;

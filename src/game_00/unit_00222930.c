@@ -1,6 +1,7 @@
 #include "common.h"
 #include "libc.h"
 #include "types.h"
+#include "game_00/unit_002240B0.h"
 
 typedef struct Obj_00222930 {
     /* 0x00 */ s32 unk_0;
@@ -30,26 +31,7 @@ extern s32 D_00522DB0[];
 
 extern u8 *func_0020F180(s32 *pool, s32 size);
 
-typedef struct Sub_00222A70 {
-    /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
-    /* 0x08 */ s32 flags_8;
-    /* 0x0C */ s32 unk_C;
-    /* 0x10 */ s32 flags_10;
-    /* 0x14 */ u8 *unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ u8 pad_1C[0x14];
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u8 pad_34[0x2C];
-    /* 0x60 */ s32 unk_60;
-} Sub_00222A70;
-
-typedef struct Obj_00222A70 {
-    /* 0x00 */ u8 pad_0[0xC];
-    /* 0x0C */ Sub_00222A70 *unk_C;
-} Obj_00222A70;
-
-extern u8 *(*D_003DF660[])(Obj_00222A70 *, s32 *, u8 *);
+extern u8 *(*D_003DF660[])(Obj_00225720 *, s32 *, u8 *);
 
 void func_002052F0();
 
@@ -74,9 +56,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_002229D0);
 /* Stores arg2 and the value its bits select, then walks the byte stream at unk_14,
    each byte indexing the handler table D_003DF660, with unk_4 held at 0xFFFD0001
    meanwhile; returns 1 when the stream ran, 0 otherwise. */
-s32 func_00222A70(Obj_00222A70 *arg0, s32 arg1, s32 arg2)
+s32 func_00222A70(Obj_00225720 *arg0, s32 arg1, s32 arg2)
 {
-    Sub_00222A70 *s;
+    Obj_002240B0 *s;
     s32 *p60;
     u8 *p;
     s32 saved;
@@ -97,7 +79,7 @@ s32 func_00222A70(Obj_00222A70 *arg0, s32 arg1, s32 arg2)
             s->unk_C = 0x40;
         s = arg0->unk_C;
         p = s->unk_14;
-        p60 = &s->unk_60;
+        p60 = &s[1].unk_0;
         if (p != 0) {
             saved = s->unk_4;
             s->unk_4 = 0xFFFD0001;
@@ -127,20 +109,20 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_002235A0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00223760);
 
-void func_00223840(void)
+void func_00223840(void *arg0, s32 arg1)
 {
 }
 
-void func_00223850(void)
+void func_00223850(void *arg0, s32 arg1)
 {
 }
 
-void func_00223860(Obj_00222A70 *arg0, s32 arg1)
+void func_00223860(Obj_00225720 *arg0, char *str)
 {
-    Sub_00222A70 *sub = arg0->unk_C;
+    Obj_002240B0 *sub = arg0->unk_C;
 
-    if (sub->unk_30 <= 0 && (sub->flags_8 & 4)) {
-        func_002052F0(arg1);
+    if (sub->unk_30 <= 0 && (sub->flags & 4)) {
+        func_002052F0(str);
     }
 }
 

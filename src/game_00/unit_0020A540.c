@@ -2,7 +2,7 @@
 
 extern s32 D_00522DD0[];
 
-void func_0020F180();
+void *func_0020F180();
 
 int DisableIntc(int intc);
 
@@ -22,13 +22,13 @@ extern s32 D_00522D74[];
 
 extern s32 D_00522D78[];
 
-void func_0020A590();
+void *func_0020A590(s32 arg0, s32 arg1, s32 arg2);
 
 void func_0020A5F0();
 
 void func_0020A610();
 
-void func_0020A640();
+void *func_0020A640(s32 arg0, s32 arg1);
 
 void *func_0020EF40();
 
@@ -76,7 +76,17 @@ s32 *func_0020A540(void)
     return D_00522D6C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020A590);
+void *func_0020A590(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 total;
+    void *p;
+
+    total = arg0 * arg1;
+    p = func_0020A640(total, arg2);
+    if (p != 0)
+        memset(p, 0, total);
+    return p;
+}
 
 void func_0020A5F0(s32 arg0, s32 arg1)
 {
@@ -91,9 +101,9 @@ void func_0020A610(s32 arg0)
     func_0020F230(D_00522DD0, arg0);
 }
 
-void func_0020A640(s32 arg0)
+void *func_0020A640(s32 arg0, s32 arg1)
 {
-    func_0020F180(D_00522DD0, arg0);
+    return func_0020F180(D_00522DD0, arg0);
 }
 
 // takes down the handler on INTC cause 9 (timer 0); gHandlerId holds the id AddIntcHandler returned

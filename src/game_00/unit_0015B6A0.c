@@ -93,7 +93,7 @@ extern f32 D_003D63F0[];
 
 extern s32 D_00523DA8[];
 
-void func_0015BCA0();
+s32 func_0015BCA0();
 
 extern s32 D_0051A5C0[];
 
@@ -256,11 +256,11 @@ void func_0015BC60(void)
     func_00211130(0x8000);
 }
 
-void func_0015BC80(s32 arg0)
+s32 func_0015BC80(s32 arg0)
 {
     D_00523DA8[0] = arg0;
     D_00523DAC[0] = -1;
-    func_0015BCA0(arg0, 0x8000, 1);
+    return func_0015BCA0(arg0, 0x8000, 1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015B6A0", func_0015BCA0);

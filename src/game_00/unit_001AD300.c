@@ -5,17 +5,6 @@
 #include "game_00/unit_001FE660.h"
 #include "game_00/vec.h"
 
-typedef struct Obj {
-    unsigned char unk_0[0x238C];
-    int unk_238C;
-    int unk_2390;
-    unsigned char pad_2394[0x10];
-    int unk_23A4;
-    int unk_23A8;
-    unsigned char unk_23AC[0x28];
-    int unk_23D4;
-} Obj;
-
 extern char gFormat_4FEEA0[];
 
 extern char gFormat_4FEEA8[];
@@ -24,7 +13,38 @@ int sprintf();
 
 int func_0020E850();
 
-void func_001AE6A0();
+typedef struct Item_001AE6A0 {
+    unsigned char pad_0[0x10];
+    /* 0x10 */ char unk_10[0x44];
+    /* 0x54 */ int unk_54;
+} Item_001AE6A0;
+
+typedef struct Entry_001AE6A0 {
+    /* 0x00 */ Item_001AE6A0 *unk_0;
+} Entry_001AE6A0;
+
+typedef struct Sub_001AE6A0 {
+    unsigned char pad_0[0x20];
+    /* 0x20 */ Entry_001AE6A0 **unk_20;
+    /* 0x24 */ int unk_24;
+} Sub_001AE6A0;
+
+typedef struct Obj_001AE6A0 {
+    unsigned char pad_0[0x18];
+    /* 0x18 */ Sub_001AE6A0 *unk_18;
+} Obj_001AE6A0;
+
+typedef struct Sub_001AE4D0 {
+    /* 0x00 */ Entry_001AE6A0 *unk_0;
+    /* 0x04 */ Item_001AE6A0 *unk_4;
+} Sub_001AE4D0;
+
+typedef struct Obj_001AE4D0 {
+    /* 0x00 */ char *unk_0;
+    /* 0x04 */ Sub_001AE4D0 *unk_4;
+} Obj_001AE4D0;
+
+Obj_001AE6A0 *func_001AE6A0(Obj_001AE6A0 *arg0, Obj_001AE4D0 *arg1);
 
 void func_001CCFD0();
 
@@ -71,6 +91,8 @@ Obj_001AD460 *func_001F51B0();
 
 void func_0015D130();
 
+int strcmp();
+
 void func_001AD300(int index)
 {
     Node0051C858 *n;
@@ -86,11 +108,11 @@ void func_001AD300(int index)
     }
 
     for (; i < end; i++) {
-        for (n = D_0051C858[i]->unk_C; n != 0; n = n->next) {
-            ((Obj *)n->unk_0)->unk_23A8 = 0;
-            ((Obj *)n->unk_0)->unk_23D4 = 0;
-            ((Obj *)n->unk_0)->unk_23A4 = 0;
-            memset(((Obj *)n->unk_0)->unk_23AC, 0, 0x28);
+        for (n = D_0051C858[i]->next; n != 0; n = n->next) {
+            n->unk_0->unk_23A8 = 0;
+            n->unk_0->unk_23D4 = 0;
+            n->unk_0->unk_23A4 = 0;
+            memset(n->unk_0->unk_23AC, 0, sizeof(n->unk_0->unk_23AC));
         }
     }
 }
@@ -110,9 +132,9 @@ void func_001AD3D0(int index)
     }
 
     for (; i < end; i++) {
-        for (n = D_0051C858[i]->unk_C; n != 0; n = n->next) {
-            ((Obj *)n->unk_0)->unk_2390 = 0;
-            ((Obj *)n->unk_0)->unk_238C = 0;
+        for (n = D_0051C858[i]->next; n != 0; n = n->next) {
+            n->unk_0->unk_2390 = 0;
+            n->unk_0->unk_238C = 0;
         }
     }
 }
@@ -269,4 +291,32 @@ void func_001AE4D0(Obj_001AE2F0 *p)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AD300", func_001AE6A0);
+/* Looks for the entry whose item's string at 0x10 equals arg1's string, hands the pair back
+   through arg1 and counts the hit in the item's unk_54. */
+Obj_001AE6A0 *func_001AE6A0(Obj_001AE6A0 *arg0, Obj_001AE4D0 *arg1)
+{
+    Sub_001AE6A0 *sub = arg0->unk_18;
+    int n;
+    int i;
+
+    if (arg1->unk_0 == 0)
+        return arg0;
+
+    n = sub->unk_24;
+    for (i = 0; i < n; i++) {
+        Entry_001AE6A0 *entry = sub->unk_20[i];
+        if (entry != 0) {
+            Item_001AE6A0 *item = entry->unk_0;
+            if (item != 0) {
+                char *str = item->unk_10;
+                if (str != 0 && strcmp(arg1->unk_0, str) == 0) {
+                    arg1->unk_4->unk_0 = entry;
+                    arg1->unk_4->unk_4 = item;
+                    arg1->unk_4->unk_4->unk_54++;
+                    return arg0;
+                }
+            }
+        }
+    }
+    return arg0;
+}

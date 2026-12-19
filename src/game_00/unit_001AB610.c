@@ -1,19 +1,6 @@
 #include "common.h"
-#include "game_00/obj2524.h"
+#include "game_00/obj_0019D1E0.h"
 #include "game_00/tbl_0051C858.h"
-
-typedef struct Obj001AD0E0 {
-    /* 0x00 */ int unk_0;
-    unsigned char unk_4[4];
-    /* 0x08 */ int unk_8;
-    unsigned char unk_C[0x1F8 - 0xC];
-    /* 0x1F8 */ int unk_1F8;
-    unsigned char unk_1FC[0x23A4 - 0x1FC];
-    int unk_23A4;
-    unsigned char unk_23A8[4];
-    /* 0x23AC */ int unk_23AC[10];
-    int unk_23D4;
-} Obj001AD0E0;
 
 typedef struct Sub {
     unsigned char pad[0x10];
@@ -95,17 +82,17 @@ void func_0020CDB0(int *, int, f32 *);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AB610);
 
-void func_001AB770(Obj2524 *p, Obj53C *v)
+void func_001AB770(Obj_0019D1E0 *p, Obj_0019D1E0 *v)
 {
     if (p != 0) {
-        p->unk_2508 = v;
+        p->link_2508 = v;
         if (p->unk_2448 != 0) {
             p->unk_2448->unk_10 = v;
         }
     }
 }
 
-int func_001AB7A0(Obj2524 *p, Obj53C *v)
+int func_001AB7A0(Obj_0019D1E0 *p, Obj_0019D1E0 *v)
 {
     if (p != 0) {
         func_001AB770(p, v);
@@ -205,7 +192,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ACC40);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ACD00);
 
-void func_001AD0E0(Obj001AD0E0 *self, int index, int value, int bits)
+void func_001AD0E0(Obj_0019D1E0 *self, int index, int value, int bits)
 {
     Node0051C858 *n;
     int i;
@@ -226,11 +213,11 @@ void func_001AD0E0(Obj001AD0E0 *self, int index, int value, int bits)
     for (; i < end; i++) {
         if (self != 0 && (bits & 4) != 0 && i == self->unk_8)
             continue;
-        for (n = D_0051C858[i]->unk_C; n != 0; n = n->next) {
+        for (n = D_0051C858[i]->next; n != 0; n = n->next) {
             if ((bits & 2) != 0 && self == n->unk_0)
                 continue;
-            ((Obj001AD0E0 *)n->unk_0)->unk_23AC[self->unk_0] = value;
-            ((Obj001AD0E0 *)n->unk_0)->unk_23A4 = bits;
+            n->unk_0->unk_23AC[self->unk_0] = value;
+            n->unk_0->unk_23A4 = bits;
         }
     }
 }

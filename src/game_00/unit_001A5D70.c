@@ -20,13 +20,28 @@ typedef struct Obj_001A9D80 {
 
 int func_001B7CC0();
 
+void func_0015F060();
+
+void func_0020CF00();
+
+int func_001A6300(Obj28 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A5D70);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6190);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6290);
+void func_001A6290(int arg0, Obj28 *arg1)
+{
+    if (func_001A6300(arg1) == 0)
+        return;
+    if (arg1->flags & 4) {
+        func_0020CF00(arg0, 3, arg1->unk_8);
+    } else {
+        func_0015F060(arg0, arg1->unk_8, &arg1->unk_C);
+    }
+}
 
-int func_001A6300(Obj8 *arg0)
+int func_001A6300(Obj28 *arg0)
 {
     switch (arg0->unk_0) {
     case 1:
@@ -39,17 +54,17 @@ int func_001A6300(Obj8 *arg0)
     return 0;
 }
 
-int func_001A6370(Obj8 *p)
+int func_001A6370(Obj28 *p)
 {
     return p->flags & 1;
 }
 
-int func_001A6380(Obj8 *p)
+int func_001A6380(Obj28 *p)
 {
     return p->flags & 1;
 }
 
-int func_001A6390(Obj8 *p)
+int func_001A6390(Obj28 *p)
 {
     return p->flags & 1;
 }

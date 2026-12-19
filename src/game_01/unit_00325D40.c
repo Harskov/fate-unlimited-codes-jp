@@ -1,11 +1,6 @@
 #include "common.h"
 
-typedef struct Obj_00326D90 {
-    u8 pad_0[0x18];
-    s32 unk_18;
-    u8 pad_1C[0x8];
-    s32 unk_24;
-} Obj_00326D90;
+#include "game_01/obj_00326DB0.h"
 
 // a ratio of two integers chosen by mode: 2 plain, 4 squared, 8 one minus the squared ratio of
 // their difference; both squares are halved together until the denominator is at most 512 squared
@@ -74,7 +69,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_00326B40);
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_00326CD0);
 
-void func_00326D90(Obj_00326D90 *arg0)
+void func_00326D90(Obj_00326DB0 *arg0)
 {
     arg0->unk_24 &= ~2;
     arg0->unk_18 = 0;

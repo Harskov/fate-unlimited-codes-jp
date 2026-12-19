@@ -7,7 +7,7 @@ extern s32 D_00523A40[];
 
 extern void func_0020E040(void *, s32, s32);
 
-extern void func_0020DF80(void *, s32, s32);
+extern s32 func_0020DF80(void *, s32, s32);
 
 extern s32 dpcmp();
 
@@ -176,9 +176,9 @@ void func_00159B20(s32 arg0)
     func_0020E040(D_00523A40, 0xB0, arg0);
 }
 
-void func_00159B40(s32 arg0)
+s32 func_00159B40(s32 arg0)
 {
-    func_0020DF80(D_00523A40, 0xB0, arg0);
+    return func_0020DF80(D_00523A40, 0xB0, arg0);
 }
 
 void func_00159B60(Obj_00159B60 *arg0)

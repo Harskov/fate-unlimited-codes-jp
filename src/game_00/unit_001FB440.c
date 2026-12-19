@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game_00/unit_0020C4F0.h"
 
 void *func_001F4FD0();
 
@@ -82,6 +83,12 @@ void func_0020D040(void *arg0, void *arg1);
 
 void func_0020D070(f32 (*)[4]);
 
+void *func_0020CE80(Obj_0020CE80 *o);
+
+void func_0020D0C0(f32 (*arg0)[4]);
+
+void func_001FD300(Obj_001FD200 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB440);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB630);
@@ -92,7 +99,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FC930);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FCDB0);
 
-void func_001FD200(Obj_001FD200 *arg0)
+void func_001FD200(Obj_001FD200 *arg0, s32 arg1)
 {
     s32 i;
     Entry_001FD200 *tbl;
@@ -123,7 +130,20 @@ void func_001FD2A0(void *arg0, void *arg1, f32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD300);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD480);
+void func_001FD480(Obj_001FD200 *arg0, Vec4 *arg1, s32 arg2)
+{
+    Vec4 *dst;
+
+    if (arg1 != 0) {
+        dst = func_0020CE80((Obj_0020CE80 *)arg0->unk_1590);
+        dst->y = arg1->y;
+        func_0020D0C0(arg0->unk_1590);
+    }
+    func_001FD200(arg0, 0);
+    if (arg2 != 0) {
+        func_001FD300(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FD500);
 
