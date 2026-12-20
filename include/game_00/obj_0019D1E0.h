@@ -94,10 +94,10 @@ typedef struct Obj_0019D1E0 {
     unsigned char pad_24C4[0x2C];
     /* 0x24F0 */ struct Node0051C858 *unk_24F0;
     /* 0x24F4 */ struct Node0051C858 *unk_24F4;
-    /* 0x24F8 */ struct Obj_0019D1E0 *unk_24F8;
-    /* 0x24FC */ struct Obj_0019D1E0 *unk_24FC;
-    /* 0x2500 */ struct Obj_0019D1E0 *unk_2500;
-    /* 0x2504 */ struct Obj_0019D1E0 *unk_2504;
+    /* 0x24F8 */ struct Obj_0019D1E0 *link_24F8;
+    /* 0x24FC */ struct Obj_0019D1E0 *link_24FC;
+    /* 0x2500 */ struct Obj_0019D1E0 *link_2500;
+    /* 0x2504 */ struct Obj_0019D1E0 *link_2504;
     /* 0x2508 */ struct Obj_0019D1E0 *link_2508;
     unsigned char pad_250C[0x18];
     /* 0x2524 */ Sub2524 unk_2524;

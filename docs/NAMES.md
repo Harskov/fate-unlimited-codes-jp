@@ -14,8 +14,8 @@ Classes of evidence:
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 939 of 8234 (7295 placeholders, 0 awaiting evidence) |
 | Types | 4 of 673 (669 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 200 of 2203 (2003 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 20 of 1182 (1162 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 218 of 2203 (1985 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 21 of 1182 (1161 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -986,13 +986,18 @@ Classes of evidence:
 | `Flags.flags` | 0x0 | behavioural | mask-test — checked: func_001990C0 tests it against 0x20 |
 | `Flags4.flags` | 0x4 | behavioural | mask-test — checked: func_001BBC20 tests it against 0x1, 0x2; func_001BBC50 tests it against 0x1, 0x2; func_001BBC80 tests it against 0x1, 0x2 |
 | `Holder@unit_001B3DA0.count` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: func_001B43A0 bounds the index i with it |
+| `Item_001AE6A0.counter` | 0x54 | behavioural | func_001AE6A0 adds a constant to it — checked: func_001AE6A0 steps it by a constant |
 | `Link.next` | 0x8 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Link |
 | `Link.prev` | 0x4 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Link |
 | `Link_0015D710.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Link_0015D710 |
 | `Link_00358250.next` | 0x8 | behavioural | self-link — checked: it points to another Link_00358250 |
 | `Node0051C858.link_10` | 0x10 | behavioural | the member points to its own type — checked: func_0019D880 stores another Node0051C858 in it |
+| `Node0051C858.link_4` | 0x4 | behavioural | func_0019D1E0 stores another Node0051C858 in it — checked: func_0019D1E0 stores another Node0051C858 in it |
+| `Node0051C858.link_8` | 0x8 | behavioural | func_0019CFA0 steps from one Node0051C858 to another through it — checked: func_0019CFA0 steps from one Node0051C858 to another through it |
 | `Node0051C858.next` | 0xC | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node0051C858 |
 | `Node23E8.next` | 0x8 | behavioural | self-link — checked: it points to another Node23E8 |
+| `Node@unit_001768D0.count` | 0xC | behavioural | func_001777F0 compares the index k with it before each pass of the loop — checked: func_001777F0 bounds the index k with it |
+| `Node@unit_001768D0.flags` | 0x0 | behavioural | func_001777F0 tests it against 0x8 — checked: func_001777F0 tests it against 0x8 |
 | `Node@unit_00222930.next` | 0x8 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node@unit_00222930 |
 | `Node_00177B00.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00177B00 |
 | `Node_00178060.next` | 0x4 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00178060 |
@@ -1051,12 +1056,17 @@ Classes of evidence:
 | `Obj_001768D0.count` | 0x64 | behavioural | the member's name already given, with the facts that support it — checked: func_001775A0 bounds the index i with it |
 | `Obj_00183640.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00183640.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_00183640 |
+| `Obj_00185890.flags` | 0x1E0 | behavioural | func_00185890 tests it against 0x2000000 — checked: func_00185890 tests it against 0x2000000 |
 | `Obj_0018BE30.link` | 0xC | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018BE30.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018D000.flags` | 0x0 | behavioural | mask-test — checked: func_0018D000 tests it against 0x400000, 0x800000 |
 | `Obj_0019D1E0.flags_1DC` | 0x1DC | behavioural | func_001A44A0 tests bit 0x20 of the word — checked: func_001A44A0 tests it against 0x20 |
 | `Obj_0019D1E0.flags_1F0` | 0x1F0 | behavioural | func_001A3E30 tests bit 0x10 of the word — checked: func_001A3E30 tests it against 0x10 |
 | `Obj_0019D1E0.flags_1F4` | 0x1F4 | behavioural | func_001BB7A0 tests bit 0x20000 of the word — checked: func_001BB7A0 tests it against 0x20000 |
+| `Obj_0019D1E0.link_24F8` | 0x24F8 | behavioural | func_0019D880 stores another Obj_0019D1E0 in it — checked: func_0019D880 stores another Obj_0019D1E0 in it |
+| `Obj_0019D1E0.link_24FC` | 0x24FC | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
+| `Obj_0019D1E0.link_2500` | 0x2500 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
+| `Obj_0019D1E0.link_2504` | 0x2504 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
 | `Obj_0019D1E0.link_2508` | 0x2508 | behavioural | the member points to its own type — checked: func_001AB770 stores another Obj_0019D1E0 in it |
 | `Obj_001A5550.flags` | 0x1E8 | behavioural | mask-test — checked: func_001A5550 tests it against 0x2, 0x4, 0x4000000, 0x8000000 |
 | `Obj_001A9A00.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A9A00 tests it against 0x20000 |
@@ -1117,12 +1127,14 @@ Classes of evidence:
 | `Obj_0021BFD0.count` | 0x1694 | behavioural | bound — checked: func_0021BFD0 bounds the index i with it |
 | `Obj_002240B0.flags` | 0x8 | behavioural | mask-test — checked: func_00227080 tests it against 0x80, 0x100 |
 | `Obj_002240B0.flags_10` | 0x10 | behavioural | func_00222A70 tests bits 0x7F of the word — checked: func_00222A70 tests it against 0x7f |
+| `Obj_00225720.count` | 0x6 | behavioural | sys_bp compares the index i with it before each pass of the loop — checked: sys_bp bounds the index i with it |
 | `Obj_0022E284.count` | 0x24 | behavioural | bound — checked: func_0022E250 bounds the index i with it |
 | `Obj_00257050.flags` | 0x0 | behavioural | mask-test — checked: func_00257050 tests it against 0x100000 |
 | `Obj_002A5558.flags` | 0xF0 | behavioural | the member's name already given, with the facts that support it — checked: func_002A5558 tests it against 0x1 |
 | `Obj_0031C3E0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_0031C3E0 |
 | `Obj_00324A30.flags` | 0x24 | behavioural | mask-test — checked: func_00324A30 tests it against 0x2; func_00324A80 tests it against 0x2 |
 | `Obj_00324A30.flags_0` | 0x0 | behavioural | mask-test — checked: func_003241B0 tests it against 0x4, 0x8, 0x100000 |
+| `Obj_00326DB0.flags` | 0x2DC | behavioural | func_0032D1C0 reads the word it points to and tests that word against 0x1 and 0x4 — checked: func_0032D1C0 tests it against 0x1, 0x4 |
 | `Obj_0032C980_B.counter` | 0x0 | behavioural | counter — checked: func_0032C980 steps it by a constant |
 | `Obj_00330410.flags` | 0x0 | behavioural | mask-test — checked: func_00330410 tests it against 0x100000 |
 | `Obj_00333310.flags` | 0x1E0 | behavioural | mask-test — checked: func_00333310 tests it against 0x8000 |
@@ -1151,13 +1163,19 @@ Classes of evidence:
 | `Obj_0037B4A0.flags` | 0x0 | behavioural | mask-test — checked: func_0037B4A0 tests it against 0x1 |
 | `Obj_0037C120.flags` | 0x0 | behavioural | mask-test — checked: func_0037C120 tests it against 0x1 |
 | `Obj_003812B0.flags` | 0x0 | behavioural | mask-test — checked: func_003812B0 tests it against 0x100 |
+| `Obj_0051D8B0@unit_0019CB40.counter_30` | 0x30 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
+| `Obj_0051D8B0@unit_0019CB40.counter_34` | 0x34 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
 | `Obj_00522E90.flags` | 0x14 | behavioural | mask-test — checked: func_001C8750 tests it against 0x800 |
 | `Rec0051A424.flags` | 0x0 | behavioural | mask-test — checked: func_0015B240 tests it against 0x4 |
 | `Rec0051D890.counter` | 0x4 | behavioural | counter — checked: func_001A37D0 steps it by a constant |
 | `Rec0051D890.flags` | 0x0 | behavioural | mask-test — checked: func_0019A9A0 tests it against 0x2000000 |
 | `Slot@unit_001B3230.flags` | 0x0 | behavioural | mask-test — checked: func_001B35E0 tests it against 0x1 |
+| `Sub_0015D400.callback` | 0x8 | behavioural | func_0015D2F0 calls through it — checked: func_0015D2F0 calls through it |
+| `Sub_001777F0.count` | 0x38 | behavioural | func_001777F0 compares the index j with it before each pass of the loop — checked: func_001777F0 bounds the index j with it |
 | `Sub_0018E6D0.next` | 0x8 | behavioural | self-link — checked: it points to another Sub_0018E6D0 |
+| `Sub_0019D1E0.flags` | 0x0 | behavioural | func_0019D1E0 tests it against 0x1 — checked: func_0019D1E0 tests it against 0x1 |
 | `Sub_001AD9C0.count` | 0x8 | behavioural | bound — checked: func_001AD9C0 bounds the index i with it |
+| `Sub_001AE6A0.count` | 0x24 | behavioural | func_001AE6A0 compares the index i with it before each pass of the loop — checked: func_001AE6A0 bounds the index i with it |
 | `Sub_001C4E70.flags` | 0x24 | behavioural | mask-test — checked: func_001C4DE0 tests it against 0x80000000; func_001C4E70 tests it against 0x80000000 |
 | `Sub_001C4FE0.counter_128` | 0x128 | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
 | `Sub_001C4FE0.counter_12C` | 0x12C | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
@@ -1200,6 +1218,7 @@ Classes of evidence:
 | `gFormat_5022E8` | 0x005022E8 | anchored | prototype — checked: func_00227080 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gFormat_5023F8` | 0x005023F8 | anchored | prototype — checked: func_00227080 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gFormat_502400` | 0x00502400 | anchored | prototype — checked: func_00227080 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
+| `gFormat_5024C0` | 0x005024C0 | anchored | sys_bp passes it to sprintf as the format string — checked: sys_bp passes it as argument 1 of sprintf (int sprintf(char *buf, const char *format, … |
 | `gFormat_5068B0` | 0x005068B0 | anchored | prototype — checked: func_0033F840 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gFormat_5068B8` | 0x005068B8 | anchored | prototype — checked: func_0033F840 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gHandlerId` | 0x00522D68 | anchored | prototype — checked: func_0020A650 passes it as argument 1 of RemoveIntcHandler (s32 RemoveIntcHandler(s32 … |

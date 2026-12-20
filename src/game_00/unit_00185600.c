@@ -3,7 +3,7 @@
 
 typedef struct Obj_00185890 {
     u8 pad_0[0x1E0];
-    /* 0x1E0 */ s32 unk_1E0;
+    /* 0x1E0 */ s32 flags;
     u8 pad_1E4[0x238C - 0x1E4];
     /* 0x238C */ s32 unk_238C;
     u8 pad_2390[0x23A8 - 0x2390];
@@ -59,7 +59,7 @@ int func_00185890(Obj_00185890 *arg0, s32 arg1)
     if (!(arg1 & 0x1000) && (D_0051D8A0[0] & 0x400))
         return 1;
 
-    if ((arg1 & 0x2000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->unk_1E0 & 0x2000000))
+    if ((arg1 & 0x2000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->flags & 0x2000000))
         return 1;
 
     return 0;

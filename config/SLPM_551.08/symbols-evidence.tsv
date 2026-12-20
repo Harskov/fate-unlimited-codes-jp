@@ -896,8 +896,8 @@ address	name	size	status	label	evidence
 0x00159950	_dpfne	32	matched	gameplay/game_00.001	SCE symbol database match below the scanner's floor (250 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0) …
 0x00159970	_f_ulltof	60	library		SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): gcc_wrapper _f_ulltof, SDK 2.4.1-2.8.1 …
 0x0015A9F0	main	64	matched	core	the SCE database's relocations of matched SDK functions call func_0015A9F0 main
-0x00175070	Vec4_GetW	8	matched	gameplay/game_00.007	the body is `v -> w`
-0x00175080	Vec4_GetZ	8	matched	gameplay/game_00.007	the body is `v -> z`
+0x00175070	Vec4_GetW	8	matched	gameplay/game_00.004	the body is `v -> w`
+0x00175080	Vec4_GetZ	8	matched	gameplay/game_00.004	the body is `v -> z`
 0x00220EC0	mpegAddStrCallback	32	matched	platform	forwards its five arguments unchanged to sceMpegAddStrCallback and returns 1
 0x00229520	sys_bp	724	matched	gameplay/game_00.012	debug string D_005024C0 begins with this name and only this function references it
 0x00244EB0	memcardInit	88	matched	platform	stores the result of sceMcInit() in D_0052450C

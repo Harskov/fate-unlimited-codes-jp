@@ -112,7 +112,7 @@ typedef struct Elem_0015D2F0 {
 typedef struct Sub_0015D400 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ Handler unk_4;
-    /* 0x08 */ s32 (*unk_8)(struct Obj_0015D400 *);
+    /* 0x08 */ s32 (*callback)(struct Obj_0015D400 *);
     /* 0x0C */ Elem_0015D2F0 *unk_C;
 } Sub_0015D400;
 
@@ -181,8 +181,8 @@ Sub_0015D400 *func_0015D2F0(Obj_0015D400 *arg0, s32 arg1, Obj_0015D130 *arg2, f3
     Elem_0015D2F0 *elem;
 
     if (arg0->unk_CC != 0) {
-        if (arg0->unk_CC->unk_8 != 0) {
-            arg0->unk_CC->unk_8(arg0);
+        if (arg0->unk_CC->callback != 0) {
+            arg0->unk_CC->callback(arg0);
         }
     }
     arg0->unk_CC = func_0020F180(D_00522DB0, sizeof(Sub_0015D400));
@@ -195,7 +195,7 @@ Sub_0015D400 *func_0015D2F0(Obj_0015D400 *arg0, s32 arg1, Obj_0015D130 *arg2, f3
         }
         arg0->unk_CC->unk_0 = 0;
         arg0->unk_CC->unk_4 = func_0015D460;
-        arg0->unk_CC->unk_8 = func_0015D400;
+        arg0->unk_CC->callback = func_0015D400;
         arg0->unk_CC->unk_C = elem;
         func_0015D130(&elem->unk_4, arg2);
         elem->unk_10 = arg3;

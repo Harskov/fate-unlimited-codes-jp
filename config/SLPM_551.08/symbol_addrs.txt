@@ -969,3 +969,4 @@ SJX_Init = 0x00158838; // type:func size:0x198
 PS2AllMatProcessInitData = 0x002CD260; // type:func size:0x468
 adxsjd_decode_prep = 0x0013FAA0; // type:func size:0x36C
 adxt_StartMem2 = 0x00146ED0; // type:func size:0xD8
+gFormat_5024C0 = 0x005024C0;

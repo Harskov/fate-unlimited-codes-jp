@@ -16,7 +16,7 @@ int func_0020E850();
 typedef struct Item_001AE6A0 {
     unsigned char pad_0[0x10];
     /* 0x10 */ char unk_10[0x44];
-    /* 0x54 */ int unk_54;
+    /* 0x54 */ int counter;
 } Item_001AE6A0;
 
 typedef struct Entry_001AE6A0 {
@@ -26,7 +26,7 @@ typedef struct Entry_001AE6A0 {
 typedef struct Sub_001AE6A0 {
     unsigned char pad_0[0x20];
     /* 0x20 */ Entry_001AE6A0 **unk_20;
-    /* 0x24 */ int unk_24;
+    /* 0x24 */ int count;
 } Sub_001AE6A0;
 
 typedef struct Obj_001AE6A0 {
@@ -302,7 +302,7 @@ Obj_001AE6A0 *func_001AE6A0(Obj_001AE6A0 *arg0, Obj_001AE4D0 *arg1)
     if (arg1->unk_0 == 0)
         return arg0;
 
-    n = sub->unk_24;
+    n = sub->count;
     for (i = 0; i < n; i++) {
         Entry_001AE6A0 *entry = sub->unk_20[i];
         if (entry != 0) {
@@ -312,7 +312,7 @@ Obj_001AE6A0 *func_001AE6A0(Obj_001AE6A0 *arg0, Obj_001AE4D0 *arg1)
                 if (str != 0 && strcmp(arg1->unk_0, str) == 0) {
                     arg1->unk_4->unk_0 = entry;
                     arg1->unk_4->unk_4 = item;
-                    arg1->unk_4->unk_4->unk_54++;
+                    arg1->unk_4->unk_4->counter++;
                     return arg0;
                 }
             }

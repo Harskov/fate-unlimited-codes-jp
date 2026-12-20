@@ -83,7 +83,7 @@ void func_0032D1C0(Obj_00326DB0 *arg0)
     f32 n;
     f32 diff;
 
-    flags = arg0->unk_2DC;
+    flags = arg0->flags;
     if (arg0->unk_2D8 == 0 || flags == 0) {
         return;
     }

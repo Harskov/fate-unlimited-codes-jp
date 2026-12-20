@@ -18,10 +18,10 @@ typedef struct Obj_002240B0 {
     /* 0x5C */ s32 unk_5C;
 } Obj_002240B0;
 
-/* unk_C points to unk_6 elements */
+/* unk_C points to count elements */
 typedef struct Obj_00225720 {
     u8 pad_0[0x6];
-    /* 0x06 */ u16 unk_6;
+    /* 0x06 */ u16 count;
     /* 0x08 */ u16 unk_8;
     /* 0x0C */ Obj_002240B0 *unk_C;
     u8 pad_10[0x4];

@@ -33,7 +33,7 @@ typedef struct Obj_00252220 {
 } Obj_00252220;
 
 typedef struct Sub_0019D1E0 {
-    /* 0x00 */ int unk_0;
+    /* 0x00 */ int flags;
     int pad_4;
     /* 0x08 */ int unk_8;
     /* 0x0C */ int unk_C;
@@ -47,8 +47,8 @@ typedef struct Sub_0019D1E0 {
 
 typedef struct Obj_0051D8B0 {
     int unk_0[12];
-    /* 0x30 */ int unk_30;
-    /* 0x34 */ int unk_34;
+    /* 0x30 */ int counter_30;
+    /* 0x34 */ int counter_34;
 } Obj_0051D8B0;
 
 extern Obj_0051D8B0 D_0051D8B0;
@@ -160,11 +160,11 @@ Obj_0019D1E0 *func_0019CFA0(Obj_0019D1E0 *p, int n)
 
     if (p == 0)
         return 0;
-    node = p->unk_24F0->unk_8;
+    node = p->unk_24F0->link_8;
     for (i = 0; i < n; i++) {
         if (node == 0)
             break;
-        node = node->unk_8;
+        node = node->link_8;
     }
     if (node != 0)
         return node->unk_0;
@@ -173,7 +173,7 @@ Obj_0019D1E0 *func_0019CFA0(Obj_0019D1E0 *p, int n)
 
 Obj_0019D1E0 *func_0019CFF0(Obj_0019D1E0 *p)
 {
-    return p->unk_24FC;
+    return p->link_24FC;
 }
 
 Obj_0019D1E0 *func_0019D000(int i)
@@ -248,27 +248,27 @@ Obj_0019D1E0 *func_0019D1E0(int arg0, Sub_0019D1E0 *arg1)
 
     if (arg1->unk_50 == 0) {
         obj->flags_1DC |= 4;
-        counters->unk_30++;
+        counters->counter_30++;
     } else {
         obj->flags_1DC |= 8;
         if (obj->unk_24F0->link_10 != 0) {
-            obj->unk_24F0->link_10->unk_8 = obj->unk_24F0;
-            obj->unk_24F0->unk_4 = obj->unk_24F0->link_10;
-            obj->unk_24F0->link_10->unk_0->unk_2500 = obj;
+            obj->unk_24F0->link_10->link_8 = obj->unk_24F0;
+            obj->unk_24F0->link_4 = obj->unk_24F0->link_10;
+            obj->unk_24F0->link_10->unk_0->link_2500 = obj;
         }
         e = obj->unk_24F0;
-        while (e->unk_4 != 0)
-            e = e->unk_4;
-        obj->unk_24FC = e->unk_0;
-        e->unk_0->unk_2504 = obj;
+        while (e->link_4 != 0)
+            e = e->link_4;
+        obj->link_24FC = e->unk_0;
+        e->unk_0->link_2504 = obj;
     }
-    counters->unk_34++;
+    counters->counter_34++;
 
     func_001CC240(&obj->unk_C10, 0, obj->unk_0, obj->unk_5C0, obj->unk_F2C, obj->unk_108C, 8);
 
     if (arg1->unk_8 == 5 && func_0019CB40() != 0)
         obj->flags_1DC |= 0x10;
-    if (arg1->unk_0 & 1)
+    if (arg1->flags & 1)
         obj->flags_1DC |= 0x10;
     obj->flags_1DC |= 1;
 
@@ -377,9 +377,9 @@ void func_0019D880(Obj_0019D1E0 *arg0, int arg1)
     n->next = arg0->unk_24F0;
     arg0->unk_8 = arg1;
     arg0->unk_24F4 = *slot;
-    arg0->unk_24F8 = (*slot)->next->unk_0;
-    arg0->unk_24FC = 0;
-    arg0->unk_2500 = 0;
-    arg0->unk_2504 = 0;
+    arg0->link_24F8 = (*slot)->next->unk_0;
+    arg0->link_24FC = 0;
+    arg0->link_2500 = 0;
+    arg0->link_2504 = 0;
     arg0->link_2508 = 0;
 }

@@ -93,7 +93,7 @@ typedef struct Obj_00326DB0 {
     /* 0x2D0 */ s32 unk_2D0;
     u8 pad_2D4[0x4];
     /* 0x2D8 */ s32 unk_2D8;
-    /* 0x2DC */ s32 *unk_2DC;
+    /* 0x2DC */ s32 *flags;
     u8 pad_2E0[0x90];
 } Obj_00326DB0;
 

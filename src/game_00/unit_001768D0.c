@@ -33,14 +33,14 @@ typedef struct Sub_001777F0 {
     /* 0x00 */ int unk_0;
     /* 0x04 */ int unk_4;
     /* 0x08 */ Elem_001777F0 *unk_8[12];
-    /* 0x38 */ int unk_38;
+    /* 0x38 */ int count;
 } Sub_001777F0;
 
 typedef struct Node {
-    int unk_0;
+    /* 0x00 */ int flags;
     /* 0x04 */ Ent *unk_4;
     /* 0x08 */ Ent *unk_8;
-    /* 0x0C */ int unk_C;
+    /* 0x0C */ int count;
     /* 0x10 */ Sub_001777F0 *unk_10[20];
     /* 0x60 */ u8 unk_60[0x18];
     /* 0x78 */ int unk_78;
@@ -197,24 +197,24 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
     for (i = 0; i < m->count; i++) {
         Node *n = m->unk_3C[i];
 
-        n->unk_0 = src->unk_0 & ~3;
+        n->flags = src->flags & ~3;
         D_0051ABC0[0] = 0;
-        if (src->unk_0 & 8) {
+        if (src->flags & 8) {
             func_002B1E28(n->unk_4->unk_38, func_001785D0, n);
         } else {
-            n->unk_C = src->unk_C;
+            n->count = src->count;
             func_002B1E28(n->unk_4->unk_38, func_00178730, n);
         }
         if (D_0051ABC0[0] == 1)
             goto fail;
 
-        for (k = 0; k < src->unk_C; k++) {
+        for (k = 0; k < src->count; k++) {
             Sub_001777F0 *s = src->unk_10[k];
             Sub_001777F0 *d = n->unk_10[k];
 
             d->unk_0 = s->unk_0;
-            d->unk_38 = s->unk_38;
-            for (j = 0; j < s->unk_38; j++) {
+            d->count = s->count;
+            for (j = 0; j < s->count; j++) {
                 Elem_001777F0 *from;
 
                 if ((e = func_00177B00(D_0051A8F8[0])) == 0)
@@ -243,7 +243,7 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
                 }
             }
         }
-        n->unk_C = src->unk_C;
+        n->count = src->count;
         memset(n->unk_60, 0, sizeof(n->unk_60));
         memset(n->unk_90, 0, sizeof(n->unk_90));
         n->unk_88 = 1.0f;

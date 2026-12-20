@@ -2,7 +2,7 @@
 #include "types.h"
 #include "game_00/unit_002240B0.h"
 
-extern char D_005024C0[];
+extern char gFormat_5024C0[];
 
 extern s32 D_00524788[];
 
@@ -16,6 +16,7 @@ void func_00223850();
 
 /* Executes one command of the stream at cmd and returns the next command, or 0 at the end.
    Each store to address 1 is misaligned, so it stops the program. The message command 3 prints begins with this name. */
+/* evidence: debug string gFormat_5024C0 begins with this name and only this function references it */
 u32 *sys_bp(Obj_00225720 *ctx, Obj_00225730 *out, u32 *cmd)
 {
     char buf[0x108];
@@ -33,14 +34,14 @@ u32 *sys_bp(Obj_00225720 *ctx, Obj_00225730 *out, u32 *cmd)
         cmd = 0;
         break;
     case 2:
-        for (i = 1; i < ctx->unk_6; i++) {
+        for (i = 1; i < ctx->count; i++) {
             ctx->unk_C[i].unk_58 = 0;
             ctx->unk_C[i].unk_4 = 0;
         }
         cmd = 0;
         break;
     case 3:
-        sprintf(buf, D_005024C0, ctx, out, cmd);
+        sprintf(buf, gFormat_5024C0, ctx, out, cmd);
         func_00223860(ctx, buf);
         if (ctx->unk_C->unk_30 > 0) {
             func_00223850(ctx, 0);
