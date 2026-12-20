@@ -39,6 +39,7 @@ void func_0025F1B0();
 typedef struct Obj_00203870 {
     u8 unk_0[0x38];
     s32 unk_38;
+    s32 unk_3C;
 } Obj_00203870;
 
 extern s32 D_00520060[];
@@ -87,6 +88,12 @@ typedef struct Obj_00202D30 {
 void func_0020D040(void *arg0, void *arg1);
 
 void func_002E6C50(Sub_00202D30 *arg0);
+
+void func_002C4020(s32, s32);
+
+void func_002B1E28(s32, Obj_00203DB0 *(*)(Obj_00203DB0 *), void *);
+
+Obj_00203DB0 *func_00203DB0(Obj_00203DB0 *arg0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202880);
 
@@ -168,7 +175,20 @@ void func_00203870(Obj_00203870 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_002038E0);
+/* Set the bit that func_00203870 clears. Bit 0x800 allows reuse of D_0052007C. */
+void func_002038E0(Obj_00203870 *arg0)
+{
+    if (arg0 == 0 || arg0->unk_38 == 0)
+        return;
+
+    if (D_0052007C[0] != 0 && (D_00520060[0] & 0x800)) {
+        func_002C4020(D_0052007C[0], arg0->unk_38);
+        func_002B1E28(arg0->unk_38, func_00203DB0, 0);
+    } else {
+        D_0052007C[0] = arg0->unk_3C;
+    }
+    D_00520060[0] |= 0x4000;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203980);
 

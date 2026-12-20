@@ -130,7 +130,14 @@ void func_00162340(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     func_0015BD90(arg3, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00162370);
+/* The comparison uses 801 as its base. Both paths return without changing state. */
+void func_00162370(s32 arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 value, s32 arg6)
+{
+    s32 index = value - 801;
+
+    if (index >= 199)
+        return;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00162380);
 

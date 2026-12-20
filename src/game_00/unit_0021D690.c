@@ -58,7 +58,7 @@ void sceGsResetGraph(s32, s32, s32, s32);
 
 void sceGsSetDefDBuff(s32 *, s32, s32, s32, s32, s32, s32);
 
-void sceGsSyncPath(s32, s32);
+int sceGsSyncPath(s32, s32);
 
 void FlushCache(s32);
 
@@ -114,7 +114,7 @@ typedef struct Obj_0021E0F0 {
 
 void func_0021D640();
 
-void func_0021D690();
+int func_0021D690(void);
 
 void func_0021EE00();
 
@@ -207,12 +207,91 @@ void sceGifPkAddGsAD(Obj_0021DC80 *, s32, u64);
 
 void sceGifPkCloseGifTag(Obj_0021DC80 *);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021D690);
+typedef struct Obj_0021D690 {
+    /* 0x00000 */ s32 unk_0;
+    /* 0x00004 */ u8 pad_4[0x3C];
+    /* 0x00040 */ u8 unk_40[0x1AB00];
+    /* 0x1AB40 */ u8 unk_1AB40[0x1AB00];
+} Obj_0021D690;
 
-/* probably the uncached mirror of a main-memory address: the EE maps RAM uncached at 0x20000000 */
-u64 func_0021D870(u64 arg0)
+extern s32 D_00527580[];
+
+extern s32 D_00527588[];
+
+extern s32 D_00527590[];
+
+extern volatile s32 D_00527598[];
+
+extern volatile s32 D_005275A0[];
+
+extern s32 D_00527720[];
+
+void sceGsSwapDBuff(s32 *, s32);
+
+void func_0013E810(s32);
+
+Obj_0021D690 *func_00221000(s32 *);
+
+void func_00102520(u64, s32, s32, s16);
+
+u64 func_0021D870(u32 arg0);
+
+/* Swap the display buffer and send its DMA packet when the GS path is idle.
+   Channel 2 sends the packet. Both exits use ExitHandler to restore interrupts. */
+int func_0021D690(void)
 {
-    return ((arg0 << 36) >> 36) | 0x20000000;
+    void *chan;
+    Obj_0021D690 *p;
+    u64 address;
+
+    chan = sceDmaGetChan(2);
+    func_0013E810(0);
+    if (D_00527580[0] != 0) {
+        D_00527588[0]++;
+        D_005275A0[0] = sceGsSyncPath(1, 0);
+        if (D_005275A0[0] == 0) {
+            p = func_00221000(D_00527800);
+            if (p == 0) {
+                asm {
+                    sync
+                    ei
+                }
+                return 0;
+            }
+            /* bit 13 of the GS CSR (0x12001000): the field being displayed */
+            D_00527598[0] = (*(volatile u64 *)0x12001000 >> 13) & 1;
+            if (D_00527598[0] & 1) {
+                address = func_0021D870((u32)D_00527720);
+            } else {
+                address = func_0021D870((u32)D_00527630);
+            }
+            /* Both coordinates use the GS origin at 2048. */
+            func_00102520(address, 0x800, 0x800, D_00527598[0] ^ 1);
+            if (D_00527598[0] == 0 && p->unk_0 == 2) {
+                sceGsSwapDBuff(D_005275D0, 0);
+                sceGsSyncPath(0, 0);
+                sceDmaSend(chan, p->unk_40);
+                p->unk_0 = 1;
+            } else if (D_00527598[0] == 1 && p->unk_0 == 1) {
+                sceGsSwapDBuff(D_005275D0, 1);
+                sceGsSyncPath(0, 0);
+                sceDmaSend(chan, p->unk_1AB40);
+                p->unk_0 = 0;
+                D_00527590[0] = 1;
+            }
+        }
+    }
+    asm {
+        sync
+        ei
+    }
+    return 0;
+}
+
+/* Map the low 28 address bits into the EE's uncached RAM window at 0x20000000. */
+u64 func_0021D870(u32 arg0)
+{
+    return ((u64)arg0 & 0x0FFFFFFF) | 0x20000000;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021D890);
