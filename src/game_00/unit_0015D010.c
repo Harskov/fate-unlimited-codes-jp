@@ -22,7 +22,7 @@ typedef struct Link_0015D710 {
     struct Link_0015D710 *next;
 } Link_0015D710;
 
-typedef void (*Handler)();
+typedef s32 (*Handler)();
 
 typedef struct Obj_0015D700 {
     unsigned char pad_0[0xD4];
@@ -47,11 +47,11 @@ typedef struct Obj_0015DED0 {
     f32 unk_C;
 } Obj_0015DED0;
 
-void func_0015D010();
+s32 func_0015D010();
 
-void func_0015D150();
+s32 func_0015D150();
 
-void func_0015D220();
+s32 func_0015D220();
 
 extern s32 D_0051A9D0[];
 
@@ -125,7 +125,7 @@ typedef struct Obj_0015D400 {
 
 s32 func_0015D400(Obj_0015D400 *arg0);
 
-void func_0015D460();
+s32 func_0015D460();
 
 void *func_0020F180(s32 *arg0, s32 arg1);
 
@@ -152,6 +152,21 @@ extern s16 D_005231C0[];
 
 extern s32 D_00523DAC[];
 
+typedef struct Sub_0015D220 {
+    u8 pad_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ Obj_0015D130 unk_10[12];
+    /* 0xA0 */ s16 unk_A0;
+    /* 0xA2 */ s16 unk_A2;
+} Sub_0015D220;
+
+typedef struct Obj_0015D220 {
+    u8 pad_0[0x60];
+    /* 0x60 */ Obj_0015D130 unk_60;
+    u8 pad_6C[0x68];
+    /* 0xD4 */ Sub_0015D220 *unk_D4;
+} Obj_0015D220;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D010);
 
 void func_0015D130(Obj_0015D130 *dst, Obj_0015D130 *src)
@@ -161,7 +176,20 @@ void func_0015D130(Obj_0015D130 *dst, Obj_0015D130 *src)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D150);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D220);
+// Copies the vector at +0x60 into the slot unk_C of the table, raises unk_A2 by one while it is
+// below unk_A0, then steps unk_C on, wrapping at unk_A0 (a ring of slots, probably a history)
+s32 func_0015D220(Obj_0015D220 *arg0)
+{
+    Sub_0015D220 *sub;
+
+    sub = arg0->unk_D4;
+    func_0015D130(&sub->unk_10[sub->unk_C], &arg0->unk_60);
+    if (sub->unk_A2 < sub->unk_A0) {
+        sub->unk_A2 = sub->unk_A2 + 1;
+    }
+    sub->unk_C = (sub->unk_C + 1) % sub->unk_A0;
+    return 0;
+}
 
 Handler func_0015D2A0(s32 arg0)
 {

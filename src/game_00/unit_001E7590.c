@@ -10,7 +10,7 @@ void func_001E7780(void)
 {
 }
 
-int func_001E7790(void)
+static void *func_001E7790(s32 arg0)
 {
     return 0;
 }

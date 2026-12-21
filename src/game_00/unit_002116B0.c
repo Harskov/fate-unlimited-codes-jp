@@ -55,7 +55,18 @@ int func_00211F60(int *ids)
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211FA0);
+float func_00211FA0(volatile int *arg0, float arg1)
+{
+    float total = 20.0f;
+
+    // !FAKE: volatile reproduces the separate load of *arg0 at each of the three tests; the plain int pointer lets the compiler reuse one load
+    while (*arg0 != 0xFFFF) {
+        if (*arg0 == 0xFFFE)
+            total += 20.0f + arg1;
+        arg0++;
+    }
+    return total;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211FF0);
 

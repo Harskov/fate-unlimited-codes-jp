@@ -21,9 +21,21 @@ int sprintf(char *, const char *, ...);
 
 void func_002146B0(s32, s32 *, s32, s32, s32, char *, f32, f32, s32);
 
+s32 * func_00384550(void);
+
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_0033AAF0", func_0033AAF0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_0033AAF0", func_0033B8A0);
+void func_0033B8A0(Obj_0033F840 *arg0)
+{
+    s32 col[4];
+    f32 unk70;
+    f32 unk9C;
+
+    unk70 = arg0->unk_70;
+    unk9C = arg0->unk_9C;
+    col[0] = col[1] = col[2] = col[3] = arg0->unk_210;
+    func_002146B0(0, col, 0, 4, 0, (char *)func_00384550(), unk70, unk9C, arg0->unk_C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_0033AAF0", func_0033B920);
 

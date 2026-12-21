@@ -43,6 +43,13 @@ extern Handler_0036E6D0 D_004DCB10[];
 
 void func_0036CE00();
 
+typedef struct Obj_0036E8C0 {
+    s32 unk_0;
+    s32 unk_4;
+    struct Obj_0036E8C0 *unk_8;
+    Obj_0036E6D0 *unk_C;
+} Obj_0036E8C0;
+
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D830);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D890);
@@ -110,7 +117,19 @@ s32 func_0036E6D0(Obj_0036E6D0 *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E750);
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E8C0);
+void func_0036E8C0(void)
+{
+    Obj_0036E8C0 *node;
+
+    node = (Obj_0036E8C0 *)D_00532048[0];
+    if (node != 0) {
+        while (node != 0) {
+            if (node->unk_0 != 0)
+                func_0036E6D0(node->unk_C, 0);
+            node = node->unk_8;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E930);
 

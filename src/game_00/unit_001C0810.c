@@ -185,7 +185,20 @@ void func_001C1210(Obj_0019D1E0 *arg0, s32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C0810", func_001C1250);
+void func_001C1250(Obj_0019D1E0 *arg0, s32 arg1)
+{
+    Obj_001C6580 *c;
+    Sub_001C1290 *s;
+
+    if (arg0 != 0) {
+        c = arg0->unk_2448;
+        if (c != 0) {
+            s = &c->unk_14;
+            if (s != 0)
+                s->unk_10 |= arg1;
+        }
+    }
+}
 
 void func_001C1290(Obj_0019D1E0 *arg0, s32 arg1)
 {

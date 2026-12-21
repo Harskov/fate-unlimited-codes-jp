@@ -57,6 +57,14 @@ extern void func_001E7960(void *, s32, f32);
 
 int func_00221080(Obj00221080 *o);
 
+typedef struct Obj_00221090 {
+    s32 unk_0;
+    u8 pad_4[4];
+    s32 unk_8;
+} Obj_00221090;
+
+int func_00221170(Obj00221170 *o);
+
 void func_00220FE0(volatile Obj00221080 *arg0)
 {
     // !FAKE: the counter is loaded again before the decrement; a volatile view of the object forces the reload
@@ -78,7 +86,13 @@ int func_00221080(Obj00221080 *o)
     return o->unk_C == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220FE0", func_00221090);
+s32 func_00221090(Obj_00221090 *o)
+{
+    if (func_00221170((Obj00221170 *)o) != 0) {
+        return 0;
+    }
+    return o->unk_0 + o->unk_8 * 0x118000;
+}
 
 void func_002210E0(Obj_002210E0 *o)
 {

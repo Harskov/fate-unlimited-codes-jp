@@ -15,9 +15,6 @@ extern s8 D_003DF930[];
 
 int func_00255590();
 
-void func_002530F0();
-
-
 int func_00252A20();
 
 

@@ -28,6 +28,13 @@ typedef struct Obj_0017B990 {
     /* 0x08 */ Node_0017B990 *unk_8;
 } Obj_0017B990;
 
+typedef struct Obj_0017CC00 {
+    /* 0x00 */ u8 unk_0[0x14];
+    /* 0x14 */ int unk_14;
+} Obj_0017CC00;
+
+void func_0017A830();
+
 void func_0017A710(void)
 {
     func_0020F230(D_00522DB0, D_0051AC70[0]);
@@ -97,4 +104,19 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017A710", func_0017C950);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017A710", func_0017CB60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017A710", func_0017CC00);
+void func_0017CC00(Obj_0017CC00 *arg0, u8 *arg1)
+{
+    int unused;
+
+    switch (arg0->unk_14 & 0x80) {
+    case 0:
+        func_0017A830(arg0, arg1, &unused);
+        break;
+    case 0x80:
+        arg1[3] = 0xFF;
+        arg1[2] = 0xFF;
+        arg1[1] = 0xFF;
+        arg1[0] = 0xFF;
+        break;
+    }
+}

@@ -187,11 +187,24 @@ s32 func_0026A1E8(Sub_0021BFD0 *arg0);
 
 Elem_0021BFD0 *func_0026A810(Sub_0021BFD0 *arg0);
 
+void func_0021A140(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A140);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A1B0);
+void func_0021A1B0(s32 arg0)
+{
+    s32 i;
+    Unk_0021A870 *e;
+
+    for (i = 0, e = D_00525960; i < 0x100; i++, e++) {
+        if (arg0 == e->unk_0 && e->unk_4 != 0) {
+            func_0021A140(i);
+            return;
+        }
+    }
+}
 
 void func_0021A870(Unk_0021A870 *arg0);
 

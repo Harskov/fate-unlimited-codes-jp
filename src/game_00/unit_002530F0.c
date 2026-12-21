@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types.h"
 #include "game_00/unit_002530F0.h"
+#include "game_00/tbl_00529560.h"
 
 int iWakeupThread(int thid);
 
@@ -58,17 +59,30 @@ void func_002535E0(int id, u16 time, void *arg);
 
 extern s32 D_00529548[];
 
-extern s32 D_00529560[];
+int func_002530F0(int arg0)
+{
+    s32 i;
+    Obj_00529560 *p;
+    u32 data;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_002530F0);
+    i = D_00529548[0];
+    p = &D_00529560[i];
+    if (p->unk_0 >= 0) {
+        return -1;
+    }
+    data = (arg0 & 0xFF) << 16;
+    p->unk_0 = (data & 0xFFFFFF) | 0x4A000000;
+    D_00529548[0] = (i + 1) % 32;
+    return 0;
+}
 
 int func_00253160(void)
 {
     s32 i = D_00529548[0];
-    s32 *slot = &D_00529560[i * 2];
+    Obj_00529560 *p = &D_00529560[i];
 
-    if (*slot < 0) {
-        *slot = 0x40000000;
+    if (p->unk_0 < 0) {
+        p->unk_0 = 0x40000000;
         D_00529548[0] = (i + 1) % 32;
         return 0;
     }

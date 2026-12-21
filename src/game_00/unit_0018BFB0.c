@@ -52,13 +52,31 @@ extern s32 D_0051A8D8[];
 
 void func_0015D710();
 
+void func_0018C5F0();
+
+void func_0018CB00(Obj_0018CB00 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018BFB0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018C350);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018C5F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018CAA0);
+s32 func_0018CAA0(Obj_0018CB00 *arg0, s32 arg1)
+{
+    if (arg1 != 0) {
+        if (arg1 & 0x80) {
+            func_0018C5F0(arg0);
+            return 1;
+        }
+        if (arg1 & 1) {
+            func_0018CB00(arg0);
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 void func_0018CB00(Obj_0018CB00 *arg0)
 {

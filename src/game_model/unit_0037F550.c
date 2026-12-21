@@ -1,8 +1,7 @@
 #include "common.h"
 #include "types.h"
 #include "libc.h"
-
-extern s32 D_005361A0[];
+#include "game_model/obj_005361A0.h"
 
 extern s32 D_00522DB0[];
 
@@ -20,7 +19,15 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F760);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F7A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F830);
+// !FAKE: the object pointer is loaded again before every store; the plain D_005361A0[0] cast shares one load, the volatile view forces the reloads
+void func_0037F830(f32 arg0)
+{
+    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_38 = 2;
+    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_108 = 0;
+    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_10C = 0;
+    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_118 = 0;
+    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_11C = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F880);
 

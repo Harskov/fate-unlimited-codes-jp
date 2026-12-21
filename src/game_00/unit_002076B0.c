@@ -192,7 +192,17 @@ void func_00207E60(Obj_00207E60 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207E70);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207F00);
+void func_00207F00(s32 arg0)
+{
+    Sub_00208200 *node;
+
+    if (arg0 != 0) {
+        node = D_00522C98[0];
+        while (node->unk_0 != (Obj_00208200 *)1) {
+            node = node->next;
+        }
+    }
+}
 
 s32 func_00207F50(void)
 {

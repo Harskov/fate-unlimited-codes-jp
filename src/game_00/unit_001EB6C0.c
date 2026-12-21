@@ -27,6 +27,13 @@ s32 func_001EBDC0(s32 arg0);
 
 s32 func_001EBCC0(s32 arg0);
 
+typedef struct Obj_001EBC20 {
+    u8 pad_0[0x38];
+    s8 *unk_38;
+} Obj_001EBC20;
+
+extern Obj_001EBC20 *D_0051FA30[];
+
 void func_001EB6C0(Obj_001EB6C0 *arg0, s32 arg1)
 {
     s32 i;
@@ -80,7 +87,24 @@ void func_001EB7F0(Obj_001EB6C0 *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EB6C0", func_001EB830);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EB6C0", func_001EBC20);
+s8 func_001EBC20(void *arg0, s32 arg1)
+{
+    Obj_001EBC20 *obj;
+    s8 *data;
+    s8 value;
+
+    obj = D_0051FA30[0];
+    if (obj != 0 && arg1 < 0x40) {
+        data = obj->unk_38;
+        if (data == 0) {
+            value = 0;
+        } else {
+            value = data[arg1];
+        }
+        return value;
+    }
+    return 0;
+}
 
 // returns item number arg1 (from 0) of those func_002B1E28 passes to func_001EBCC0 for arg0, or 0 when there are fewer
 s32 func_001EBC70(void *arg0, s32 arg1)

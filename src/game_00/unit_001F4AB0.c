@@ -83,6 +83,18 @@ typedef struct Obj_001F4B00 {
 
 int func_002E6C10(int);
 
+typedef struct Obj_001F5490 {
+    u32 unk_0;
+    u8 unk_4[0x184];
+    void *unk_188;
+    void *unk_18C;
+    void *unk_190;
+} Obj_001F5490;
+
+void func_002A7C48();
+
+void func_002A7038();
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4AB0);
 
 void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
@@ -145,7 +157,25 @@ void func_001F5300(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F5340);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F5490);
+void func_001F5490(Obj_001F5490 *arg0)
+{
+    void *p;
+
+    if (arg0->unk_0 & 0x80000000) {
+        p = arg0->unk_190;
+        if (p != 0) {
+            func_002A7C48(p);
+        }
+        p = arg0->unk_188;
+        if (p != 0) {
+            func_002A7038(p);
+        }
+        p = arg0->unk_18C;
+        if (p != 0) {
+            func_002A7038(p);
+        }
+    }
+}
 
 void func_001F5500(Obj_001F5500 *arg0)
 {

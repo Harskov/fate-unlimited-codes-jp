@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game_model/obj_005361A0.h"
 
 typedef struct Entry_0037E6F0 {
     s32 unk_0;
@@ -19,16 +20,9 @@ Rec_0037E6A0 *func_0037E6A0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2);
 
 Entry_0037E6F0 *func_0037E6F0(Obj_0037E6F0 *arg0, s32 arg1);
 
-extern s32 D_005361A0[];
-
 extern void func_0037F220();
 
 extern void func_0037ED90();
-
-typedef struct Obj_005361A0 {
-    /* 0x000 */ u8 pad_0[0x17C];
-    /* 0x17C */ s32 unk_17C;
-} Obj_005361A0;
 
 typedef struct Sub_0037E710 {
     s32 unk_0;

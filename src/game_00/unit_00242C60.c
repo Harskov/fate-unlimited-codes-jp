@@ -90,9 +90,33 @@ extern s32 D_00524534[];
 
 extern s32 D_00524538[];
 
+u32 *func_002235A0(void *, void *, u8 **, u32 *);
+
+void func_00223240(void *, void *, void *);
+
+void func_002F6B08(u8);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00242C60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_002430F0);
+u32 *func_002430F0(void *arg0, void *arg1, u32 *arg2)
+{
+    u8 *p;
+    u32 *result;
+
+    result = arg2;
+    switch ((*arg2 >> 8) & 0xFF) {
+    case 0:
+        result = func_002235A0(arg0, arg1, &p, result);
+        func_002F6B08(*p);
+        break;
+    default:
+        func_00223240(arg0, arg1, arg2);
+        /* the deliberate fault the game uses as an assert */
+        *(long long *)1 = 0;
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00243160);
 

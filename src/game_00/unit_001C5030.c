@@ -112,6 +112,11 @@ s32 func_0020CE90();
 
 f32 func_0016E8F0();
 
+typedef struct Obj_001C53A0 {
+    u8 unk_0[0x460];
+    f32 unk_460;
+} Obj_001C53A0;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5030", func_001C5030);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5030", func_001C51C0);
@@ -130,7 +135,11 @@ void func_001C5380(Obj_001C5380 *arg0, s32 arg1)
     s->unk_24 = s->unk_24 & ~arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5030", func_001C53A0);
+void func_001C53A0(Obj_001C53A0 *arg0, f32 *arg1, s32 arg2)
+{
+    s32 r = func_001C4BA0(arg1, &arg0->unk_460);
+    func_001C4C30(arg0, r, arg2);
+}
 
 void func_001C53F0(s32 arg0, s32 arg1, s32 arg2)
 {

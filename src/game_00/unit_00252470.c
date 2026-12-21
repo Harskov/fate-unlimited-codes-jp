@@ -1,11 +1,7 @@
 #include "common.h"
+#include "game_00/tbl_00529560.h"
 
 void iSignalSema(int semid);
-
-typedef struct Obj_00529560 {
-    s32 unk_0;
-    s32 unk_4;
-} Obj_00529560;
 
 int PollSema(int semid);
 
@@ -21,8 +17,6 @@ extern s32 D_00529540[];
 
 extern s32 D_00529550[];
 
-extern Obj_00529560 D_00529560[];
-
 extern s32 D_00529690[];
 
 extern s32 D_00529700[];
@@ -35,6 +29,12 @@ extern s32 gSemaId_3DF8F8[];
 
 extern s32 D_005296C0[];
 
+extern s32 D_00529548[];
+
+s32 func_00252AD0(s32, s32);
+
+int func_00252A60(int arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252470);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_002526C0);
@@ -45,7 +45,16 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_002527E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252940);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252A20);
+int func_00252A20(s32 arg0, s32 arg1)
+{
+    int r;
+
+    r = func_00252AD0(arg0, arg1);
+    if (r < 0) {
+        return r;
+    }
+    return func_00252A60(0);
+}
 
 int func_00252A60(int arg0)
 {
@@ -117,7 +126,22 @@ int func_00252B80(int arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252D10);
+int func_00252D10(int arg0)
+{
+    Obj_00529560 *p;
+    int i;
+    u32 data;
+
+    i = D_00529548[0];
+    p = &D_00529560[i];
+    if (p->unk_0 >= 0) {
+        return -1;
+    }
+    data = (arg0 & 0xFF) << 16;
+    p->unk_0 = (data & 0xFFFFFF) | 0x47000000;
+    D_00529548[0] = (i + 1) % 32;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252D80);
 

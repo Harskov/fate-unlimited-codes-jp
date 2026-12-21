@@ -74,7 +74,7 @@ s32 func_001B6CE0(Vec4 *arg0, Vec4 *arg1, Vec4 *arg2, Vec4 *arg3, Vec4 *out)
 void func_001B6E30(s32 arg0, s32 arg1)
 {
     if (arg0 != 0 && arg1 != 0)
-        func_0020D070(arg0, arg1);
+        func_0020D070(arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6E60);

@@ -96,7 +96,10 @@ typedef struct Obj_001E5320_50 {
 } Obj_001E5320_50;
 
 typedef struct Obj_001E5320 {
-    u8 unk_0[0x50];
+    u8 unk_0[0x44];
+    f32 unk_44;
+    void *unk_48;
+    u8 unk_4C[4];
     Obj_001E5320_50 *unk_50;
 } Obj_001E5320;
 
@@ -155,6 +158,8 @@ void func_0020F230(void *, void *);
 
 extern char D_00501460[];
 
+void func_002CFA30(void *, void *);
+
 void func_001E51D0(void)
 {
     if (D_0051F178[0] != 0) {
@@ -212,7 +217,22 @@ int func_001E5320(Obj_001E5320 *arg0, f32 arg1)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5350);
+int func_001E5350(Obj_001E5320 *arg0, void *arg1)
+{
+    Obj_001E5320_50 *sub;
+
+    if (arg0 != 0) {
+        if (arg1 == 0) {
+            arg1 = arg0->unk_48;
+        }
+        sub = arg0->unk_50;
+        func_002CFA30(sub->unk_20, arg1);
+        func_002D1048(sub->unk_20, 0.0f);
+        arg0->unk_44 = 1.0f / 60.0f;
+        return 0;
+    }
+    return 0;
+}
 
 int func_001E53C0(char *arg0, int arg1, int arg2)
 {

@@ -42,6 +42,17 @@ typedef struct Obj_00358250 {
     Link_00358250 *unk_23E8;
 } Obj_00358250;
 
+typedef struct Obj_00357EE0 {
+    u8 unk_0[8];
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    u8 unk_14[0x1C8];
+    u32 unk_1DC;
+    u8 unk_1E0[0x231C];
+    struct Obj_00357EE0 *unk_24FC;
+} Obj_00357EE0;
+
 int func_00357AE0(void)
 {
     int v;
@@ -87,7 +98,32 @@ int func_00357EA0(int arg0, int arg1, int arg2)
     return arg2 * 21 + func_00357E20(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00357AE0", func_00357EE0);
+int func_00357EE0(Obj_00357EE0 *arg0)
+{
+    Obj_00357EE0 *src;
+    u32 flags;
+    s32 a;
+    s32 b;
+    s32 c;
+
+    flags = arg0->unk_1DC;
+    if (!(flags & 0x20000000)) {
+        if (flags & 0x60)
+            c = 2;
+        else
+            c = arg0->unk_8;
+        a = arg0->unk_C;
+        b = arg0->unk_10;
+    } else {
+        src = arg0->unk_24FC;
+        if (src == 0)
+            return -1;
+        c = src->unk_8;
+        a = src->unk_C;
+        b = src->unk_10;
+    }
+    return func_00357EA0(a, b, c);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00357AE0", func_00357F50);
 

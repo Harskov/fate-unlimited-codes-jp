@@ -41,6 +41,24 @@ void func_002DC540(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
 
 void func_0020D0C0(f32 (*arg0)[4]);
 
+typedef struct Obj_0020D070 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    u8 pad_1C[4];
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+    u8 pad_2C[4];
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+} Obj_0020D070;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C4F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C5C0);
@@ -169,7 +187,24 @@ void func_0020D040(Obj64 *arg0, Obj64 *arg1)
     *arg0 = *arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020D070);
+/* Sets the 3x3 part to identity and the row at +0x30 to zero, then sets bits 0x20003
+   in the word at +0xC. The word at +0xC holds bits, not a float, so it is an s32. */
+void func_0020D070(Obj_0020D070 *arg0)
+{
+    arg0->unk_28 = 1.0f;
+    arg0->unk_14 = 1.0f;
+    arg0->unk_0 = 1.0f;
+    arg0->unk_10 = 0.0f;
+    arg0->unk_8 = 0.0f;
+    arg0->unk_4 = 0.0f;
+    arg0->unk_24 = 0.0f;
+    arg0->unk_20 = 0.0f;
+    arg0->unk_18 = 0.0f;
+    arg0->unk_38 = 0.0f;
+    arg0->unk_34 = 0.0f;
+    arg0->unk_30 = 0.0f;
+    arg0->unk_C |= 0x20003;
+}
 
 void func_0020D0C0(f32 (*arg0)[4])
 {

@@ -36,7 +36,34 @@ void *func_0020F180(s32 *arg0, s32 arg1);
 
 f32 func_00167D10(f32 *arg0, f32 *arg1);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00380E10);
+void func_0015D130(void *arg0, void *arg1);
+
+typedef struct Sub_00380E10 {
+    /* 0x00 */ u8 pad_0[8];
+    /* 0x08 */ u8 unk_8[0xC];
+    /* 0x14 */ u8 unk_14[4];
+} Sub_00380E10;
+
+typedef struct Obj_00380E10 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0x4C];
+    /* 0x50 */ Sub_00380E10 *unk_50;
+} Obj_00380E10;
+
+s32 func_00380E10(void *arg0, Obj_00380E10 *arg1)
+{
+    Sub_00380E10 *sub = arg1->unk_50;
+
+    if (sub == 0) {
+        return 0;
+    }
+    if (arg1->unk_0 & 4) {
+        func_0015D130(arg0, sub->unk_8);
+    } else {
+        func_0015D130(arg0, sub->unk_14);
+    }
+    return 1;
+}
 
 Obj_003812B0 *func_00380E60(s32 arg0)
 {

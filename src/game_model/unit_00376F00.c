@@ -97,7 +97,15 @@ void func_003771F0(Obj_0036EBE0_A *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00376F00", func_00377250);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00376F00", func_00377390);
+void func_00377390(Obj_00377630 *arg0)
+{
+    if (arg0 == 0)
+        return;
+    if (arg0->unk_8 == 4) {
+        arg0->unk_28 = 1.0f;
+        arg0->unk_8 = 2;
+    }
+}
 
 // the same body as func_00377500
 void func_003773D0(Obj_00377630 *arg0)

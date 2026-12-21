@@ -6,7 +6,8 @@
 typedef struct Obj_00333770 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
-    u8 pad_8[0x8];
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ u32 unk_14;
     u8 pad_18[0x8];
@@ -23,6 +24,8 @@ typedef struct Obj_00333310 {
     /* 0x1E0 */ u32 flags;
     u8 pad_1E4[0x70];
     /* 0x254 */ Obj_00333770 unk_254[6];
+    u8 pad_44C[0xF0];
+    /* 0x53C */ s32 unk_53C;
 } Obj_00333310;
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00332F20", func_00332F20);
@@ -133,7 +136,22 @@ s32 func_00333670(Obj_00333310 *arg0, s32 arg1)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00332F20", func_003336B0);
+// stores the three values and arg0->unk_53C into the first free slot and returns it, or 0 when all six are taken
+Obj_00333770 *func_003336B0(Obj_00333310 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (arg0->unk_254[i].unk_4 == -1) {
+            arg0->unk_254[i].unk_4 = arg1;
+            arg0->unk_254[i].unk_10 = arg2;
+            arg0->unk_254[i].unk_14 = arg3;
+            arg0->unk_254[i].unk_C = arg0->unk_53C;
+            return &arg0->unk_254[i];
+        }
+    }
+    return 0;
+}
 
 // the first slot whose unk_4 is arg1, or 0 when none holds it
 Obj_00333770 *func_00333720(Obj_00333310 *arg0, s32 arg1)

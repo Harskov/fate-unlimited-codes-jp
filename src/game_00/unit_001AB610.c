@@ -80,6 +80,14 @@ void func_001E98F0(int);
 
 void func_0020CDB0(int *, int, f32 *);
 
+int func_0019D750(void);
+
+void func_001AC280(Obj *p);
+
+void func_001AF7F0(Obj *);
+
+void func_001B2FA0(Obj *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AB610);
 
 void func_001AB770(Obj_0019D1E0 *p, Obj_0019D1E0 *v)
@@ -172,7 +180,14 @@ void func_001ABFD0(Obj *p)
     func_0020CDB0(&p->unk_1470, 3, a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AC240);
+void func_001AC240(Obj *p)
+{
+    if (p->flags & 0x80)
+        return;
+
+    func_00167D40(p);
+    func_001AC280(p);
+}
 
 void func_001AC280(Obj *p)
 {
@@ -180,7 +195,14 @@ void func_001AC280(Obj *p)
     p->flags |= 0x100;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AC2C0);
+void func_001AC2C0(Obj *p)
+{
+    if (p->flags & 0x80)
+        return;
+
+    func_001AF7F0(p);
+    func_001B2FA0(p);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AC300);
 
@@ -222,7 +244,24 @@ void func_001AD0E0(Obj_0019D1E0 *self, int index, int value, int bits)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001AD1D0);
+int func_001AD1D0(void)
+{
+    Node0051C858 *n;
+    int i;
+    int zero;
+
+    if (func_0019D750() == 0)
+        return 0;
+    for (i = 0; i < 2; i++) {
+        for (n = D_0051C858[i]->next; n != 0; n = n->next) {
+            // !FAKE: the test is made into 0 or 1 and inverted in a local before the branch; a plain `x != 0` test folds into the branch
+            zero = !(n->unk_0->unk_23A8 != 0);
+            if (!zero)
+                return 1;
+        }
+    }
+    return 0;
+}
 
 int func_001AD250(Obj *p, int arg1)
 {
