@@ -69,6 +69,78 @@ typedef struct Obj_001F8430 {
 
 s32 func_001F78B0(Obj_001F8430 *arg0, s32 arg1, s32 arg2, f32 arg3);
 
+typedef struct Obj_001F79E0 {
+    u8 pad_0[4];
+    s16 unk_4;
+    s16 unk_6;
+    s32 *unk_8;
+} Obj_001F79E0;
+
+typedef struct Obj_001F80D0 {
+    /* 0x00 */ u8 pad_0[0x2C];
+    /* 0x2C */ s32 *unk_2C;
+    /* 0x30 */ s32 count;
+} Obj_001F80D0;
+
+typedef struct Obj_001F60C0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0xC];
+    /* 0x10 */ f32 unk_10[4];
+    /* 0x20 */ u8 pad_20[0x8];
+    /* 0x28 */ f32 *unk_28;
+} Obj_001F60C0;
+
+extern f32 D_003D7610[][4];
+
+void func_0016F640(f32 *arg0, f32 *arg1);
+
+void func_001F6180(f32 *dst, f32 *a, f32 *b, f32 t);
+
+typedef struct Elem_001F6D60 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ f32 unk_10[4];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ u8 pad_24[0x4];
+    /* 0x28 */ f32 *unk_28;
+    /* 0x2C */ u8 pad_2C[0x4];
+} Elem_001F6D60;
+
+/* a 0xA0-byte record holding three 0x30-byte entries from +0x10 */
+typedef struct Sub_001F6D60 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0x8];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ Elem_001F6D60 unk_10[3];
+} Sub_001F6D60;
+
+typedef struct Obj_001F6D60 {
+    /* 0x00 */ u8 pad_0[0x4];
+    /* 0x04 */ Sub_001F6D60 *unk_4;
+    /* 0x08 */ u8 pad_8[0x20];
+    /* 0x28 */ s32 count;
+    /* 0x2C */ u8 pad_2C[0x8];
+    /* 0x34 */ s32 unk_34;
+} Obj_001F6D60;
+
+extern f32 D_003D7650[][4];
+
+s32 func_001F51B0(s32 arg0, s32 arg1);
+
+typedef struct Obj_001F7980 {
+    /* 0x00 */ u8 pad_0[0x18];
+    /* 0x18 */ s32 unk_18;
+} Obj_001F7980;
+
+typedef struct Sub_001F7980 {
+    /* 0x00 */ u8 pad_0[4];
+    /* 0x04 */ s16 unk_4;
+    /* 0x06 */ s16 unk_6;
+    /* 0x08 */ s32 *unk_8;
+} Sub_001F7980;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5B10);
 
 void func_001F5E00(u8 *arg0, s32 arg1)
@@ -117,7 +189,18 @@ void func_001F5EE0(Obj_001F5EE0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5F40);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F60C0);
+/* Blends the table's row arg1 into unk_28 with the weight (arg2 - arg4) / (arg3 - arg4) while arg2 is below arg3;
+   otherwise passes the row to func_0016F640 for unk_28 and unk_10 and clears bit 0x2 of unk_0. */
+void func_001F60C0(Obj_001F60C0 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    if (arg3 != 0.0f && arg2 < arg3) {
+        func_001F6180(arg0->unk_28, D_003D7610[arg1], arg0->unk_10, (arg2 - arg4) / (arg3 - arg4));
+    } else {
+        func_0016F640(arg0->unk_28, D_003D7610[arg1]);
+        func_0016F640(arg0->unk_10, D_003D7610[arg1]);
+        arg0->unk_0 &= ~2;
+    }
+}
 
 void func_001F6180(f32 *dst, f32 *a, f32 *b, f32 t)
 {
@@ -178,7 +261,32 @@ void func_001F6710(u32 *src, u16 *dst)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F6750);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F6D60);
+/* sets up every record: its header word, the value func_001F51B0 gives for its index,
+   and three entries, each cleared, given its row of D_003D7610 and pointed at its row of D_003D7650 */
+void func_001F6D60(Obj_001F6D60 *arg0)
+{
+    Sub_001F6D60 *rec;
+    s32 j;
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        rec = &arg0->unk_4[i];
+        rec->unk_0 = 0x04000000;
+        rec->unk_C = 0;
+        if (i < arg0->count) {
+            rec->unk_C = func_001F51B0(arg0->unk_34, i);
+        }
+        for (j = 0; j < 3; j++) {
+            rec->unk_10[j].unk_0 = 0;
+            rec->unk_10[j].unk_4 = 0;
+            rec->unk_10[j].unk_8 = 0;
+            rec->unk_10[j].unk_C = 0;
+            rec->unk_10[j].unk_20 = 0;
+            func_0016F640(rec->unk_10[j].unk_10, D_003D7610[j]);
+            rec->unk_10[j].unk_28 = D_003D7650[j];
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F6E70);
 
@@ -188,9 +296,35 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F71A0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F78B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F7980);
+/* clears arg0's word at +0x18, then returns 1 when arg2 falls in arg1's range [unk_4, unk_4 + unk_6) and the table word for it is non-zero */
+s32 func_001F7980(Obj_001F7980 *arg0, Sub_001F7980 *arg1, s32 arg2)
+{
+    s32 start;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F79E0);
+    if (arg1 == 0) {
+        return 0;
+    }
+    arg0->unk_18 = 0;
+    start = arg1->unk_4;
+    if (arg2 >= start && start + arg1->unk_6 > arg2) {
+        return arg1->unk_8[arg2 - start] != 0;
+    }
+    return 0;
+}
+
+s32 func_001F79E0(Obj_001F79E0 *arg0, s32 arg1)
+{
+    s32 start;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    start = arg0->unk_4;
+    if (arg1 >= start && arg1 < start + arg0->unk_6) {
+        return arg0->unk_8[arg1 - start];
+    }
+    return 0;
+}
 
 void func_001F7A30(Obj_001F7A30 *arg0)
 {
@@ -235,7 +369,30 @@ void func_001F7BD0(Obj_001F7BD0 *a, Obj_001F7BD0 *b, s32 n, s32 arg3, s32 arg4)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F7C60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F80D0);
+/* clears +0x8 and +0x14, applies the 0x400/0x4 flag step, then returns the index of
+   the first entry of arg1's table that func_001F78B0 accepts, or -1 */
+s32 func_001F80D0(Obj_001F8430 *arg0, Obj_001F80D0 *arg1, s32 arg2, f32 arg3)
+{
+    s32 flags;
+    s32 i;
+    s32 found;
+
+    arg0->unk_8 = 0;
+    arg0->unk_14 = 0;
+    flags = arg0->flags;
+    if (flags & 0x400) {
+        arg0->flags = flags & ~0x400;
+        arg0->flags ^= 4;
+    }
+
+    for (i = 0; i < arg1->count; i++) {
+        found = func_001F78B0(arg0, arg1->unk_2C[i], arg2, arg3);
+        if (!found)
+            continue;
+        return i;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F81C0);
 

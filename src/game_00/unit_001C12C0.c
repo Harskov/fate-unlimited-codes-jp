@@ -40,6 +40,17 @@ typedef struct Obj_001C12C0 {
 
 s32 func_001BB560(Obj_001C2AD0 *arg0);
 
+typedef struct Obj_001C2A10 {
+    u8 unk_0[0x1E0];
+    /* 0x1E0 */ u32 flags_1E0;
+    u8 unk_1E4[0x10];
+    /* 0x1F4 */ s32 flags_1F4;
+} Obj_001C2A10;
+
+s32 func_001C4420(s32 arg0, s32 arg1);
+
+s32 func_001BF5E0(s32 arg0, s32 arg1);
+
 s32 func_001C12C0(Obj_001C12C0 *arg0)
 {
     Elem_001C12C0 *c;
@@ -92,7 +103,37 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C12C0", func_001C2640);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C12C0", func_001C2900);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C12C0", func_001C2A10);
+s32 func_001C2A10(Obj_001C2A10 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    u32 v;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    if (arg2 == 0) {
+        return 0;
+    }
+    if (arg3 == 0) {
+        return 0;
+    }
+    v = arg0->flags_1E0;
+    if (v & 0xE00000) {
+        return 0;
+    }
+    if (arg0->flags_1F4 & 0x4000) {
+        return 0;
+    }
+    if ((v & 0x100008) == 0x100008) {
+        return 0;
+    }
+    if (func_001C4420(arg2, 0x04040000) != 0 && func_001BF5E0(arg2, arg3) != 0) {
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_001C2AD0(Obj_001C2AD0 *arg0)
 {

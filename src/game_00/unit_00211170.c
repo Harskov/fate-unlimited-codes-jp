@@ -177,4 +177,25 @@ void func_002115C0(void)
     func_00210F70(D_005231E0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00211170", func_00211600);
+/* Clears the first header of a table of arg1 headers, points its links at itself, then calls
+   func_00211370 on each header and the one after it to chain the rest. */
+void func_00211600(Obj_00211370 *arg0, s32 arg1)
+{
+    s32 i;
+
+    arg0->link_0 = arg0;
+    arg0->link_4 = arg0;
+    arg0->unk_8 = 0;
+    arg0->unk_C = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_21 = 0;
+    arg0->unk_22 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_28 = 0;
+    arg0->unk_2C = 0;
+    func_00210F70(arg0->unk_10);
+    for (i = 0; i < arg1 - 1; i++) {
+        func_00211370(arg0, arg0 + 1, 0);
+        arg0++;
+    }
+}

@@ -88,7 +88,20 @@ s32 func_0015C250(s32 arg0, s32 arg1, s32 arg2)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C2E0);
+s32 func_0015C2E0(s32 arg0, s32 arg1)
+{
+    s32 result;
+    s32 i;
+
+    result = 0;
+    for (i = 0; i < 8; i++) {
+        if (D_0051A630[i * 19] == 1 && arg0 == D_0051A630[i * 19 + 1]) {
+            result = D_0051A63C[i][arg1];
+            break;
+        }
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C360);
 

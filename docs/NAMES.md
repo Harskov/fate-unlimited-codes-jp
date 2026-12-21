@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 939 of 8234 (7295 placeholders, 0 awaiting evidence) |
-| Types | 4 of 688 (684 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 218 of 2254 (2036 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 21 of 1185 (1164 placeholders, 0 awaiting evidence) |
+| Types | 4 of 848 (844 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 304 of 2902 (2598 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 21 of 1274 (1253 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -921,7 +921,7 @@ Classes of evidence:
 | `Vec4_GetW` | 0x00175070 | behavioural | the body is `v -> w` — checked: func_00175070's body is `v -> w` |
 | `Vec4_GetZ` | 0x00175080 | behavioural | the body is `v -> z` — checked: func_00175080's body is `v -> z` |
 | `mpegAddStrCallback` | 0x00220EC0 | propagated | forwards its five arguments unchanged to sceMpegAddStrCallback and returns 1 — checked: calls sceMpegAddStrCallback |
-| `sys_bp` | 0x00229520 | anchored | debug string D_005024C0 begins with this name and only this function references it — checked: references the string D_005024C0 'sys_bp(): seq_p%08x reg_p%08x pc%08x\n' |
+| `sys_bp` | 0x00229520 | anchored | debug string gFormat_5024C0 begins with this name and only this function references it — checked: references the string gFormat_5024C0 'sys_bp(): seq_p%08x reg_p%08x pc%08x\n' |
 | `memcardInit` | 0x00244EB0 | propagated | stores the result of sceMcInit() in D_0052450C — checked: calls sceMcInit |
 | `PS2AllMatProcessInitData` | 0x002CD260 | anchored | its message 'PS2AllMatProcessInitData; cluster %s…' gives this name — checked: references the string 'PS2AllMatProcessInitData; cluster %s…' |
 | `sceCdCallback` | 0x003536C8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdCallback, SDK 2.7.1-3.1.0, relocation-masked sha1 e5f6e260e31c — checked: SCE database libcdvd sceCdCallback (relocation-masked sha1 e5f6e260e31c); byte-identical (relocations masked) to persona-4:sceCdCallback |
@@ -974,11 +974,19 @@ Classes of evidence:
 
 | Member | Offset | Class | Evidence |
 |---|---|---|---|
+| `Elem_00183FA0.callback` | 0x4 | behavioural | callback — checked: func_00183FA0 calls through it |
+| `Elem_001B2500.flags` | 0x0 | behavioural | mask-test — checked: func_001B2500 tests it against 0x2000000 |
+| `Elem_001B2FA0.counter` | 0x28 | behavioural | counter — checked: func_001B2FA0 steps it by a constant |
 | `Elem_001B42A0.next` | 0x8 | behavioural | self-link — checked: it points to another Elem_001B42A0 |
+| `Elem_001C3A10.flags` | 0x1DC | behavioural | mask-test — checked: func_001C3A10 tests it against 0x1000 |
 | `Elem_001D6790.flags_10` | 0x10 | behavioural | mask-test — checked: func_001D6790 tests it against 0x80000000 |
 | `Elem_001D6790.flags_1C` | 0x1C | behavioural | mask-test — checked: func_001D6790 tests it against 0x80000000 |
+| `Elem_001E3150.next` | 0xC | behavioural | self-link — checked: func_001E3150 steps from one Elem_001E3150 to another through it |
 | `Elem_001EB6C0.flags` | 0x0 | behavioural | mask-test — checked: func_001EB6C0 tests it against 0x740000 |
+| `Elem_001FDF60.flags` | 0x8 | behavioural | mask-test — checked: func_001FDF60 tests it against 0x1 |
 | `Elem_0021AF20.flags` | 0x10 | behavioural | mask-test — checked: func_0021AF20 tests it against 0x1 |
+| `Elem_002238B0.flags` | 0xC | behavioural | mask-test — checked: func_002238B0 tests it against 0x8000000 |
+| `Elem_00333240.next` | 0xC | behavioural | self-link — checked: func_00333240 steps from one Elem_00333240 to another through it |
 | `Elem_00358250.flags_10` | 0x10 | behavioural | mask-test — checked: func_00358250 tests it against 0x80000000 |
 | `Elem_00358250.flags_1C` | 0x1C | behavioural | mask-test — checked: func_00358250 tests it against 0x80000000 |
 | `Ent0051AC78.counter` | 0xC4 | behavioural | func_0017A590 adds one to the halfword — checked: func_0017A590 steps it by a constant |
@@ -1021,6 +1029,7 @@ Classes of evidence:
 | `Obj16@unit_001F2070.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj16@unit_001F2070, a vector of 4 floats |
 | `Obj24.lbn` | 0x0 | anchored | prototype — checked: func_00206600 passes it as argument 0 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `Obj28.flags` | 0x4 | behavioural | func_001A6370 tests bit 0x1 of the word — checked: func_001A6370 tests it against 0x1 |
+| `Obj40.flags` | 0x10 | behavioural | mask-test — checked: func_001C7880 tests it against 0x10 |
 | `Obj96.flags` | 0x4C | behavioural | mask-test — checked: func_0021B0D0 tests it against 0x4 |
 | `Obj@unit_0019D960.flags_1E8` | 0x1E8 | behavioural | mask-test — checked: func_0019DA00 tests it against 0x200000 |
 | `Obj@unit_0019D960.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_0019DA00 tests it against 0x2000000 |
@@ -1054,12 +1063,17 @@ Classes of evidence:
 | `Obj_0015E5C0.flags` | 0x4 | behavioural | mask-test — checked: func_0015DD00 tests it against 0xffff0000 |
 | `Obj_0015E5F0.next` | 0x0 | behavioural | self-link — checked: it points to another Obj_0015E5F0 |
 | `Obj_001768D0.count` | 0x64 | behavioural | the member's name already given, with the facts that support it — checked: func_001775A0 bounds the index i with it |
+| `Obj_00177080.flags` | 0x1E0 | behavioural | mask-test — checked: func_00177080 tests it against 0x2000000 |
 | `Obj_00183640.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00183640.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_00183640 |
+| `Obj_00184940.next` | 0x8 | behavioural | self-link — checked: func_00184940 steps from one Obj_00184940 to another through it |
+| `Obj_00185750.flags` | 0x1E0 | behavioural | mask-test — checked: func_00185750 tests it against 0x2000000 |
 | `Obj_00185890.flags` | 0x1E0 | behavioural | func_00185890 tests it against 0x2000000 — checked: func_00185890 tests it against 0x2000000 |
 | `Obj_0018BE30.link` | 0xC | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018BE30.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018D000.flags` | 0x0 | behavioural | mask-test — checked: func_0018D000 tests it against 0x400000, 0x800000 |
+| `Obj_0019C6F0.flags` | 0x1DC | behavioural | mask-test — checked: func_0019C6F0 tests it against 0x400080 |
+| `Obj_0019D1E0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001C0690 tests it against 0x8 |
 | `Obj_0019D1E0.flags_1DC` | 0x1DC | behavioural | func_001A44A0 tests bit 0x20 of the word — checked: func_001A44A0 tests it against 0x20 |
 | `Obj_0019D1E0.flags_1F0` | 0x1F0 | behavioural | func_001A3E30 tests bit 0x10 of the word — checked: func_001A3E30 tests it against 0x10 |
 | `Obj_0019D1E0.flags_1F4` | 0x1F4 | behavioural | func_001BB7A0 tests bit 0x20000 of the word — checked: func_001BB7A0 tests it against 0x20000 |
@@ -1068,13 +1082,26 @@ Classes of evidence:
 | `Obj_0019D1E0.link_2500` | 0x2500 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
 | `Obj_0019D1E0.link_2504` | 0x2504 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
 | `Obj_0019D1E0.link_2508` | 0x2508 | behavioural | the member points to its own type — checked: func_001AB770 stores another Obj_0019D1E0 in it |
+| `Obj_0019DAF0.flags` | 0x1DC | behavioural | mask-test — checked: func_0019DB50 tests it against 0x2000; func_0019DC10 tests it against 0x2000 |
+| `Obj_0019E550.flags` | 0x8 | behavioural | mask-test — checked: func_001A2680 tests it against 0x10 |
+| `Obj_001A47D0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A47D0 tests it against 0x3000000 |
+| `Obj_001A47D0.flags_1F0` | 0x1F0 | behavioural | mask-test — checked: func_001A47D0 tests it against 0x1000 |
 | `Obj_001A5550.flags` | 0x1E8 | behavioural | mask-test — checked: func_001A5550 tests it against 0x2, 0x4, 0x4000000, 0x8000000 |
+| `Obj_001A67F0.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001A67F0 tests it against 0x80 |
+| `Obj_001A67F0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x4, 0x6, 0x18, 0x600000, 0x2000000 |
+| `Obj_001A67F0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x4, 0x200 |
+| `Obj_001A67F0.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A67F0 tests it against 0x1, 0x10 |
+| `Obj_001A67F0.flags_1F0` | 0x1F0 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x1, 0x2, 0x4, 0x8 |
+| `Obj_001A67F0.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x4000 |
 | `Obj_001A9A00.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A9A00 tests it against 0x20000 |
 | `Obj_001A9A00.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A9A00 tests it against 0x10000100 |
 | `Obj_001AB040.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001AB040 tests it against 0x8, 0x80, 0x1000 |
 | `Obj_001AB040.flags_23A4` | 0x23A4 | behavioural | mask-test — checked: func_001AB040 tests it against 0x1 |
 | `Obj_001AE7A0.cursor` | 0x1A0 | behavioural | the member's name already given, with the facts that support it — checked: func_001AE860 steps it by a constant |
 | `Obj_001B1360.flags` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: func_001B2E60 tests it against 0x2 |
+| `Obj_001B7600.flags` | 0x0 | behavioural | mask-test — checked: func_001B7600 tests it against 0x1 |
+| `Obj_001C2A10.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001C2A10 tests it against 0x100008, 0xe00000 |
+| `Obj_001C2A10.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001C2A10 tests it against 0x4000 |
 | `Obj_001C2AD0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001C2AD0 tests it against 0x800000 |
 | `Obj_001C2AD0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001C2B50 tests it against 0x4, 0xc, 0x80000 |
 | `Obj_001C2AD0.flags_C34` | 0xC34 | behavioural | mask-test — checked: func_001C2B50 tests it against 0x8 |
@@ -1083,13 +1110,21 @@ Classes of evidence:
 | `Obj_001C42B0.flags` | 0x0 | behavioural | mask-test — checked: func_001C41A0 tests it against 0x8, 0x10 |
 | `Obj_001C4FA0.flags` | 0x1E4 | behavioural | mask-test — checked: func_001C4FA0 tests it against 0x4 |
 | `Obj_001C6580.counter` | 0xB0 | behavioural | func_001C0810 adds one to the halfword — checked: func_001C0810 steps it by a constant |
+| `Obj_001CA550.count` | 0x314 | behavioural | bound — checked: func_001CA300 bounds the index i with it; func_001CA420 bounds the index i with it; func_001CA550 bounds the index i with it |
 | `Obj_001CA7F0.flags` | 0x0 | behavioural | mask-test — checked: func_001CA7F0 tests it against 0x8 |
 | `Obj_001CAE20.flags` | 0x28 | behavioural | mask-test — checked: func_001CAC30 tests it against 0x1, 0x2, 0x3, 0x200, 0x400, 0x800, 0x1000, 0x1002, …; func_001CAE20 tests it against 0x1, 0x2, 0x3, 0x200, 0x400, 0x800, 0x2000, 0x4000 |
+| `Obj_001CB090.counter_114` | 0x114 | behavioural | counter — checked: func_001CB090 steps it by a constant |
+| `Obj_001CB090.counter_1A8` | 0x1A8 | behavioural | counter — checked: func_001CB090 steps it by a constant |
+| `Obj_001CBB60.flags` | 0x1E4 | behavioural | mask-test — checked: func_001CBB60 tests it against 0x20000000 |
 | `Obj_001D7310.flags_38C` | 0x38C | behavioural | mask-test — checked: func_001D71C0 tests it against 0x1, 0x2, 0x4, 0x8, 0x10 |
 | `Obj_001D7310.flags_8C` | 0x8C | behavioural | mask-test — checked: func_001D71C0 tests it against 0x80000 |
 | `Obj_001D77F0.flags` | 0x28 | behavioural | mask-test — checked: func_001D77F0 tests it against 0x2 |
 | `Obj_001D9AE0.flags` | 0x1C | behavioural | mask-test — checked: func_001D9AE0 tests it against 0x80000000 |
+| `Obj_001E3150.flags` | 0x1DC | behavioural | mask-test — checked: func_001E3150 tests it against 0x4000, 0x8000 |
+| `Obj_001E50E0.counter` | 0xA | behavioural | counter — checked: func_001E4BF0 steps it by a constant |
+| `Obj_001E50E0.flags` | 0x4 | behavioural | mask-test — checked: func_001E4BF0 tests it against 0x1 |
 | `Obj_001E50E0.link` | 0xC | behavioural | self-link — checked: func_001E4E60 steps from one Obj_001E50E0 to another through it |
+| `Obj_001E50E0.link_10` | 0x10 | behavioural | self-link — checked: func_001E4BF0 stores another Obj_001E50E0 in it |
 | `Obj_001E52A0.flags` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: func_001E52A0 tests it against 0x80 |
 | `Obj_001EB6C0.count` | 0x68 | behavioural | bound — checked: func_001EB6C0 bounds the index i with it |
 | `Obj_001EC070.count` | 0x0 | behavioural | bound — checked: func_001EC070 bounds the index i with it |
@@ -1099,13 +1134,20 @@ Classes of evidence:
 | `Obj_001F2EF0.flags` | 0x4C | behavioural | mask-test — checked: func_001F2EF0 tests it against 0x2 |
 | `Obj_001F2FB0.flags_2` | 0x2 | behavioural | mask-test — checked: func_001F35C0 tests it against 0x4 |
 | `Obj_001F2FB0.flags_4C` | 0x4C | behavioural | mask-test — checked: func_001F3190 tests it against 0x2 |
+| `Obj_001F4FD0.flags` | 0x0 | behavioural | mask-test — checked: func_001F4FD0 tests it against 0x400000 |
+| `Obj_001F5490.flags` | 0x0 | behavioural | mask-test — checked: func_001F5490 tests it against 0x80000000 |
 | `Obj_001F5980.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_001F5980 |
 | `Obj_001F5AD0.flags` | 0x0 | behavioural | mask-test — checked: func_001F5AD0 tests it against 0x4 |
+| `Obj_001F6D60.count` | 0x28 | behavioural | bound — checked: func_001F6D60 bounds the index i with it |
+| `Obj_001F80D0.count` | 0x30 | behavioural | bound — checked: func_001F80D0 bounds the index i with it |
 | `Obj_001F8430.count` | 0x30 | behavioural | bound — checked: func_001F82B0 bounds the index i with it |
 | `Obj_001F8430.flags` | 0x0 | behavioural | mask-test — checked: func_001F82B0 tests it against 0x400 |
 | `Obj_001F9060.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_001F9060, a vector of 3 floats |
 | `Obj_001F9060.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_001F9060, a vector of 3 floats |
 | `Obj_001F9060.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_001F9060, a vector of 3 floats |
+| `Obj_001FDF60.count` | 0x1618 | behavioural | bound — checked: func_001FDF60 bounds the index i with it |
+| `Obj_001FE570.count` | 0x0 | behavioural | bound — checked: func_001FE570 bounds the index i with it |
+| `Obj_001FE570.counter` | 0xA | behavioural | counter — checked: func_001FE570 steps it by a constant |
 | `Obj_001FEFC0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_001FEFC0 |
 | `Obj_00200650.counter` | 0x34 | behavioural | counter — checked: func_00200650 steps it by a constant |
 | `Obj_00202470.flags` | 0x2 | behavioural | mask-test — checked: func_00202470 tests it against 0x4 |
@@ -1113,6 +1155,7 @@ Classes of evidence:
 | `Obj_00204EE0.link` | 0x0 | behavioural | self-link — checked: func_00204EE0 stores another Obj_00204EE0 in it |
 | `Obj_00208CB0.flags` | 0x0 | behavioural | mask-test — checked: func_00208CB0 tests it against 0x100 |
 | `Obj_00208CB0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_00208CB0 |
+| `Obj_00209750.flags` | 0x0 | behavioural | mask-test — checked: func_00209750 tests it against 0x10, 0x20 |
 | `Obj_0020F0E0.flags` | 0xC | behavioural | mask-test — checked: func_0020F230 tests it against 0x4 |
 | `Obj_0020F0E0.link_0` | 0x0 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
 | `Obj_0020F0E0.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
@@ -1125,27 +1168,39 @@ Classes of evidence:
 | `Obj_0021AF20.counter_17B8` | 0x17B8 | behavioural | counter — checked: func_0021AF20 steps it by a constant |
 | `Obj_0021AF20.counter_17BC` | 0x17BC | behavioural | counter — checked: func_0021AF20 steps it by a constant |
 | `Obj_0021BFD0.count` | 0x1694 | behavioural | bound — checked: func_0021BFD0 bounds the index i with it |
+| `Obj_002238B0.flags` | 0x4 | behavioural | mask-test — checked: func_002238B0 tests it against 0x1 |
 | `Obj_002240B0.flags` | 0x8 | behavioural | mask-test — checked: func_00227080 tests it against 0x80, 0x100 |
 | `Obj_002240B0.flags_10` | 0x10 | behavioural | func_00222A70 tests bits 0x7F of the word — checked: func_00222A70 tests it against 0x7f |
 | `Obj_00225720.count` | 0x6 | behavioural | sys_bp compares the index i with it before each pass of the loop — checked: sys_bp bounds the index i with it |
 | `Obj_0022E284.count` | 0x24 | behavioural | bound — checked: func_0022E250 bounds the index i with it |
+| `Obj_002522E0.counter` | 0xC | behavioural | counter — checked: func_00251CE0 steps it by a constant |
 | `Obj_00257050.flags` | 0x0 | behavioural | mask-test — checked: func_00257050 tests it against 0x100000 |
 | `Obj_002A5558.flags` | 0xF0 | behavioural | the member's name already given, with the facts that support it — checked: func_002A5558 tests it against 0x1 |
 | `Obj_0031C3E0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_0031C3E0 |
 | `Obj_00324A30.flags` | 0x24 | behavioural | mask-test — checked: func_00324A30 tests it against 0x2; func_00324A80 tests it against 0x2 |
 | `Obj_00324A30.flags_0` | 0x0 | behavioural | mask-test — checked: func_003241B0 tests it against 0x4, 0x8, 0x100000 |
+| `Obj_003269A0.flags` | 0x0 | behavioural | mask-test — checked: func_00326CD0 tests it against 0x2, 0x4 |
 | `Obj_00326DB0.flags` | 0x2DC | behavioural | func_0032D1C0 reads the word it points to and tests that word against 0x1 and 0x4 — checked: func_0032D1C0 tests it against 0x1, 0x4 |
 | `Obj_0032C980_B.counter` | 0x0 | behavioural | counter — checked: func_0032C980 steps it by a constant |
 | `Obj_00330410.flags` | 0x0 | behavioural | mask-test — checked: func_00330410 tests it against 0x100000 |
+| `Obj_00333240.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_00333240 tests it against 0x80 |
+| `Obj_00333240.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_00333240 tests it against 0x3000000 |
 | `Obj_00333310.flags` | 0x1E0 | behavioural | mask-test — checked: func_00333310 tests it against 0x8000 |
+| `Obj_00333770.flags` | 0x0 | behavioural | mask-test — checked: func_003337D0 tests it against 0x200, 0x400 |
+| `Obj_00341EA0.counter` | 0x2D8 | behavioural | counter — checked: func_00341EA0 steps it by a constant |
 | `Obj_003493B0.counter` | 0x2DC | behavioural | counter — checked: func_003493B0 steps it by a constant |
 | `Obj_003560E0.counter_3C` | 0x3C | behavioural | counter — checked: func_003560E0 steps it by a constant |
 | `Obj_003560E0.counter_40` | 0x40 | behavioural | counter — checked: func_003560E0 steps it by a constant |
 | `Obj_003560E0.counter_44` | 0x44 | behavioural | counter — checked: func_003560E0 steps it by a constant |
 | `Obj_003560E0.counter_48` | 0x48 | behavioural | counter — checked: func_003560E0 steps it by a constant |
+| `Obj_00357EE0.flags` | 0x1DC | behavioural | mask-test — checked: func_00357EE0 tests it against 0x60, 0x20000000 |
 | `Obj_00358C00.flags_10` | 0x10 | behavioural | mask-test — checked: func_00358C00 tests it against 0x1, 0x2 |
 | `Obj_00358C00.flags_14` | 0x14 | behavioural | mask-test — checked: func_00358C00 tests it against 0x400000 |
 | `Obj_00358C00.flags_18` | 0x18 | behavioural | mask-test — checked: func_00358C00 tests it against 0x4, 0x8, 0x20 |
+| `Obj_003591D0.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_003591D0 tests it against 0x1000 |
+| `Obj_003591D0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_003591D0 tests it against 0x18, 0x100000 |
+| `Obj_003591D0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_003591D0 tests it against 0x4 |
+| `Obj_003591D0.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_003591D0 tests it against 0x18000 |
 | `Obj_0035F5D0.counter_1E00` | 0x1E00 | behavioural | counter — checked: func_0035F5D0 steps it by a constant |
 | `Obj_0035F5D0.counter_1EF0` | 0x1EF0 | behavioural | counter — checked: func_0035F5D0 steps it by a constant |
 | `Obj_0035FAD0.counter_6090` | 0x6090 | behavioural | counter — checked: func_0035F810 steps it by a constant; func_0035FAD0 steps it by a constant |
@@ -1156,37 +1211,65 @@ Classes of evidence:
 | `Obj_0035FAD0.counter_BE50` | 0xBE50 | behavioural | counter — checked: func_0035F810 steps it by a constant |
 | `Obj_00360350.counter_1C20` | 0x1C20 | behavioural | counter — checked: func_00360350 steps it by a constant |
 | `Obj_00360350.counter_1D10` | 0x1D10 | behavioural | counter — checked: func_00360350 steps it by a constant |
+| `Obj_0036E510.count` | 0x4 | behavioural | bound — checked: func_0036E510 bounds the index j with it |
+| `Obj_0036E510.flags` | 0x0 | behavioural | mask-test — checked: func_0036E510 tests it against 0x1 |
+| `Obj_0036E8C0.next` | 0x8 | behavioural | self-link — checked: func_0036E510 steps from one Obj_0036E8C0 to another through it |
 | `Obj_0036F7F0.flags` | 0x0 | behavioural | mask-test: the code tests bits 0x1 and 0x2 of the word — checked: func_0036F7F0 tests it against 0x1, 0x2; func_00371610 tests it against 0x1, 0x2 |
 | `Obj_00377630.flags` | 0x0 | behavioural | mask-test — checked: func_003773D0 tests it against 0x1, 0x2; func_00377500 tests it against 0x1, 0x2 |
 | `Obj_0037AF70.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x1000000 |
 | `Obj_0037AF70.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x80, 0x400000 |
 | `Obj_0037B4A0.flags` | 0x0 | behavioural | mask-test — checked: func_0037B4A0 tests it against 0x1 |
 | `Obj_0037C120.flags` | 0x0 | behavioural | mask-test — checked: func_0037C120 tests it against 0x1 |
+| `Obj_0037E6F0.flags` | 0x4 | behavioural | mask-test — checked: func_0037E4D0 tests it against 0x2 |
+| `Obj_00380E10.flags` | 0x0 | behavioural | mask-test — checked: func_00380E10 tests it against 0x4 |
 | `Obj_003812B0.flags` | 0x0 | behavioural | mask-test — checked: func_003812B0 tests it against 0x100 |
+| `Obj_00382840.counter` | 0x2A0 | behavioural | counter — checked: func_00382840 steps it by a constant |
+| `Obj_00382840.flags` | 0x0 | behavioural | mask-test — checked: func_00382840 tests it against 0x1, 0x8 |
+| `Obj_0051C858.next` | 0xC | behavioural | self-link — checked: func_001B2C30 steps from one Obj_0051C858 to another through it |
 | `Obj_0051D8B0@unit_0019CB40.counter_30` | 0x30 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
 | `Obj_0051D8B0@unit_0019CB40.counter_34` | 0x34 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
+| `Obj_0051D9A8.flags` | 0x0 | behavioural | mask-test — checked: func_0037AAF0 tests it against 0x20 |
 | `Obj_00522E90.flags` | 0x14 | behavioural | mask-test — checked: func_001C8750 tests it against 0x800 |
 | `Rec0051A424.flags` | 0x0 | behavioural | mask-test — checked: func_0015B240 tests it against 0x4 |
 | `Rec0051D890.counter` | 0x4 | behavioural | counter — checked: func_001A37D0 steps it by a constant |
 | `Rec0051D890.flags` | 0x0 | behavioural | mask-test — checked: func_0019A9A0 tests it against 0x2000000 |
 | `Slot@unit_001B3230.flags` | 0x0 | behavioural | mask-test — checked: func_001B35E0 tests it against 0x1 |
+| `Sub_0015D220.count` | 0xA2 | behavioural | bound; counter — checked: func_0015D010 bounds the index sub with it; func_0015D010 steps it by a constant; func_0015D220 bounds the index sub with it |
 | `Sub_0015D400.callback` | 0x8 | behavioural | func_0015D2F0 calls through it — checked: func_0015D2F0 calls through it |
+| `Sub_0015E650.next` | 0x8 | behavioural | self-link — checked: func_0015E650 steps from one Sub_0015E650 to another through it |
+| `Sub_00166AF0.flags` | 0x8 | behavioural | mask-test — checked: func_00166AF0 tests it against 0x1 |
 | `Sub_001777F0.count` | 0x38 | behavioural | func_001777F0 compares the index j with it before each pass of the loop — checked: func_001777F0 bounds the index j with it |
+| `Sub_00183FA0.counter` | 0x1C | behavioural | counter — checked: func_00183FA0 steps it by a constant |
 | `Sub_0018E6D0.next` | 0x8 | behavioural | self-link — checked: it points to another Sub_0018E6D0 |
 | `Sub_0019D1E0.flags` | 0x0 | behavioural | func_0019D1E0 tests it against 0x1 — checked: func_0019D1E0 tests it against 0x1 |
+| `Sub_001A67F0.flags_24` | 0x24 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x10, 0x20, 0x40, 0x80 |
+| `Sub_001A67F0.flags_28` | 0x28 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x8, 0x10, 0x10000 |
 | `Sub_001AD9C0.count` | 0x8 | behavioural | bound — checked: func_001AD9C0 bounds the index i with it |
 | `Sub_001AE6A0.count` | 0x24 | behavioural | func_001AE6A0 compares the index i with it before each pass of the loop — checked: func_001AE6A0 bounds the index i with it |
+| `Sub_001B2500.flags` | 0x8 | behavioural | mask-test — checked: func_001B2500 tests it against 0x10 |
+| `Sub_001B2FA0.flags` | 0x0 | behavioural | mask-test — checked: func_001B2FA0 tests it against 0x1 |
 | `Sub_001C4E70.flags` | 0x24 | behavioural | mask-test — checked: func_001C4DE0 tests it against 0x80000000; func_001C4E70 tests it against 0x80000000 |
 | `Sub_001C4FE0.counter_128` | 0x128 | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
 | `Sub_001C4FE0.counter_12C` | 0x12C | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
+| `Sub_001CB090.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001CB090 tests it against 0x8 |
+| `Sub_001CB090.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001CB090 tests it against 0x100000 |
+| `Sub_001CB090.flags_1FC` | 0x1FC | behavioural | mask-test — checked: func_001CB090 tests it against 0x10 |
 | `Sub_001D6790.next` | 0x8 | behavioural | self-link — checked: it points to another Sub_001D6790 |
 | `Sub_001F3190.count` | 0x24 | behavioural | bound — checked: func_001F3190 bounds the index i with it |
+| `Sub_001F4AB0.next` | 0x8 | behavioural | self-link — checked: func_001F4AB0 steps from one Sub_001F4AB0 to another through it |
 | `Sub_001F4B00.next` | 0x8 | behavioural | self-link — checked: func_001F4B00 steps from one Sub_001F4B00 to another through it |
+| `Sub_001F4FD0.next` | 0x8 | behavioural | self-link — checked: func_001F4FD0 steps from one Sub_001F4FD0 to another through it |
+| `Sub_001FE220.flags` | 0x0 | behavioural | mask-test — checked: func_001FE220 tests it against 0x100000 |
 | `Sub_00203AB0.flags` | 0xC | behavioural | mask-test — checked: func_00203AB0 tests it against 0x1 |
+| `Sub_00207830.count` | 0x4 | behavioural | bound — checked: func_00207830 bounds the index j with it |
 | `Sub_00208200.next` | 0x8 | behavioural | self-link — checked: func_00208200 steps from one Sub_00208200 to another through it |
 | `Sub_0021CD10.count` | 0x24 | behavioural | bound — checked: func_0021CD10 bounds the index i with it |
+| `Sub_00251CE0.flags` | 0x8 | behavioural | mask-test — checked: func_00251CE0 tests it against 0x1, 0x20 |
+| `Sub_00328D10.next` | 0x8 | behavioural | self-link — checked: func_00328D10 steps from one Sub_00328D10 to another through it |
+| `Sub_00329380.count` | 0x6 | behavioural | bound — checked: func_00329380 bounds the index i with it |
 | `Sub_00332AD0.next` | 0x8 | behavioural | self-link — checked: func_00332AD0 steps from one Sub_00332AD0 to another through it |
 | `Sub_00346AB0.flags` | 0x1E8 | behavioural | mask-test — checked: func_00346AB0 tests it against 0x8000000 |
+| `Sub_003591D0.flags` | 0x1F8 | behavioural | mask-test — checked: func_003591D0 tests it against 0x8 |
 | `Sub_0036E6D0.flags` | 0x1DC | behavioural | mask-test — checked: func_0036E6D0 tests it against 0x80000 |
 | `Sub_00377630.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_00377630 tests it against 0x8000080 |
 | `Sub_00377630.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_00377630 tests it against 0x2722020 |

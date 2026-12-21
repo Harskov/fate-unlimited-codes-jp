@@ -33,7 +33,9 @@ typedef struct Obj_001C3940 {
 typedef struct Obj_001C41A0 {
     u8 pad_0[0xB4];
     /* 0xB4 */ u8 count;
-    u8 pad_B5[0xB];
+    u8 pad_B5[6];
+    /* 0xBB */ u8 unk_BB;
+    u8 pad_BC[4];
     Obj_001C42B0 unk_C0[16];
 } Obj_001C41A0;
 
@@ -47,6 +49,36 @@ typedef struct Obj_001C42D0 {
     /* 0x04 */ Sub_001C42D0 unk_4[7];
     /* 0x20 */ Sub_001C42D0 unk_20[6];
 } Obj_001C42D0;
+
+void func_001C37C0(Obj_001C41A0 *arg0, Obj_001C42B0 *arg1, u8 arg2);
+
+typedef struct Elem_001C3A10 {
+    u8 pad_0[0x1DC];
+    /* 0x1DC */ s32 flags;
+} Elem_001C3A10;
+
+typedef struct Sub_001C3A10 {
+    u8 pad_0[0x2440];
+    /* 0x2440 */ s32 unk_2440;
+    u8 pad_2444[0xC4];
+    /* 0x2508 */ Elem_001C3A10 *unk_2508;
+} Sub_001C3A10;
+
+typedef struct Obj_001C3A10 {
+    u8 pad_0[0xC];
+    /* 0x0C */ Sub_001C3A10 *unk_C;
+    u8 pad_10[0x13C];
+    /* 0x14C */ s32 unk_14C;
+} Obj_001C3A10;
+
+typedef struct Obj_001C3A10_2 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4;
+} Obj_001C3A10_2;
+
+extern s32 D_0051D8A0[];
+
+void func_001C3300(Sub_001C3A10 *arg0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C3100);
 
@@ -68,7 +100,22 @@ void func_001C33F0(Obj_001C33F0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C3420);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C34D0);
+void func_001C34D0(Obj_001C41A0 *arg0, s32 *arg1, s32 arg2)
+{
+    if (arg0 == 0) {
+        return;
+    }
+    if (arg1 == 0) {
+        return;
+    }
+    if (arg2 < 0) {
+        return;
+    }
+    if (arg0->unk_BB != arg0->unk_C0[arg2].unk_3) {
+        func_001C37C0(arg0, &arg0->unk_C0[arg2], arg0->unk_BB);
+        arg1[2] = arg0->unk_BB;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C3550);
 
@@ -105,7 +152,47 @@ s32 func_001C3940(Obj_001C3940 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C3A10);
+// Tests the kind byte of arg2 (0, 0x1B or 0x45) against arg1's object and bit 0x2 of D_0051D8A0.
+// Returns 1 when the test passes, else 0; kind 0 also calls func_001C3300 on that object.
+s32 func_001C3A10(s32 arg0, Obj_001C3A10 *arg1, Obj_001C3A10_2 *arg2)
+{
+    s32 ret = 0;
+    Sub_001C3A10 *sub;
+    Elem_001C3A10 *elem;
+
+    if (arg1 == 0)
+        return ret;
+    if (arg2 == 0)
+        return ret;
+    if (arg0 == 0)
+        return ret;
+    sub = arg1->unk_C;
+    if (sub == 0)
+        return ret;
+    elem = sub->unk_2508;
+    if (elem == 0)
+        return ret;
+    if (&arg1->unk_14C == 0)
+        return ret;
+
+    switch (arg2->unk_4) {
+    case 0:
+        if (!(D_0051D8A0[0] & 2) || (elem->flags & 0x1000)) {
+            func_001C3300(sub);
+            ret = 1;
+        }
+        break;
+    case 0x1B:
+        if ((D_0051D8A0[0] & 2) && sub->unk_2440 == arg2->unk_0)
+            ret = 1;
+        break;
+    case 0x45:
+        if ((D_0051D8A0[0] & 2) && sub->unk_2440 == 0)
+            ret = 1;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C3100", func_001C3B20);
 

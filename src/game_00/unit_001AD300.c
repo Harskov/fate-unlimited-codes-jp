@@ -93,6 +93,31 @@ void func_0015D130();
 
 int strcmp();
 
+typedef struct Sub_001AD4C0 {
+    u8 pad_0[0x1C];
+    /* 0x1C */ int unk_1C;
+    /* 0x20 */ int unk_20;
+    /* 0x24 */ int unk_24;
+    /* 0x28 */ int unk_28;
+    /* 0x2C */ int unk_2C;
+    /* 0x30 */ int unk_30;
+} Sub_001AD4C0;
+
+typedef struct Obj_001AD4C0 {
+    /* 0x000 */ int unk_0;
+    u8 pad_4[0x180];
+    /* 0x184 */ Sub_001AD4C0 unk_184;
+} Obj_001AD4C0;
+
+typedef struct Obj_0021A3F0 {
+    u8 unk_0[8];
+    /* 0x08 */ int unk_8;
+} Obj_0021A3F0;
+
+Obj_0021A3F0 *func_0021A3F0(int id);
+
+void func_002B6D08(int arg0, int arg1);
+
 void func_001AD300(int index)
 {
     Node0051C858 *n;
@@ -151,7 +176,45 @@ void func_001AD460(Obj_001AD300 *arg0, Obj28 *arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AD300", func_001AD4C0);
+/* Updates the two values at +0x1C and +0x20 when they change: zero passes the stored default
+   on to func_002B6D08, a positive value looks up an entry keyed by unk_0 and the value,
+   and a negative value is only stored. */
+void func_001AD4C0(Obj_001AD4C0 *arg0, int arg1, int arg2)
+{
+    Sub_001AD4C0 *s;
+    Obj_0021A3F0 *p;
+
+    s = &arg0->unk_184;
+    if (s->unk_24 != 0 && s->unk_1C != arg1) {
+        if (arg1 != 0) {
+            if (arg1 >= 0) {
+                arg1 = ((arg0->unk_0 + 0x96) << 16) | ((arg1 - 1) & 0xFFFF);
+                p = func_0021A3F0(arg1);
+                if (p != 0) {
+                    func_002B6D08(s->unk_24, p->unk_8);
+                }
+            }
+        } else {
+            func_002B6D08(s->unk_24, s->unk_28);
+        }
+        s->unk_1C = arg1;
+    }
+
+    if (s->unk_2C != 0 && s->unk_20 != arg2) {
+        if (arg2 != 0) {
+            if (arg2 >= 0) {
+                arg2 = ((arg0->unk_0 + 0xA6) << 16) | ((arg2 - 1) & 0xFFFF);
+                p = func_0021A3F0(arg2);
+                if (p != 0) {
+                    func_002B6D08(s->unk_2C, p->unk_8);
+                }
+            }
+        } else {
+            func_002B6D08(s->unk_2C, s->unk_30);
+        }
+        s->unk_20 = arg2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AD300", func_001AD5F0);
 

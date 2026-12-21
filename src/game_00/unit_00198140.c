@@ -58,6 +58,24 @@ typedef struct Obj_00198C30 {
 
 s8 *func_00198EF0(s8 arg0);
 
+typedef struct Sub_00198D00 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4[4];
+} Sub_00198D00;
+
+typedef struct Elem_00198D00 {
+    u8 pad_0[4];
+    /* 0x04 */ Sub_00198D00 unk_4;
+} Elem_00198D00;
+
+typedef struct Obj_00198D00 {
+    u8 pad_0[0x68];
+    /* 0x68 */ s8 *unk_68;
+    /* 0x6C */ Elem_00198D00 *unk_6C;
+} Obj_00198D00;
+
+s32 func_001600E0(s32 *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00198140", func_00198140);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00198140", func_00198190);
@@ -95,7 +113,30 @@ void func_00198C30(Obj_00198C30 *arg0, s32 arg1, Obj10 *arg2)
         s->unk_10 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00198140", func_00198D00);
+/* puts arg2 in the first zero word of the four at +0x8 of the block at +0x6C and
+   func_001600E0(arg1) at +0x4 of that block; allocates the block at +0x68 first
+   when it is missing (the test reads +0x68 while the writes go through +0x6C) */
+void func_00198D00(Obj_00198D00 *arg0, s32 *arg1, s32 arg2)
+{
+    Sub_00198D00 *s;
+    s32 i;
+
+    if (arg0 == 0 || arg1 == 0)
+        return;
+    if (arg0->unk_68 == 0) {
+        arg0->unk_68 = func_00198EF0(0);
+        if (arg0->unk_68 == 0)
+            return;
+    }
+    s = &arg0->unk_6C->unk_4;
+    for (i = 0; i < 4; i++) {
+        if (s->unk_4[i] == 0) {
+            s->unk_0 = func_001600E0(arg1);
+            s->unk_4[i] = arg2;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00198140", func_00198DD0);
 

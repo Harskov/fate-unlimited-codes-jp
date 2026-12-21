@@ -27,6 +27,15 @@ extern s32 D_00522DB0[];
 
 void *func_0020F180(s32 *arg0, s32 arg1);
 
+s32 func_001B6220(void);
+
+typedef struct Obj_001B7600 {
+    /* 0x00 */ s32 flags;
+    unsigned char pad_4[0x2C];
+} Obj_001B7600;
+
+s32 func_001B76B0(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B72E0);
 
 s16 *func_001B7460(s32 arg0)
@@ -47,7 +56,26 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B74E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7560);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B72E0", func_001B7600);
+// Returns the first entry of the table for slot arg0 (0..3) whose bit 0x1 is clear, or 0 when the slot is out of range or every entry has that bit set.
+Obj_001B7600 *func_001B7600(s32 arg0)
+{
+    Obj_001B7600 *base;
+    s32 count;
+    s32 i;
+
+    base = (Obj_001B7600 *)func_001B76B0(arg0);
+    count = func_001B6220();
+    if (arg0 >= 0 && arg0 < 4) {
+        for (i = 0; i < count; i++) {
+            if (!(base[i].flags & 1))
+                break;
+        }
+        if (i == count)
+            return 0;
+        return &base[i];
+    }
+    return 0;
+}
 
 s32 func_001B76B0(s32 arg0)
 {

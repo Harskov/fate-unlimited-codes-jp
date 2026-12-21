@@ -39,6 +39,12 @@ typedef struct Obj22 {
 
 extern Obj22 D_00529DB0[];
 
+extern volatile s32 D_00529D94[];
+
+extern volatile s32 D_00529D98[];
+
+void func_00252FD0(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4);
+
 void func_002544C0(s32 arg0, s32 arg1, f32 arg2)
 {
     if (func_00255590() == 0) {
@@ -98,7 +104,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254680);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254760);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_002548D0);
+void func_002548D0(void)
+{
+    D_00529D94[0] = 0;
+    D_00529D98[0] = 0;
+    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
+    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254940);
 

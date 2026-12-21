@@ -28,6 +28,10 @@ typedef struct Obj16 {
 
 extern s32 D_0051D758[];
 
+void func_0016E9E0(Vec4 *out, Vec4 *a, Vec4 *b);
+
+void func_0016CFD0(Vec4 *out, Vec4 *in, f32 scale);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6090);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6110);
@@ -77,7 +81,21 @@ void func_001B6E30(s32 arg0, s32 arg1)
         func_0020D070(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6E60);
+/* Adds three vectors, or four when the fourth is given, and writes their mean to out
+   (scaled by 0.3333 or 0.25). */
+void func_001B6E60(Vec4 *out, Vec4 *a, Vec4 *b, Vec4 *c, Vec4 *d)
+{
+    Vec4 sum;
+
+    func_0016E9E0(&sum, a, b);
+    func_0016E9E0(&sum, &sum, c);
+    if (d != 0) {
+        func_0016E9E0(&sum, &sum, d);
+        func_0016CFD0(out, &sum, 0.25f);
+    } else {
+        func_0016CFD0(out, &sum, 0.3333f);
+    }
+}
 
 void func_001B6F00(f32 *out, Vec3 *a, Vec3 *b, Vec3 *c)
 {

@@ -89,6 +89,61 @@ void func_0020D0C0(f32 (*arg0)[4]);
 
 void func_001FD300(Obj_001FD200 *arg0);
 
+typedef struct Elem_001FDF60 {
+    u8 pad_0[0x8];
+    /* 0x08 */ u16 flags;
+} Elem_001FDF60;
+
+typedef struct Obj_001FDF60 {
+    u8 pad_0[0x8];
+    s32 unk_8;
+    s32 unk_C;
+    u8 pad_10[0x6C];
+    Elem_001FDF60 **unk_7C;
+    u8 pad_80[0x1598];
+    /* 0x1618 */ s32 count;
+    u8 pad_161C[0x14];
+    s64 unk_1630;
+    s64 unk_1638;
+    s64 *unk_1640;
+    s64 *unk_1644;
+} Obj_001FDF60;
+
+s32 func_001FDA50(Obj_001FDF60 *arg0, Elem_001FDF60 *arg1, s32 arg2, f32 arg3);
+
+void func_001FB250(void *arg0, void *arg1);
+
+typedef struct Sub_001FE220 {
+    /* 0x00 */ s32 flags;
+    u8 pad_4[0x44];
+    s32 **unk_48;
+} Sub_001FE220;
+
+typedef struct Elem_001FE220 {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    f32 unk_10[4][4];
+} Elem_001FE220;
+
+typedef struct Obj_001FE220 {
+    u8 pad_0[0x78];
+    Sub_001FE220 *unk_78;
+    u8 pad_7C[0x14];
+    Elem_001FE220 unk_90[0x40];
+} Obj_001FE220;
+
+void func_002D0B70(void *);
+
+typedef struct Obj_001FE570 {
+    /* 0x00 */ s32 count;
+    void **unk_4;
+    u8 pad_8[0x2];
+    /* 0x0A */ s16 counter;
+    struct Obj_001FE570 *unk_C;
+} Obj_001FE570;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB440);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB630);
@@ -166,7 +221,34 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FDDD0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FDEB0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FDF60);
+// Walks the entries at +0x7C until func_001FDA50 accepts one, then sets bit 0x4000,
+// keeps the old value at +0x1630 in +0x1638 and picks bit 0x800 from the entry's bit 0x1.
+void func_001FDF60(Obj_001FDF60 *arg0, s32 arg1, f32 arg2)
+{
+    s32 i;
+
+    arg0->unk_8 &= ~0x80;
+    arg0->unk_8 &= ~0x9002;
+    for (i = 0; i < arg0->count; i++) {
+        if (arg0->unk_7C[i] != 0 && func_001FDA50(arg0, arg0->unk_7C[i], arg1, arg2) != 0) {
+            arg0->unk_8 |= 0x4000;
+            arg0->unk_1638 = arg0->unk_1630;
+            if (arg0->unk_7C[i]->flags & 1) {
+                arg0->unk_8 &= ~0x800;
+                if (arg0->unk_1640 != 0) {
+                    arg0->unk_1630 = arg0->unk_1640[arg0->unk_C];
+                }
+            } else {
+                arg0->unk_8 |= 0x800;
+                if (arg0->unk_1644 != 0) {
+                    arg0->unk_1630 = arg0->unk_1644[arg0->unk_C];
+                }
+            }
+            arg0->unk_1630 = 0x3FFFEEFF;
+            return;
+        }
+    }
+}
 
 void func_001FE0C0(Obj_001FE0C0 *arg0)
 {
@@ -219,7 +301,26 @@ void func_001FE140(Obj_001FE140 *arg0, s32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FE220);
+void func_001FE220(Obj_001FE220 *arg0)
+{
+    Sub_001FE220 *sub;
+    s32 i;
+
+    sub = arg0->unk_78;
+    if (sub->flags & 0x100000) {
+        if (**sub->unk_48 != 1) {
+            for (i = 0; i < 0x40; i++) {
+                arg0->unk_90[i].unk_4 = 0;
+                arg0->unk_90[i].unk_8 = 0;
+                arg0->unk_90[i].unk_C = 0;
+                arg0->unk_90[i].unk_0 = -1;
+                func_0020D070(arg0->unk_90[i].unk_10);
+            }
+        } else {
+            func_001FB250(sub->unk_48, arg0);
+        }
+    }
+}
 
 void func_001FE2C0(Obj_001FE2C0 *arg0, s32 arg1, f32 arg2)
 {
@@ -230,4 +331,31 @@ void func_001FE2C0(Obj_001FE2C0 *arg0, s32 arg1, f32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FE2F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FE570);
+/* Decrements the count at +0xA of the object at +0xC, or of arg0 when +0xC is null; when the count
+   reaches zero, calls func_002D0B70 on each non-null element and passes the array and the object
+   to func_0020F230. Probably a reference release; the callers are not yet read. */
+void func_001FE570(Obj_001FE570 *arg0)
+{
+    Obj_001FE570 *obj;
+    s32 n;
+    s32 i;
+
+    obj = arg0->unk_C;
+    if (obj != 0) {
+        obj->counter--;
+        n = obj->counter;
+        func_0020F230(D_00522DB0, arg0);
+    } else {
+        arg0->counter--;
+        n = arg0->counter;
+        obj = arg0;
+    }
+    if (n == 0) {
+        for (i = 0; i < obj->count; i++) {
+            if (obj->unk_4[i] != 0)
+                func_002D0B70(obj->unk_4[i]);
+        }
+        func_0020F230(D_00522DB0, obj->unk_4);
+        func_0020F230(D_00522DB0, obj);
+    }
+}

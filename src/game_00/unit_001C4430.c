@@ -79,6 +79,20 @@ typedef struct Obj_001C49A0 {
 
 s32 func_0015A520(s32 arg0);
 
+typedef struct Obj_001C4770 {
+    u8 unk_0[0x460];
+    f32 unk_460[3];
+    u8 pad_46C[0x18];
+    s32 unk_484;
+} Obj_001C4770;
+
+/* a table of floats read through a pointer; the unknown size keeps the pointer out of small data */
+extern f32 *D_00522D98[];
+
+void func_0015D130(f32 *arg0, f32 *arg1);
+
+s32 func_001AB5D0(void *arg0, f32 *arg1, s32 arg2, s32 arg3);
+
 s32 func_001C4430(Obj *arg0, s32 arg1)
 {
     arg0->unk_14C &= arg1;
@@ -169,7 +183,28 @@ void func_001C46F0(Obj_001C46F0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C4720);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C4770);
+// Copies the vector at +0x460, moves its first and third components by arg3 along a direction
+// given in degrees (arg1) plus the angle at +0x484, then hands the result to func_001AB5D0.
+// The table is probably a sine table of 0x4000 entries; adding 0x1000 reads a quarter turn on.
+s32 func_001C4770(Obj_001C4770 *arg0, s32 arg1, s32 arg2, f32 arg3)
+{
+    f32 vec[3];
+    f32 *table;
+    s32 angle;
+
+    if (arg0 != 0 && arg2 != 0) {
+        func_0015D130(vec, arg0->unk_460);
+        /* degrees to the 0x10000-per-turn angle unit */
+        angle = (s32)((65536.0f / 360.0f) * arg1);
+        table = D_00522D98[0];
+        vec[0] += arg3 * table[((arg0->unk_484 + angle + 2) >> 2) & 0x3FFF];
+        vec[2] += arg3 * table[(((arg0->unk_484 + angle + 2) >> 2) + 0x1000) & 0x3FFF];
+        if (func_001AB5D0(arg0, vec, arg2, 0) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 f32 func_001C4890(void *arg0)
 {

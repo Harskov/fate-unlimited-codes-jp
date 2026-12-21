@@ -2,9 +2,29 @@
 #include "game_00/obj_0019D1E0.h"
 #include "game_00/flags4.h"
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BB5F0", func_001BB5F0);
+int func_00333720(Obj_0019D1E0 *arg0, int arg1);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BB5F0", func_001BB640);
+int func_001BB5F0(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0)
+        return 0;
+    switch (arg0->unk_C) {
+    case 4:
+        return func_00333720(arg0, 5) != 0;
+    }
+    return 0;
+}
+
+int func_001BB640(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0)
+        return 0;
+    switch (arg0->unk_C) {
+    case 2:
+        return func_00333720(arg0, 3) != 0;
+    }
+    return 0;
+}
 
 int func_001BB690(Obj_0019D1E0 *arg0)
 {

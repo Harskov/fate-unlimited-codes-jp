@@ -82,7 +82,20 @@ void func_001F0DD0(Obj_001F1F50 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0F00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0F50);
+void func_001F0F50(s32 arg0, Obj_001F1C20 *arg1)
+{
+    s32 flags;
+
+    if (arg1 == 0) {
+        return;
+    }
+    flags = arg1->flags;
+    if (!(flags & 0x100)) {
+        return;
+    }
+    arg1->flags = flags & ~0x100;
+    func_002C42A0(arg0, arg1->unk_10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0FA0);
 

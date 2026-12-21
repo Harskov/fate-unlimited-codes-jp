@@ -44,6 +44,16 @@ typedef struct Obj_001F0BD0 {
 
 void func_0015EE20(f32 *arg0, f32 arg1, f32 arg2, f32 arg3);
 
+typedef struct Obj_001F0AF0 {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    f32 unk_10[3];
+    f32 unk_1C[3];
+    f32 unk_28;
+} Obj_001F0AF0;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001ED8F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001EDDF0);
@@ -91,7 +101,30 @@ void func_001F0A70(Obj_001F0BD0 *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001ED8F0", func_001F0AF0);
+void func_001F0AF0(Obj_001F0AF0 *p, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5)
+{
+    p->unk_0 = 2;
+    p->unk_4 = 3;
+    p->unk_8 = arg1;
+    p->unk_C = arg3;
+    p->unk_28 = arg5;
+    if (arg2 != 0) {
+        func_0015D130(p->unk_10, arg2);
+    } else {
+        func_0015EE20(p->unk_10, 0.0f, 0.0f, 0.0f);
+    }
+    if (arg4 != 0) {
+        func_0015D130(p->unk_1C, arg4);
+    } else {
+        func_0015EE20(p->unk_1C, 0.0f, 0.0f, 0.0f);
+    }
+    if (arg2 == 0) {
+        p->unk_4 |= 4;
+    }
+    if (arg4 == 0) {
+        p->unk_4 |= 8;
+    }
+}
 
 void func_001F0BD0(Obj_001F0BD0 *p, s32 arg1, s32 arg2, f32 arg3)
 {

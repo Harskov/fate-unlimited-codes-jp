@@ -30,7 +30,9 @@ typedef struct Obj_0037B6F0 {
 
 typedef struct Obj_0037B4A0 {
     /* 0x00 */ s32 flags;
-    u8 pad_4[0x70];
+    u8 pad_4[0x10];
+    s32 unk_14;
+    u8 pad_18[0x5C];
     f32 unk_74;
 } Obj_0037B4A0;
 
@@ -40,6 +42,37 @@ void func_0037C170(void *arg0);
 
 /* read absolutely (%hi/%lo), so its size stays unknown here */
 extern s32 D_0051D9C0[];
+
+f32 func_001A46A0(void *);
+
+typedef struct Obj_0037B370 {
+    u8 pad_0[0x2508];
+    void *unk_2508;
+} Obj_0037B370;
+
+typedef struct Elem_0051DE08 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 (*unk_8)(void *, s32 *);
+    u8 pad_C[0x78];
+} Elem_0051DE08;
+
+typedef struct Obj_0051D9A8 {
+    /* 0x000 */ s32 flags;
+    u8 pad_4[0x45C];
+    /* 0x460 */ Elem_0051DE08 unk_460[4];
+} Obj_0051D9A8;
+
+extern Obj_0051D9A8 D_0051D9A8;
+
+/* read absolutely (%hi/%lo), so their sizes stay unknown here */
+extern s32 D_00523EB4[];
+
+extern s32 D_00523EB8[];
+
+void func_0037A940(Obj_0051D9A8 *arg0);
+
+void func_00211130(s32);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037A940);
 
@@ -84,7 +117,49 @@ s32 func_0037A9D0(Obj_0037AF70 *arg0, s32 *arg1)
     return !(arg1[0] & 0x2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037AAF0);
+/* calls the callback of each of the four entries until one is empty; returns 2 while an entry is not done, 0 when an entry's bit 0x80 sends it to func_0037A940, else 1 */
+s32 func_0037AAF0(void *arg0)
+{
+    Obj_0051D9A8 *base;
+    Elem_0051DE08 *e;
+    s32 (*cb)(void *, s32 *);
+    s32 *state;
+    s32 flags;
+    s32 active;
+    s32 done;
+    s32 i;
+
+    base = &D_0051D9A8;
+    done = 0;
+    active = 0;
+    for (i = 0; i < 4; i++) {
+        e = &base->unk_460[i];
+        cb = e->unk_8;
+        if (cb == 0)
+            break;
+        state = &e->unk_0;
+        flags = *state;
+        active++;
+        if (flags & 0x1) {
+            done++;
+        } else if ((flags & 0x40) && cb(arg0, state)) {
+            done++;
+        } else if (*state & 0x80) {
+            func_0037A940(base);
+            return 0;
+        }
+    }
+
+    if (active == done) {
+        if (!(base->flags & 0x20)) {
+            D_00523EB4[0] = 0;
+            D_00523EB8[0] = 0;
+            func_00211130(0x40000);
+        }
+        return 1;
+    }
+    return 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037AC20);
 
@@ -123,11 +198,80 @@ s32 func_0037B250(Obj_0037AF70 *arg0, s32 *arg1)
     return *arg1 & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037B2C0);
+/* Returns 0 when the pointer at unk_2508 is null. Otherwise compares func_001A46A0's value for the
+   object with its value for that pointer: calls func_0037C170 when the first is not below the second
+   (unk_14 0) or is below it (unk_14 1), then returns bit 0 of the flags. */
+s32 func_0037B2C0(Obj_0037B370 *arg0, Obj_0037B4A0 *arg1)
+{
+    void *p;
+    f32 value;
+    f32 pValue;
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037B370);
+    p = arg0->unk_2508;
+    if (p != 0) {
+        value = func_001A46A0(arg0);
+        pValue = func_001A46A0(p);
+        switch (arg1->unk_14) {
+        case 0:
+            if (!(value < pValue)) {
+                func_0037C170(arg1);
+            }
+            break;
+        case 1:
+            if (value < pValue) {
+                func_0037C170(arg1);
+            }
+            break;
+        }
+        return arg1->flags & 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A940", func_0037B410);
+/* Returns 0 when the pointer at unk_2508 is null. Otherwise runs func_0037B410's test on that pointer:
+   calls func_0037C170 when func_001A46A0's value reaches unk_74 (unk_14 0) or stays below it (unk_14 1),
+   then returns bit 0 of the flags. */
+s32 func_0037B370(Obj_0037B370 *arg0, Obj_0037B4A0 *arg1)
+{
+    void *p;
+
+    p = arg0->unk_2508;
+    if (p != 0) {
+        switch (arg1->unk_14) {
+        case 0:
+            if (arg1->unk_74 <= func_001A46A0(p)) {
+                func_0037C170(arg1);
+            }
+            break;
+        case 1:
+            if (!(arg1->unk_74 <= func_001A46A0(p))) {
+                func_0037C170(arg1);
+            }
+            break;
+        }
+        return arg1->flags & 1;
+    }
+    return 0;
+}
+
+/* Calls func_0037C170 on the object when the value func_001A46A0 returns reaches unk_74
+   (unk_14 0) or stays below it (unk_14 1), then returns bit 0 of the flags. */
+s32 func_0037B410(void *arg0, Obj_0037B4A0 *arg1)
+{
+    switch (arg1->unk_14) {
+    case 0:
+        if (arg1->unk_74 <= func_001A46A0(arg0)) {
+            func_0037C170(arg1);
+        }
+        break;
+    case 1:
+        if (!(arg1->unk_74 <= func_001A46A0(arg0))) {
+            func_0037C170(arg1);
+        }
+        break;
+    }
+    return arg1->flags & 1;
+}
 
 s32 func_0037B4A0(void *arg0, Obj_0037B4A0 *arg1)
 {

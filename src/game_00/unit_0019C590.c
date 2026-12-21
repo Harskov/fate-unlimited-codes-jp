@@ -15,6 +15,16 @@ extern void func_00211130(int size);
 
 void func_0019C820(void (*arg0)(Obj_0019D1E0 *, Obj_0019D1E0 *));
 
+typedef struct Obj_0019C6F0 {
+    /* 0x000 */ int unk_0;
+    u8 pad_4[0x1D8];
+    /* 0x1DC */ u32 flags;
+    u8 pad_1E0[0xC];
+    /* 0x1EC */ u32 unk_1EC;
+} Obj_0019C6F0;
+
+extern int D_00523B38[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019C590", func_0019C590);
 
 int func_0019C690(int arg0)
@@ -35,7 +45,16 @@ int func_0019C690(int arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019C590", func_0019C6F0);
+// Returns 1 when the object's slot in D_00523B38 is set, neither bit 0x80 nor bit 0x400000
+// of the word at +0x1DC is set, and the word at +0x1EC shares no bit with arg1.
+int func_0019C6F0(Obj_0019C6F0 *arg0, u32 arg1)
+{
+    if (D_00523B38[arg0->unk_0] == 0)
+        return 0;
+    if ((arg0->flags & 0x400080) == 0)
+        return !(arg0->unk_1EC & arg1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019C590", func_0019C740);
 

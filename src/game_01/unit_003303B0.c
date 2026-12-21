@@ -49,7 +49,44 @@ void func_0015D710();
 
 void func_00210D60(Obj_00332AD0 *arg0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_003303B0);
+typedef struct Obj_00332E10 {
+    /* 0x00 */ u8 pad_0[0x8];
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ u8 pad_C[0x38];
+    /* 0x44 */ f32 unk_44;
+} Obj_00332E10;
+
+Obj_00332E10 *func_00333720(s32 arg0, s32 arg1);
+
+void func_00333770(Obj_00332E10 *arg0);
+
+s32 func_003303B0(Obj_00332AD0 *arg0, s32 arg1)
+{
+    Sub_00332AD0 *node;
+    s32 i;
+    s32 found;
+    s32 type;
+    s32 result;
+
+    node = arg0->unk_10;
+    found = 0;
+    i = 0;
+    type = node->unk_0;
+    while (type != 1) {
+        result = type;
+        if (i == arg1) {
+            found = 1;
+            break;
+        }
+        node = node->next;
+        type = node->unk_0;
+        i++;
+    }
+    if (found == 0) {
+        *(long long *)1 = 0;
+    }
+    return result;
+}
 
 /* Copies a four-float value from arg3 to arg4; with bit 0x100000 of the flag word set, adds an offset read from
    the table behind D_00522D98 to each component and clamps it at 255. 182.04445f is 65536 / 360, degrees to
@@ -136,6 +173,22 @@ s32 func_00332D20(s32 arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332D50);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332E10);
+/* Looks up the object for arg0 with selector 0xF, subtracts arg1 scaled by the object's
+   float at +0x44 from its counter at +0x8, and calls func_00333770 once the counter is used up. */
+void func_00332E10(s32 arg0, s32 arg1)
+{
+    Obj_00332E10 *obj;
+
+    if (arg1 <= 0)
+        return;
+    obj = func_00333720(arg0, 0xF);
+    if (obj == 0)
+        return;
+    if (obj->unk_8 < 0)
+        return;
+    obj->unk_8 -= (s32)(obj->unk_44 * (f32)arg1);
+    if (obj->unk_8 <= 0)
+        func_00333770(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332EA0);

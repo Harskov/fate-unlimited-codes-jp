@@ -72,6 +72,76 @@ int func_002E6C10();
 
 void func_00165EE0(float *arg0, float *arg1);
 
+typedef struct Sub_00166AF0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ f32 unk_C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+} Sub_00166AF0;
+
+typedef struct Obj_00166AF0 {
+    u8 pad_0[0x90];
+    /* 0x90 */ Sub_00166AF0 unk_90;
+} Obj_00166AF0;
+
+f32 func_0020E470(f32, f32, f32, f32);
+
+f32 func_0020E570(f32, f32, f32, f32);
+
+typedef struct Obj_00161F40 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[4];
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+} Obj_00161F40;
+
+typedef struct Sub_00161F40 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[8];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    u8 pad_14[8];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ s16 unk_28;
+    /* 0x2A */ s16 unk_2A;
+    /* 0x2C */ s16 unk_2C;
+    /* 0x2E */ s16 unk_2E;
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+    u8 pad_34[0x14];
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
+    u8 pad_5C[0x28];
+    /* 0x84 */ f32 unk_84;
+    /* 0x88 */ f32 unk_88;
+    /* 0x8C */ f32 unk_8C;
+    /* 0x90 */ f32 unk_90;
+    /* 0x94 */ s16 unk_94;
+    /* 0x96 */ s16 unk_96;
+} Sub_00161F40;
+
+Sub_00161F40 *func_001872F0(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00161800);
 
 int func_00161970(Holder *arg0, int arg1)
@@ -118,7 +188,55 @@ Sub_00161E60 *func_00161E60(Obj_00161E60 *arg0)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00161F40);
+/* Gets an object from func_001872F0 for arg3's word at 0xC and copies arg3's values into it.
+   Mode 0 writes the four words from 0x48, mode 1 the four from 0x4C; any other mode returns 0. */
+Sub_00161F40 *func_00161F40(s32 arg0, s32 arg1, s32 arg2, Obj_00161F40 *arg3)
+{
+    Sub_00161F40 *result = 0;
+    Sub_00161F40 *p;
+
+    switch (arg2) {
+    case 0:
+        p = func_001872F0(arg3->unk_C);
+        if (p != 0) {
+            result = p;
+            p->unk_0 = arg3->unk_0;
+            p->unk_C = arg3->unk_8;
+            p->unk_10 = arg1;
+            p->unk_1C = arg3->unk_14;
+            p->unk_20 = p->unk_22 = p->unk_24 = p->unk_26 = p->unk_28 = arg3->unk_10;
+            p->unk_2A = p->unk_2C = p->unk_2E = p->unk_30 = p->unk_32 = arg3->unk_18;
+            p->unk_48 = p->unk_4C = p->unk_50 = p->unk_54 = arg3->unk_1C;
+            p->unk_84 = arg3->unk_20;
+            p->unk_88 = arg3->unk_24;
+            p->unk_8C = arg3->unk_28;
+            p->unk_90 = arg3->unk_2C;
+            p->unk_94 = arg3->unk_30;
+            p->unk_96 = arg3->unk_34;
+        }
+        break;
+    case 1:
+        p = func_001872F0(arg3->unk_C);
+        if (p != 0) {
+            result = p;
+            p->unk_0 = arg3->unk_0;
+            p->unk_C = arg3->unk_8;
+            p->unk_10 = arg1;
+            p->unk_1C = arg3->unk_14;
+            p->unk_20 = p->unk_22 = p->unk_24 = p->unk_26 = p->unk_28 = arg3->unk_10;
+            p->unk_2A = p->unk_2C = p->unk_2E = p->unk_30 = p->unk_32 = arg3->unk_18;
+            p->unk_4C = p->unk_50 = p->unk_54 = p->unk_58 = arg3->unk_1C;
+            p->unk_84 = arg3->unk_20;
+            p->unk_88 = arg3->unk_24;
+            p->unk_8C = arg3->unk_28;
+            p->unk_90 = arg3->unk_2C;
+            p->unk_94 = arg3->unk_30;
+            p->unk_96 = arg3->unk_34;
+        }
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_001620E0);
 
@@ -165,6 +283,25 @@ void func_00165EE0(float *arg0, float *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00165EF0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00166AF0);
+/* Steps the value at +0x14 of the block at +0x90 with one of two helpers, chosen by bit 0x1 of +0x8.
+   When func_0020E570 returns the value at +0x10, the function sets bit 0x2 of +0x8. */
+void func_00166AF0(Obj_00166AF0 *arg0)
+{
+    Sub_00166AF0 *s = &arg0->unk_90;
+    f32 unk18;
+
+    if (s->unk_4 == 0)
+        return;
+    if (s->unk_0 == 0)
+        return;
+    unk18 = s->unk_18;
+    if (!(s->flags & 1)) {
+        s->unk_14 = func_0020E570(s->unk_14, unk18, s->unk_C, s->unk_10);
+        if (s->unk_14 == s->unk_10)
+            s->flags |= 2;
+    } else {
+        s->unk_14 = func_0020E470(s->unk_14, unk18, s->unk_C, s->unk_10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00161800", func_00166B90);

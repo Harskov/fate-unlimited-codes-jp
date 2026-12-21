@@ -35,6 +35,8 @@ s32 func_00252AD0(s32, s32);
 
 int func_00252A60(int arg0);
 
+void func_00252EC0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252470);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_002526C0);
@@ -143,10 +145,56 @@ int func_00252D10(int arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252D80);
+/* Checks the request's arguments, then makes sure the next four entries of the ring at
+   D_00529560 are free before it queues one entry tagged 0x4D and passes the six
+   arguments on to func_00252EC0. */
+int func_00252D80(u32 arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+{
+    int i;
+    int n;
+    u32 data;
+
+    if (arg0 >= 0x1000) {
+        return -2;
+    }
+    if ((arg1 | arg3 | arg5) & 0xF) {
+        return -3;
+    }
+    if (arg2 < 0x1FFFF1 && arg4 < 0x1FFFF1 && arg6 < 0x1FFFF1) {
+        i = D_00529548[0];
+        for (n = 4; n > 0; n--) {
+            if (D_00529560[i].unk_0 >= 0) {
+                return -1;
+            }
+            i = (i + 1) % 32;
+        }
+        i = D_00529548[0];
+        data = arg0 << 8;
+        D_00529560[i].unk_0 = (data & 0xFFFFFF) | 0x4D000000;
+        D_00529548[0] = (i + 1) % 32;
+        func_00252EC0(arg1, arg2, arg3, arg4, arg5, arg6);
+        return 0;
+    }
+    return -4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252EC0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252FD0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00253080);
+int func_00253080(int arg0)
+{
+    s32 i;
+    Obj_00529560 *p;
+    u32 data;
+
+    i = D_00529548[0];
+    p = &D_00529560[i];
+    if (p->unk_0 >= 0) {
+        return -1;
+    }
+    data = (arg0 != 0) << 16;
+    p->unk_0 = (data & 0xFFFFFF) | 0x42000000;
+    D_00529548[0] = (i + 1) % 32;
+    return 0;
+}

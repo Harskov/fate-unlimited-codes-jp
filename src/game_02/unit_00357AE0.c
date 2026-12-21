@@ -48,10 +48,24 @@ typedef struct Obj_00357EE0 {
     s32 unk_C;
     s32 unk_10;
     u8 unk_14[0x1C8];
-    u32 unk_1DC;
+    /* 0x1DC */ u32 flags;
     u8 unk_1E0[0x231C];
     struct Obj_00357EE0 *unk_24FC;
 } Obj_00357EE0;
+
+void func_00254600(s32);
+
+typedef struct Obj_00357F50 {
+    u8 unk_0[8];
+    s32 unk_8;
+    u8 unk_C[0x24D0];
+    s32 unk_24DC;
+    s32 unk_24E0;
+} Obj_00357F50;
+
+s32 func_0020E850(s32, s32);
+
+void func_00357C20(void);
 
 int func_00357AE0(void)
 {
@@ -75,7 +89,27 @@ int func_00357B40(void)
     return func_0015AFB0(0) >= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00357AE0", func_00357B80);
+// Clears the 18 used flags when every one is set. Then it asks func_0020E850 for an index
+// until that index's flag is clear, sets the flag and returns the index's entry of D_004DC2C0.
+int func_00357B80(void)
+{
+    int count;
+    int i;
+    int idx;
+
+    count = 0;
+    for (i = 0; i < 0x12; i++) {
+        if (D_00531F20[i] != 0)
+            count++;
+    }
+    if (count >= 0x12)
+        func_00357C20();
+    do {
+        idx = func_0020E850(0, 0x12);
+    } while (D_00531F20[idx] != 0);
+    D_00531F20[idx] = 1;
+    return D_004DC2C0[idx];
+}
 
 void func_00357C20(void)
 {
@@ -106,7 +140,7 @@ int func_00357EE0(Obj_00357EE0 *arg0)
     s32 b;
     s32 c;
 
-    flags = arg0->unk_1DC;
+    flags = arg0->flags;
     if (!(flags & 0x20000000)) {
         if (flags & 0x60)
             c = 2;
@@ -125,7 +159,19 @@ int func_00357EE0(Obj_00357EE0 *arg0)
     return func_00357EA0(a, b, c);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00357AE0", func_00357F50);
+void func_00357F50(Obj_00357F50 *arg0)
+{
+    Obj_00357F50 *obj;
+
+    obj = arg0;
+    if (obj == 0)
+        return;
+    if (obj->unk_24E0 >= 0)
+        return;
+    func_00254600(obj->unk_8 + 1);
+    obj->unk_24E0 = 0;
+    obj->unk_24DC = 0x63;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00357AE0", func_00357FB0);
 

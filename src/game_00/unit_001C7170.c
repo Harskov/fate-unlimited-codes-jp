@@ -40,13 +40,94 @@ typedef struct Obj_00522E90 {
 
 extern Obj_00522E90 D_00522E90[];
 
+extern s32 D_0051D894[];
+
+extern s32 D_005239C8[];
+
+typedef struct Obj_0051D8B0 {
+    u8 unk_0[0x28];
+    /* 0x28 */ s32 unk_28;
+} Obj_0051D8B0;
+
+extern Obj_0051D8B0 D_0051D8B0;
+
+typedef struct Obj40 {
+    u8 unk_0[0x4];
+    /* 0x04 */ s32 unk_4;
+    u8 unk_8[0x8];
+    /* 0x10 */ s32 flags;
+    /* 0x14 */ u32 unk_14;
+    u8 unk_18[0x4];
+    /* 0x1C */ u32 unk_1C;
+    u8 unk_20[0x20];
+} Obj40;
+
+typedef struct Obj_0051D890 {
+    u8 unk_0[0x58];
+    /* 0x58 */ Obj40 unk_58[1];
+} Obj_0051D890;
+
+s32 func_001CF280(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7170);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7390);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7780);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7880);
+// Reads entry arg0 of the 0x40-byte table at +0x58 of D_0051D890 and returns 1 when its word at +0x14
+// reaches the limit D_005239C8 selects, or reaches the second limit with the word at +0x1C high enough.
+s32 func_001C7880(s32 arg0)
+{
+    Obj_0051D8B0 *obj = &D_0051D8B0;
+    // !FAKE: the unit's header types D_0051D890 as 0x18-byte records, but this function steps it by 0x40 from +0x58; the block view stands in until the one declaration holds both
+    Obj40 *e = &((Obj_0051D890 *)D_0051D890)->unk_58[arg0];
+    s32 r;
+    u32 limit;
+    u32 count;
+
+    if (D_0051D894[0] != 2)
+        return 0;
+    if (func_001CF280(2, obj->unk_28) == 13)
+        return 0;
+    if (!(e->flags & 0x10) && e->unk_4 == 0x12)
+        return 0;
+
+    r = 0;
+    if (obj->unk_28 == 2) {
+        switch (D_005239C8[0]) {
+        case 0:
+            limit = 0x43238;
+            break;
+        case 1:
+            limit = 0x71868;
+            break;
+        case 2:
+            limit = 0x9FE98;
+            break;
+        }
+        if (e->unk_14 >= limit)
+            r = 1;
+
+        switch (D_005239C8[0]) {
+        case 0:
+            count = 2;
+            limit = 0x320C8;
+            break;
+        case 1:
+            count = 4;
+            limit = 0x606F8;
+            break;
+        case 2:
+            count = 6;
+            limit = 0x900B0;
+            break;
+        }
+        if (e->unk_14 >= limit && e->unk_1C >= count)
+            r = 1;
+    }
+    return r != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7A00);
 

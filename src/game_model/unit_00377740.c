@@ -81,6 +81,15 @@ typedef struct Sub_003779D0 {
     s8 unk_204;
 } Sub_003779D0;
 
+typedef struct Sub_00377770 {
+    s32 unk_0;
+    u8 pad_4[0x400];
+    f32 unk_404[3];
+    f32 unk_410;
+} Sub_00377770;
+
+void func_00165EE0(float *, float *);
+
 s32 func_00377740(Obj_00377740 *arg0, s32 arg1)
 {
     if (arg0 == 0)
@@ -92,7 +101,29 @@ s32 func_00377740(Obj_00377740 *arg0, s32 arg1)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377740", func_00377770);
+// clears bit 0x4 of the slot's object when the vector is zero; otherwise passes the vector to func_00165EE0, stores arg5 and sets the bit
+// the vector is tested twice; probably a helper or macro that repeats the caller's test
+void func_00377770(Obj_00377740 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+{
+    f32 vec[3];
+
+    if (arg0 != 0 && arg0 != 0 && arg1 < 4) {
+        if (arg0->unk_23EC[arg1] != 0) {
+            if (arg2 == 0.0f && arg3 == 0.0f && arg4 == 0.0f) {
+                ((Sub_00377770 *)arg0->unk_23EC[arg1])->unk_0 &= ~4;
+                return;
+            }
+            vec[0] = arg2;
+            vec[1] = arg3;
+            vec[2] = arg4;
+            if (vec[0] == 0.0f && vec[1] == 0.0f && vec[2] == 0.0f)
+                return;
+            func_00165EE0(((Sub_00377770 *)arg0->unk_23EC[arg1])->unk_404, vec);
+            ((Sub_00377770 *)arg0->unk_23EC[arg1])->unk_410 = arg5;
+            ((Sub_00377770 *)arg0->unk_23EC[arg1])->unk_0 |= 4;
+        }
+    }
+}
 
 // arg0 is tested twice; probably a validity macro around a second test of the same pointer
 void func_00377870(Obj_00377740 *arg0, s32 arg1, s8 arg2)

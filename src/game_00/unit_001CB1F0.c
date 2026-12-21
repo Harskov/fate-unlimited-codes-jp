@@ -107,6 +107,11 @@ void func_001CA550(Obj_001CC220 *arg0);
 
 void *memset(void *, int, unsigned int);
 
+typedef struct Obj_001CBB60 {
+    u8 pad_0[0x1E4];
+    /* 0x1E4 */ s32 flags;
+} Obj_001CBB60;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB1F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB2C0);
@@ -115,7 +120,16 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB760);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBA10);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBB60);
+// Stores the second object at +0x2F8, then sets bit 0x80000 of +0x28 when bit 0x20000000
+// of that object's word at +0x1E4 is set. A null object changes nothing.
+void func_001CBB60(Obj_001CC220 *arg0, Obj_001CBB60 *arg1)
+{
+    if (arg1 == 0)
+        return;
+    arg0->unk_2F8 = (s32)arg1;
+    if (arg1->flags & 0x20000000)
+        arg0->unk_28 |= 0x80000;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBBB0);
 

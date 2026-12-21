@@ -64,6 +64,68 @@ extern s32 D_00523DAC[];
 
 void func_00211130(s32);
 
+typedef struct Obj10 {
+    u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+} Obj10;
+
+typedef struct Elem_00329380 {
+    /* 0x00 */ s32 unk_0[23];
+    /* 0x5C */ void *unk_5C;
+} Elem_00329380;
+
+typedef struct Sub_00329380 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[2];
+    /* 0x06 */ u16 count;
+    /* 0x08 */ u16 unk_8;
+    /* 0x0A */ u16 unk_A;
+    /* 0x0C */ Elem_00329380 *unk_C;
+    u8 pad_10[4];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 *unk_18;
+    /* 0x1C */ Obj10 *unk_1C;
+} Sub_00329380;
+
+typedef struct Obj_00329380 {
+    u8 pad_0[0xC];
+    /* 0x0C */ s32 unk_C[2];
+    /* 0x14 */ Sub_00329380 unk_14;
+} Obj_00329380;
+
+void func_003294D0(Obj_00329380 *arg0);
+
+typedef struct Obj_00328D10 {
+    u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    u8 pad_10[0x34];
+    /* 0x44 */ s32 unk_44;
+} Obj_00328D10;
+
+typedef struct Sub_00328D10 {
+    /* 0x00 */ Obj_00328D10 *unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ struct Sub_00328D10 *next;
+} Sub_00328D10;
+
+typedef struct Elem_00531B20 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ Sub_00328D10 *unk_8;
+} Elem_00531B20;
+
+extern Elem_00531B20 D_00531B20[];
+
+extern Obj_00328D10 *D_00531998[];
+
+s32 func_003291D0(s32 *arg0, s32 arg1, s32 arg2);
+
+void func_00329120(Obj_00328D10 *arg0, s32 arg1);
+
+void func_00177580(void * *, void * *);
+
+void func_00179380(s32 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328B00);
 
 void *func_00328BD0(Obj_00328BD0 *o)
@@ -73,7 +135,31 @@ void *func_00328BD0(Obj_00328BD0 *o)
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328BE0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328D10);
+// Walks the list of each of the four records at D_00531B20 up to the entry whose first word is 1.
+// For each entry it stores the entry's object in D_00531998, then calls func_00329120(obj, 1)
+// when func_003291D0 returns 0 for that object; the first argument is not read.
+void func_00328D10(s32 arg0, s32 arg1)
+{
+    s32 i;
+    Elem_00531B20 *rec;
+    Sub_00328D10 *entry;
+    Sub_00328D10 *next;
+    Obj_00328D10 *obj;
+
+    rec = D_00531B20;
+    for (i = 0; i < 4; i++, rec++) {
+        entry = rec->unk_8;
+        while (entry->unk_0 != (Obj_00328D10 *)1) {
+            next = entry->next;
+            obj = entry->unk_0;
+            D_00531998[0] = obj;
+            if (func_003291D0(&obj->unk_C, arg1, 0) == 0) {
+                func_00329120(obj, 1);
+            }
+            entry = next;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328DD0);
 
@@ -112,7 +198,18 @@ void func_00329020(Obj_00328BD0 *o, int i, int v)
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329050);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329120);
+void func_00329120(Obj_00328D10 *arg0, s32 arg1)
+{
+    if (arg1 & 2) {
+        D_00531998[0] = arg0;
+        arg0->unk_C = 0xF0;
+        func_003291D0(&arg0->unk_C, 0, 0);
+    }
+    if (arg1 & 1) {
+        func_00179380(&arg0->unk_44);
+    }
+    func_00177580((void **)D_00531B50[0], (void **)arg0);
+}
 
 void func_003291B0(s32 arg0)
 {
@@ -123,7 +220,41 @@ void func_003291B0(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_003291D0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329380);
+/* Points each element after the first at its slice of the word table,
+   clears the first element's 23 words and copies the record's fields into them. */
+void func_00329380(Obj_00329380 *arg0, Obj10 *arg1, s32 arg2, s32 arg3)
+{
+    Sub_00329380 *s = &arg0->unk_14;
+    s32 end = (s32)arg1 + arg3;
+    Elem_00329380 *e;
+    int i;
+    int j;
+
+    s->unk_1C = arg1;
+    func_003294D0(arg0);
+    for (i = 1; i < s->count; i++) {
+        e = &s->unk_C[i];
+        e->unk_5C = &s->unk_18[s->unk_A * (s->count - i)];
+    }
+
+    e = s->unk_C;
+    for (j = 0; j < 23; j++) {
+        e->unk_0[j] = 0;
+    }
+    e->unk_0[13] = (s32)arg0->unk_C;
+    e->unk_0[15] = s->unk_0;
+    e->unk_0[16] = s->count;
+    e->unk_0[17] = s->unk_8;
+    e->unk_0[18] = s->unk_A;
+    e->unk_0[14] = -1;
+    e->unk_0[19] = (s32)s->unk_C;
+    e->unk_0[20] = s->unk_14;
+    e->unk_0[21] = (s32)s->unk_18;
+    e->unk_0[22] = s->unk_1C->unk_C;
+    e->unk_5C = s->unk_1C;
+    e->unk_0[11] = 0x100;
+    s->unk_C[1].unk_0[22] = end;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_003294D0);
 

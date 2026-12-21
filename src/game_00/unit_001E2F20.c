@@ -52,6 +52,30 @@ typedef struct Obj_001E3560 {
 
 s32 func_001619C0();
 
+typedef struct Obj_001E3150 {
+    u8 pad_0[0x1DC];
+    /* 0x1DC */ s32 flags;
+    u8 pad_1E0[0x23FC - 0x1E0];
+    /* 0x23FC */ s32 unk_23FC;
+    u8 pad_2400[0x4];
+    /* 0x2404 */ s32 unk_2404;
+} Obj_001E3150;
+
+typedef struct Elem_001E3150 {
+    /* 0x00 */ Obj_001E3150 *unk_0;
+    u8 pad_4[0x8];
+    /* 0x0C */ struct Elem_001E3150 *next;
+} Elem_001E3150;
+
+typedef struct Sub_001E3150 {
+    u8 pad_0[0xB4];
+    /* 0xB4 */ s32 unk_B4;
+} Sub_001E3150;
+
+extern Elem_001E3150 *D_0051C858[];
+
+void func_001AB330(Obj_001E3150 *obj, s32 *arg1);
+
 s32 func_001E2F20(void)
 {
     return D_0051F138[0];
@@ -76,7 +100,41 @@ void func_001E3140(Obj_001E3140 *p, s32 arg1)
     p->unk_B8 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E3150);
+// With arg0 zero, clears bit 0x4000 of every object on both lists. Otherwise, for each object
+// with 0x8000 set and 0x4000 clear, stores the value at +0xB4 of D_0051D8B0[1] (or -1),
+// calls func_001AB330 on it and clears 0x8000.
+void func_001E3150(s32 arg0)
+{
+    s32 *p = D_0051D8B0;
+    Elem_001E3150 *node;
+    Sub_001E3150 *src;
+    s32 i;
+    s32 val;
+
+    val = -1;
+    if (arg0 == 0) {
+        for (i = 0; i < 2; i++) {
+            for (node = D_0051C858[i]->next; node != 0; node = node->next) {
+                node->unk_0->flags &= ~0x4000;
+            }
+        }
+    } else {
+        src = (Sub_001E3150 *)p[1];
+        if (src != 0) {
+            val = src->unk_B4;
+        }
+        for (i = 0; i < 2; i++) {
+            for (node = D_0051C858[i]->next; node != 0; node = node->next) {
+                if ((node->unk_0->flags & 0x4000) == 0 && (node->unk_0->flags & 0x8000) != 0) {
+                    node->unk_0->unk_2404 = val;
+                    node->unk_0->unk_23FC = val;
+                    func_001AB330(node->unk_0, &node->unk_0->unk_23FC);
+                    node->unk_0->flags &= ~0x8000;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E3290);
 

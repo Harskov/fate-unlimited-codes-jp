@@ -84,7 +84,7 @@ typedef struct Obj_001F4B00 {
 int func_002E6C10(int);
 
 typedef struct Obj_001F5490 {
-    u32 unk_0;
+    /* 0x00 */ u32 flags;
     u8 unk_4[0x184];
     void *unk_188;
     void *unk_18C;
@@ -95,7 +95,63 @@ void func_002A7C48();
 
 void func_002A7038();
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4AB0);
+typedef struct Sub_001F4AB0 {
+    void *unk_0;
+    u8 pad_4[4];
+    /* 0x08 */ struct Sub_001F4AB0 *next;
+} Sub_001F4AB0;
+
+typedef struct Obj_001F4AB0 {
+    u8 unk_0[0x28];
+    Sub_001F4AB0 *unk_28;
+} Obj_001F4AB0;
+
+typedef struct Elem_001F4FD0 {
+    u8 unk_0[0xC];
+    Sub_001F4FA0 *unk_C;
+    u8 unk_10[0xE0];
+} Elem_001F4FD0;
+
+struct Sub_001F4FD0;
+
+typedef struct Obj_001F4FD0 {
+    /* 0x00 */ u32 flags;
+    u8 unk_4[0x24];
+    struct Sub_001F4FD0 *unk_28;
+    u8 unk_2C[0x40];
+    Elem_001F4FD0 *unk_6C;
+} Obj_001F4FD0;
+
+typedef struct Sub_001F4FD0 {
+    Obj_001F4FD0 *unk_0;
+    u8 pad_4[4];
+    /* 0x08 */ struct Sub_001F4FD0 *next;
+} Sub_001F4FD0;
+
+s32 func_001619C0(Obj_001F4FD0 *arg0, s32 arg1);
+
+// Returns the arg1-th entry, counting from 1, of the list at +0x28; an entry of 1 ends the list.
+// With arg1 0 it returns the object itself.
+void *func_001F4AB0(Obj_001F4AB0 *arg0, s32 arg1)
+{
+    Sub_001F4AB0 *link;
+    void *entry;
+    s32 i;
+
+    i = 1;
+    if (arg1 == 0)
+        return arg0;
+    link = arg0->unk_28;
+    entry = link->unk_0;
+    while (entry != (void *)1) {
+        if (i == arg1)
+            return entry;
+        link = link->next;
+        entry = link->unk_0;
+        i++;
+    }
+    return 0;
+}
 
 void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
 {
@@ -133,7 +189,31 @@ s32 func_001F4FA0(s32 arg0, s32 arg1)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4FD0);
+// Looks arg1 up in arg0's table, then in each object of arg0's list (ended by
+// the sentinel 1) whose word at 0 has bit 0x400000 clear; the first index found
+// selects the entry of arg0's array at 0x6C, whose value goes to func_002E6C10.
+s32 func_001F4FD0(Obj_001F4FD0 *arg0, s32 arg1)
+{
+    Sub_001F4FD0 *node;
+    Obj_001F4FD0 *p;
+    s32 i;
+
+    i = func_001619C0(arg0, arg1);
+    if (i >= 0)
+        return func_002E6C10(arg0->unk_6C[i].unk_C->unk_C);
+    node = arg0->unk_28;
+    p = node->unk_0;
+    while (p != (Obj_001F4FD0 *)1) {
+        if (!(p->flags & 0x400000)) {
+            i = func_001619C0(p, arg1);
+            if (i >= 0)
+                return func_002E6C10(arg0->unk_6C[i].unk_C->unk_C);
+        }
+        node = node->next;
+        p = node->unk_0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F50B0);
 
@@ -161,7 +241,7 @@ void func_001F5490(Obj_001F5490 *arg0)
 {
     void *p;
 
-    if (arg0->unk_0 & 0x80000000) {
+    if (arg0->flags & 0x80000000) {
         p = arg0->unk_190;
         if (p != 0) {
             func_002A7C48(p);

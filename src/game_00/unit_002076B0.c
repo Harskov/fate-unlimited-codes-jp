@@ -52,7 +52,9 @@ typedef struct Obj_00208200 {
 extern Obj_00208200 *func_00208200(char *arg0);
 
 typedef struct Obj_00207830 {
-    u8 unk_0[0x2C];
+    u8 unk_0[0x24];
+    s32 unk_24;
+    u8 unk_28[4];
     s32 unk_2C;
 } Obj_00207830;
 
@@ -100,6 +102,22 @@ void *func_00177B00(void **head);
 void func_001795F0(void *arg0, void *arg1, void *arg2);
 
 void func_00208470(char *dst, char *src);
+
+extern Obj_002077F0 *D_00522C58[];
+
+typedef struct Sub_00207830 {
+    u8 unk_0[4];
+    /* 0x04 */ s32 count;
+    Obj_00207830 *unk_8;
+} Sub_00207830;
+
+extern s16 D_00522C82[];
+
+extern s32 D_00522C88[];
+
+void * func_0020EC40(s32, s32);
+
+void func_00178060(void *arg0);
 
 s32 func_002076B0(char *arg0)
 {
@@ -158,7 +176,29 @@ int func_002077F0(void)
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207830);
+/* Searches each table entry's 0x30-byte records for the first one whose name compares equal to arg0 and whose word at +0x24 is set; the entry being searched is left in D_00522C58. */
+Obj_00207830 *func_00207830(char *arg0)
+{
+    int i;
+    int j;
+    Obj_002077F0 *p;
+    Sub_00207830 *sub;
+    Obj_00207830 *e;
+
+    for (i = 0; i < D_00522C48[0]; i++) {
+        p = &D_00522C60[0][i];
+        D_00522C58[0] = p;
+        sub = (Sub_00207830 *)p->unk_4;
+        if (sub != 0) {
+            for (j = 0; j < sub->count; j++) {
+                e = &sub->unk_8[j];
+                if (func_00207730((char *)e, arg0) == 0 && e->unk_24 != 0)
+                    return e;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_00207940(char *arg0)
 {
@@ -320,7 +360,27 @@ s32 func_002084F0(Obj_002084F0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208570);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00208660);
+// clears the words at D_00522C84 and D_00522C88 and the halfwords at D_00522C80 and D_00522C82;
+// a nonzero arg0 goes into D_00522C82, and func_0020EC40's result for it into D_00522C8C;
+// both paths then call func_00178060 on D_00522C90
+void func_00208660(s32 arg0)
+{
+    if (arg0 != 0) {
+        D_00522C88[0] = 0;
+        D_00522C84[0] = 0;
+        D_00522C80[0] = 0;
+        D_00522C82[0] = arg0;
+        D_00522C8C[0] = func_0020EC40(D_00522C82[0], 0x3C);
+        func_00178060(D_00522C90);
+        return;
+    }
+    D_00522C88[0] = 0;
+    D_00522C84[0] = 0;
+    D_00522C80[0] = 0;
+    D_00522C82[0] = 0;
+    D_00522C8C[0] = 0;
+    func_00178060(D_00522C90);
+}
 
 s32 func_00208700(void *arg0, s32 arg1, s32 arg2)
 {

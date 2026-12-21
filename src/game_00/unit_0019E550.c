@@ -32,8 +32,10 @@ typedef struct Obj {
 } Obj;
 
 typedef struct Obj_0019E550 {
-    unsigned char unk_0[0x5C];
-    int unk_5C;
+    unsigned char unk_0[0x8];
+    /* 0x08 */ int flags;
+    unsigned char unk_C[0x5C - 0xC];
+    /* 0x5C */ int unk_5C;
 } Obj_0019E550;
 
 typedef struct Obj_0019E550_2 {
@@ -61,6 +63,32 @@ void func_0019DA00(Obj *o);
 s32 func_0020E850(s32 a, s32 b);
 
 s32 func_00333630(Obj *o, s32 mask);
+
+typedef struct Sub_001A2680 {
+    u8 pad_0[0x8];
+    /* 0x08 */ Obj_0019E550_2 unk_8;
+} Sub_001A2680;
+
+typedef struct Elem_001A2680 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[0x18 - 0x4];
+    /* 0x18 */ s32 unk_18;
+} Elem_001A2680;
+
+typedef struct Obj_001A2680 {
+    u8 pad_0[0x14];
+    /* 0x14 */ Sub_001A2680 *unk_14;
+    u8 pad_18[0x1E4 - 0x18];
+    /* 0x1E4 */ s32 unk_1E4;
+    u8 pad_1E8[0x157C - 0x1E8];
+    /* 0x157C */ s32 *unk_157C;
+    /* 0x1580 */ Elem_001A2680 unk_1580[0x48];
+    u8 pad_1D60[0x1DD0 - 0x1D60];
+    /* 0x1DD0 */ s32 unk_1DD0;
+    /* 0x1DD4 */ s32 unk_1DD4;
+} Obj_001A2680;
+
+int func_001A27C0(Obj_0019E550_2 *o, int n);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_0019E550);
 
@@ -243,7 +271,41 @@ void func_001A2620(Obj_001A2620 *o)
     memset(&o->unk_1C, -1, 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019E550", func_001A2680);
+// Fills entry n of the 0x48 entries at 0x1580 from the id table at 0x157C, or every entry up to the
+// first id of -1 when n is negative; that case also clears 0x1DD0, 0x1DD4 and bits 0x40000, 0x80000
+// of 0x1E4, and zeroes each entry's word at +0x18.
+void func_001A2680(Obj_001A2680 *o, s32 n)
+{
+    s32 end;
+    s32 i;
+    s32 id;
+
+    if (o->unk_157C == 0)
+        return;
+    if (o->unk_14->unk_8.unk_C->flags & 0x10)
+        return;
+
+    if (n >= 0) {
+        i = n;
+        end = n + 1;
+    } else {
+        o->unk_1DD0 = 0;
+        o->unk_1DD4 = 0;
+        o->unk_1E4 &= ~0x40000;
+        o->unk_1E4 &= ~0x80000;
+        i = 0;
+        end = 0x48;
+    }
+
+    for (; i < end; i++) {
+        id = o->unk_157C[i];
+        if (id == -1)
+            break;
+        o->unk_1580[i].unk_0 = func_001A27C0(&o->unk_14->unk_8, id);
+        if (n < 0)
+            o->unk_1580[i].unk_18 = 0;
+    }
+}
 
 int func_001A27C0(Obj_0019E550_2 *o, int n)
 {

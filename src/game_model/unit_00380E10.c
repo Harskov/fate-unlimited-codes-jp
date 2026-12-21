@@ -5,7 +5,8 @@ void func_001A6190();
 
 typedef struct Obj_003812B0 {
     /* 0x000 */ s32 flags;
-    /* 0x004 */ u8 pad_4[8];
+    /* 0x004 */ s32 unk_4;
+    /* 0x008 */ u8 pad_8[4];
     /* 0x00C */ s32 unk_C;
     /* 0x010 */ f32 unk_10[4];
     /* 0x020 */ u8 pad_20[0x24];
@@ -45,10 +46,25 @@ typedef struct Sub_00380E10 {
 } Sub_00380E10;
 
 typedef struct Obj_00380E10 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 pad_4[0x4C];
     /* 0x50 */ Sub_00380E10 *unk_50;
 } Obj_00380E10;
+
+typedef struct Obj_00382840 {
+    /* 0x000 */ s32 flags;
+    /* 0x004 */ u8 pad_4[0x28];
+    /* 0x02C */ f32 unk_2C;
+    /* 0x030 */ f32 unk_30;
+    /* 0x034 */ u8 pad_34[0x17C];
+    /* 0x1B0 */ s32 unk_1B0;
+    /* 0x1B4 */ u8 pad_1B4[0xEC];
+    /* 0x2A0 */ s32 counter;
+} Obj_00382840;
+
+void func_003820A0(Obj_00382840 *arg0);
+
+void func_00381FD0(Obj_00382840 *arg0);
 
 s32 func_00380E10(void *arg0, Obj_00380E10 *arg1)
 {
@@ -57,7 +73,7 @@ s32 func_00380E10(void *arg0, Obj_00380E10 *arg1)
     if (sub == 0) {
         return 0;
     }
-    if (arg1->unk_0 & 4) {
+    if (arg1->flags & 4) {
         func_0015D130(arg0, sub->unk_8);
     } else {
         func_0015D130(arg0, sub->unk_14);
@@ -96,7 +112,26 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003812F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003813B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00381940);
+void func_00381940(s32 *arg0, Obj_003812B0 *arg1, s32 arg2)
+{
+    Obj_003812B0 *linked;
+
+    switch (arg2) {
+    case 0:
+        *arg0 = arg1->unk_C + 0x290;
+        break;
+    case 1:
+        linked = (Obj_003812B0 *)arg1->unk_4C;
+        if (linked == 0) {
+            *arg0 = arg1->unk_C + 0x290;
+        } else if (arg1->flags & 2) {
+            *arg0 = linked->unk_4 + 0x290;
+        } else {
+            *arg0 = linked->unk_C + 0x290;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003819C0);
 
@@ -172,7 +207,40 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00381FD0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003820A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00382840);
+// Returns 0 at once when the word at +0x1B0 is 0. Otherwise it moves that word from 1 to 2 once
+// +0x2A0 is positive, calls the two update functions, and returns 2 when bit 0x8 is set and the
+// pair at +0x2C lies outside -32..672 by -32..480. Bit 0x1 sets the word to 3; the result is 1
+// only on the call that first sets it to 3.
+s32 func_00382840(Obj_00382840 *arg0)
+{
+    s32 flags;
+    s32 state;
+
+    if (arg0->unk_1B0 == 0)
+        return 0;
+
+    if (arg0->unk_1B0 == 1 && arg0->counter > 0)
+        arg0->unk_1B0 = 2;
+
+    func_003820A0(arg0);
+    func_00381FD0(arg0);
+
+    flags = arg0->flags;
+    if (flags & 0x8) {
+        if (!(arg0->unk_2C <= 672.0f && arg0->unk_2C >= -32.0f &&
+              arg0->unk_30 <= 480.0f && arg0->unk_30 >= -32.0f))
+            return 2;
+    }
+
+    state = arg0->unk_1B0;
+    if (flags & 0x1)
+        arg0->unk_1B0 = 3;
+    arg0->counter++;
+
+    if (arg0->unk_1B0 == 3 && state != 3)
+        return 1;
+    return 0;
+}
 
 // Walks the 80 objects func_00380E60 hands out. Each one with bit 0x100 set whose word at +0x4C
 // equals arg0 has that word cleared, is passed to func_00381CD0, and then loses bit 0x1.

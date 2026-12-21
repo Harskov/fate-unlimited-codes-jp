@@ -33,7 +33,59 @@ extern s32 D_00522BA0[];
 
 s8 tolower(s8);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002057D0", func_002057D0);
+extern s32 D_00522BA4[];
+
+extern s32 D_00522BA8[];
+
+extern s32 D_00522BAC[];
+
+extern s32 D_00522BB0[];
+
+extern s32 D_00522BB4[];
+
+s32 func_0020FA40(void);
+
+// Keeps the old values of D_00522B98..D_00522BA4 in D_00522BA8..D_00522BB4, then copies arg0
+// into D_00522B98 and D_00522BA0 and arg1 into D_00522B9C. Mode 1 restores the kept values;
+// mode -2 keeps the current values and then, like mode -1, only raises the three words.
+void func_002057D0(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (func_0020FA40() >= 2) {
+        return;
+    }
+    switch (arg2) {
+    default:
+        D_00522BA8[0] = D_00522B98[0];
+        D_00522BB0[0] = D_00522BA0[0];
+        D_00522BAC[0] = D_00522B9C[0];
+        D_00522BB4[0] = D_00522BA4[0];
+        D_00522B98[0] = arg0;
+        D_00522BA0[0] = arg0;
+        D_00522B9C[0] = arg1;
+        break;
+    case 1:
+        D_00522B98[0] = D_00522BA8[0];
+        D_00522BA0[0] = D_00522BB0[0];
+        D_00522B9C[0] = D_00522BAC[0];
+        D_00522BA4[0] = D_00522BB4[0];
+        break;
+    case -2:
+        D_00522BA8[0] = D_00522B98[0];
+        D_00522BB0[0] = D_00522BA0[0];
+        D_00522BAC[0] = D_00522B9C[0];
+        D_00522BB4[0] = D_00522BA4[0];
+        /* fallthrough */
+    case -1:
+        if (D_00522B98[0] < arg0) {
+            D_00522B98[0] = arg0;
+            D_00522BA0[0] = arg0;
+        }
+        if (D_00522B9C[0] < arg1) {
+            D_00522B9C[0] = arg1;
+        }
+        break;
+    }
+}
 
 void func_00205970(s32 arg0, s32 arg1)
 {

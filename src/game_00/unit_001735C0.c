@@ -27,6 +27,10 @@ extern s32 D_0051AC5C[];
 
 void func_00176490(int a, int b, int c, int d);
 
+extern void (*D_0052C158[])(int, int);
+
+void func_00202010(s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_001735C0);
 
 void *func_001736B0(int *arg0)
@@ -176,9 +180,122 @@ void func_001761F0(unsigned int arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_001762D0);
+/* Stores the four settings in D_0051AC50..D_0051AC5C. It passes the first to func_00202010
+   and the other three, with the codes 6, 8 and 0x14, to the function pointer at D_0052C158. */
+void func_001762D0(int arg0, int arg1, int arg2, int arg3)
+{
+    D_0051AC50[0] = arg0;
+    switch (arg0) {
+    case 0:
+        func_00202010(0);
+        break;
+    case 1:
+        func_00202010(1);
+        break;
+    case 2:
+        func_00202010(2);
+        break;
+    case 3:
+        func_00202010(3);
+        break;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_00176490);
+    D_0051AC54[0] = arg1;
+    switch (arg1) {
+    case 0:
+        D_0052C158[0](6, 0);
+        break;
+    case 1:
+        D_0052C158[0](6, 1);
+        break;
+    }
+
+    D_0051AC58[0] = arg2;
+    switch (arg2) {
+    case 0:
+        D_0052C158[0](8, 0);
+        break;
+    case 1:
+        D_0052C158[0](8, 1);
+        break;
+    }
+
+    D_0051AC5C[0] = arg3;
+    switch (arg3) {
+    case 0:
+        D_0052C158[0](0x14, 1);
+        break;
+    case 1:
+        D_0052C158[0](0x14, 2);
+        break;
+    case 2:
+        D_0052C158[0](0x14, 3);
+        break;
+    }
+}
+
+/* Compares each of the four settings with the value stored in D_0051AC50..D_0051AC5C.
+   For each one that differs, it stores the new value and passes it on with the same
+   calls as func_001762D0. */
+void func_00176490(int a, int b, int c, int d)
+{
+    if (D_0051AC50[0] != a) {
+        D_0051AC50[0] = a;
+        switch (a) {
+        case 0:
+            func_00202010(0);
+            break;
+        case 1:
+            func_00202010(1);
+            break;
+        case 2:
+            func_00202010(2);
+            break;
+        case 3:
+            func_00202010(3);
+            break;
+        }
+    }
+
+    if (D_0051AC54[0] != b) {
+        D_0051AC54[0] = b;
+        switch (b) {
+        case 0:
+            D_0052C158[0](6, 0);
+            break;
+        case 1:
+            D_0052C158[0](6, 1);
+            break;
+        }
+    }
+
+    if (D_0051AC58[0] != c) {
+        D_0051AC58[0] = c;
+        switch (c) {
+        case 0:
+            D_0052C158[0](8, 0);
+            break;
+        case 1:
+            D_0052C158[0](8, 1);
+            break;
+        }
+    }
+
+    if (D_0051AC5C[0] != d) {
+        D_0051AC5C[0] = d;
+        switch (d) {
+        case 0:
+            D_0052C158[0](0x14, 1);
+            break;
+        case 1:
+            D_0052C158[0](0x14, 2);
+            break;
+        case 2:
+            D_0052C158[0](0x14, 3);
+            break;
+        }
+    }
+}
 
 int func_001766A0(int id, int side)
 {

@@ -189,7 +189,43 @@ void func_0019AEA0(int v)
     D_0051C804[0] = v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019AEB0);
+void func_0019AEB0(Obj0051E444 *o, int arg1, int arg2)
+{
+    if (o == 0)
+        return;
+
+    switch (arg2) {
+    case 0:
+        break;
+    case 1:
+        o->flags &= ~0x10000;
+        break;
+    case 2:
+        o->flags |= 0x10000;
+        break;
+    case 3:
+        o->flags |= 0x4;
+        o->flags &= ~0x10000;
+        break;
+    }
+
+    if (arg1 == 0xB || arg1 == 2) {
+        o->flags &= ~0x80000;
+        if (o->flags & 0x40000)
+            o->flags |= 0x80000;
+    }
+
+    o->flags &= ~0x4000;
+    o->unk_C = 0;
+    o->unk_8 = arg1;
+    if (arg1 == 1)
+        return;
+
+    o->unk_A0 = 0;
+    o->unk_2BC = 0;
+    o->unk_9C = 0x360B;
+    func_0019AA30(o);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019AFE0);
 

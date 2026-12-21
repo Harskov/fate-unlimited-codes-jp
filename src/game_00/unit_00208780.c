@@ -56,6 +56,22 @@ typedef struct Obj_00208A00 {
 
 int func_002088B0(char *a, char *b);
 
+void * func_0020EFF0(s32 *, s32);
+
+void *func_0020F130(s32 *arg0, s32 arg1);
+
+extern void *D_00522CC0[];
+
+typedef struct Obj_00209750 {
+    /* 0x00 */ s32 flags;
+    u8 pad_4[0xC];
+    void *unk_10;
+    u8 pad_14[0x8];
+    s32 unk_1C;
+    s32 pad_20;
+    s32 unk_24;
+} Obj_00209750;
+
 // registers the table at D_00522DB0 with the size 0x1C8000 and keeps the result
 void func_00208780(void)
 {
@@ -172,7 +188,33 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_00209600);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_002096A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_00209750);
+// Sets the word at +0x10 from the table D_00522CC0 or from one of two calls, chosen by the bits of the first word.
+// Modes 3 and 4 store to address 1, which faults on purpose.
+void func_00209750(Obj_00209750 *arg0)
+{
+    s32 flags = arg0->flags;
+
+    if (flags & 0x20) {
+        arg0->unk_10 = D_00522CC0[arg0->unk_24];
+    } else if (flags & 0x10) {
+        arg0->unk_10 = func_0020EFF0(D_00522DB0, arg0->unk_1C);
+    } else {
+        switch (flags & 0xF) {
+        case 1:
+            arg0->unk_10 = func_0020F130(D_00522DB0, arg0->unk_1C);
+            break;
+        case 2:
+            arg0->unk_10 = func_0020EFF0(D_00522DB0, arg0->unk_1C);
+            break;
+        case 3:
+            *(long long *)1 = 0;
+            /* fallthrough */
+        case 4:
+            *(long long *)1 = 0;
+            break;
+        }
+    }
+}
 
 s32 func_00209830(void)
 {

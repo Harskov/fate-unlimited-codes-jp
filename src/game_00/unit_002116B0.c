@@ -2,6 +2,20 @@
 
 extern char D_003DEED0[][20];
 
+int func_002130B0(unsigned int);
+
+typedef struct Obj_003DD110 {
+    u8 pad_0[4];
+    /* 0x04 */ u32 unk_4;
+    /* 0x08 */ f32 unk_8;
+    u8 pad_C[0xC];
+} Obj_003DD110;
+
+extern Obj_003DD110 D_003DD110[];
+
+/* the float at +0x8 of each 24-byte row of D_003DD110, read through its own symbol at 0x003DD118 */
+extern f32 D_003DD118[][6];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_002116B0);
 
 int func_00211760(const char *arg0)
@@ -40,7 +54,75 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211940);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_002119D0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211BB0);
+/* Computes the cell of arg0 in a 25 by 25 grid of cells 0.039062 wide and writes its four bounds to out.
+   A row of D_003DD110 whose word at +0x4 equals arg0 narrows the cell by half of 20 minus that row's float.
+   A result of func_002130B0 other than 1 or 2 writes zeros. */
+void func_00211BB0(unsigned int arg0, f32 *out)
+{
+    int ret;
+    int found;
+    u32 i;
+    u32 idx;
+    f32 col;
+    f32 row;
+    f32 inset;
+
+    ret = func_002130B0(arg0);
+    found = 0;
+    for (i = 0; i < 35; i++) {
+        if (D_003DD110[i].unk_4 == arg0) {
+            idx = i;
+            found = 1;
+            break;
+        }
+    }
+    col = 0.039062f * (f32)(arg0 % 25);
+    row = 0.039062f * (f32)(arg0 / 25 % 25);
+    if (found) {
+        inset = (20.0f - D_003DD118[idx][0]) / 2.0f;
+        switch (ret) {
+        case 1:
+            out[0] = col + inset / 512.0f;
+            out[1] = row;
+            out[2] = col + (20.0f - inset) / 512.0f;
+            out[3] = 0.039062f + row;
+            break;
+        case 2:
+            out[0] = col + inset / 512.0f;
+            out[1] = row;
+            out[2] = col + (20.0f - inset) / 512.0f;
+            out[3] = 0.039062f + row;
+            break;
+        default:
+            out[0] = 0.0f;
+            out[1] = 0.0f;
+            out[2] = 0.0f;
+            out[3] = 0.0f;
+            break;
+        }
+    } else {
+        switch (ret) {
+        case 1:
+            out[0] = col;
+            out[1] = row;
+            out[2] = 0.039062f + col;
+            out[3] = 0.039062f + row;
+            break;
+        case 2:
+            out[0] = col;
+            out[1] = row;
+            out[2] = 0.039062f + col;
+            out[3] = 0.039062f + row;
+            break;
+        default:
+            out[0] = 0.0f;
+            out[1] = 0.0f;
+            out[2] = 0.0f;
+            out[3] = 0.0f;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211E00);
 

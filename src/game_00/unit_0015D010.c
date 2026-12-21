@@ -89,8 +89,6 @@ void func_0015D640();
 
 void func_0015D720();
 
-void func_0015D830();
-
 s32 func_0015D950(Obj_0015D700 *p);
 
 void func_0015D9B0();
@@ -157,24 +155,103 @@ typedef struct Sub_0015D220 {
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ Obj_0015D130 unk_10[12];
     /* 0xA0 */ s16 unk_A0;
-    /* 0xA2 */ s16 unk_A2;
+    /* 0xA2 */ s16 count;
 } Sub_0015D220;
 
 typedef struct Obj_0015D220 {
-    u8 pad_0[0x60];
+    u8 pad_0[0x54];
+    /* 0x54 */ f32 unk_54;
+    u8 pad_58[8];
     /* 0x60 */ Obj_0015D130 unk_60;
     u8 pad_6C[0x68];
     /* 0xD4 */ Sub_0015D220 *unk_D4;
 } Obj_0015D220;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D010);
+typedef struct Obj_0015E650 {
+    u8 pad_0[0x20];
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 unk_21;
+} Obj_0015E650;
+
+typedef struct Sub_0015E650 {
+    /* 0x00 */ Obj_0015E650 *unk_0;
+    u8 pad_4[4];
+    /* 0x08 */ struct Sub_0015E650 *next;
+} Sub_0015E650;
+
+s32 func_001837C0(s32);
+
+void func_00183FA0(Obj_0015E650 *item);
+
+typedef struct Obj_0015D150 {
+    u8 pad_0[0x54];
+    /* 0x54 */ f32 unk_54;
+    u8 pad_58[8];
+    /* 0x60 */ Obj_0015D130 unk_60;
+} Obj_0015D150;
+
+s32 func_001E3800(s32);
+
+typedef struct Obj_0015D830 {
+    u8 pad_0[0x54];
+    /* 0x54 */ f32 unk_54;
+    u8 pad_58[8];
+    /* 0x60 */ Obj_0015D130 unk_60;
+} Obj_0015D830;
+
+s32 func_0015D830(Obj_0015D830 *arg0);
+
+void func_0015D130(Obj_0015D130 *dst, Obj_0015D130 *src);
+
+// negates unk_54 and clears a negative unk_60.y when unk_60 lies between the two corners
+// func_001E3800 returns, then copies unk_60 into the next slot of the sub-object's ring
+s32 func_0015D010(Obj_0015D220 *arg0)
+{
+    Sub_0015D220 *sub = arg0->unk_D4;
+    Obj_0015D130 lo;
+    Obj_0015D130 hi;
+
+    func_0015D130(&lo, (Obj_0015D130 *)func_001E3800(0));
+    func_0015D130(&hi, (Obj_0015D130 *)func_001E3800(1));
+    if (lo.x <= arg0->unk_60.x && lo.z <= arg0->unk_60.z && hi.x >= arg0->unk_60.x &&
+        hi.z >= arg0->unk_60.z && arg0->unk_60.y < 0.0f) {
+        arg0->unk_60.y = 0.0f;
+        arg0->unk_54 = -arg0->unk_54;
+    }
+    func_0015D130(&sub->unk_10[sub->unk_C], &arg0->unk_60);
+    if (sub->count < sub->unk_A0)
+        sub->count++;
+    sub->unk_C = (sub->unk_C + 1) % sub->unk_A0;
+    return 0;
+}
 
 void func_0015D130(Obj_0015D130 *dst, Obj_0015D130 *src)
 {
     *dst = *src;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D150);
+// Copies the two corners that func_001E3800 returns for 0 and 1. When the vector at +0x60 lies
+// between them in x and z and its y is below zero, sets y to zero and negates unk_54
+// (probably a bounce off the floor of that area).
+s32 func_0015D150(Obj_0015D150 *arg0)
+{
+    Obj_0015D130 lo;
+    Obj_0015D130 hi;
+
+    func_0015D130(&lo, (Obj_0015D130 *)func_001E3800(0));
+    func_0015D130(&hi, (Obj_0015D130 *)func_001E3800(1));
+    if (!(lo.x <= arg0->unk_60.x && lo.z <= arg0->unk_60.z)) {
+        return 0;
+    }
+    if (hi.x < arg0->unk_60.x || hi.z < arg0->unk_60.z) {
+        return 0;
+    }
+    if (arg0->unk_60.y < 0.0f) {
+        arg0->unk_60.y = 0.0f;
+        arg0->unk_54 = -arg0->unk_54;
+    }
+    return 0;
+}
 
 // Copies the vector at +0x60 into the slot unk_C of the table, raises unk_A2 by one while it is
 // below unk_A0, then steps unk_C on, wrapping at unk_A0 (a ring of slots, probably a history)
@@ -184,8 +261,8 @@ s32 func_0015D220(Obj_0015D220 *arg0)
 
     sub = arg0->unk_D4;
     func_0015D130(&sub->unk_10[sub->unk_C], &arg0->unk_60);
-    if (sub->unk_A2 < sub->unk_A0) {
-        sub->unk_A2 = sub->unk_A2 + 1;
+    if (sub->count < sub->unk_A0) {
+        sub->count = sub->count + 1;
     }
     sub->unk_C = (sub->unk_C + 1) % sub->unk_A0;
     return 0;
@@ -271,7 +348,28 @@ Link_0015D710 *func_0015D810(Link_0015D710 *head)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D830);
+// Copies the two corners that func_001E3800 returns for 0 and 1. When the vector at +0x60 lies
+// between them in x and z and its y is below zero, sets y to zero and negates unk_54.
+// The body repeats func_0015D150's; no caller shows that both take the same object.
+s32 func_0015D830(Obj_0015D830 *arg0)
+{
+    Obj_0015D130 lo;
+    Obj_0015D130 hi;
+
+    func_0015D130(&lo, (Obj_0015D130 *)func_001E3800(0));
+    func_0015D130(&hi, (Obj_0015D130 *)func_001E3800(1));
+    if (!(lo.x <= arg0->unk_60.x && lo.z <= arg0->unk_60.z)) {
+        return 0;
+    }
+    if (hi.x < arg0->unk_60.x || hi.z < arg0->unk_60.z) {
+        return 0;
+    }
+    if (arg0->unk_60.y < 0.0f) {
+        arg0->unk_60.y = 0.0f;
+        arg0->unk_54 = -arg0->unk_54;
+    }
+    return 0;
+}
 
 s32 func_0015D900(Obj_0015D700 *p)
 {
@@ -412,7 +510,26 @@ void func_0015E5F0(s32 arg0, s32 arg1, u32 arg2, u32 arg3)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E650);
+/* Walks the 16 lists that func_001837C0 returns and calls func_00183FA0 on each entry whose bytes at 0x20 and 0x21
+   equal arg0 and arg1. An entry pointer of 1 ends a list. */
+void func_0015E650(s32 arg0, s32 arg1)
+{
+    Sub_0015E650 *node;
+    Obj_0015E650 *item;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        node = (Sub_0015E650 *)func_001837C0(i);
+        item = node->unk_0;
+        while (item != (Obj_0015E650 *)1) {
+            node = node->next;
+            if (item->unk_20 == arg0 && item->unk_21 == arg1) {
+                func_00183FA0(item);
+            }
+            item = node->unk_0;
+        }
+    }
+}
 
 void func_0015E6F0(s32 arg0, s32 arg1)
 {
@@ -443,4 +560,23 @@ void func_0015E7E0(Obj_0015E5F0 *p)
     func_0015E5C0((Obj_0015E5C0 *)p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E7F0);
+// walks the 16 lists func_001837C0 returns, each ended by an entry whose item is 1,
+// and passes every item whose byte at +0x20 lies in [arg0, arg1] to func_00183FA0
+void func_0015E7F0(u32 arg0, u32 arg1)
+{
+    Sub_0015E650 *s;
+    Obj_0015E650 *item;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        s = (Sub_0015E650 *)func_001837C0(i);
+        item = s->unk_0;
+        while (item != (Obj_0015E650 *)1) {
+            s = s->next;
+            if (item->unk_20 >= arg0 && item->unk_20 <= arg1) {
+                func_00183FA0(item);
+            }
+            item = s->unk_0;
+        }
+    }
+}

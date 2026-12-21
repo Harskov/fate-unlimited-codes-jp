@@ -35,6 +35,7 @@ typedef struct Sub_0036E6D0 {
 typedef struct Obj_0036E6D0 {
     s32 unk_0;
     Sub_0036E6D0 *unk_4;
+    /* 0x08 */ struct Obj_0036E510 *unk_8;
 } Obj_0036E6D0;
 
 typedef s32 (*Handler_0036E6D0)(Obj_0036E6D0 *, s32);
@@ -46,9 +47,32 @@ void func_0036CE00();
 typedef struct Obj_0036E8C0 {
     s32 unk_0;
     s32 unk_4;
-    struct Obj_0036E8C0 *unk_8;
+    /* 0x08 */ struct Obj_0036E8C0 *next;
     Obj_0036E6D0 *unk_C;
 } Obj_0036E8C0;
+
+typedef struct Elem_0036E510 {
+    u8 unk_0[0x24];
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    u8 unk_30[0x80];
+} Elem_0036E510;
+
+typedef struct Obj_0036E510 {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ struct Elem_0036E510 *unk_8;
+    u8 unk_C[0x5C];
+} Obj_0036E510;
+
+s32 func_0036E6D0(Obj_0036E6D0 *arg0, s32 arg1);
+
+extern s32 D_00522DB0[];
+
+void func_0020F230(s32 *arg0, Obj_0036E6D0 *arg1);
+
+void func_0015A2E0(s32 arg0);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D830);
 
@@ -95,7 +119,42 @@ INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E2B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E3E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E510);
+// finds the first listed object whose +4 is arg0 and clears three words of every element
+// in its flagged entries; returns 1 when it found one, 0 otherwise
+s32 func_0036E510(Sub_0036E6D0 *arg0)
+{
+    Obj_0036E8C0 *node;
+    Obj_0036E6D0 *obj;
+    Obj_0036E510 *entry;
+    s32 i;
+    s32 j;
+
+    node = (Obj_0036E8C0 *)D_00532048[0];
+    if (node == 0)
+        return 0;
+    while (node != 0) {
+        if (node->unk_0 != 0) {
+            obj = node->unk_C;
+            if (obj != 0 && obj->unk_4 == arg0) {
+                if (obj->unk_0 == 1)
+                    func_0036E6D0(obj, 1);
+                for (i = 0; i < 16; i++) {
+                    entry = &obj->unk_8[i];
+                    if (entry->flags & 1) {
+                        for (j = 0; j < entry->count; j++) {
+                            entry->unk_8[j].unk_2C = 0;
+                            entry->unk_8[j].unk_28 = 0;
+                            entry->unk_8[j].unk_24 = 0;
+                        }
+                    }
+                }
+                return 1;
+            }
+        }
+        node = node->next;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E630);
 
@@ -126,14 +185,32 @@ void func_0036E8C0(void)
         while (node != 0) {
             if (node->unk_0 != 0)
                 func_0036E6D0(node->unk_C, 0);
-            node = node->unk_8;
+            node = node->next;
         }
     }
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036E930);
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036EA30);
+/* walks the list held in D_00532048, sets each entry's object word to 0xF0 and hands the object
+   to func_0036E6D0 and func_0020F230, then passes the list head to func_0015A2E0 and clears it */
+void func_0036EA30(void)
+{
+    Obj_0036E8C0 *node = (Obj_0036E8C0 *)D_00532048[0];
+    Obj_0036E6D0 *obj;
+
+    if (node != 0) {
+        while (node != 0) {
+            obj = node->unk_C;
+            obj->unk_0 = 0xF0;
+            func_0036E6D0(obj, 1);
+            func_0020F230(D_00522DB0, obj);
+            node = node->next;
+        }
+        func_0015A2E0(D_00532048[0]);
+        D_00532048[0] = 0;
+    }
+}
 
 void func_0036EAC0(void)
 {

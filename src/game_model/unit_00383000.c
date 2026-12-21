@@ -5,13 +5,18 @@
 typedef struct Obj_003833C0 {
     u8 pad_0[0xC];
     /* 0x00C */ s32 unk_C;
-    u8 pad_10[0x50];
+    u8 pad_10[0x38];
+    /* 0x048 */ f32 unk_48[3];
+    /* 0x054 */ f32 unk_54[3];
     /* 0x060 */ s32 unk_60;
     /* 0x064 */ f32 unk_64[3];
-    u8 pad_70[0xC0];
+    /* 0x070 */ f32 unk_70[3];
+    /* 0x07C */ f32 unk_7C[3];
+    u8 pad_88[0xA8];
     /* 0x130 */ s32 unk_130;
     /* 0x134 */ s32 unk_134;
-    u8 pad_138[8];
+    /* 0x138 */ s32 unk_138;
+    u8 pad_13C[4];
     /* 0x140 */ s32 unk_140;
     /* 0x144 */ f32 unk_144;
     u8 pad_148[8];
@@ -19,10 +24,13 @@ typedef struct Obj_003833C0 {
     /* 0x154 */ f32 unk_154[3];
     /* 0x160 */ s32 unk_160;
     /* 0x164 */ f32 unk_164[3];
-    u8 pad_170[0x30];
+    /* 0x170 */ f32 unk_170[3];
+    /* 0x17C */ f32 unk_17C[3];
+    u8 pad_188[0x18];
     /* 0x1A0 */ s32 unk_1A0;
     /* 0x1A4 */ s32 unk_1A4;
-    u8 pad_1A8[0xFC];
+    /* 0x1A8 */ s32 unk_1A8;
+    u8 pad_1AC[0xF8];
 } Obj_003833C0;
 
 void func_0015D130(void *, void *);
@@ -45,6 +53,8 @@ void func_0020F230(s32 *arg0, u8 *arg1);
 
 u8 *func_0020F180(s32 *arg0, s32 arg1);
 
+s32 func_0020E5F0(s32, s32, s32, s32);
+
 void func_00383000(Obj_003833C0 *arg0, s32 arg1, f32 arg2)
 {
     arg0->unk_160 = 3;
@@ -53,7 +63,24 @@ void func_00383000(Obj_003833C0 *arg0, s32 arg1, f32 arg2)
     arg0->unk_164[2] = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383000", func_00383020);
+/* Sets mode word unk_160 to 2, stores arg1 and arg2 (replaced by func_0020E5F0's result when arg2 is not negative),
+   then copies arg3 (or the entry's own unk_54 when arg3 is null) into unk_170 and arg4 into unk_17C. */
+void func_00383020(Obj_003833C0 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
+{
+    arg0->unk_160 = 2;
+    arg0->unk_1A0 = 0;
+    arg0->unk_1A4 = arg1;
+    arg0->unk_1A8 = arg2;
+    if (arg2 >= 0) {
+        arg0->unk_1A8 = func_0020E5F0(arg2, 0, 0, arg1 / 2);
+    }
+    if (arg3 != 0) {
+        func_0015D130(arg0->unk_170, arg3);
+    } else {
+        func_0015D130(arg0->unk_170, arg0->unk_54);
+    }
+    func_0015D130(arg0->unk_17C, arg4);
+}
 
 void func_003830D0(Obj_003833C0 *arg0, s32 arg1, void *arg2)
 {
@@ -88,7 +115,24 @@ void func_003832A0(Obj_003833C0 *arg0, f32 arg1)
     arg0->unk_144 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383000", func_003832C0);
+/* Sets mode word unk_60 to 3, stores arg1 and arg2 (replaced by func_0020E5F0's result when arg2 is not negative),
+   then copies arg3 (or the entry's own unk_48 when arg3 is null) into unk_70 and arg4 into unk_7C. */
+void func_003832C0(Obj_003833C0 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
+{
+    arg0->unk_60 = 3;
+    arg0->unk_130 = 0;
+    arg0->unk_134 = arg1;
+    arg0->unk_138 = arg2;
+    if (arg2 >= 0) {
+        arg0->unk_138 = func_0020E5F0(arg2, 0, 0, arg1 / 2);
+    }
+    if (arg3 != 0) {
+        func_0015D130(arg0->unk_70, arg3);
+    } else {
+        func_0015D130(arg0->unk_70, arg0->unk_48);
+    }
+    func_0015D130(arg0->unk_7C, arg4);
+}
 
 void func_00383370(Obj_003833C0 *arg0, s32 arg1, f32 arg2)
 {

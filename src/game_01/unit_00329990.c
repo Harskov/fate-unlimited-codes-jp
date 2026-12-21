@@ -34,6 +34,33 @@ typedef struct Obj8 {
     /* 0x04 */ f32 unk_4;
 } Obj8;
 
+typedef struct Sub_0032C890 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+} Sub_0032C890;
+
+typedef struct Obj_0032C890 {
+    u8 pad_0[0x2DC];
+    /* 0x2DC */ Sub_0032C890 *unk_2DC;
+    /* 0x2E0 */ s32 *unk_2E0;
+    /* 0x2E4 */ s32 unk_2E4;
+    /* 0x2E8 */ s32 unk_2E8;
+} Obj_0032C890;
+
+typedef struct Elem_0032C890 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    u8 pad_8[0x368];
+} Elem_0032C890;
+
+extern Elem_0032C890 **D_00531988[];
+
+s32 func_0020E4A0(s32, s32, s32, s32);
+
+s32 func_0020E5F0(s32, s32, s32, s32);
+
 s32 func_00329990(void)
 {
     return D_00531998[0];
@@ -57,7 +84,33 @@ void func_0032C880(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00329990", func_0032C890);
+// Counts unk_2E4 down; when it reaches zero, reloads it from the object at unk_2DC,
+// steps the index unk_2E8 with func_0020E5F0 or func_0020E4A0, and copies the word
+// of unk_2E0 at that index into the 0x370-byte table entry the object selects.
+void func_0032C890(Obj_0032C890 *arg0)
+{
+    Sub_0032C890 *sub;
+    s32 *table;
+    Elem_0032C890 *elem;
+
+    sub = arg0->unk_2DC;
+    table = arg0->unk_2E0;
+    if (sub == 0 || table == 0) {
+        return;
+    }
+    elem = &(*D_00531988[0])[sub->unk_0];
+    arg0->unk_2E4--;
+    if (arg0->unk_2E4 > 0) {
+        return;
+    }
+    arg0->unk_2E4 = sub->unk_8;
+    if (sub->unk_C == 0) {
+        arg0->unk_2E8 = func_0020E5F0(arg0->unk_2E8, 1, 0, sub->unk_4 - 1);
+    } else {
+        arg0->unk_2E8 = func_0020E4A0(arg0->unk_2E8, 1, 0, sub->unk_4 - 1);
+    }
+    elem->unk_4 = table[arg0->unk_2E8];
+}
 
 void func_0032C980(Obj_0019D1E0 *arg0, Obj_0032C980_B *arg1)
 {

@@ -112,6 +112,25 @@ extern Node_00177B00 **D_0051A8F8[];
 
 void *func_00177B00(Node_00177B00 **head);
 
+extern void **D_0051A8E8[];
+
+extern void **D_0051A900[];
+
+extern void **D_0051A908[];
+
+typedef struct Obj_00177080 {
+    u8 pad_0[0x1E0];
+    /* 0x1E0 */ int flags;
+    u8 pad_1E4[0x21C4];
+    /* 0x23A8 */ int unk_23A8;
+} Obj_00177080;
+
+extern int D_0051D8A0[];
+
+int func_0019C690(s32);
+
+int func_0019C6F0(Obj_00177080 *obj, int arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001768D0);
 
 int func_00176BC0(int *table, int i, int v)
@@ -149,7 +168,26 @@ int func_00176C50(int *table, int i)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00176C60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00177080);
+// Tests the bits of flags against the object and the global word D_0051D8A0.
+// Returns 1 when any test passes and 0 when none does.
+int func_00177080(Obj_00177080 *obj, int flags)
+{
+    if ((flags & 0x80000) && obj != 0 && func_0019C6F0(obj, 3) == 0)
+        return 1;
+    if (!(flags & 0x8000)) {
+        if (D_0051D8A0[0] & 0x200000)
+            return 1;
+        if (func_0019C690(0) != 0)
+            return 1;
+    } else if (obj != 0 && (D_0051D8A0[0] & 0x200000) && obj->unk_23A8 != 0) {
+        return 1;
+    }
+    if (!(flags & 0x10000) && (D_0051D8A0[0] & 0x400))
+        return 1;
+    if ((flags & 0x20000) && (D_0051D8A0[0] & 0x400) && obj != 0 && (obj->flags & 0x2000000))
+        return 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001771D0);
 
@@ -304,7 +342,29 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001785D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178730);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001787E0);
+/* passes every element of every sub-block, then each sub-block, then the node itself
+   to func_00177580 with the list head kept for that kind; probably frees the whole tree */
+void func_001787E0(Node *n)
+{
+    Sub_001777F0 *sub;
+    Elem_001777F0 *e;
+    int i;
+    int j;
+
+    if (n == 0)
+        return;
+    for (i = 0; i < n->count; i++) {
+        sub = n->unk_10[i];
+        for (j = 0; j < sub->count; j++) {
+            e = sub->unk_8[j];
+            if (e->unk_24 != 0)
+                func_00177580(D_0051A8E8[0], (void **)e->unk_24);
+            func_00177580((void **)D_0051A8F8[0], (void **)e);
+        }
+        func_00177580(D_0051A900[0], (void **)sub);
+    }
+    func_00177580(D_0051A908[0], (void **)n);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001788E0);
 

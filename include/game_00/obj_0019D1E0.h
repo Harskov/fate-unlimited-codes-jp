@@ -50,7 +50,7 @@ typedef struct Obj_0019D1E0 {
     /* 0x0040 */ Obj_001C0B08 *unk_40;
     unsigned char pad_44[0x198];
     /* 0x01DC */ int flags_1DC;
-    /* 0x01E0 */ int unk_1E0;
+    /* 0x01E0 */ int flags;
     /* 0x01E4 */ int unk_1E4;
     /* 0x01E8 */ int unk_1E8;
     /* 0x01EC */ int unk_1EC;

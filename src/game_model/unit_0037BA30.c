@@ -26,7 +26,61 @@ extern s32 D_00536170[];
 
 Obj_0037C120 *func_0019D040(s32 arg0);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037BA30", func_0037BA30);
+typedef struct Obj_0037BA30 {
+    /* 0x000 */ u8 pad_0[0x1DC];
+    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1E0 */ s32 unk_1E0;
+    /* 0x1E4 */ s32 unk_1E4;
+    /* 0x1E8 */ s32 unk_1E8;
+    /* 0x1EC */ s32 unk_1EC;
+    /* 0x1F0 */ s32 unk_1F0;
+    /* 0x1F4 */ s32 unk_1F4;
+    /* 0x1F8 */ s32 unk_1F8;
+    /* 0x1FC */ u8 pad_1FC[0x8];
+    /* 0x204 */ s32 unk_204;
+    /* 0x208 */ s32 unk_208;
+    /* 0x20C */ s32 unk_20C;
+} Obj_0037BA30;
+
+s32 func_00333670(Obj_0037BA30 *arg0, s32 arg1);
+
+s32 func_00333630(Obj_0037BA30 *arg0, s32 arg1);
+
+/* Selects one of the object's words by arg1 (-3 to 11) and returns it masked with arg2;
+   cases 8 and 9 ask func_00333670 and func_00333630 instead, and any other value gives 0. */
+s32 func_0037BA30(Obj_0037BA30 *arg0, s32 arg1, s32 arg2)
+{
+    switch (arg1) {
+    case 11:
+        return arg0->unk_1DC & arg2;
+    case 0:
+        return arg0->unk_1E0 & arg2;
+    case 1:
+        return arg0->unk_1E4 & arg2;
+    case 2:
+        return arg0->unk_1E8 & arg2;
+    case 5:
+        return arg0->unk_1F4 & arg2;
+    case 6:
+        return arg0->unk_1F8 & arg2;
+    case 3:
+        return arg0->unk_1EC & arg2;
+    case 4:
+        return arg0->unk_1F0 & arg2;
+    case 8:
+        return func_00333670(arg0, arg2);
+    case 9:
+        return func_00333630(arg0, arg2);
+    case -1:
+        return arg0->unk_204 & arg2;
+    case -2:
+        return arg0->unk_208 & arg2;
+    case -3:
+        return arg0->unk_20C & arg2;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037BA30", func_0037BB20);
 

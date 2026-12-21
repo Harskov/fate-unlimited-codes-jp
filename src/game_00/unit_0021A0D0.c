@@ -189,6 +189,29 @@ Elem_0021BFD0 *func_0026A810(Sub_0021BFD0 *arg0);
 
 void func_0021A140(s32 arg0);
 
+void func_002112A0(s32, s32);
+
+void * func_00211490(s32, s32 (*)(), s32);
+
+s32 func_0021BA90();
+
+void func_0021C530(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+void * func_00211510(s32, s32 (*)(), s32);
+
+void * func_002047D0(void *, s32);
+
+typedef struct Obj_0021A720 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ s32 unk_4;
+} Obj_0021A720;
+
+s32 func_0021A7B0(s32 arg0, Obj_0021A720 *arg1);
+
+void func_002ED960(void *arg0, s32 (*arg1)(), void *arg2);
+
+s32 func_0021A840(s32 arg0, s32 *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A140);
@@ -275,7 +298,24 @@ void func_0021A5D0(s32 arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A640);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A720);
+// Finds an object, then calls func_002ED960 twice on it. The first pass adds one to count
+// for each call of func_0021A840, and the function takes count * 0x24 bytes from D_00522DB0.
+// The second pass, probably the fill, hands arg2 to func_0021A7B0.
+void *func_0021A720(void *arg0, s32 arg1, Obj_0021A720 *arg2)
+{
+    void *obj;
+    s32 count;
+
+    obj = func_002047D0(arg0, arg1);
+    if (obj == 0)
+        return 0;
+    count = 0;
+    func_002ED960(obj, func_0021A840, &count);
+    arg2->unk_0 = func_0020F180(D_00522DB0, count * 0x24);
+    arg2->unk_4 = 0;
+    func_002ED960(obj, func_0021A7B0, arg2);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A7B0);
 
@@ -421,9 +461,35 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BC90);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BD50);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BE00);
+/* gets a 0x17C0-byte object from func_00211490 with func_0021BA90 as its callback, then
+   passes it to func_002112A0 with 3 and sets it up through func_0021C530; returns 0 when
+   func_00211490 gives nothing */
+void *func_0021BE00(s32 arg0, s32 arg1, s32 arg2)
+{
+    void *obj;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BE90);
+    obj = func_00211490(arg1, func_0021BA90, 0x17C0);
+    if (obj == 0)
+        return 0;
+    func_002112A0((s32)obj, 3);
+    func_0021C530(obj, arg0, arg1, arg2);
+    return obj;
+}
+
+/* gets a 0x17C0-byte object from func_00211510 with func_0021BA90 as its callback, then
+   passes it to func_002112A0 with 3 and sets it up through func_0021C530; returns 0 when
+   func_00211510 gives nothing */
+void *func_0021BE90(s32 arg0, s32 arg1, s32 arg2)
+{
+    void *obj;
+
+    obj = func_00211510(arg1, func_0021BA90, 0x17C0);
+    if (obj == 0)
+        return 0;
+    func_002112A0((s32)obj, 3);
+    func_0021C530(obj, arg0, arg1, arg2);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BF20);
 

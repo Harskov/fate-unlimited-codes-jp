@@ -32,6 +32,23 @@ void func_00332EA0(Obj_001A5550 *, int);
 
 f32 func_00333420(Arr220 *a);
 
+f32 func_001A46A0(void *);
+
+typedef struct Obj_001A47D0 {
+    unsigned char pad_0[0x40];
+    /* 0x40 */ Obj_001A3AD0 *unk_40;
+    unsigned char pad_44[0x1E0 - 0x44];
+    /* 0x1E0 */ int flags_1E0;
+    unsigned char pad_1E4[0x1F0 - 0x1E4];
+    /* 0x1F0 */ int flags_1F0;
+    unsigned char pad_1F4[0x53C - 0x1F4];
+    /* 0x53C */ int unk_53C;
+} Obj_001A47D0;
+
+f32 func_001A4870(void *, int);
+
+f32 func_00333310(void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A3AD0);
 
 void func_001A3BA0(Obj_0019D1E0 *o)
@@ -91,7 +108,18 @@ void func_001A44A0(Obj_0019D1E0 *arg0, int arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A44F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A45B0);
+void func_001A45B0(Obj_0019D1E0 *arg0, int arg1)
+{
+    float v;
+
+    if (arg0->flags_1DC & 0x20)
+        arg0 = func_0019CFF0(arg0);
+    v = func_001A46A0(arg0);
+    arg0->unk_220.unk_14 = arg1;
+    arg0->unk_23C = (int)((float)arg0->unk_220.unk_14 * (1.0f - v));
+    if (arg0->unk_23C < arg0->unk_238)
+        arg0->unk_23C = arg0->unk_238;
+}
 
 void func_001A4640(Obj_0019D1E0 *arg0, int arg1)
 {
@@ -120,7 +148,23 @@ float func_001A47A0(Obj_001A47A0 *o)
     return o->unk_40->unk_C / (1.0f / 60.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A47D0);
+// Multiplies the float at +0xC of the object at +0x40 by the factor func_001A4870 returns
+// (selector 4 at 0x90 or above in unk_53C, else 3) and then by func_00333310's,
+// unless a bit of 0x3000000 in unk_1E0 or 0x1000 in unk_1F0 is set.
+void func_001A47D0(Obj_001A47D0 *o)
+{
+    Obj_001A3AD0 *sub = o->unk_40;
+
+    if (o->flags_1E0 & 0x3000000)
+        return;
+    if (o->flags_1F0 & 0x1000)
+        return;
+    if (o->unk_53C >= 0x90)
+        sub->unk_C *= func_001A4870(o, 4);
+    else
+        sub->unk_C *= func_001A4870(o, 3);
+    sub->unk_C *= func_00333310(o);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A4870);
 

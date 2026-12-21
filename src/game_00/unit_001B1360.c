@@ -13,7 +13,9 @@ void func_001E7D20();
 typedef struct Obj {
     s32 unk_0;
     s32 unk_4;
-    u8 pad_8[0x34];
+    u8 pad_8[0xC];
+    struct Obj_001B2500 *unk_14;
+    u8 pad_18[0x24];
     s32 *unk_3C;
     u8 pad_40[0x1A0];
     /* 0x1E0 */ s32 flags_1E0;
@@ -38,7 +40,22 @@ typedef struct Obj {
     u8 unk_1528[0x20];
     u8 unk_1548[0x20];
     u8 pad_1568[0x4];
-    u8 pad_156C[0xE20];
+    u8 pad_156C[0xC];
+    /* 0x1578 */ struct Elem_001B2500 *unk_1578;
+    u8 pad_157C[0x85C];
+    /* 0x1DD8 */ struct Obj1C {
+        /* 0x00 */ s32 unk_0;
+        /* 0x04 */ s32 unk_4;
+        /* 0x08 */ s32 unk_8;
+        /* 0x0C */ s32 unk_C;
+        /* 0x10 */ s32 unk_10;
+        /* 0x14 */ s32 unk_14;
+        /* 0x18 */ s32 unk_18;
+    } unk_1DD8[0x30];
+    /* 0x2318 */ s32 unk_2318;
+    /* 0x231C */ s32 unk_231C;
+    /* 0x2320 */ s32 unk_2320;
+    u8 pad_2324[0x68];
     s32 unk_238C;
     s32 unk_2390;
     s32 unk_2394;
@@ -52,7 +69,7 @@ typedef struct Obj {
     s32 unk_24B8;
     u8 pad_24BC[0x54];
     /* 0x2510 */ struct Obj *link_2510;
-    u8 pad_2514[0x4];
+    /* 0x2514 */ struct Obj *unk_2514;
     /* 0x2518 */ struct Obj *link_2518;
 } Obj;
 
@@ -86,6 +103,68 @@ void func_00211130(s32);
 void func_001A3890(Obj *, s32, s32, s32);
 
 s32 func_00333670(Obj *, s32);
+
+/* The entries of D_0051C858: the word at +0x0 points to an Obj and the word at +0xC to the
+   next entry, so each table slot heads a list of objects. */
+typedef struct Obj_0051C858 {
+    /* 0x00 */ Obj *unk_0;
+    u8 pad_4[0x8];
+    /* 0x0C */ struct Obj_0051C858 *next;
+} Obj_0051C858;
+
+extern Obj_0051C858 *D_0051C858[];
+
+typedef struct Sub_001B2500 {
+    u8 pad_0[0x8];
+    /* 0x08 */ s32 flags;
+} Sub_001B2500;
+
+typedef struct Obj_001B2500 {
+    u8 pad_0[0x8];
+    /* 0x08 */ s32 unk_8;
+    u8 pad_C[0x8];
+    /* 0x14 */ Sub_001B2500 *unk_14;
+} Obj_001B2500;
+
+typedef struct Elem_001B2500 {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+} Elem_001B2500;
+
+s32 func_001A27C0(void *, s32);
+
+void func_0020D1C0(void *, void *, void *, s32, s32, s32);
+
+void func_0020D420(void *, void *, void *, s32, s32, s32);
+
+/* The three 0x34-byte entries of a Sub_001B2FA0: the word at +0x0 is nonzero while the entry
+   is active, and +0x28 counts up to the limit at +0x2C. */
+typedef struct Elem_001B2FA0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0xC];
+    /* 0x10 */ u8 unk_10[0xC];
+    /* 0x1C */ u8 unk_1C[0xC];
+    /* 0x28 */ s32 counter;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} Elem_001B2FA0;
+
+typedef struct Sub_001B2FA0 {
+    /* 0x00 */ s32 flags;
+    u8 pad_4[0x24];
+    /* 0x28 */ Elem_001B2FA0 unk_28;
+    /* 0x5C */ Elem_001B2FA0 unk_5C;
+    /* 0x90 */ Elem_001B2FA0 unk_90;
+    u8 pad_C4[0x4];
+} Sub_001B2FA0;
+
+/* The eight 0xC8-byte blocks at +0x5D0 fill the bytes from +0x5D0 to +0xC10, which Obj leaves
+   as padding; no caller is known yet, so whether this is an Obj stays open. */
+typedef struct Obj_001B2FA0 {
+    u8 pad_0[0x5D0];
+    /* 0x5D0 */ Sub_001B2FA0 unk_5D0[8];
+} Obj_001B2FA0;
 
 void func_001B1360(Obj *o)
 {
@@ -126,7 +205,45 @@ void func_001B24C0(Obj_001B24C0 *o)
     o->unk_64 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2500);
+/* Fills the 0x30 slots at +0x1DD8 from the table at +0x1578: only slot arg1 when arg1 is not
+   negative, otherwise every slot, and stops at a table entry whose first word is -1. */
+void func_001B2500(Obj *o, s32 arg1)
+{
+    s32 i;
+    s32 end;
+    s32 v;
+    Elem_001B2500 *entry;
+
+    if (o->unk_1578 == 0)
+        return;
+    if (o->unk_14->unk_14->flags & 0x10)
+        return;
+    if (arg1 >= 0) {
+        i = arg1;
+        end = arg1 + 1;
+    } else {
+        i = 0;
+        o->unk_2318 = -1;
+        end = 0x30;
+        o->unk_231C = 0;
+        o->unk_2320 = 0;
+    }
+    for (; i < end; i++) {
+        entry = &o->unk_1578[i];
+        v = entry->flags;
+        if (v == -1)
+            break;
+        if (arg1 < 0 && arg1 != -2 && (v & 0x2000000))
+            continue;
+        o->unk_1DD8[i].unk_4 = v;
+        o->unk_1DD8[i].unk_8 = entry->unk_4;
+        o->unk_1DD8[i].unk_0 = func_001A27C0(&o->unk_14->unk_8, o->unk_1578[i].unk_8);
+        o->unk_1DD8[i].unk_C = 0;
+        o->unk_1DD8[i].unk_10 = 0;
+        o->unk_1DD8[i].unk_14 = 0;
+        o->unk_1DD8[i].unk_18 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2660);
 
@@ -197,7 +314,43 @@ void func_001B29C0(Obj *arg0, Obj *arg1)
     arg0->flags_1F0 |= 0x200;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2C30);
+/* Clears bit 0x20 of the flag word at +0x1F4 when a flag asks for it or another listed object
+   has the bit set; otherwise passes the object and the one at +0x2514 to func_001B29C0. */
+void func_001B2C30(Obj *o)
+{
+    s32 i;
+    Obj_0051C858 *node;
+
+    if (o->flags_1F4 & 0x20) {
+        if (!(o->flags_1F0 & 0x2000)) {
+            if (o->flags_1E4 & 0x200) {
+                o->flags_1F4 &= ~0x20;
+                o->unk_2514 = 0;
+                return;
+            }
+            if (o->flags_1F4 & 0x40) {
+                o->flags_1F4 &= ~0x20;
+                o->unk_2514 = 0;
+                return;
+            }
+            if ((o->flags_1E0 & 0x100000) && (o->flags_C38 & 2)) {
+                o->flags_1F4 &= ~0x20;
+                o->unk_2514 = 0;
+                return;
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            for (node = D_0051C858[i]->next; node != 0; node = node->next) {
+                if (o != node->unk_0 && (node->unk_0->flags_1F4 & 0x20)) {
+                    o->flags_1F4 &= ~0x20;
+                    o->unk_2514 = 0;
+                    return;
+                }
+            }
+        }
+        func_001B29C0(o, o->unk_2514);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2D60);
 
@@ -218,6 +371,45 @@ void func_001B2E60(Obj *o, Obj_001B1360 *m)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2EF0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2FA0);
+/* Steps the active entries of each block whose bit 0x1 is set: calls func_0020D1C0, or
+   func_0020D420 with the word at +0x30 negated when that word is not positive, then adds 1
+   to +0x28 and clears +0x0 once +0x28 passes +0x2C. */
+void func_001B2FA0(Obj_001B2FA0 *o)
+{
+    Elem_001B2FA0 *p;
+    s32 i;
+    s32 j;
+    Sub_001B2FA0 *e;
+
+    for (i = 0; i < 8; i++) {
+        e = &o->unk_5D0[i];
+        if (e->flags & 1) {
+            for (j = 0; j < 3; j++) {
+                switch (j) {
+                case 0:
+                    p = &e->unk_28;
+                    break;
+                case 1:
+                    p = &e->unk_90;
+                    break;
+                case 2:
+                    p = &e->unk_5C;
+                    break;
+                }
+                if (p->unk_0 != 0) {
+                    if (p->unk_30 > 0) {
+                        func_0020D1C0(p->unk_4, p->unk_10, p->unk_1C, p->counter, p->unk_2C, p->unk_30);
+                    } else {
+                        func_0020D420(p->unk_4, p->unk_10, p->unk_1C, p->counter, p->unk_2C, -p->unk_30);
+                    }
+                    p->counter++;
+                    if (p->counter > p->unk_2C) {
+                        p->unk_0 = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B30E0);

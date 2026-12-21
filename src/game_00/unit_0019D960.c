@@ -18,7 +18,14 @@ typedef struct Obj_0019DCC0 {
 } Obj_0019DCC0;
 
 typedef struct Sub_0019DAF0 {
-    unsigned char unk_0[0x68];
+    unsigned char unk_0[0x24];
+    /* 0x24 */ s32 unk_24[3];
+    /* 0x30 */ s32 unk_30[3];
+    /* 0x3C */ s32 unk_3C[3];
+    /* 0x48 */ s32 unk_48[2];
+    /* 0x50 */ s32 unk_50[2];
+    /* 0x58 */ s32 unk_58[2];
+    unsigned char unk_60[0x8];
     s32 unk_68[3];
 } Sub_0019DAF0;
 
@@ -28,7 +35,11 @@ typedef struct Elem_0019DAF0 {
 } Elem_0019DAF0;
 
 typedef struct Obj_0019DAF0 {
-    unsigned char unk_0[0x22C];
+    unsigned char unk_0[0x1DC];
+    /* 0x1DC */ u32 flags;
+    unsigned char unk_1E0[0x8];
+    /* 0x1E8 */ u32 unk_1E8;
+    unsigned char unk_1EC[0x40];
     Elem_0019DAF0 *unk_22C;
 } Obj_0019DAF0;
 
@@ -62,6 +73,8 @@ typedef struct Obj_0019E200 {
 
 void func_001A3890(Obj_0019E200 *, s32, s32, s32);
 
+s32 func_0020E850(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019D960", func_0019D960);
 
 void func_0019DA00(Obj *arg0)
@@ -89,9 +102,56 @@ void func_0019DAF0(Obj_0019DAF0 *arg0)
     func_00358030(arg0, s->unk_68[i], 9, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019D960", func_0019DB50);
+void func_0019DB50(Obj_0019DAF0 *arg0, s32 arg1)
+{
+    Sub_0019DAF0 *s = arg0->unk_22C->unk_18;
+    s32 i;
+    s32 v;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019D960", func_0019DC10);
+    if (arg0->flags & 0x2000)
+        return;
+    i = func_0020E850(0, 2);
+    switch (arg1) {
+    case 0:
+        v = s->unk_48[i];
+        break;
+    case 1:
+        v = s->unk_50[i];
+        break;
+    case 2:
+    case 3:
+        v = s->unk_58[i];
+        break;
+    default:
+        return;
+    }
+    func_00358030(arg0, v, 4, 1);
+}
+
+void func_0019DC10(Obj_0019DAF0 *arg0)
+{
+    Sub_0019DAF0 *s = arg0->unk_22C->unk_18;
+    s32 i;
+    s32 v;
+
+    if (arg0->flags & 0x2000)
+        return;
+    i = func_0020E850(0, 3);
+    switch (arg0->unk_1E8 & 7) {
+    case 1:
+        v = s->unk_24[i];
+        break;
+    case 2:
+        v = s->unk_30[i];
+        break;
+    case 4:
+        v = s->unk_3C[i];
+        break;
+    default:
+        return;
+    }
+    func_00358030(arg0, v, 4, 1);
+}
 
 int func_0019DCC0(Obj_0019DCC0 *arg0)
 {

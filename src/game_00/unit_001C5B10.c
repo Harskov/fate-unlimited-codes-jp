@@ -49,6 +49,13 @@ s32 func_0020E8C0();
 
 void func_001C42B0(s32 *arg0);
 
+typedef struct Obj_001C6440 {
+    u8 pad_0[0x244C];
+    void *unk_244C;
+} Obj_001C6440;
+
+void func_001C62A0(Obj_001C6440 *arg0);
+
 s32 func_001C5B10(Obj_001C5B10 *arg0, s32 arg1)
 {
     if (arg0 == 0)
@@ -65,7 +72,17 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C5D60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C62A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C6440);
+void *func_001C6440(Obj_001C6440 *arg0)
+{
+    void *o;
+
+    o = func_0020F180(D_00522DB0, 0x130);
+    if (o != 0) {
+        arg0->unk_244C = o;
+        func_001C62A0(arg0);
+    }
+    return o;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C64A0);
 

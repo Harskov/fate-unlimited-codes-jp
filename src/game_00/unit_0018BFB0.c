@@ -56,6 +56,21 @@ void func_0018C5F0();
 
 void func_0018CB00(Obj_0018CB00 *arg0);
 
+typedef struct Obj_0018CE70 {
+    u8 unk_0[0x40];
+    /* 0x40 */ s32 unk_40;
+} Obj_0018CE70;
+
+void func_0015D130(f32 *arg0, f32 *arg1);
+
+/* Swaps *a and *b with a difference and a sum, without a temporary. */
+static inline void inline_0018CE70(f32 *a, f32 *b)
+{
+    *a = *b - *a;
+    *b = *b - *a;
+    *a = *a + *b;
+}
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018BFB0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018C350);
@@ -91,7 +106,43 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018CB50);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018CDA0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018CE70);
+/* Copies the vector at arg2 into a local, moves its components by the mode at +0x40
+   (swapping them and clearing the one left over), then copies the local to arg1. */
+void func_0018CE70(Obj_0018CE70 *arg0, f32 *arg1, f32 *arg2)
+{
+    f32 v[3];
+
+    func_0015D130(v, arg2);
+    switch (arg0->unk_40) {
+    case 1:
+        inline_0018CE70(&v[0], &v[1]);
+        break;
+    case 2:
+        inline_0018CE70(&v[2], &v[1]);
+        inline_0018CE70(&v[1], &v[0]);
+        v[0] = 0.0f;
+        break;
+    case 3:
+        inline_0018CE70(&v[2], &v[0]);
+        v[0] = 0.0f;
+        break;
+    case 4:
+        inline_0018CE70(&v[2], &v[1]);
+        v[1] = 0.0f;
+        break;
+    case 6:
+        inline_0018CE70(&v[0], &v[1]);
+        inline_0018CE70(&v[2], &v[1]);
+        v[1] = 0.0f;
+        break;
+    case 7:
+        inline_0018CE70(&v[0], &v[1]);
+        inline_0018CE70(&v[2], &v[1]);
+        v[1] = 0.0f;
+        break;
+    }
+    func_0015D130(arg1, v);
+}
 
 s32 func_0018D000(Obj_0018D000 *arg0, Elem_0018D000 *arg1)
 {

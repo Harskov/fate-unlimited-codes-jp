@@ -116,7 +116,37 @@ int func_0021CDC0(int arg0, int arg1, int arg2)
     return arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021CE40);
+int func_0021CE40(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
+{
+    int excess;
+    int rest;
+
+    if (arg1 + arg3 < arg5 + arg7) {
+        excess = (arg5 + arg7) - (arg1 + arg3);
+        if (excess >= arg7) {
+            arg5 -= excess - arg7;
+            arg7 = 0;
+        } else {
+            arg7 -= excess;
+        }
+    }
+    if (arg5 < arg1) {
+        rest = arg1 - arg5;
+        if (arg7 >= rest) {
+            func_0021CDC0(arg0, arg4, arg5);
+            func_0021CDC0(arg0 + arg5, arg6, rest);
+            func_0021CDC0(arg2, arg6 + arg1 - arg5, arg7 - rest);
+        } else {
+            func_0021CDC0(arg0, arg4, arg5);
+            func_0021CDC0(arg0 + arg5, arg6, arg7);
+        }
+    } else {
+        func_0021CDC0(arg0, arg4, arg1);
+        func_0021CDC0(arg2, arg4 + arg1, arg5 - arg1);
+        func_0021CDC0(arg2 + arg5 - arg1, arg6, arg7);
+    }
+    return arg5 + arg7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021CF90);
 

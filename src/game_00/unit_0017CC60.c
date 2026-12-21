@@ -53,6 +53,27 @@ void *func_0017ECC0();
 
 extern u16 D_003D6AC8[];
 
+s32 func_001837C0(s32);
+
+s32 *func_0017F840(s32);
+
+typedef struct Obj_00182E30 {
+    u8 pad_0[0x50];
+    f32 unk_50[4];
+    f32 unk_60[4];
+} Obj_00182E30;
+
+typedef struct Sub_00182E30 {
+    u8 pad_0[0x30];
+    f32 unk_30[4];
+} Sub_00182E30;
+
+void func_00165EA0(f32 *arg0, f32 *arg1, f32 *arg2);
+
+f32 func_00166F20(f32 *);
+
+void func_0016CFD0(f32 *arg0, f32 *arg1, f32 arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CC60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CD10);
@@ -172,13 +193,45 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182A50);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182B00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182B60);
+// For each of the 16 bits clear in arg0, reads the word that func_001837C0 returns for that index,
+// then passes the word to func_0017F840 and reads its result again until the word is 1.
+void func_00182B60(s32 arg0)
+{
+    s32 i;
+    s32 v;
+
+    for (i = 0; i < 16; i++) {
+        if (!(arg0 & (1 << i))) {
+            v = *(s32 *)func_001837C0(i);
+            while (v != 1) {
+                v = *func_0017F840(v);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182C00);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182D60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182E30);
+// Fills a local vector from arg1's member at 0x30 and arg0's member at 0x60, then passes it to
+// func_0016CFD0 with the quotient of two func_00166F20 reads of arg0's member at 0x50.
+// Returns early when arg1 is null or the divisor is zero.
+void func_00182E30(Obj_00182E30 *arg0, Sub_00182E30 *arg1)
+{
+    f32 v[4];
+    f32 num;
+    f32 den;
+
+    if (arg1 == 0)
+        return;
+    func_00165EA0(v, arg1->unk_30, arg0->unk_60);
+    num = func_00166F20(arg0->unk_50);
+    den = func_00166F20(arg0->unk_50);
+    if (den == 0.0f)
+        return;
+    func_0016CFD0(arg0->unk_50, v, num / den);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182EC0);
 

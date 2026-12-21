@@ -100,6 +100,24 @@ typedef struct Obj_00217920 {
     s32 unk_70;
 } Obj_00217920;
 
+typedef struct Obj_00524800 {
+    void *unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+} Obj_00524800;
+
+extern Obj_00524800 D_00524800;
+
+extern s32 D_00524808[];
+
+extern void (*D_0052C168[])(int, void *, int);
+
+void func_0021A2F0(int arg);
+
+void func_00218870(int arg);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213210);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213420);
@@ -306,7 +324,20 @@ void func_00216E30(void *arg0, void *arg1, int arg2, int arg3, int arg4, int arg
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00216F50);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_002171C0);
+void func_002171C0(void)
+{
+    Obj_00524800 *p = &D_00524800;
+
+    if (D_00524808[0] == 0)
+        return;
+    func_0021A2F0(p->unk_C);
+    func_00218870(p->unk_10);
+    D_0052C168[0](3, p->unk_0, p->unk_8);
+    memset(p->unk_0, 0, p->unk_4 << 6);
+    p->unk_8 = 0;
+    p->unk_10 = -1;
+    p->unk_C = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217240);
 

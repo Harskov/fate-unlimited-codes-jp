@@ -76,6 +76,23 @@ void func_002A7CB8(s32, s32);
 
 void func_002A7CF8(s32, s32);
 
+typedef struct Elem_001F48C0 {
+    u8 pad_0[4];
+    /* 0x04 */ s32 unk_4;
+} Elem_001F48C0;
+
+typedef struct Sub_001F48C0 {
+    u8 pad_0[4];
+    /* 0x04 */ Elem_001F48C0 *unk_4;
+} Sub_001F48C0;
+
+typedef struct Obj_001F48C0 {
+    u8 pad_0[0x38];
+    /* 0x38 */ Sub_001F48C0 *unk_38;
+} Obj_001F48C0;
+
+extern s32 func_002E6978(Elem_001F48C0 *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F3630);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F36E0);
@@ -176,7 +193,23 @@ int func_001F4870(int arg0, int arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F48C0);
+// Follows the pointers at +0x38 and +0x4 and calls func_002E6978 on the element when the element's word at +0x4 is set.
+// Returns 0 when a pointer in the chain is null or the word is clear.
+s32 func_001F48C0(Obj_001F48C0 *arg0)
+{
+    Sub_001F48C0 *sub;
+    Elem_001F48C0 *elem;
+
+    sub = arg0->unk_38;
+    if (sub == 0)
+        return 0;
+    elem = sub->unk_4;
+    if (elem == 0)
+        return 0;
+    if (elem->unk_4 != 0)
+        return func_002E6978(elem);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F4900);
 

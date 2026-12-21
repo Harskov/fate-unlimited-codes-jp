@@ -12,6 +12,12 @@ extern u16 *D_00522D88[];
 
 s32 func_0020DDA0(f32 x);
 
+f32 func_0020E410(f32 a, f32 b, f32 t);
+
+void func_0020DFE0(void *, s32, s32);
+
+void func_0020E040(void *, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020D0D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020D1C0);
@@ -145,7 +151,20 @@ s32 func_0020DDA0(f32 x)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020DE10);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020DEC0);
+// Calls func_0020E040 for each of the arg3 indices from arg2 whose bit is set in arg4,
+// and func_0020DFE0 for each index whose bit is clear.
+void func_0020DEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 i;
+
+    for (i = 0; i < arg3; i++) {
+        if (arg4 & (1 << i)) {
+            func_0020E040(arg0, arg1, arg2 + i);
+        } else {
+            func_0020DFE0(arg0, arg1, arg2 + i);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020DF80);
 
@@ -153,9 +172,96 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020DFE0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020E040);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020E0A0);
+// Interpolates from a at step 0 to b at step n: quadratic over the first k steps,
+// linear in the middle, quadratic again over the last k steps.
+// With k 0 it calls func_0020E410 for a straight line.
+f32 func_0020E0A0(s32 i, s32 n, s32 k, f32 a, f32 b)
+{
+    f32 r = 0.0f;
+    s32 half;
+    f32 mid;
+    f32 scale;
+    f32 fi;
+    s32 d;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020D0D0", func_0020E200);
+    if (i < 0)
+        return a;
+    if (i >= n)
+        return b;
+    if (k == 0) {
+        r = func_0020E410(b, a, (f32)(n - i) / (f32)n);
+    } else {
+        half = n >> 1;
+        mid = 0.5f * (b + a);
+        scale = 0.5f * (b - a) * (1.0f / ((f32)k * (2.0f * (f32)half - (f32)k)));
+        if (i < k) {
+            fi = (f32)i;
+            r = fi * (scale * fi);
+            r += a;
+        } else if (i < n - k) {
+            r = scale * (2.0f * (f32)k) * (f32)(i - half);
+            r += mid;
+        } else if (i < n) {
+            d = i - n;
+            r = scale * (f32)(-(d * d));
+            r += b;
+        }
+    }
+    return r;
+}
+
+// Interpolates from a at step 0 to b at step n along the curve that k selects.
+// k 0 is linear, k 1 to 3 ease out with the 2nd, 4th or 8th power of i / n,
+// and k 4 to 6 ease in with the same powers of (n - i) / n.
+f32 func_0020E200(s32 i, s32 n, s32 k, f32 a, f32 b)
+{
+    f32 r = 0.0f;
+    f32 f;
+
+    if (i < 0)
+        return a;
+    if (i >= n)
+        return b;
+    switch (k) {
+    case 0:
+        r = func_0020E410(b, a, (f32)(n - i) / (f32)n);
+        break;
+    case 1:
+        f = (f32)i / (f32)n;
+        f = f * f;
+        r = func_0020E410(b, a, 1.0f - f);
+        break;
+    case 2:
+        f = (f32)i / (f32)n;
+        f = f * f;
+        f = f * f;
+        r = func_0020E410(b, a, 1.0f - f);
+        break;
+    case 3:
+        f = (f32)i / (f32)n;
+        f = f * f;
+        f = f * f;
+        f = f * f;
+        r = func_0020E410(b, a, 1.0f - f);
+        break;
+    case 4:
+        f = (f32)(n - i) / (f32)n;
+        r = func_0020E410(b, a, f * f);
+        break;
+    case 5:
+        f = (f32)(n - i) / (f32)n;
+        f = f * f;
+        r = func_0020E410(b, a, f * f);
+        break;
+    case 6:
+        f = (f32)(n - i) / (f32)n;
+        f = f * f;
+        f = f * f;
+        r = func_0020E410(b, a, f * f);
+        break;
+    }
+    return r;
+}
 
 f32 func_0020E410(f32 a, f32 b, f32 t)
 {

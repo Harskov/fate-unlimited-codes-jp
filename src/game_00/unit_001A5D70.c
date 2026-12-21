@@ -26,6 +26,40 @@ void func_0020CF00();
 
 int func_001A6300(Obj28 *arg0);
 
+typedef struct Elem_001A67F0 {
+    unsigned char unk_0[8];
+    /* 0x08 */ int unk_8;
+} Elem_001A67F0;
+
+typedef struct Sub_001A67F0 {
+    unsigned char unk_0[0x24];
+    /* 0x24 */ int flags_24;
+    /* 0x28 */ int flags_28;
+    unsigned char unk_2C[8];
+    /* 0x34 */ int unk_34;
+} Sub_001A67F0;
+
+typedef struct Obj_001A67F0 {
+    unsigned char unk_0[8];
+    /* 0x008 */ int unk_8;
+    unsigned char unk_C[0x1DC - 0xC];
+    /* 0x1DC */ int flags_1DC;
+    /* 0x1E0 */ int flags_1E0;
+    /* 0x1E4 */ int flags_1E4;
+    unsigned char unk_1E8[4];
+    /* 0x1EC */ int flags_1EC;
+    /* 0x1F0 */ int flags_1F0;
+    /* 0x1F4 */ int flags_1F4;
+    unsigned char unk_1F8[0x5C4 - 0x1F8];
+    /* 0x5C4 */ int unk_5C4;
+    unsigned char unk_5C8[0x24B0 - 0x5C8];
+    /* 0x24B0 */ int unk_24B0;
+    unsigned char unk_24B4[0x24CC - 0x24B4];
+    /* 0x24CC */ int unk_24CC;
+} Obj_001A67F0;
+
+int func_00333670(void *arg0, int arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A5D70);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6190);
@@ -83,7 +117,88 @@ int func_001A6680(void *arg0, void *arg1, void *arg2, void *arg3)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A66B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A67F0);
+/* Returns 1 when arg3 passes every flag test for mode arg0 against arg2, else 0;
+   modes 0 and 1 also ask func_00333670 about arg3 with 0x80 and 0x100. */
+int func_001A67F0(int arg0, Elem_001A67F0 *arg1, Sub_001A67F0 *arg2, Obj_001A67F0 *arg3)
+{
+    int flags;
+    int bits;
+
+    if (arg1->unk_8 == arg3->unk_8)
+        return 0;
+    if (arg3->unk_24B0 > 0)
+        return 0;
+    if (arg3->flags_1DC & 0x80)
+        return 0;
+    flags = arg3->flags_1EC;
+    if (flags & 1)
+        return 0;
+    if (arg3->flags_1F0 & 8)
+        return 0;
+    if (arg2->flags_28 & 0x10000)
+        return 0;
+    if (arg3->unk_24CC <= 0) {
+        if (arg3->flags_1E4 & 0x200)
+            return 0;
+    }
+
+    if (arg0 == 0) {
+        if (flags & 0x10)
+            return 0;
+        if (func_00333670(arg3, 0x80) != 0)
+            return 0;
+        if (arg3->flags_1E0 & 0x2000000) {
+            if (arg3->unk_5C4 / 256 == 0)
+                return 0;
+        }
+    }
+
+    if (arg0 == 0) {
+        bits = arg2->flags_24;
+        if (bits & 0x10) {
+            if (!(arg3->flags_1E0 & 0x18) && !(arg3->flags_1E4 & 4))
+                return 0;
+        }
+        if (bits & 0x20) {
+            if (arg3->flags_1E0 & 6)
+                return 0;
+        }
+        if (bits & 0x40) {
+            if (arg3->flags_1E0 & 4)
+                return 0;
+        }
+        if (bits & 0x80) {
+            if ((arg3->flags_1E0 & 0x18) || (arg3->flags_1E4 & 4))
+                return 0;
+        }
+        switch (arg2->unk_34) {
+        case 0:
+            if (arg3->flags_1F0 & 1)
+                return 0;
+            break;
+        case 1:
+            if (arg3->flags_1F0 & 2)
+                return 0;
+            break;
+        case 2:
+            if (arg3->flags_1F0 & 4)
+                return 0;
+            break;
+        }
+    }
+
+    if (arg0 == 1) {
+        if (func_00333670(arg3, 0x100) != 0)
+            return 0;
+    }
+
+    bits = arg2->flags_28;
+    if ((bits & 8) && !(bits & 0x10)) {
+        if ((arg3->flags_1E0 & 0x600000) || (arg3->flags_1F4 & 0x4000))
+            return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6AA0);
 

@@ -28,7 +28,34 @@ Obj_0020F0E0 *func_0020F0E0(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_00206D20(char *, void *, s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020EB60);
+typedef struct Obj_0020EB60 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ void *unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ void *unk_10;
+} Obj_0020EB60;
+
+/* Links count blocks after the header into a list. Each block holds size bytes plus
+   the 4-byte link, rounded up to 16. The last block's link is cleared. */
+void func_0020EB60(Obj_0020EB60 *p, u32 count, s32 size)
+{
+    int i;
+    void **cur;
+    void **next;
+
+    p->unk_C = size;
+    p->unk_8 = count;
+    cur = &p->unk_10;
+    p->unk_4 = cur;
+    p->unk_0 = p->unk_4;
+    for (i = 0; i < count - 1; i++) {
+        next = (void **)((char *)cur + ((size + 0x13) & ~0xF));
+        *cur = next;
+        cur = next;
+    }
+    *cur = 0;
+}
 
 void func_0020EBC0(s32 arg0)
 {

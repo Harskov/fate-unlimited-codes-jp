@@ -41,6 +41,10 @@ extern s32 D_004E18C8[];
 
 extern s32 D_005083C8[];
 
+extern s8 D_004E1E10[];
+
+s32 func_00384430(s8 *, s32 *);
+
 s32 func_00383E10(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
     return func_0036D830(arg0, arg1);
@@ -115,7 +119,24 @@ void func_00384420(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383E10", func_00384430);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383E10", func_003844F0);
+s32 func_003844F0(void)
+{
+    s8 buf[23];
+    s8 *src;
+    s8 *dst;
+    s32 n;
+
+    src = D_004E1E10;
+    dst = buf;
+    n = 23;
+    do {
+        n--;
+        *dst = *src;
+        src++;
+        dst++;
+    } while (n > 0);
+    return (func_00384430(buf, D_005361E0) != 0) ^ 1;
+}
 
 s32 *func_00384550(void)
 {

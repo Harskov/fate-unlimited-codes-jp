@@ -45,6 +45,8 @@ void * func_0020EC40(s32, s32);
 
 void func_00178060(s32 *arg0);
 
+extern s32 D_0051FE20[];
+
 void func_00200E40(Obj_00200E40 *p, s32 arg1)
 {
     p->unk_30 = arg1;
@@ -134,7 +136,11 @@ void func_00201500(void)
     D_0051FE10[0] &= ~0x2B;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00200E40", func_00201520);
+void func_00201520(int v)
+{
+    D_0051FE10[0] &= ~0x10;
+    D_0051FE20[0] = v & 0xFFFFFF;
+}
 
 int func_00201550(int v)
 {

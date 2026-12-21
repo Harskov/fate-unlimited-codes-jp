@@ -26,6 +26,30 @@ void func_0020A210();
 
 void func_002EA188();
 
+typedef struct Obj_003DD090 {
+    s32 unk_0;
+    u32 unk_4;
+    f32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+} Obj_003DD090;
+
+typedef struct Obj_003DD098 {
+    f32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+} Obj_003DD098;
+
+extern Obj_003DD090 D_003DD090[];
+
+extern Obj_003DD098 D_003DD098[];
+
+int func_002130B0(unsigned int id);
+
 int func_00212490(unsigned int id)
 {
     if (id == 0xFFFF)
@@ -41,7 +65,77 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002124C0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002126A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_00212740);
+// Writes four coordinates for id into out: the cell (id % 21, id / 21 % 21) of a grid
+// with steps of 0.046875 (24 / 512). An id found in the five-entry table is probably
+// centred in its 24-unit cell by the width the table holds.
+void func_00212740(unsigned int id, f32 *out)
+{
+    int kind;
+    int found;
+    unsigned int i;
+    unsigned int idx;
+    f32 u;
+    f32 v;
+    f32 margin;
+
+    kind = func_002130B0(id);
+    found = 0;
+    for (i = 0; i < 5; i++) {
+        if (id == D_003DD090[i].unk_4) {
+            idx = i;
+            found = 1;
+            break;
+        }
+    }
+
+    u = 0.046875f * (f32)(id % 21);
+    v = 0.046875f * (f32)((id / 21) % 21);
+
+    if (found) {
+        margin = (24.0f - D_003DD098[idx].unk_0) / 2.0f;
+        switch (kind) {
+        case 1:
+            out[0] = u + margin / 512.0f;
+            out[1] = v;
+            out[2] = u + (24.0f - margin) / 512.0f;
+            out[3] = 0.046875f + v;
+            break;
+        case 2:
+            out[0] = u + margin / 512.0f;
+            out[1] = v;
+            out[2] = u + (24.0f - margin) / 512.0f;
+            out[3] = 0.046875f + v;
+            break;
+        default:
+            out[0] = 0.0f;
+            out[1] = 0.0f;
+            out[2] = 0.0f;
+            out[3] = 0.0f;
+            break;
+        }
+    } else {
+        switch (kind) {
+        case 1:
+            out[0] = 0.005625f + u;
+            out[1] = v;
+            out[2] = 0.04125f + u;
+            out[3] = 0.046875f + v;
+            break;
+        case 2:
+            out[0] = u;
+            out[1] = v;
+            out[2] = 0.046875f + u;
+            out[3] = 0.046875f + v;
+            break;
+        default:
+            out[0] = 0.0f;
+            out[1] = 0.0f;
+            out[2] = 0.0f;
+            out[3] = 0.0f;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002129B0);
 

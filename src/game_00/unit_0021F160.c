@@ -56,7 +56,9 @@ typedef struct Elem0021F960 {
 } Elem0021F960;
 
 typedef struct Obj0021F960 {
-    u8 pad_0[0x40];
+    u8 pad_0[0x8];
+    s32 unk_8;
+    u8 pad_C[0x34];
     /* 0x40 */ s32 semaId;
     u8 pad_44[0xC];
     Elem0021F960 *unk_50;
@@ -65,8 +67,6 @@ typedef struct Obj0021F960 {
     s32 unk_5C;
 } Obj0021F960;
 
-void func_0021FA90();
-
 s32 func_0015AE00();
 
 void *func_0013A188();
@@ -74,6 +74,10 @@ void *func_0013A188();
 void *func_0013A7D0();
 
 s32 func_0013B6C0();
+
+int func_0021F280(Obj38 *obj, s32 arg1, s32 arg2);
+
+int func_0021FA90(Obj0021F960 *obj, Elem0021F960 *src);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021F160);
 
@@ -171,7 +175,19 @@ int func_0021F4D0(Obj0021F4D0 *obj, void *path)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021F570);
+// Calls one of three functions, chosen by the kind in the object's first word (0, 1 or 3),
+// and returns that function's result; any other kind leaves the result undefined.
+int func_0021F570(s32 *arg0, s32 arg1, s32 arg2)
+{
+    switch (*arg0) {
+    case 0:
+        return func_0021F310((Obj0021F310 *)arg0, (void *)arg1, arg2);
+    case 1:
+        return func_0021F280((Obj38 *)arg0, arg1, arg2);
+    case 3:
+        return func_0021F190((Obj38 *)arg0, arg1, arg2);
+    }
+}
 
 void func_0021F5E0(s32 *arg0)
 {
@@ -221,4 +237,49 @@ int func_0021F960(Obj0021F960 *obj, Elem0021F960 *src)
     return ok;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021FA90);
+/* Walks the ring of entries from the oldest one and trims each entry's range by the
+   part that src's range covers, modulo unk_8 * 0x800; an emptied entry is cleared
+   and taken off the count. Stops at the first entry src does not reach. */
+int func_0021FA90(Obj0021F960 *obj, Elem0021F960 *src)
+{
+    Elem0021F960 *e;
+    int i;
+    int size;
+    int more;
+    int end;
+    int n;
+    int count;
+
+    i = (obj->unk_54 + (obj->unk_5C - obj->unk_58)) % obj->unk_54;
+    more = 1;
+    size = obj->unk_8 * 0x800;
+    if (obj->unk_58 > 0) {
+        do {
+            e = &obj->unk_50[i];
+            if (e->unk_14 == 0)
+                break;
+            if (src->unk_14 == 0)
+                break;
+            if (func_0021F940(e->unk_10, src->unk_10, src->unk_14, size)) {
+                end = src->unk_10 + src->unk_14 - e->unk_10;
+                n = (e->unk_14 < end) ? e->unk_14 : end;
+                e->unk_10 = (e->unk_10 + n) % size;
+                e->unk_14 = e->unk_14 - n;
+                if (e->unk_14 == 0) {
+                    if (e->unk_0 >= 0) {
+                        e->unk_0 = -1;
+                        e->unk_8 = -1;
+                        e->unk_10 = 0;
+                        e->unk_14 = 0;
+                    }
+                    count = obj->unk_58 - 1;
+                    obj->unk_58 = count < 0 ? 0 : count;
+                }
+            } else {
+                more = 0;
+            }
+            i = (i + 1) % obj->unk_54;
+        } while (more);
+    }
+    return 0;
+}

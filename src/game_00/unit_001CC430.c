@@ -22,7 +22,25 @@ void func_001F1BE0();
 
 extern s32 D_0051E4E0[][25];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CC430", func_001CC430);
+extern s32 D_0051E670[];
+
+/* Searches the 25-word entries 4 to 10 that start at D_0051E670 for the first whose word 6 holds 3.
+   Returns the address of that entry's word 1, or 0 when no entry holds 3. */
+s32 *func_001CC430(void)
+{
+    s32 i;
+    s32 *p;
+
+    p = D_0051E670;
+    for (i = 4; i < 11; i++) {
+        // !FAKE: the address of word 1 is taken before the test so that it fills the bne delay slot; a plain `return p + 1;` inside the if fills a branch-likely slot with the counter step instead
+        s32 *ret = p + 1;
+        if (p[6] == 3)
+            return ret;
+        p += 25;
+    }
+    return 0;
+}
 
 s32 *func_001CC470(s32 arg0)
 {

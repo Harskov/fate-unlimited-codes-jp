@@ -322,7 +322,15 @@ void func_001DBD00(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DBD10);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DC020);
+// when func_001DC510 does not report an empty list and unk_C is 0x11, hands the list at unk_23E0 to func_001D8810
+void func_001DC020(Obj_0019D1E0 *arg0)
+{
+    if (func_001DC510(arg0) == 1)
+        return;
+    if (arg0->unk_C != 0x11)
+        return;
+    func_001D8810(&arg0->unk_23E0, arg0, 1);
+}
 
 // unless func_001DC510 finds the list at unk_23E0 empty, hands the list to func_001D8810
 void func_001DC080(Obj_0019D1E0 *arg0)

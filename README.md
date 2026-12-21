@@ -27,19 +27,19 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 
 ## Progress
 
-**1861 of 3745 game functions are matched** (39,630 of 366,070 instructions, 10.83 %). 9 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 688 types, 218 of 2254 members the matched code reaches, 21 of 1185 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**2034 of 3745 game functions are matched** (49,391 of 366,070 instructions, 13.49 %). 9 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 848 types, 304 of 2902 members the matched code reaches, 21 of 1274 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
 | M1 Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
-| M2 Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
-| M3 Platform boundary | current | 188/468 platform functions matched; PLATFORM.md present |
-| M4 Core | later | 66/86 core functions matched; FORMATS.md missing |
-| M5 Gameplay | later | 1607/3191 gameplay functions matched |
-| M6 Complete | later | 1861/3745 game functions matched; check ok=True |
-| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 1861 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
+| M2 Identified | current | name pass closed: True; unlabelled game functions: 0; review pending: 173 |
+| M3 Platform boundary | later | 201/468 platform functions matched; PLATFORM.md present |
+| M4 Core | later | 67/86 core functions matched; FORMATS.md missing |
+| M5 Gameplay | later | 1766/3191 gameplay functions matched |
+| M6 Complete | later | 2034/3745 game functions matched; check ok=True |
+| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2034 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 33; named types with two layouts: 0 |
+| M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
 | M10 Designed | later | no design document yet |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).

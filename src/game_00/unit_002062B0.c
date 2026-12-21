@@ -83,6 +83,8 @@ void FlushCache(s32);
 
 int toupper(int c);
 
+s32 func_00208120(char *, void *, s32, s32);
+
 int func_002062B0(void)
 {
     return 0;
@@ -326,7 +328,24 @@ s32 func_00206ED0(const char *name, void *buf, s32 offset, s32 size)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00206F70);
+// calls func_00208120 first; when it returns 0 and D_00522C40 holds 0 or 3, reads the file part from the host data folder instead
+s32 func_00206F70(char *arg0, void *arg1, s32 arg2, s32 arg3)
+{
+    s32 result;
+
+    result = func_00208120(arg0, arg1, arg2, arg3);
+    if (result != 0)
+        return result;
+
+    switch (D_00522C40[0]) {
+    case 3:
+    case 0:
+        return func_00206ED0(arg0, arg1, arg2, arg3);
+    case 1:
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00207010);
 

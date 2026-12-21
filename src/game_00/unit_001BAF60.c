@@ -3,6 +3,8 @@
 
 int func_00333630(void *arg0, int arg1);
 
+int func_00333720(Obj_0019D1E0 *arg0, int arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BAF60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB0F0);
@@ -21,9 +23,27 @@ int func_001BB140(Obj_0019D1E0 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB180);
+int func_001BB180(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0)
+        return 0;
+    switch (arg0->unk_C) {
+    case 0x11:
+        return func_00333720(arg0, 0xE) != 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB1D0);
+int func_001BB1D0(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0)
+        return 0;
+    switch (arg0->unk_C) {
+    case 0x11:
+        return func_00333720(arg0, 0xD) != 0;
+    }
+    return 0;
+}
 
 int func_001BB220(Obj_0019D1E0 *arg0)
 {

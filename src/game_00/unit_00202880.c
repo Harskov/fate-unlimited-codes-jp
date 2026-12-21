@@ -95,6 +95,14 @@ void func_002B1E28(s32, Obj_00203DB0 *(*)(Obj_00203DB0 *), void *);
 
 Obj_00203DB0 *func_00203DB0(Obj_00203DB0 *arg0);
 
+s32 func_00203DE0(s32 arg0, s32 *arg1);
+
+void func_002E5000(s32 arg0, f32 fparg1);
+
+void func_002E4F30(s32 arg0, f32 fparg1);
+
+void func_002E4DB8(s32 arg0, f32 *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202880);
 
 void func_00202A80(s32 arg0)
@@ -127,7 +135,21 @@ Obj_00202D30 *func_00202D30(Obj_00202D30 *arg0, Obj_00202D30 *arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202D80);
+// Clamps a non-positive value to 0.5, then passes it to three setters: doubled, scaled by 0.001, and as a pair
+s32 func_00202D80(s32 arg0, f32 fparg0)
+{
+    f32 v[2];
+
+    if (fparg0 <= 0.0f) {
+        fparg0 = 0.5f;
+    }
+    func_002E5000(arg0, 2.0f * fparg0);
+    func_002E4F30(arg0, 0.001f * fparg0);
+    v[0] = fparg0;
+    v[1] = fparg0;
+    func_002E4DB8(arg0, v);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202E10);
 
@@ -225,7 +247,16 @@ s32 func_00203AB0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203B00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203BD0);
+void func_00203BD0(Obj_00203870 *arg0)
+{
+    u8 *item;
+
+    item = 0;
+    func_002B1E28(arg0->unk_38, (Obj_00203DB0 *(*)(Obj_00203DB0 *))func_00203DE0, &item);
+    if (item != 0) {
+        item[2] = item[2] & ~4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203C20);
 

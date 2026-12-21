@@ -220,7 +220,24 @@ void func_00244D90(int arg0, u8 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00244E70);
+/* Folds the 0x164 words of the block at D_00528F84 together with XOR and returns the result;
+   func_00244D90 stores the result in D_00528F80, just ahead of that block, before the write. */
+int func_00244E70(void)
+{
+    int check;
+    u32 i;
+    s32 *p;
+
+    check = 0;
+    p = D_00528F84;
+    i = 0;
+    do {
+        i++;
+        check ^= *p;
+        p++;
+    } while (i < 0x164);
+    return check;
+}
 
 /* evidence: stores the result of sceMcInit() in D_0052450C */
 void memcardInit(void)

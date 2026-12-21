@@ -113,7 +113,43 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BF730", func_001BFDE0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BF730", func_001C0500);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BF730", func_001C0690);
+// Returns 0 when the chain arg0->unk_2448->unk_C->link_2508 is broken. Otherwise returns 1, or 0 when
+// bit 0x8 of that object's unk_1E0 is set and func_001BF8B0's value is more than 0.0001 past f:
+// above f when arg1 is set, below f when arg1 is clear.
+int func_001C0690(Obj_0019D1E0 *arg0, int arg1, float f)
+{
+    Obj_001C6580 *c;
+    Obj_0019D1E0 *owner;
+    Obj_0019D1E0 *other;
+    float v;
+    int r = 1;
+
+    if (arg0 != 0) {
+        c = arg0->unk_2448;
+        if (c == 0)
+            return 0;
+        owner = c->unk_C;
+        if (owner == 0)
+            return 0;
+        other = owner->link_2508;
+        if (other == 0)
+            return 0;
+        v = func_001BF8B0(arg0);
+        if (arg1 != 0) {
+            if (other->flags & 0x8) {
+                if (!(v - f <= 0.0001f))
+                    r = 0;
+            }
+        } else {
+            if (other->flags & 0x8) {
+                if (!(f - v <= 0.0001f))
+                    r = 0;
+            }
+        }
+        return r;
+    }
+    return 0;
+}
 
 int func_001C0780(Obj_0019D1E0 *arg0, float a, float b)
 {

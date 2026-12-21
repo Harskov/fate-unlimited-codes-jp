@@ -44,6 +44,12 @@ typedef struct Obj_001E8DE0 {
 
 s32 func_001E8AF0(s32 *arg0, s32 arg1, s32 arg2);
 
+void func_00202010(s32);
+
+void func_00201E40(s32);
+
+extern void (*D_0052C158[])(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E7D20);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E7DF0);
@@ -144,7 +150,25 @@ s32 func_001E8DE0(s32 arg0, Obj_001E8DE0 *arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8E20);
+void func_001E8E20(s32 *arg0, s32 arg1)
+{
+    if (arg1 != 0) {
+        D_0052C158[0](0xE, 1);
+    }
+    if (!(*arg0 & 0x8)) {
+        func_00202010(1);
+        func_00201E40(1);
+    }
+    if (*arg0 & 0x01000000) {
+        func_00202010(2);
+        func_00201E40(1);
+    }
+    if (*arg0 & 0x200) {
+        D_0052C158[0](0x14, 1);
+    } else {
+        D_0052C158[0](0x14, 2);
+    }
+}
 
 void func_001E8F00(s32 arg0)
 {

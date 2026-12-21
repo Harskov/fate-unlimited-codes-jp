@@ -28,13 +28,40 @@ typedef struct Obj_00230340 {
     /* 0x3C */ s32 unk_3C;
 } Obj_00230340;
 
+s32 func_00161970(s32 arg0, s32 arg1);
+
+u32 *func_0022FF80(s32 arg0, s32 arg1, void *arg2, u32 *arg3, s32 arg4);
+
+typedef struct Obj_0022FFB0 {
+    u8 unk_0[0x3C];
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s32 unk_40;
+} Obj_0022FFB0;
+
+s32 func_001F5AA0(s32 arg0, s32 arg1, s32 arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FD00);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FDC0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FE80);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FEE0);
+// calls func_0022FF80 three times, each call taking the previous result, and collects one
+// output pointer from each call; then stores func_00161970 of the second and third outputs
+// through the first and returns the last result
+u32 *func_0022FEE0(s32 arg0, s32 arg1, u32 *arg2, s32 arg3)
+{
+    s32 *first;
+    s32 *second;
+    s32 *third;
+    u32 *result;
+
+    result = func_0022FF80(arg0, arg1, &first, arg2, arg3);
+    result = func_0022FF80(arg0, arg1, &second, result, arg3);
+    result = func_0022FF80(arg0, arg1, &third, result, arg3);
+    *first = func_00161970(*second, *third);
+    return result;
+}
 
 // the fifth argument chooses the callee; the first four are handed on unchanged
 u32 *func_0022FF80(s32 arg0, s32 arg1, void *arg2, u32 *arg3, s32 arg4)
@@ -46,7 +73,22 @@ u32 *func_0022FF80(s32 arg0, s32 arg1, void *arg2, u32 *arg3, s32 arg4)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FFB0);
+// calls func_0022FF80 three times, each call taking the previous result, and collects one
+// output pointer from each call; then stores func_001F5AA0 of the second output's object
+// (its words at +0x40 and +0x3C) and the third output through the first, and returns the last result
+u32 *func_0022FFB0(s32 arg0, s32 arg1, u32 *arg2, s32 arg3)
+{
+    s32 *first;
+    Obj_0022FFB0 **second;
+    s32 *third;
+    u32 *result;
+
+    result = func_0022FF80(arg0, arg1, &first, arg2, arg3);
+    result = func_0022FF80(arg0, arg1, &second, result, arg3);
+    result = func_0022FF80(arg0, arg1, &third, result, arg3);
+    *first = func_001F5AA0((*second)->unk_40, (*second)->unk_3C, *third);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230060);
 

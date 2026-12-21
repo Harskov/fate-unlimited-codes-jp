@@ -66,6 +66,70 @@ extern s32 D_004B4780[];
 
 void func_0026B3F8(Obj_0020AD60 *arg0);
 
+extern s32 D_003E0EA0[];
+
+extern s32 D_003E0EB8[];
+
+extern s32 D_003E0F40[];
+
+extern s32 D_003E0FC8[];
+
+extern s32 D_003E1050[];
+
+extern s32 D_003E10D8[];
+
+extern s32 D_003E1160[];
+
+extern s32 D_003E11E8[];
+
+extern s32 D_003E1270[];
+
+extern s32 D_003E12F8[];
+
+extern s32 D_003E1380[];
+
+extern s32 D_003E1408[];
+
+extern s32 D_003E1490[];
+
+extern s32 D_003E1518[];
+
+extern s32 D_003E15A0[];
+
+extern s32 D_003E1628[];
+
+extern s32 D_003E0670[];
+
+extern s32 D_003E0688[];
+
+extern s32 D_003E0710[];
+
+extern s32 D_003E0798[];
+
+extern s32 D_003E0820[];
+
+extern s32 D_003E08A8[];
+
+extern s32 D_003E0930[];
+
+extern s32 D_003E09B8[];
+
+extern s32 D_003E0A40[];
+
+extern s32 D_003E0AD0[];
+
+extern s32 D_003E0B70[];
+
+extern s32 D_003E0BF8[];
+
+extern s32 D_003E0C80[];
+
+extern s32 D_003E0D08[];
+
+extern s32 D_003E0D90[];
+
+extern s32 D_003E0E18[];
+
 // fills the four handler slots with the timer-0 callbacks and returns the first slot's address
 s32 *func_0020A540(void)
 {
@@ -202,9 +266,271 @@ void func_0020AD60(void)
     func_0026B3F8(&obj9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020AF60);
+// hands func_0026B3F8 sixteen stack records in turn, each a data table, a 0x500xx id and a count of 1 or 2
+void func_0020AF60(void)
+{
+    Obj_0020AD60 obj0;
+    Obj_0020AD60 obj1;
+    Obj_0020AD60 obj2;
+    Obj_0020AD60 obj3;
+    Obj_0020AD60 obj4;
+    Obj_0020AD60 obj5;
+    Obj_0020AD60 obj6;
+    Obj_0020AD60 obj7;
+    Obj_0020AD60 obj8;
+    Obj_0020AD60 obj9;
+    Obj_0020AD60 obj10;
+    Obj_0020AD60 obj11;
+    Obj_0020AD60 obj12;
+    Obj_0020AD60 obj13;
+    Obj_0020AD60 obj14;
+    Obj_0020AD60 obj15;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020B280);
+    obj0.unk_0 = D_003E0EA0;
+    obj0.unk_4 = 0;
+    obj0.unk_10 = 0;
+    obj0.unk_8 = 0x5000B;
+    obj0.unk_C = 2;
+    func_0026B3F8(&obj0);
+
+    obj1.unk_0 = D_003E0F40;
+    obj1.unk_4 = 0;
+    obj1.unk_10 = 0;
+    obj1.unk_8 = 0x5000D;
+    obj1.unk_C = 1;
+    func_0026B3F8(&obj1);
+
+    obj2.unk_0 = D_003E1408;
+    obj2.unk_4 = 0;
+    obj2.unk_10 = 0;
+    obj2.unk_8 = 0x50028;
+    obj2.unk_C = 1;
+    func_0026B3F8(&obj2);
+
+    obj3.unk_0 = D_003E1270;
+    obj3.unk_4 = 0;
+    obj3.unk_10 = 0;
+    obj3.unk_8 = 0x50013;
+    obj3.unk_C = 1;
+    func_0026B3F8(&obj3);
+
+    obj4.unk_0 = D_003E10D8;
+    obj4.unk_4 = 0;
+    obj4.unk_10 = 0;
+    obj4.unk_8 = 0x50010;
+    obj4.unk_C = 1;
+    func_0026B3F8(&obj4);
+
+    obj5.unk_0 = D_003E15A0;
+    obj5.unk_4 = 0;
+    obj5.unk_10 = 0;
+    obj5.unk_8 = 0x5002B;
+    obj5.unk_C = 1;
+    func_0026B3F8(&obj5);
+
+    obj6.unk_0 = D_003E0FC8;
+    obj6.unk_4 = 0;
+    obj6.unk_10 = 0;
+    obj6.unk_8 = 0x5000E;
+    obj6.unk_C = 1;
+    func_0026B3F8(&obj6);
+
+    obj7.unk_0 = D_003E1490;
+    obj7.unk_4 = 0;
+    obj7.unk_10 = 0;
+    obj7.unk_8 = 0x50029;
+    obj7.unk_C = 1;
+    func_0026B3F8(&obj7);
+
+    obj8.unk_0 = D_003E12F8;
+    obj8.unk_4 = 0;
+    obj8.unk_10 = 0;
+    obj8.unk_8 = 0x50014;
+    obj8.unk_C = 1;
+    func_0026B3F8(&obj8);
+
+    obj9.unk_0 = D_003E1160;
+    obj9.unk_4 = 0;
+    obj9.unk_10 = 0;
+    obj9.unk_8 = 0x50011;
+    obj9.unk_C = 1;
+    func_0026B3F8(&obj9);
+
+    obj10.unk_0 = D_003E1628;
+    obj10.unk_4 = 0;
+    obj10.unk_10 = 0;
+    obj10.unk_8 = 0x5002C;
+    obj10.unk_C = 1;
+    func_0026B3F8(&obj10);
+
+    obj11.unk_0 = D_003E0EB8;
+    obj11.unk_4 = 0;
+    obj11.unk_10 = 0;
+    obj11.unk_8 = 0x5000C;
+    obj11.unk_C = 1;
+    func_0026B3F8(&obj11);
+
+    obj12.unk_0 = D_003E1380;
+    obj12.unk_4 = 0;
+    obj12.unk_10 = 0;
+    obj12.unk_8 = 0x50027;
+    obj12.unk_C = 1;
+    func_0026B3F8(&obj12);
+
+    obj13.unk_0 = D_003E11E8;
+    obj13.unk_4 = 0;
+    obj13.unk_10 = 0;
+    obj13.unk_8 = 0x50012;
+    obj13.unk_C = 1;
+    func_0026B3F8(&obj13);
+
+    obj14.unk_0 = D_003E1050;
+    obj14.unk_4 = 0;
+    obj14.unk_10 = 0;
+    obj14.unk_8 = 0x5000F;
+    obj14.unk_C = 1;
+    func_0026B3F8(&obj14);
+
+    obj15.unk_0 = D_003E1518;
+    obj15.unk_4 = 0;
+    obj15.unk_10 = 0;
+    obj15.unk_8 = 0x5002A;
+    obj15.unk_C = 1;
+    func_0026B3F8(&obj15);
+}
+
+// hands func_0026B3F8 sixteen stack records in turn, each a data table, a 0x500xx id and a count of 1 or 2
+void func_0020B280(void)
+{
+    Obj_0020AD60 obj0;
+    Obj_0020AD60 obj1;
+    Obj_0020AD60 obj2;
+    Obj_0020AD60 obj3;
+    Obj_0020AD60 obj4;
+    Obj_0020AD60 obj5;
+    Obj_0020AD60 obj6;
+    Obj_0020AD60 obj7;
+    Obj_0020AD60 obj8;
+    Obj_0020AD60 obj9;
+    Obj_0020AD60 obj10;
+    Obj_0020AD60 obj11;
+    Obj_0020AD60 obj12;
+    Obj_0020AD60 obj13;
+    Obj_0020AD60 obj14;
+    Obj_0020AD60 obj15;
+
+    obj0.unk_0 = D_003E0670;
+    obj0.unk_4 = 0;
+    obj0.unk_10 = 0;
+    obj0.unk_8 = 0x50001;
+    obj0.unk_C = 2;
+    func_0026B3F8(&obj0);
+
+    obj1.unk_0 = D_003E0710;
+    obj1.unk_4 = 0;
+    obj1.unk_10 = 0;
+    obj1.unk_8 = 0x50003;
+    obj1.unk_C = 1;
+    func_0026B3F8(&obj1);
+
+    obj2.unk_0 = D_003E0BF8;
+    obj2.unk_4 = 0;
+    obj2.unk_10 = 0;
+    obj2.unk_8 = 0x50022;
+    obj2.unk_C = 1;
+    func_0026B3F8(&obj2);
+
+    obj3.unk_0 = D_003E0A40;
+    obj3.unk_4 = 0;
+    obj3.unk_10 = 0;
+    obj3.unk_8 = 0x50009;
+    obj3.unk_C = 1;
+    func_0026B3F8(&obj3);
+
+    obj4.unk_0 = D_003E08A8;
+    obj4.unk_4 = 0;
+    obj4.unk_10 = 0;
+    obj4.unk_8 = 0x50006;
+    obj4.unk_C = 1;
+    func_0026B3F8(&obj4);
+
+    obj5.unk_0 = D_003E0D90;
+    obj5.unk_4 = 0;
+    obj5.unk_10 = 0;
+    obj5.unk_8 = 0x50025;
+    obj5.unk_C = 1;
+    func_0026B3F8(&obj5);
+
+    obj6.unk_0 = D_003E0798;
+    obj6.unk_4 = 0;
+    obj6.unk_10 = 0;
+    obj6.unk_8 = 0x50004;
+    obj6.unk_C = 1;
+    func_0026B3F8(&obj6);
+
+    obj7.unk_0 = D_003E0C80;
+    obj7.unk_4 = 0;
+    obj7.unk_10 = 0;
+    obj7.unk_8 = 0x50023;
+    obj7.unk_C = 1;
+    func_0026B3F8(&obj7);
+
+    obj8.unk_0 = D_003E0AD0;
+    obj8.unk_4 = 0;
+    obj8.unk_10 = 0;
+    obj8.unk_8 = 0x5000A;
+    obj8.unk_C = 1;
+    func_0026B3F8(&obj8);
+
+    obj9.unk_0 = D_003E0930;
+    obj9.unk_4 = 0;
+    obj9.unk_10 = 0;
+    obj9.unk_8 = 0x50007;
+    obj9.unk_C = 1;
+    func_0026B3F8(&obj9);
+
+    obj10.unk_0 = D_003E0E18;
+    obj10.unk_4 = 0;
+    obj10.unk_10 = 0;
+    obj10.unk_8 = 0x50026;
+    obj10.unk_C = 1;
+    func_0026B3F8(&obj10);
+
+    obj11.unk_0 = D_003E0688;
+    obj11.unk_4 = 0;
+    obj11.unk_10 = 0;
+    obj11.unk_8 = 0x50002;
+    obj11.unk_C = 1;
+    func_0026B3F8(&obj11);
+
+    obj12.unk_0 = D_003E0B70;
+    obj12.unk_4 = 0;
+    obj12.unk_10 = 0;
+    obj12.unk_8 = 0x50021;
+    obj12.unk_C = 1;
+    func_0026B3F8(&obj12);
+
+    obj13.unk_0 = D_003E09B8;
+    obj13.unk_4 = 0;
+    obj13.unk_10 = 0;
+    obj13.unk_8 = 0x50008;
+    obj13.unk_C = 1;
+    func_0026B3F8(&obj13);
+
+    obj14.unk_0 = D_003E0820;
+    obj14.unk_4 = 0;
+    obj14.unk_10 = 0;
+    obj14.unk_8 = 0x50005;
+    obj14.unk_C = 1;
+    func_0026B3F8(&obj14);
+
+    obj15.unk_0 = D_003E0D08;
+    obj15.unk_4 = 0;
+    obj15.unk_10 = 0;
+    obj15.unk_8 = 0x50024;
+    obj15.unk_C = 1;
+    func_0026B3F8(&obj15);
+}
 
 void func_0020B5A0(void)
 {

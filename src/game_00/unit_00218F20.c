@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types.h"
 #include "game_00/unit_0021A0D0.h"
+#include "libc.h"
 
 extern s32 D_005247A0[];
 
@@ -49,6 +50,12 @@ extern Holder_005247D0 D_005247D0;
 
 void func_0020F230(s32 *arg0, u8 *arg1);
 
+extern s32 D_00524808[];
+
+extern s32 D_0052480C[];
+
+extern s32 D_00524810[];
+
 void func_00218F20(void)
 {
     u8 *p;
@@ -67,9 +74,25 @@ void func_00218F60(s32 arg0)
     D_00524804[0] = arg0 * 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00218FC0);
+void func_00218FC0(void)
+{
+    u8 *p;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218F20", func_00219020);
+    p = (u8 *)D_00524800[0];
+    if (p != 0) {
+        memset(p, 0, D_00524804[0] << 6);
+    }
+    D_00524808[0] = 0;
+    D_00524810[0] = -1;
+    D_0052480C[0] = -1;
+}
+
+/* Clears the three words at D_00524800, D_00524804 and D_00524808, then sets D_00524810 and D_0052480C to -1. */
+void func_00219020(void)
+{
+    D_00524808[0] = D_00524804[0] = D_00524800[0] = 0;
+    D_0052480C[0] = D_00524810[0] = -1;
+}
 
 void func_00219050(f32 arg0)
 {

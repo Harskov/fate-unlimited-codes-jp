@@ -188,9 +188,21 @@ void func_001AB040(Obj_001AB040 *o)
     o->unk_470 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AA740", func_001AB1D0);
+// calls func_001AB040 on the object when bit 0x8 of its flag word is set
+// !FAKE: declared int with no return value; the result register then stays live through the body, which puts the flag test in $v1 as the reference has it, where a void function tests in $v0
+int func_001AB1D0(Obj_001AB040 *o)
+{
+    if ((o->flags_1DC & 8) == 0)
+        return;
+    func_001AB040(o);
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AA740", func_001AB200);
+void func_001AB200(Obj_001AB040 *o)
+{
+    if ((o->flags_1DC & 8) == 0)
+        return;
+    func_001AB040(o);
+}
 
 int func_001AB230(int arg0)
 {

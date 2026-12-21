@@ -43,6 +43,24 @@ typedef struct Obj_001B0140 {
     /* 0x494 */ f32 unk_494;
 } Obj_001B0140;
 
+typedef struct Obj_001B00B0 {
+    u8 pad_0[0x498];
+    /* 0x498 */ f32 unk_498;
+    /* 0x49C */ f32 unk_49C;
+} Obj_001B00B0;
+
+int func_001AD1D0(void);
+
+f32 func_001B0230(void *arg0);
+
+typedef struct Obj_001AFF90 {
+    u8 pad_0[0x3C];
+    /* 0x3C */ s32 unk_3C;
+    u8 pad_40[0x460];
+    /* 0x4A0 */ f32 unk_4A0;
+    /* 0x4A4 */ f32 unk_4A4;
+} Obj_001AFF90;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001AF600);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001AF6D0);
@@ -78,9 +96,51 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001AFC90);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001AFE20);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001AFF90);
+// adds the value at +0x4A0 to arg1[2], scaled by the table entry a quarter turn past a 16-bit angle (probably a cosine table);
+// then steps that value by +0x4A4 scaled by func_001B0230's result and clears both once it reaches or crosses zero
+void func_001AFF90(Obj_001AFF90 *arg0, f32 *arg1)
+{
+    f32 zero = 0.0f;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AF600", func_001B00B0);
+    if (zero == arg0->unk_4A0 && zero == arg0->unk_4A4) {
+        return;
+    }
+
+    arg1[2] += arg0->unk_4A0
+        * D_00522D98[0][((((s16)func_001E9250(arg0->unk_3C) + 2) >> 2) + 0x1000) & 0x3FFF];
+
+    if (arg0->unk_4A0 > zero) {
+        arg0->unk_4A0 += arg0->unk_4A4 * func_001B0230(arg0);
+        if (arg0->unk_4A0 <= zero) {
+            arg0->unk_4A0 = zero;
+            arg0->unk_4A4 = zero;
+        }
+    } else {
+        arg0->unk_4A0 += arg0->unk_4A4 * func_001B0230(arg0);
+        if (arg0->unk_4A0 >= zero) {
+            arg0->unk_4A0 = zero;
+            arg0->unk_4A4 = zero;
+        }
+    }
+}
+
+// adds the value at +0x498 to arg1[1], then steps that value by +0x49C scaled by func_001B0230's result;
+// does nothing when both values are zero or when func_001AD1D0 returns nonzero
+void func_001B00B0(Obj_001B00B0 *arg0, f32 *arg1)
+{
+    f32 zero = 0.0f;
+
+    if (zero == arg0->unk_498 && zero == arg0->unk_49C) {
+        return;
+    }
+
+    if (func_001AD1D0() != 0) {
+        return;
+    }
+
+    arg1[1] += arg0->unk_498;
+    arg0->unk_498 += arg0->unk_49C * func_001B0230(arg0);
+}
 
 // adds the value at +0x490, scaled by a table entry picked by a 16-bit angle (probably a sine table), to *arg1;
 // then steps that value by +0x494 and clears both once it reaches or crosses zero

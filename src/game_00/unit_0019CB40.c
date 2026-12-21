@@ -114,7 +114,7 @@ int func_0019CBB0(int arg0, int arg1, int arg2)
                 sum += n->unk_0->flags_1DC & arg2;
                 break;
             case 0:
-                sum += n->unk_0->unk_1E0 & arg2;
+                sum += n->unk_0->flags & arg2;
                 break;
             case 1:
                 sum += n->unk_0->unk_1E4 & arg2;

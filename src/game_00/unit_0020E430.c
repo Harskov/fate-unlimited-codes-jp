@@ -50,7 +50,29 @@ f32 func_0020E470(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020E430", func_0020E4A0);
+s32 func_0020E4A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 range;
+
+    arg0 = arg0 + arg1;
+    range = arg3 - arg2;
+    if (range == 1) {
+        if (arg0 < arg2) {
+            arg0 = arg3;
+        }
+        if (arg3 < arg0) {
+            arg0 = arg2;
+        }
+    } else {
+        if (arg0 < arg2) {
+            arg0 = (arg3 + 1) - ((arg2 - arg0) % range);
+        }
+        if (arg3 < arg0) {
+            arg0 = (arg2 - 1) + ((arg0 - arg3) % range);
+        }
+    }
+    return arg0;
+}
 
 s32 func_0020E520(f32 *arg0, f32 arg1, f32 arg2, f32 arg3)
 {
@@ -133,7 +155,17 @@ void func_0020E720(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020E430", func_0020E740);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020E430", func_0020E7D0);
+// steps the random seed by seed * 214013 + 2531011 and returns its upper 16 bits as a fraction of 1.0
+f32 func_0020E7D0(void)
+{
+    s32 seed;
+    s32 bits;
+
+    seed = (u32)D_00522D80[0] * 214013LL + 2531011;
+    D_00522D80[0] = seed;
+    bits = ((u32)seed >> 16) & 0xFFFF;
+    return (f32)bits / 65536.0f;
+}
 
 // a linear congruential step with the multiplier and increment of Microsoft's C runtime rand() (214013, 2531011)
 s32 func_0020E850(s32 arg0, s32 arg1)

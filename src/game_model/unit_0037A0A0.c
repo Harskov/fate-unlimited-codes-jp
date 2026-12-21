@@ -47,6 +47,10 @@ extern s32 D_004E09F8[];
 
 extern s32 D_00507D78[];
 
+s32 func_00369E80(Obj_0036EBE0_B *arg0, f32 arg1);
+
+void func_0036A0D0(s32 arg0, s32 arg1, f32 arg2);
+
 s32 func_0037A0A0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 {
     return func_0036D830(arg0, arg1);
@@ -114,7 +118,25 @@ s32 func_0037A760(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
     return func_0036D830(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037A0A0", func_0037A770);
+/* when bits 0x1 and 0x2 of the entry's flags are both set, calls func_0036CE00 with mode 2, then func_0036A0D0 on the entry's word +8 plus 0xB0 if func_00369E80 returns nonzero */
+void func_0037A770(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
+{
+    Obj_0036EBE0_B *b;
+    s32 unk3C;
+    s32 flags;
+
+    flags = arg1->flags;
+    if (flags & 0x1) {
+        if (flags & 0x2) {
+            b = arg0->unk_4;
+            unk3C = b->unk_3C;
+            func_0036CE00(arg0, arg1, unk3C, 2);
+            if (func_00369E80(b, 0.0f) != 0) {
+                func_0036A0D0(unk3C, arg1->unk_8 + 0xB0, 0.0f);
+            }
+        }
+    }
+}
 
 void func_0037A800(Obj_0036EBE0_A *arg0, s32 arg1)
 {

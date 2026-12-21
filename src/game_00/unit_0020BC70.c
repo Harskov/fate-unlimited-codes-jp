@@ -48,6 +48,8 @@ void func_0020C340(f32 (*arg0)[4], s32 arg1, f32 *arg2, s32 arg3);
 
 f32 sqrtf(f32 x);
 
+void func_0020D040(f32 (*arg0)[4], f32 (*arg1)[4]);
+
 // prints the first three floats of each row of a 4x4 matrix, one "[%4.2f,%4.2f,%4.2f]" line a row
 void func_0020BC70(Obj_0020CE80 *arg0)
 {
@@ -148,7 +150,66 @@ void func_0020BF40(f32 (*arg0)[4], s32 arg1, s32 arg2)
     func_0020CFD0(arg0, m, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020C060);
+/* Probably builds a rotation of angle arg2 about axis arg1 (0, 1, 2), as func_0020BF40 does,
+   copies arg0's translation row into it and passes the result to func_0020D040 with arg0.
+   Any other axis passes the matrix unfilled. */
+void func_0020C060(f32 (*arg0)[4], s32 arg1, s32 arg2)
+{
+    f32 m[4][4];
+    s32 i;
+    f32 s;
+    f32 c;
+
+    i = (arg2 + 2) >> 2;
+    s = D_00522D98[0][i & 0x3FFF];
+    c = D_00522D98[0][(i + 0x1000) & 0x3FFF];
+
+    switch (arg1) {
+    case 0:
+        m[0][0] = 1.0f;
+        m[1][0] = 0.0f;
+        m[2][0] = 0.0f;
+        m[3][0] = arg0[3][0];
+        m[0][1] = 0.0f;
+        m[1][1] = c;
+        m[2][1] = -s;
+        m[3][1] = arg0[3][1];
+        m[0][2] = 0.0f;
+        m[1][2] = s;
+        m[2][2] = c;
+        m[3][2] = arg0[3][2];
+        break;
+    case 1:
+        m[0][0] = c;
+        m[1][0] = 0.0f;
+        m[2][0] = s;
+        m[3][0] = arg0[3][0];
+        m[0][1] = 0.0f;
+        m[1][1] = 1.0f;
+        m[2][1] = 0.0f;
+        m[3][1] = arg0[3][1];
+        m[0][2] = -s;
+        m[1][2] = 0.0f;
+        m[2][2] = c;
+        m[3][2] = arg0[3][2];
+        break;
+    case 2:
+        m[0][0] = c;
+        m[1][0] = -s;
+        m[2][0] = 0.0f;
+        m[3][0] = arg0[3][0];
+        m[0][1] = s;
+        m[1][1] = c;
+        m[2][1] = 0.0f;
+        m[3][1] = arg0[3][1];
+        m[0][2] = 0.0f;
+        m[1][2] = 0.0f;
+        m[2][2] = 1.0f;
+        m[3][2] = arg0[3][2];
+        break;
+    }
+    func_0020D040(arg0, m);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020C1B0);
 

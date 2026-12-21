@@ -7,8 +7,10 @@ typedef struct Entry_0037E6F0 {
 } Entry_0037E6F0;
 
 typedef struct Obj_0037E6F0 {
-    u8 pad_0[0x14];
-    s32 unk_14;
+    u8 pad_0[4];
+    /* 0x04 */ s32 flags;
+    u8 pad_8[0xC];
+    /* 0x14 */ s32 unk_14;
 } Obj_0037E6F0;
 
 typedef struct Rec_0037E6A0 {
@@ -36,6 +38,18 @@ typedef struct Obj_0037E710 {
 
 extern Obj_0037E710 *func_001FF000(s32 arg0, s32 arg1);
 
+typedef struct Elem_0037E4D0 {
+    /* 0x00 */ s16 unk_0;
+    /* 0x02 */ u16 unk_2;
+} Elem_0037E4D0;
+
+typedef struct Sub_0037E4D0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ f32 unk_4;
+} Sub_0037E4D0;
+
+s32 func_0037E660(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+
 f32 func_0037E310(u16 arg0)
 {
     union {
@@ -54,7 +68,16 @@ s16 func_0037E4A0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2, s32 arg3)
     return func_0037E6A0(arg0, arg1, arg2)->unk_0[arg3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E4D0);
+// Reads element arg4 of the table whose address func_0037E660 returns: a float when bit
+// 0x2 of unk_4 is clear, otherwise a 16-bit fixed-point value with 8 fraction bits.
+f32 func_0037E4D0(Obj_0037E6F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    func_0037E6A0(arg0, arg1, arg2);
+    if ((arg0->flags & 2) == 0) {
+        return ((Sub_0037E4D0 *)(arg4 * sizeof(Sub_0037E4D0) + func_0037E660(arg0, arg1, arg2, arg3)))->unk_4;
+    }
+    return (f32)((Elem_0037E4D0 *)(arg4 * sizeof(Elem_0037E4D0) + func_0037E660(arg0, arg1, arg2, arg3)))->unk_2 / 256.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037E310", func_0037E5B0);
 

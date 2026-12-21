@@ -59,6 +59,11 @@ void func_002535E0(int id, u16 time, void *arg);
 
 extern s32 D_00529548[];
 
+typedef struct Obj_00253740 {
+    u8 pad_0[0xC];
+    /* 0x0C */ s16 unk_C;
+} Obj_00253740;
+
 int func_002530F0(int arg0)
 {
     s32 i;
@@ -181,7 +186,20 @@ Obj_00253610 *func_00253610(Obj_00253610 *arg0, f32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_00253690);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_00253740);
+Obj_00253740 *func_00253740(Obj_00253740 *arg0, f32 arg1)
+{
+    if (func_00255590() == 0) {
+        return 0;
+    }
+    if (arg0 == 0) {
+        return 0;
+    }
+    arg0->unk_C = (s16)(64.0f * func_0020E570(arg1, 0.0f, -1.0f, 1.0f) + 64.0f);
+    if (arg0->unk_C >= 0x80) {
+        arg0->unk_C = 0x7F;
+    }
+    return arg0;
+}
 
 Obj_002537F0 *func_002537F0(Obj_002537F0 *arg0, f32 arg1)
 {
