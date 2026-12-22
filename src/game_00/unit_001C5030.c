@@ -13,7 +13,7 @@ typedef struct Obj_001C5380 {
 
 s32 func_001C4B60();
 
-void func_001C4C30();
+#include "game_00/func_001C4C30.h"
 
 s32 func_001C4BA0();
 
@@ -168,7 +168,7 @@ void func_001C53A0(Obj_001C53A0 *arg0, f32 *arg1, s32 arg2)
 void func_001C53F0(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 r = func_001C4BA0(arg0 + 0x460, arg1);
-    func_001C4C30(arg0, r, arg2);
+    func_001C4C30((void *)arg0, r, arg2);
 }
 
 void func_001C5440(s32 arg0, s32 arg1, s32 arg2)
@@ -176,7 +176,7 @@ void func_001C5440(s32 arg0, s32 arg1, s32 arg2)
     s32 r;
 
     r = func_001C4B60(arg1, arg0);
-    func_001C4C30(arg0, r, arg2);
+    func_001C4C30((void *)arg0, r, arg2);
 }
 
 void func_001C5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -184,7 +184,7 @@ void func_001C5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 r;
 
     r = func_001C4B60(arg0, arg1);
-    func_001C4C30(arg0, arg2 + r, arg3);
+    func_001C4C30((void *)arg0, arg2 + r, arg3);
 }
 
 void func_001C54E0(s32 arg0, s32 arg1, s32 arg2)
@@ -192,7 +192,7 @@ void func_001C54E0(s32 arg0, s32 arg1, s32 arg2)
     s32 r;
 
     r = func_001C4B60(arg0, arg1);
-    func_001C4C30(arg0, r, arg2);
+    func_001C4C30((void *)arg0, r, arg2);
 }
 
 f32 func_001C5520(Obj_001C5520 *arg0, Obj_001C5520 *arg1)

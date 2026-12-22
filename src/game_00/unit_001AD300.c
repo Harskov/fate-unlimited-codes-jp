@@ -48,7 +48,7 @@ Obj_001AE6A0 *func_001AE6A0(Obj_001AE6A0 *arg0, Obj_001AE4D0 *arg1);
 
 void func_001CCFD0();
 
-void func_002B1E28();
+#include "game_00/func_002B1E28.h"
 
 
 typedef struct Obj28 {
@@ -109,12 +109,8 @@ typedef struct Obj_001AD4C0 {
     /* 0x184 */ Sub_001AD4C0 unk_184;
 } Obj_001AD4C0;
 
-typedef struct Obj_0021A3F0 {
-    u8 unk_0[8];
-    /* 0x08 */ int unk_8;
-} Obj_0021A3F0;
+#include "game_00/obj_0021A3F0.h"
 
-Obj_0021A3F0 *func_0021A3F0(int id);
 
 void func_002B6D08(int arg0, int arg1);
 
@@ -328,11 +324,11 @@ void func_001AE4D0(Obj_001AE2F0 *p)
     sprintf(buf, gFormat_4FEEA0);
     args[0] = buf;
     args[1] = s->field_24;
-    func_002B1E28(p->field_3C->field_38, func_001AE6A0, args);
+    func_002B1E28((void *)p->field_3C->field_38, (void (*)())func_001AE6A0, args);
     sprintf(buf, gFormat_4FEEA8);
     args[0] = buf;
     args[1] = s->field_2C;
-    func_002B1E28(p->field_3C->field_38, func_001AE6A0, args);
+    func_002B1E28((void *)p->field_3C->field_38, (void (*)())func_001AE6A0, args);
 
     for (i = 0; i < 0x40; i++) {
         func_001CCFD0(buf, 1, p->field_C, 0x14, i, 0, 0);

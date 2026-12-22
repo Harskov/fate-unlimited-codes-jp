@@ -1,13 +1,14 @@
 #include "common.h"
+
 #include "game_00/tbl_0051C858.h"
+
 #include "game_00/tbl_0051C870.h"
+
 #include "game_00/tbl_00522E90.h"
+
 #include "game_00/tbl_00531B60.h"
+
 #include "libc.h"
-
-extern int D_0051C860[];
-
-Node0051C858 *func_0019D850(Node0051C858 *arg0);
 
 typedef struct Sub_0019CBB0 {
     unsigned char pad_0[0x20];
@@ -17,10 +18,6 @@ typedef struct Sub_0019CBB0 {
 int func_00333670(Obj_0019D1E0 *arg0, int arg1);
 
 int func_00333630(Obj_0019D1E0 *arg0, int arg1);
-
-extern int D_00522DB0[];
-
-void *func_0020F180(int *arg0, int arg1);
 
 typedef struct Sub_00252220 {
     unsigned char pad_0[0x50];
@@ -53,7 +50,7 @@ typedef struct Obj_0051D8B0 {
 
 extern Obj_0051D8B0 D_0051D8B0;
 
-int func_0019D540(unsigned char *arg0, int arg1, int arg2);
+#include "game_00/func_0019D540.h"
 
 int func_00200630(int);
 
@@ -310,76 +307,4 @@ void func_0019D4E0(Obj_0019D1E0 *c, int clear)
             r->unk_0 = r->unk_0 | 8;
         }
     }
-}
-
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019CB40", func_0019D540);
-
-void func_0019D6A0(int *p)
-{
-    int i = *p;
-
-    D_0051C870[i].unk_0 = 0;
-    D_0051C874[*p].unk_0 = 0;
-}
-
-void func_0019D6E0(int *p)
-{
-    int i;
-
-    for (i = 0; i < 10; i++) {
-        if (D_0051C870[i].unk_0 == 0) {
-            D_0051C870[i].unk_0 = 1;
-            D_0051C874[i].unk_0 = p;
-            *p = i;
-            break;
-        }
-    }
-}
-
-int func_0019D750(void)
-{
-    return D_0051C860[0];
-}
-
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019CB40", func_0019D760);
-
-void func_0019D7F0(int arg0)
-{
-    Node0051C858 *n;
-
-    n = D_0051C858[arg0];
-    while (n->next != 0)
-        n = func_0019D850(n->next);
-}
-
-Node0051C858 *func_0019D850(Node0051C858 *arg0)
-{
-    Node0051C858 *p = arg0->link_10;
-    p->next = arg0->next;
-    if (arg0->next != 0)
-        arg0->next->link_10 = p;
-    return p->next;
-}
-
-void func_0019D880(Obj_0019D1E0 *arg0, int arg1)
-{
-    Node0051C858 *n;
-    Node0051C858 **slot;
-
-    slot = &D_0051C858[arg1];
-    n = *slot;
-    while (n->next != 0)
-        n = n->next;
-    arg0->unk_24F0 = func_0020F180(D_00522DB0, sizeof(Node0051C858));
-    memset(arg0->unk_24F0, 0, sizeof(Node0051C858));
-    arg0->unk_24F0->unk_0 = arg0;
-    arg0->unk_24F0->link_10 = n;
-    n->next = arg0->unk_24F0;
-    arg0->unk_8 = arg1;
-    arg0->unk_24F4 = *slot;
-    arg0->link_24F8 = (*slot)->next->unk_0;
-    arg0->link_24FC = 0;
-    arg0->link_2500 = 0;
-    arg0->link_2504 = 0;
-    arg0->link_2508 = 0;
 }

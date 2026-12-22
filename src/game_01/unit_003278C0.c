@@ -9,6 +9,11 @@ typedef struct Obj_00327A00 {
 
 void func_003279B0(Obj_00327A00 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#include "game_00/obj_0021A3F0.h"
+
+
+void func_00327BD0(Obj_00326DB0 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4);
+
 f32 func_003278C0(Obj_00326DB0 *arg0, s32 arg1)
 {
     return arg0->unk_54[arg1].unk_1C;
@@ -83,7 +88,21 @@ void func_00327B10(Obj_00326DB0 *arg0, f32 arg1, f32 arg2)
     arg0->unk_0 = arg0->unk_0 | 0x402;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003278C0", func_00327B30);
+// Divides the four values by the two scales of the record func_0021A3F0 finds for unk_4
+// (the first and third by the first scale, the second and fourth by the second scale) and passes them on.
+void func_00327B30(Obj_00326DB0 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    Obj_0021A3F0 *p;
+    f32 unk10;
+    f32 unk14;
+
+    p = func_0021A3F0(arg0->unk_4);
+    if (p != 0) {
+        unk10 = p->unk_10.unk_0;
+        unk14 = p->unk_10.unk_4;
+        func_00327BD0(arg0, arg1 / unk10, arg2 / unk14, arg3 / unk10, arg4 / unk14);
+    }
+}
 
 void func_00327BD0(Obj_00326DB0 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {

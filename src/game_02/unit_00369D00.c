@@ -23,7 +23,9 @@ void func_0036D0B0(void *arg0, int arg1);
 
 void func_0036CEB0(Obj_0036CE00 *arg0, int arg1, void *arg2, int arg3, int arg4);
 
-void func_0036CFD0(void *arg0, int arg1, Obj_0036CE00 *arg2, int arg3, int arg4);
+struct Obj_0036CFD0;
+struct Elem_0036CFD0;
+int func_0036CFD0(struct Obj_0036CFD0 *arg0, int arg1, Obj_0036CE00 *arg2, struct Elem_0036CFD0 *arg3, int arg4);
 
 typedef struct Obj_0036A0D0 {
     /* 0x00 */ int unk_0;
@@ -56,6 +58,31 @@ void func_0036AD10(int arg0, int arg1, int arg2);
 void func_0036BC90(f32 (*arg0)[4], int arg1, int arg2, int arg3);
 
 void func_002E65E0(int arg0, f32 (*arg1)[4], int arg2);
+
+typedef struct Sub_0036CFD0 {
+    /* 0x00 */ u8 unk_0[0x1C];
+    /* 0x1C */ int unk_1C;
+} Sub_0036CFD0;
+
+typedef struct Obj_0036CFD0 {
+    /* 0x000 */ u8 unk_0[0x40];
+    /* 0x040 */ Sub_0036CFD0 *unk_40;
+    /* 0x044 */ u8 unk_44[0x4F8];
+    /* 0x53C */ int unk_53C;
+} Obj_0036CFD0;
+
+typedef struct Elem_0036CFD0 {
+    /* 0x00 */ u8 unk_0[0x54];
+    /* 0x54 */ int unk_54;
+    /* 0x58 */ int unk_58;
+    /* 0x5C */ int unk_5C;
+    /* 0x60 */ int unk_60;
+    /* 0x64 */ int unk_64;
+} Elem_0036CFD0;
+
+int func_001AD2A0(void *arg0, int arg1);
+
+void func_0036D140(Obj_0036CE00 *arg0, Elem_0036CFD0 *arg1, int arg2, int arg3);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00369D00", func_00369D00);
 
@@ -224,13 +251,38 @@ int func_0036CE00(Obj_0036CE00 *arg0, int arg1, int arg2, int arg3)
         return 0;
     func_0036D0B0(sub, arg1);
     func_0036CEB0(arg0, arg1, sub, arg2, arg3);
-    func_0036CFD0(sub, arg2, arg0, arg1, arg3);
+    func_0036CFD0(sub, arg2, arg0, (struct Elem_0036CFD0 *)arg1, arg3);
     return 1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00369D00", func_0036CEB0);
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00369D00", func_0036CFD0);
+// Copies arg3's word at +0x54 to +0x58, then loads +0x54 and +0x5C from arg0.
+// When func_001AD2A0(arg0, 1) returns nonzero and +0x60 is set, the function adds 1 to +0x64;
+// at 4 it clears +0x64 and +0x60 and calls func_0036D140. Returns 0 when a pointer argument is null.
+int func_0036CFD0(Obj_0036CFD0 *arg0, int arg1, Obj_0036CE00 *arg2, Elem_0036CFD0 *arg3, int arg4)
+{
+    if (arg0 == 0)
+        return 0;
+    if (arg1 == 0)
+        return 0;
+    if (arg2 == 0)
+        return 0;
+    if (arg3 == 0)
+        return 0;
+    arg3->unk_58 = arg3->unk_54;
+    arg3->unk_54 = arg0->unk_53C;
+    arg3->unk_5C = arg0->unk_40->unk_1C;
+    if (func_001AD2A0(arg0, 1) != 0 && arg3->unk_60 != 0) {
+        arg3->unk_64++;
+        if (arg3->unk_64 >= 4) {
+            arg3->unk_64 = 0;
+            arg3->unk_60 = 0;
+            func_0036D140(arg2, arg3, arg1, arg4);
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00369D00", func_0036D0B0);
 

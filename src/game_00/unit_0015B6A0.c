@@ -81,7 +81,7 @@ extern void func_00144C10();
 
 extern void func_0015A7C0();
 
-extern void func_0015B9D0();
+void func_0015B9D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern s32 func_00207010();
 

@@ -4,18 +4,11 @@ extern u32 D_0051D8A0[];
 
 extern s16 D_005231C0[];
 
-typedef struct Obj8 {
-    /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
-} Obj8;
+#include "game_00/obj_0021A3F0.h"
 
-typedef struct Obj_0021A3F0 {
-    /* 0x00 */ u8 pad_0[0x10];
-    /* 0x10 */ Obj8 unk_10;
-} Obj_0021A3F0;
 
 typedef struct Obj20 {
-    /* 0x00 */ u8 pad_0[0x20];
+    /* 0x00 */ f32 unk_0[8];
 } Obj20;
 
 typedef struct Sub_003493B0 {
@@ -39,7 +32,6 @@ typedef struct Obj_003493B0 {
 
 Obj_0021A3F0 *func_0021A3F0(s32 arg0);
 
-void func_0032D780(Obj20 *out, Obj8 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 
 void func_0032D3C0(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7,
                    s32 arg8, s32 *arg9, Obj20 *arg10, Sub_003493B0 arg11, s32 arg12);
@@ -73,7 +65,7 @@ void func_003493B0(Obj_003493B0 *arg0)
     if (x > 700.0f) {
         x = 700.0f;
     }
-    func_0032D780(&buf, func_0021A3F0(arg0->unk_4)->unk_10, 106.0f, 0.0f, 106.0f + x / 2.0f, 32.0f);
+    func_0032D780(buf.unk_0, func_0021A3F0(arg0->unk_4)->unk_10, 106.0f, 0.0f, 106.0f + x / 2.0f, 32.0f);
     v.unk_0 = x;
     v.unk_4 = 64.0f;
     func_0032D3C0(arg0->unk_290, 0.0f, 0.0f, 1.0f, 1.0f, 0, arg0->unk_4, arg0->unk_10 | 0x2000,

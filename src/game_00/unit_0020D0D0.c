@@ -211,8 +211,8 @@ f32 func_0020E0A0(s32 i, s32 n, s32 k, f32 a, f32 b)
 }
 
 // Interpolates from a at step 0 to b at step n along the curve that k selects.
-// k 0 is linear, k 1 to 3 ease out with the 2nd, 4th or 8th power of i / n,
-// and k 4 to 6 ease in with the same powers of (n - i) / n.
+// k 0 is linear, k 1 to 3 ease in with the 2nd, 4th or 8th power of i / n,
+// and k 4 to 6 ease out with the same powers of (n - i) / n.
 f32 func_0020E200(s32 i, s32 n, s32 k, f32 a, f32 b)
 {
     f32 r = 0.0f;

@@ -5,16 +5,16 @@ The project serves four purposes — preservation, recompilation, porting and le
 | # | Milestone | Status | Exit judged on |
 |---|---|---|---|
 | M1 | Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
-| M2 | Identified | current | name pass closed: True; unlabelled game functions: 0; review pending: 173 |
-| M3 | Platform boundary | later | 201/468 platform functions matched; PLATFORM.md present |
+| M2 | Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
+| M3 | Platform boundary | current | 203/468 platform functions matched; PLATFORM.md present |
 | M4 | Core | later | 67/86 core functions matched; FORMATS.md missing |
-| M5 | Gameplay | later | 1766/3191 gameplay functions matched |
-| M6 | Complete | later | 2034/3745 game functions matched; check ok=True |
-| M7 | Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2034 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
+| M5 | Gameplay | later | 1780/3191 gameplay functions matched |
+| M6 | Complete | later | 2050/3745 game functions matched; check ok=True |
+| M7 | Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2050 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
 | M8 | Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 | Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
+| M9 | Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 16; named types with two layouts: 0 |
 | M10 | Designed | later | no design document yet |
 
-Readability debt: 14 function(s) carry a `// !FAKE:` body and 0 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.
+Readability debt: 15 function(s) carry a `// !FAKE:` body and 0 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.
 
 Reverse-engineering debt: 0 name(s) wait for a fact a script can check (M9); [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence.

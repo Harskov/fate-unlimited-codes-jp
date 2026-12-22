@@ -50,35 +50,35 @@ int func_001A3750(int arg0)
 
 void func_001A3790(int i)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[10].counter = 0;
 }
 
 void func_001A37B0(int i, int v)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[10].counter = v;
 }
 
 void func_001A37D0(int i)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[10].counter++;
 }
 
 void func_001A3800(int i, int v)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[9].unk_10 = v;
 }
 
 void func_001A3820(int i)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[9].unk_10 = 0;
 }

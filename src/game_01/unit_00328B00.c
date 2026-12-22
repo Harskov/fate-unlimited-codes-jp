@@ -126,7 +126,49 @@ void func_00177580(void * *, void * *);
 
 void func_00179380(s32 *arg0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328B00);
+void func_00328BE0(s32 arg0, s32 arg1);
+
+void func_00328D10(s32 arg0, s32 arg1);
+
+/* With arg1 set, calls func_00328BE0(0, arg1) and keeps D_00531998[0] across the call (bit 0 also sets *arg0 to 0xF0;
+   bits 0x1F8 skip the call). With arg1 clear, moves *arg0 from 0xF0 or 0 to 1, or from 1 calls func_00328D10
+   and clears D_00531998[0]; any other value of *arg0 returns at once. */
+s32 func_00328B00(s32 *arg0, s32 arg1)
+{
+    Obj_00328D10 *saved;
+
+    if (arg1 != 0) {
+        if (arg1 & 1) {
+            *arg0 = 0xF0;
+            saved = D_00531998[0];
+            func_00328BE0(0, arg1);
+            D_00531998[0] = saved;
+        } else if ((arg1 & 0x1F8) == 0) {
+            saved = D_00531998[0];
+            func_00328BE0(0, arg1);
+            D_00531998[0] = saved;
+        }
+        return 0;
+    }
+
+    switch (*arg0) {
+    case 0:
+        *arg0 = 1;
+        break;
+    case 1:
+        func_00328D10(0, 0);
+        D_00531998[0] = 0;
+        break;
+    case 0xF0:
+        *arg0 = 1;
+        break;
+    case -1:
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
 
 void *func_00328BD0(Obj_00328BD0 *o)
 {

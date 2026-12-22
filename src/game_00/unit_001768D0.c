@@ -100,7 +100,7 @@ void func_001785D0();
 
 void func_00178730();
 
-void func_002B1E28(int, void (*)(), Node *);
+#include "game_00/func_002B1E28.h"
 
 void func_002AD8A8(void *, f32);
 
@@ -238,10 +238,10 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
         n->flags = src->flags & ~3;
         D_0051ABC0[0] = 0;
         if (src->flags & 8) {
-            func_002B1E28(n->unk_4->unk_38, func_001785D0, n);
+            func_002B1E28((void *)n->unk_4->unk_38, func_001785D0, n);
         } else {
             n->count = src->count;
-            func_002B1E28(n->unk_4->unk_38, func_00178730, n);
+            func_002B1E28((void *)n->unk_4->unk_38, func_00178730, n);
         }
         if (D_0051ABC0[0] == 1)
             goto fail;

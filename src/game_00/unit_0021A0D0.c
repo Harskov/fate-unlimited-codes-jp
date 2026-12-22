@@ -98,7 +98,7 @@ void *func_0020F180(s32 *arg0, s32 arg1);
 
 void func_0021A890();
 
-void func_002B1E28(s32 arg0, void (*arg1)(), Obj8 *arg2);
+#include "game_00/func_002B1E28.h"
 
 s32 func_002B2760(s32 arg0);
 
@@ -146,12 +146,7 @@ extern u16 D_00525962[];
 
 s32 func_002ED838(s32, s32);
 
-typedef struct Obj_0021A3F0 {
-    u8 pad_0[0x8];
-    /* 0x08 */ s32 unk_8;
-    u8 pad_C[0x14];
-    /* 0x20 */ char *unk_20;
-} Obj_0021A3F0;
+#include "game_00/obj_0021A3F0.h"
 
 extern f32 D_003DF5A8[];
 
@@ -161,7 +156,6 @@ extern f32 D_003DF5B0[];
 
 extern s16 D_005231C0[];
 
-Obj_0021A3F0 *func_0021A3F0(s32 arg0);
 
 void func_0021BF20(Obj96 *arg0);
 
@@ -359,7 +353,7 @@ void func_0021AF20(Obj_0021AF20 *arg0)
     memset(arg0->unk_17B4, 0, size);
     ctx.unk_0 = arg0;
     ctx.unk_4 = 0;
-    func_002B1E28(arg0->unk_10->unk_38, func_0021A890, &ctx);
+    func_002B1E28((void *)arg0->unk_10->unk_38, func_0021A890, &ctx);
 
     func_00178060(&arg0->unk_179C);
     arg0->counter_17B8 = 0;

@@ -55,19 +55,24 @@ extern s32 D_00522DB0[];
 
 void func_0020F230();
 
+struct Obj_001F78B0;
+
 typedef struct Obj_001F8430 {
     /* 0x00 */ s32 flags;
     /* 0x04 */ u8 pad_4[0x4];
     /* 0x08 */ s32 unk_8;
-    /* 0x0C */ u8 pad_C[0x8];
+    /* 0x0C */ u8 pad_C[0x4];
+    /* 0x10 */ f32 unk_10;
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ u8 pad_18[0x14];
-    /* 0x2C */ s32 *unk_2C;
+    /* 0x18 */ struct Sub_001F78B0 *unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ u8 pad_20[0xC];
+    /* 0x2C */ struct Obj_001F78B0 **unk_2C;
     /* 0x30 */ s32 count;
     /* 0x34 */ u8 pad_34[0x4];
 } Obj_001F8430;
 
-s32 func_001F78B0(Obj_001F8430 *arg0, s32 arg1, s32 arg2, f32 arg3);
+s32 func_001F78B0(Obj_001F8430 *arg0, struct Obj_001F78B0 *arg1, s32 arg2, f32 arg3);
 
 typedef struct Obj_001F79E0 {
     u8 pad_0[4];
@@ -78,7 +83,7 @@ typedef struct Obj_001F79E0 {
 
 typedef struct Obj_001F80D0 {
     /* 0x00 */ u8 pad_0[0x2C];
-    /* 0x2C */ s32 *unk_2C;
+    /* 0x2C */ struct Obj_001F78B0 **unk_2C;
     /* 0x30 */ s32 count;
 } Obj_001F80D0;
 
@@ -140,6 +145,22 @@ typedef struct Sub_001F7980 {
     /* 0x06 */ s16 unk_6;
     /* 0x08 */ s32 *unk_8;
 } Sub_001F7980;
+
+typedef struct Sub_001F78B0 {
+    /* 0x00 */ u8 pad_0[0x8];
+    /* 0x08 */ f32 unk_8;
+} Sub_001F78B0;
+
+typedef struct Obj_001F78B0 {
+    /* 0x00 */ u8 pad_0[4];
+    /* 0x04 */ s16 unk_4;
+    /* 0x06 */ s16 unk_6;
+    /* 0x08 */ Sub_001F78B0 **unk_8;
+} Obj_001F78B0;
+
+void func_001F6E70(Obj_001F8430 *arg0, s32 arg1);
+
+s32 func_001F71A0(Obj_001F8430 *arg0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5B10);
 
@@ -294,7 +315,36 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F70F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F71A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F78B0);
+/* Looks up entry arg2 of the table arg1 (indices unk_4 up to unk_4 + unk_6), stores it with its index
+   in arg0, takes arg3 as the value at +0x10 or the entry's own when arg3 is zero, and clears bit 0x2. */
+s32 func_001F78B0(Obj_001F8430 *arg0, Obj_001F78B0 *arg1, s32 arg2, f32 arg3)
+{
+    s32 start;
+    Sub_001F78B0 *entry;
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    arg0->unk_18 = 0;
+    start = arg1->unk_4;
+    if (arg2 < start || arg2 >= start + arg1->unk_6) {
+        return 0;
+    }
+    entry = arg1->unk_8[arg2 - start];
+    if (entry == 0) {
+        return 0;
+    }
+    arg0->unk_18 = entry;
+    arg0->unk_1C = arg2;
+    if (arg3 != 0.0f) {
+        arg0->unk_10 = arg3;
+    } else {
+        arg0->unk_10 = arg0->unk_18->unk_8;
+    }
+    func_001F6E70(arg0, 0);
+    arg0->flags &= ~2;
+    return func_001F71A0(arg0);
+}
 
 /* clears arg0's word at +0x18, then returns 1 when arg2 falls in arg1's range [unk_4, unk_4 + unk_6) and the table word for it is non-zero */
 s32 func_001F7980(Obj_001F7980 *arg0, Sub_001F7980 *arg1, s32 arg2)
@@ -436,7 +486,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F8390);
 
 /* writes arg3 into entry arg2 of each record's table, across arg1 records;
    an index past the first record's bound at +0x30 writes nothing */
-void func_001F8430(Obj_001F8430 *arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_001F8430(Obj_001F8430 *arg0, s32 arg1, s32 arg2, struct Obj_001F78B0 *arg3)
 {
     s32 i;
 

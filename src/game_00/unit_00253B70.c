@@ -162,10 +162,9 @@ void func_002540A0(s32 arg0)
     }
 }
 
-// Returns 0 when arg1 is negative or its high byte lies outside 0..0x76. For arg0 1, also returns 0 when arg1
-// is already in the 8-entry table at D_00529910; otherwise stores arg1 in the first free entry.
-// Then calls func_00253C70 with arg1's low 7 bits plus the word D_003DF9B0 holds for the high byte.
-// An arg0 other than 0, 1 or 2 leaves bit unset; the bytes show no default for it.
+// Mode 1 rejects duplicates and records arg1 in the first free slot, if any.
+// Modes 1 and 2 select a table by the high byte and add the low seven bits.
+// Mode 0 returns early. Other modes leave bit undefined.
 int func_00254140(s32 arg0, s32 arg1)
 {
     int i;

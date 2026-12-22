@@ -144,7 +144,7 @@ int func_0019A9A0(Obj0051E444 *o)
     }
     if (mode == 11 && (o->flags & 0x4000) == 0)
         r |= 1;
-    if (D_0051D890[0].flags & 0x02000000)
+    if (D_0051D890.unk_0[0].flags & 0x02000000)
         r |= 1;
     return r;
 }

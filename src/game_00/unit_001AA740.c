@@ -189,8 +189,7 @@ void func_001AB040(Obj_001AB040 *o)
 }
 
 // calls func_001AB040 on the object when bit 0x8 of its flag word is set
-// !FAKE: declared int with no return value; the result register then stays live through the body, which puts the flag test in $v1 as the reference has it, where a void function tests in $v0
-int func_001AB1D0(Obj_001AB040 *o)
+void func_001AB1D0(Obj_001AB040 *o)
 {
     if ((o->flags_1DC & 8) == 0)
         return;

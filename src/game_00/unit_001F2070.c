@@ -7,9 +7,11 @@ typedef struct Obj_001F27D0 {
     s32 unk_38;
 } Obj_001F27D0;
 
-void func_001F27F0();
+struct Obj_001F27F0;
+struct Obj4;
+struct Obj_001F27F0 *func_001F27F0(struct Obj_001F27F0 *, struct Obj4 *);
 
-void func_002B1E28(s32 arg0, void (*arg1)(), s32 arg2);
+#include "game_00/func_002B1E28.h"
 
 typedef struct Obj16 {
     /* 0x00 */ f32 x;
@@ -36,7 +38,33 @@ s32 func_00204A80();
 
 void func_002A7CF8();
 
-void func_001F2FB0();
+struct Obj_001F2FB0;
+struct Obj_001F2FB0 *func_001F2FB0(struct Obj_001F2FB0 *, s32 *);
+
+typedef struct Obj4 {
+    u8 unk_0;
+    u8 unk_1;
+    u8 unk_2;
+    u8 unk_3;
+} Obj4;
+
+typedef struct Elem_001F27F0 {
+    u8 unk_0[4];
+    Obj4 unk_4;
+} Elem_001F27F0;
+
+typedef struct Sub_001F27F0 {
+    u8 unk_0[8];
+    s32 unk_8;
+    u8 unk_C[0x14];
+    Elem_001F27F0 **unk_20;
+    s32 unk_24;
+} Sub_001F27F0;
+
+typedef struct Obj_001F27F0 {
+    u8 unk_0[0x18];
+    Sub_001F27F0 *unk_18;
+} Obj_001F27F0;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2070);
 
@@ -48,10 +76,27 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2630);
 
 void func_001F27D0(Obj_001F27D0 *arg0, s32 arg1)
 {
-    func_002B1E28(arg0->unk_38, func_001F27F0, arg1);
+    func_002B1E28((void *)arg0->unk_38, (void (*)())func_001F27F0, (void *)arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F27F0);
+// Walks the table at +0x20 of arg0's sub-object. For each non-null entry it sets bit 0x40
+// of the sub-object's word at +0x8, then copies the four bytes at arg1 to +0x4 of the entry.
+// Returns arg0.
+Obj_001F27F0 *func_001F27F0(Obj_001F27F0 *arg0, Obj4 *arg1)
+{
+    Sub_001F27F0 *sub = arg0->unk_18;
+    s32 count = sub->unk_24;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        Elem_001F27F0 *elem = sub->unk_20[i];
+        if (elem != 0) {
+            sub->unk_8 |= 0x40;
+            elem->unk_4 = *arg1;
+        }
+    }
+    return arg0;
+}
 
 void func_001F2860(Obj_001F2860 *arg0, s32 arg1)
 {
@@ -97,6 +142,6 @@ s32 func_001F2F60(Obj_001F27D0 *arg0, s32 arg1)
     args[1] = arg1;
     args[0] = 0;
     args[2] = 0;
-    func_002B1E28(arg0->unk_38, func_001F2FB0, (s32)args);
+    func_002B1E28((void *)arg0->unk_38, (void (*)())func_001F2FB0, args);
     return args[2];
 }

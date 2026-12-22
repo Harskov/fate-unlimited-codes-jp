@@ -124,7 +124,7 @@ void func_00176140(int kind, void **out)
         *out = D_005231C0;
         break;
     case 41:
-        *out = D_0051D890;
+        *out = &D_0051D890;
         break;
     case 42:
         *out = D_00531B60;

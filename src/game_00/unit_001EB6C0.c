@@ -8,7 +8,7 @@ extern s32 D_0051F9B8[];
 
 extern s32 D_0051F9C0[];
 
-void func_002B1E28();
+#include "game_00/func_002B1E28.h"
 
 typedef struct Elem_001EB6C0 {
     /* 0x00 */ s32 flags;
@@ -112,7 +112,7 @@ s32 func_001EBC70(void *arg0, s32 arg1)
     D_0051F9B8[0] = 0;
     D_0051F9B0[0] = 0;
     D_0051F9A8[0] = arg1;
-    func_002B1E28(arg0, func_001EBCC0, 0);
+    func_002B1E28(arg0, (void (*)())func_001EBCC0, 0);
     return D_0051F9B8[0];
 }
 
@@ -134,9 +134,9 @@ s32 func_001EBD10(u32 *arg0, s32 arg1, s32 arg2)
     D_0051F9B0[0] = 0;
     D_0051F9A8[0] = arg1;
     if (arg0[0] & 0x100000)
-        func_002B1E28((void *)arg0[0xE], func_001EBDC0, 0);
+        func_002B1E28((void *)arg0[0xE], (void (*)())func_001EBDC0, 0);
     else
-        func_002B1E28((void *)arg0[0xE], func_001EBD90, 0);
+        func_002B1E28((void *)arg0[0xE], (void (*)())func_001EBD90, 0);
     return D_0051F9B8[0];
 }
 

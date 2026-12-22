@@ -207,10 +207,8 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_00381FD0);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00380E10", func_003820A0);
 
-// Returns 0 at once when the word at +0x1B0 is 0. Otherwise it moves that word from 1 to 2 once
-// +0x2A0 is positive, calls the two update functions, and returns 2 when bit 0x8 is set and the
-// pair at +0x2C lies outside -32..672 by -32..480. Bit 0x1 sets the word to 3; the result is 1
-// only on the call that first sets it to 3.
+// Return 2 outside the 640 by 448 area and its 32-unit margin when bit 8 is set.
+// Otherwise return 1 only on entry to state 3. State 0 skips both updates.
 s32 func_00382840(Obj_00382840 *arg0)
 {
     s32 flags;

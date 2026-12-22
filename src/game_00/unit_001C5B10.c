@@ -37,9 +37,9 @@ typedef struct Obj_00531B60 {
 
 extern Obj_00531B60 D_00531B60[];
 
-s32 func_0019D540(s32 arg0, s32 arg1, s32 arg2);
+#include "game_00/func_0019D540.h"
 
-extern s32 D_0051D890[];
+#include "game_00/tbl_0051D890.h"
 
 extern s32 D_0051D894[];
 
@@ -203,15 +203,15 @@ void func_001C68C0(void)
     s32 r;
     Obj_00531B60 *p;
 
-    v = D_0051D890[0] | 0x80;
-    D_0051D890[0] = v;
+    v = D_0051D890.unk_0[0].flags | 0x80;
+    D_0051D890.unk_0[0].flags = v;
     switch (D_0051D894[0]) {
     case 7:
-        D_0051D890[0] &= ~0x80;
+        D_0051D890.unk_0[0].flags &= ~0x80;
         return;
     case 8:
         if (v & 0x20000000) {
-            D_0051D890[0] = v & ~0x80;
+            D_0051D890.unk_0[0].flags = v & ~0x80;
             return;
         }
         break;
@@ -231,7 +231,7 @@ void func_001C68C0(void)
             }
         }
         if (r != 0) {
-            D_0051D890[0] &= ~0x80;
+            D_0051D890.unk_0[0].flags &= ~0x80;
             return;
         }
     }

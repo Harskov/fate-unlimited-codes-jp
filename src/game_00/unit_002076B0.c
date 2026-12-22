@@ -14,11 +14,6 @@ extern char *D_003D7BB0[];
 
 char *strstr(const char *, const char *);
 
-typedef struct Obj_00207E60 {
-    s32 unk_0;
-    s32 unk_4;
-    u8 unk_8;
-} Obj_00207E60;
 
 typedef struct Obj_002084D0 {
     u8 unk_0[0x10];
@@ -32,9 +27,10 @@ extern int strcmp(const char *a, const char *b);
 extern s32 D_00522C84[];
 
 typedef struct Obj_002077F0 {
-    u8 unk_0[4];
+    s32 unk_0;
     s32 unk_4;
-    u8 unk_8[0x80];
+    u8 unk_8;
+    u8 pad_9[0x7F];
 } Obj_002077F0;
 
 extern s32 D_00522C48[];
@@ -49,7 +45,7 @@ typedef struct Obj_00208200 {
     char unk_1C[4];
 } Obj_00208200;
 
-extern Obj_00208200 *func_00208200(char *arg0);
+Obj_00208200 *func_00208200(char *arg0);
 
 typedef struct Obj_00207830 {
     u8 unk_0[0x24];
@@ -58,7 +54,6 @@ typedef struct Obj_00207830 {
     s32 unk_2C;
 } Obj_00207830;
 
-extern Obj_00207830 *func_00207830(char *arg0);
 
 s32 func_00208700(void *arg0, s32 arg1, s32 arg2);
 
@@ -118,6 +113,12 @@ extern s32 D_00522C88[];
 void * func_0020EC40(s32, s32);
 
 void func_00178060(void *arg0);
+
+extern s32 D_00522DB0[];
+
+void func_0020F230(s32 *arg0, void *arg1);
+
+void func_00207E60(Obj_002077F0 *arg0);
 
 s32 func_002076B0(char *arg0)
 {
@@ -210,7 +211,41 @@ s32 func_00207940(char *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207980);
+/* Reads the low four bits of entry arg0's word at +0x0 and acts on the entry's record block by them.
+   Kind 15 turns the block's absolute pointers into offsets from the block, once;
+   kinds 1, 3 and 4 pass the block to func_0020F230. */
+void func_00207980(s32 arg0)
+{
+    Sub_00207830 *sub;
+    s32 j;
+
+    sub = (Sub_00207830 *)D_00522C60[0][arg0].unk_4;
+    if (sub != 0) {
+        switch (D_00522C60[0][arg0].unk_0 & 0xF) {
+        case 0:
+            break;
+        case 1:
+            func_0020F230(D_00522DB0, sub);
+            break;
+        case 2:
+            break;
+        case 3:
+            func_0020F230(D_00522DB0, sub);
+            break;
+        case 4:
+            func_0020F230(D_00522DB0, sub);
+            break;
+        case 15:
+            if ((u32)sub->unk_8 >= (u32)sub) {
+                for (j = 0; j < sub->count; j++)
+                    sub->unk_8[j].unk_24 -= (s32)sub;
+                sub->unk_8 = (Obj_00207830 *)((s32)sub->unk_8 - (s32)sub);
+            }
+            break;
+        }
+    }
+    func_00207E60(&D_00522C60[0][arg0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207AC0);
 
@@ -223,7 +258,7 @@ s32 func_00207CD0(char *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207CE0);
 
-void func_00207E60(Obj_00207E60 *arg0)
+void func_00207E60(Obj_002077F0 *arg0)
 {
     arg0->unk_0 = 0;
     arg0->unk_4 = 0;

@@ -2,11 +2,13 @@
 
 extern s32 D_00531F70[];
 
-extern void func_0035B700(void *);
+int func_0035B700(s32 *arg0);
 
 typedef struct Obj_0035AC10 {
     u8 unk_0[0x3C];
     void *unk_3C;
+    u8 pad_40[0x19C];
+    /* 0x1DC */ s32 unk_1DC;
 } Obj_0035AC10;
 
 s32 *func_0016D020(void *, s32);
@@ -32,6 +34,21 @@ typedef struct Obj_0035B6B0 {
 } Obj_0035B6B0;
 
 int func_001619C0(Obj_0035B6B0 *h, int i);
+
+typedef struct Elem_0035B700 {
+    /* 0x00 */ Obj_0035AC10 *unk_0;
+    u8 pad_4[0x8];
+    /* 0x0C */ struct Elem_0035B700 *unk_C;
+} Elem_0035B700;
+
+typedef struct Obj_0035B700 {
+    u8 pad_0[0xC];
+    /* 0x0C */ Elem_0035B700 *unk_C;
+} Obj_0035B700;
+
+extern Obj_0035B700 *D_0051C858[];
+
+s32 func_001AD2A0(void *, s32);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035A7B0);
 
@@ -131,7 +148,42 @@ int func_0035B6B0(Obj_0035B6B0 *h, int i)
     return func_002E6C10(h->unk_6C[idx].unk_C->unk_C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035B700);
+// Steps the state word at arg0[0]: state 0 clears arg0[1] and moves to state 1; state 1 walks
+// the two lists of D_0051C858 and calls func_0035ACD0 on each object that passes the checks.
+// Returns 1 for a null arg0 and 0 otherwise.
+int func_0035B700(s32 *arg0)
+{
+    s32 i;
+    Elem_0035B700 *node;
+    Obj_0035AC10 *obj;
+
+    if (arg0 != 0) {
+        switch (arg0[0]) {
+        case 0:
+            arg0[1] = 0;
+            arg0[0] = 1;
+            break;
+        case 1:
+            for (i = 0; i < 2; i++) {
+                node = D_0051C858[i]->unk_C;
+                while (node != 0) {
+                    if (node != 0) {
+                        obj = node->unk_0;
+                        if (obj != 0 && obj->unk_3C != 0 && !(obj->unk_1DC & 0x80) && func_001AD2A0(obj, 1) != 0)
+                            func_0035ACD0(obj);
+                    }
+                    node = node->unk_C;
+                }
+            }
+            break;
+        case 0xF0:
+        case 0xF1:
+            return 0;
+        }
+        return 0;
+    }
+    return 1;
+}
 
 void func_0035B820(void)
 {

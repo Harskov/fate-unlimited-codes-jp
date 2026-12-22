@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game_00/func_003844F0.h"
 #include "game_model/obj_0036EBE0.h"
 
 extern s32 D_005361E0[];

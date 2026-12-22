@@ -29,10 +29,7 @@ void func_001E6960(f32 *a, f32 *b, int c);
 
 void func_00327940(Obj_00326DB0 *arg0, s32 index, f32 value);
 
-typedef struct Obj8 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-} Obj8;
+#include "game_00/obj_0021A3F0.h"
 
 typedef struct Sub_0032C890 {
     /* 0x00 */ s32 unk_0;
@@ -184,7 +181,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00329990", func_0032D3C0);
 
 /* Divides two pairs of values by the two members of arg1 and writes the four
    combinations of the quotients to arg0 as four pairs. */
-void func_0032D780(f32 *arg0, Obj8 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+void func_0032D780(f32 *arg0, Sub_0021A3F0 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 q1;
     f32 q0;

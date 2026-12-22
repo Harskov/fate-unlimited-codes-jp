@@ -142,7 +142,8 @@ INCLUDE_ASM("asm/nonmatchings/game_02/unit_00358320", func_00358EE0);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00358320", func_00358FF0);
 
-// Checks the object's state words; when both table lookups through func_001B0550 report bits 0x70, sets state 0xC9 and its flags.
+// Request state 0xC9 if the first result contains all bits in 0x70 or
+// the second contains all bits in 0x80070.
 void func_003591D0(Obj_003591D0 *arg0)
 {
     Sub_003591D0 *sub;

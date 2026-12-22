@@ -37,7 +37,7 @@ typedef struct Obj_0015AA40 {
 
 extern s32 D_004EA660[];
 
-extern s32 D_0051D890[];
+#include "game_00/tbl_0051D890.h"
 
 extern s32 D_0051FA30[];
 
@@ -77,7 +77,7 @@ void func_00223FD0();
 
 void func_0015A810();
 
-void func_003844F0();
+#include "game_00/func_003844F0.h"
 
 Obj_0015A360 *func_0015A5B0(void);
 
@@ -271,7 +271,7 @@ s32 func_0015AA40(void)
     D_0051FA30[0] = 0;
     D_0051FAD0[0] = 0;
     func_00209B60();
-    D_0051D890[0] |= 0x20;
+    D_0051D890.unk_0[0].flags |= 0x20;
     obj = func_00223CA0(D_004EA660, 0, 0);
     if (obj != 0) {
         handle = obj->unk_14->unk_38;
@@ -288,7 +288,7 @@ s32 func_0015AA40(void)
         }
     }
     func_001F5A30();
-    D_0051D890[0] &= ~0x20;
+    D_0051D890.unk_0[0].flags &= ~0x20;
     func_002009A0(1, 0x04000000, -1);
     func_002009A0(2, 0x04000000, -1);
     func_002009A0(0x020F7FFF, 0x04000000, -1);

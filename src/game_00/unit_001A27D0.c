@@ -107,14 +107,14 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A31D0);
 
 void func_001A3560(int i)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[9].unk_14 = 0;
 }
 
 void func_001A3580(int arg0)
 {
-    Rec0051D890 *r = &D_0051D890[arg0];
+    Rec0051D890 *r = &D_0051D890.unk_0[arg0];
     int *p = &r[9].unk_10;
 
     p[1] = func_0020E5F0(p[1], 1, 0, 100);
@@ -122,7 +122,7 @@ void func_001A3580(int arg0)
 
 int func_001A35D0(int i, int v)
 {
-    Rec0051D890 *r = &D_0051D890[i];
+    Rec0051D890 *r = &D_0051D890.unk_0[i];
 
     r[10].flags = v;
     return 0;

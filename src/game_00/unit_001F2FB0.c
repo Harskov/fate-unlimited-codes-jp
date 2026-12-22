@@ -7,7 +7,7 @@ typedef struct Obj_001F3110 {
     s32 unk_1A0;
 } Obj_001F3110;
 
-void func_002B1E28();
+#include "game_00/func_002B1E28.h"
 
 typedef struct Obj_001F2FB0 {
     u8 unk_0[2];
@@ -106,7 +106,7 @@ void func_001F3110(Obj_001F3110 *arg0, s32 arg1, s32 arg2)
 
     args[0] = arg1;
     args[1] = arg2;
-    func_002B1E28(arg0->unk_38, func_001F3010, args);
+    func_002B1E28((void *)arg0->unk_38, (void (*)())func_001F3010, args);
 }
 
 void func_001F3140(Obj_001F3110 *arg0)
@@ -116,7 +116,7 @@ void func_001F3140(Obj_001F3110 *arg0)
     if (arg0->unk_1A0 != 0) {
         args[0] = 0;
         args[1] = arg0->unk_1A0;
-        func_002B1E28(arg0->unk_38, func_001F3190, args);
+        func_002B1E28((void *)arg0->unk_38, (void (*)())func_001F3190, args);
     }
 }
 

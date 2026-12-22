@@ -5,7 +5,7 @@ typedef struct Obj {
     int unk_14E0;
 } Obj;
 
-int func_001C4C30();
+#include "game_00/func_001C4C30.h"
 
 typedef struct Sub_2448 {
     unsigned char unk_0[0x7C];
@@ -64,6 +64,31 @@ typedef struct Obj_001C4E70 {
 
 f32 atan2f(f32, f32);
 
+typedef struct Elem_001C4C30 {
+    unsigned char unk_0[0xC];
+    /* 0x0C */ int unk_C;
+    /* 0x10 */ int unk_10;
+    unsigned char unk_14[0xC];
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+} Elem_001C4C30;
+
+typedef struct Sub_001C4C30 {
+    unsigned char unk_0[0x14];
+    /* 0x14 */ Elem_001C4C30 unk_14;
+} Sub_001C4C30;
+
+typedef struct Obj_001C4C30 {
+    unsigned char unk_0[0x2448];
+    /* 0x2448 */ Sub_001C4C30 *unk_2448;
+} Obj_001C4C30;
+
+extern f32 *volatile D_00522D98[];
+
+void func_0020FCD0(void *arg0, void *arg1);
+
+void func_0020FC50(void *arg0, int arg1, int arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C49F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4AA0);
@@ -89,7 +114,36 @@ int func_001C4C20(Obj *p)
     return p->unk_14E0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4C30);
+// Convert degrees to two scaled components. An angle of -1 clears both.
+// !FAKE: volatile makes the second lookup reload the table pointer after the first store.
+int func_001C4C30(void *arg0, int arg1, int arg2)
+{
+    Obj_001C4C30 *p = arg0;
+    Sub_001C4C30 *sub;
+    Elem_001C4C30 *e;
+    int idx;
+    f32 scale;
+
+    if (p != 0) {
+        sub = p->unk_2448;
+        if (sub != 0) {
+            e = &sub->unk_14;
+            if (arg1 == -1) {
+                e->unk_22 = 0;
+                e->unk_20 = 0;
+            } else {
+                idx = ((s32)(10430.378f * (3.1415927f * (f32)arg1 / 180.0f)) + 2) >> 2;
+                scale = (f32)arg2;
+                e->unk_20 = (s16)(scale * D_00522D98[0][(idx + 0x1000) & 0x3FFF]);
+                e->unk_22 = (s16)(scale * D_00522D98[0][idx & 0x3FFF]);
+            }
+            func_0020FCD0(e, &e->unk_10);
+            func_0020FC50(e, e->unk_C, e->unk_10);
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4D50);
 
@@ -115,7 +169,7 @@ int func_001C4E70(Obj_001C4E70 *p, int arg1)
 
 int func_001C4EE0(int arg0)
 {
-    return func_001C4C30(arg0, -1, 0x80);
+    return func_001C4C30((void *)arg0, -1, 0x80);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C49F0", func_001C4EF0);

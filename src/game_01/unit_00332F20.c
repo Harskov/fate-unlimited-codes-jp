@@ -10,7 +10,8 @@ typedef struct Obj_00333770 {
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ u32 unk_14;
-    u8 pad_18[0x8];
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
     /* 0x20 */ f32 unk_20;
     /* 0x24 */ f32 unk_24;
     /* 0x28 */ f32 unk_28;
@@ -66,12 +67,14 @@ extern Elem_00531B60 D_00531B60[];
 
 extern s32 D_0051D894[];
 
+u32 func_00333630(Obj_00333310 *arg0, u32 arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00332F20", func_00332F20);
 
 /* Returns 1 when func_001AD1D0 reports a hit, or when an object in either of the two lists
    has bit 0x80 of unk_1DC clear and either func_001AD250 reports it or bits 0x3000000 of
    unk_1E0 are set; returns 0 otherwise. */
-s32 func_00333240(void)
+s32 func_00333240(Obj_00333770 *arg0)
 {
     Elem_00333240 *e;
     s32 i;
@@ -163,9 +166,48 @@ f32 func_00333420(Obj_00333310 *arg0)
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00332F20", func_00333460);
+/* Adds unk_1C of every occupied slot and returns the sum. The loop skips a slot with bit 0x800 set when
+   func_00333240 returns nonzero for it, and skips a positive unk_1C when func_00333630 reports bit 0x10000
+   or when arg1 is zero. */
+f32 func_00333460(Obj_00333310 *arg0, s32 arg1)
+{
+    f32 r;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00332F20", func_00333560);
+    r = 0.0f;
+    for (i = 0; i < 6; i++) {
+        if (arg0->unk_254[i].unk_4 != -1) {
+            if (!(arg0->unk_254[i].flags & 0x800) || func_00333240(&arg0->unk_254[i]) == 0) {
+                if (arg0->unk_254[i].unk_1C <= 0.0f || func_00333630(arg0, 0x10000) == 0) {
+                    if (arg1 != 0 || arg0->unk_254[i].unk_1C <= 0.0f) {
+                        r += arg0->unk_254[i].unk_1C;
+                    }
+                }
+            }
+        }
+    }
+    return r;
+}
+
+/* Sums unk_18 over the occupied slots. The sum skips a slot with bit 0x800 set when func_00333240 returns nonzero for it,
+   and skips a positive unk_18 while any occupied slot has bit 0x10000 set in unk_14. */
+f32 func_00333560(Obj_00333310 *arg0)
+{
+    f32 r;
+    s32 i;
+
+    r = 0.0f;
+    for (i = 0; i < 6; i++) {
+        if (arg0->unk_254[i].unk_4 != -1) {
+            if (!(arg0->unk_254[i].flags & 0x800) || func_00333240(&arg0->unk_254[i]) == 0) {
+                if (arg0->unk_254[i].unk_18 <= 0.0f || func_00333630(arg0, 0x10000) == 0) {
+                    r += arg0->unk_254[i].unk_18;
+                }
+            }
+        }
+    }
+    return r;
+}
 
 u32 func_00333630(Obj_00333310 *arg0, u32 arg1)
 {

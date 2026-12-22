@@ -172,6 +172,7 @@ s32 func_001C3A10(s32 arg0, Obj_001C3A10 *arg1, Obj_001C3A10_2 *arg2)
     elem = sub->unk_2508;
     if (elem == 0)
         return ret;
+    // The address test may come from a helper that accepts a null pointer.
     if (&arg1->unk_14C == 0)
         return ret;
 

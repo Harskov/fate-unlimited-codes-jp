@@ -51,21 +51,6 @@ typedef struct Obj_0051D8B0 {
 
 extern Obj_0051D8B0 D_0051D8B0;
 
-typedef struct Obj40 {
-    u8 unk_0[0x4];
-    /* 0x04 */ s32 unk_4;
-    u8 unk_8[0x8];
-    /* 0x10 */ s32 flags;
-    /* 0x14 */ u32 unk_14;
-    u8 unk_18[0x4];
-    /* 0x1C */ u32 unk_1C;
-    u8 unk_20[0x20];
-} Obj40;
-
-typedef struct Obj_0051D890 {
-    u8 unk_0[0x58];
-    /* 0x58 */ Obj40 unk_58[1];
-} Obj_0051D890;
 
 s32 func_001CF280(s32, s32);
 
@@ -80,8 +65,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7780);
 s32 func_001C7880(s32 arg0)
 {
     Obj_0051D8B0 *obj = &D_0051D8B0;
-    // !FAKE: the unit's header types D_0051D890 as 0x18-byte records, but this function steps it by 0x40 from +0x58; the block view stands in until the one declaration holds both
-    Obj40 *e = &((Obj_0051D890 *)D_0051D890)->unk_58[arg0];
+    Obj40 *e = &D_0051D890.w0.unk_58[arg0];
     s32 r;
     u32 limit;
     u32 count;
@@ -137,7 +121,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7D70);
 
 void func_001C85B0(void)
 {
-    memset(D_0051D890, 0, 0xC40);
+    memset(D_0051D890.b0, 0, 0xC40);
     D_0051E438[0] = 1;
     if (!(D_00523AFC[0] & 4)) {
         D_0051D8A0[0] |= 0x10000000;

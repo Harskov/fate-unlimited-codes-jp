@@ -15,6 +15,16 @@ typedef struct Obj_001E7870 {
 
 void func_0015D130(void *dst, s32 src);
 
+typedef struct Obj_001E77A0 {
+    /* 0x00 */ u8 unk_0;
+    /* 0x01 */ u8 pad_1[3];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+} Obj_001E77A0;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7590", func_001E7590);
 
 void func_001E7780(void)
@@ -26,7 +36,22 @@ static void *func_001E7790(s32 arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7590", func_001E77A0);
+/* Asks func_001E7790 for a record with the value 11, then stores 11 and the five arguments in that record.
+   func_001E7790 returns 0, so the stores never run. */
+void func_001E77A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    Obj_001E77A0 *obj;
+
+    obj = func_001E7790(11);
+    if (obj != 0) {
+        obj->unk_0 = 11;
+        obj->unk_4 = arg0;
+        obj->unk_8 = arg1;
+        obj->unk_C = arg2;
+        obj->unk_10 = arg3;
+        obj->unk_14 = arg4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7590", func_001E77F0);
 

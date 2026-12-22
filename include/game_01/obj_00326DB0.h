@@ -67,7 +67,8 @@ typedef struct Elem_00326F80 {
 
 typedef struct Obj_00326DB0 {
     /* 0x000 */ s32 unk_0;
-    u8 pad_4[0x10];
+    /* 0x004 */ s32 unk_4;
+    u8 pad_8[0xC];
     /* 0x014 */ s32 unk_14;
     /* 0x018 */ s32 unk_18;
     /* 0x01C */ s32 unk_1C;

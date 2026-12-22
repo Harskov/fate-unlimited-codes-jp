@@ -37,6 +37,8 @@ void func_0020D070(f32 (*)[4]);
 
 void func_0016F640(f32 *arg0, f32 *arg1);
 
+struct Obj_001F8C80;
+
 typedef struct Obj_001F88C0 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
@@ -46,8 +48,8 @@ typedef struct Obj_001F88C0 {
     /* 0x14 */ void (*unk_14)(int, Obj_001F8E00 *, Obj_001F8E00 *, f32);
     /* 0x18 */ void (*unk_18)();
     /* 0x1C */ void (*unk_1C)();
-    /* 0x20 */ void (*unk_20)();
-    /* 0x24 */ void (*unk_24)();
+    /* 0x20 */ struct Obj_001F8C80 *(*unk_20)(s32, struct Obj_001F8C80 *);
+    /* 0x24 */ s32 (*unk_24)(struct Obj_001F8C80 *, s32);
     /* 0x28 */ int (*unk_28)(Obj *);
     /* 0x2C */ s32 unk_2C;
 } Obj_001F88C0;
@@ -56,9 +58,9 @@ void func_001F8960();
 
 void func_001F8AE0();
 
-void func_001F8C80();
+struct Obj_001F8C80 *func_001F8C80(s32, struct Obj_001F8C80 *);
 
-void func_001F8D40();
+s32 func_001F8D40(struct Obj_001F8C80 *, s32);
 
 void func_001F9090();
 
@@ -67,6 +69,26 @@ s32 func_002D0668(Obj_001F88C0 *arg0);
 int func_001F8C60(Obj *arg0);
 
 void func_001F8E00(int arg0, Obj_001F8E00 *arg1, Obj_001F8E00 *arg2, f32 arg3);
+
+typedef struct Elem_001F8C80 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0x2C];
+} Elem_001F8C80;
+
+typedef struct Obj_001F8C80 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 pad_8[0x8];
+    /* 0x10 */ Elem_001F8C80 *unk_10;
+} Obj_001F8C80;
+
+s32 func_002DA380(s32 arg0, void *arg1, s32 arg2);
+
+s32 func_002DA3D0(s32 arg0, void *arg1, s32 arg2);
+
+extern s32 func_002DA298(s32 arg0, void *arg1, s32 arg2);
+
+extern s32 func_002DA330(s32 arg0, void *arg1, s32 arg2);
 
 /* resets the object: clears the first two words, sets bits 0xE00 of the first,
    prepares the two 4x4 blocks and fills the four vectors from the constant tables */
@@ -112,9 +134,39 @@ int func_001F8C60(Obj *arg0)
     return arg0->unk_4 * 48;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F8830", func_001F8C80);
+// fills each 0x30-byte element of arg1's array: func_002DA380 copies 0x2C bytes from arg0 into the element
+// after its first word, func_002DA3D0 copies a 4-byte offset, and the first word gets the array's base plus
+// that offset (probably a relocation of a loaded block); returns 0 as soon as either call returns 0, else arg1
+Obj_001F8C80 *func_001F8C80(s32 arg0, Obj_001F8C80 *arg1)
+{
+    Elem_001F8C80 *elems = arg1->unk_10;
+    s32 i;
+    s32 ofs;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F8830", func_001F8D40);
+    for (i = 0; i < arg1->unk_4; i++) {
+        if (func_002DA380(arg0, elems[i].unk_4, 0x2C) == 0 || func_002DA3D0(arg0, &ofs, 4) == 0)
+            return 0;
+        elems[i].unk_0 = (s32)elems + ofs;
+    }
+    return arg1;
+}
+
+/* Passes each 0x30-byte entry of the table at +0x10 to arg1: first the 0x2C bytes after
+   the entry's first word, then that word less the table's address. Returns 0 when either
+   call returns 0, else 1; the table is probably written to a stream. */
+s32 func_001F8D40(Obj_001F8C80 *arg0, s32 arg1)
+{
+    Elem_001F8C80 *base = arg0->unk_10;
+    s32 i;
+    s32 offset;
+
+    for (i = 0; i < arg0->unk_4; i++) {
+        offset = base[i].unk_0 - (s32)base;
+        if (func_002DA298(arg1, base[i].unk_4, 0x2C) == 0 || func_002DA330(arg1, &offset, 4) == 0)
+            return 0;
+    }
+    return 1;
+}
 
 void func_001F8E00(int arg0, Obj_001F8E00 *arg1, Obj_001F8E00 *arg2, f32 arg3)
 {
