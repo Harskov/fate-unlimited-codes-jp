@@ -8,7 +8,8 @@ typedef struct Rec0051A424 {
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ u8 pad_18[8];
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ u8 pad_1C[4];
     /* 0x20 */ f32 unk_20;
     /* 0x24 */ u8 pad_24[0xC];
     /* 0x30 */ s32 unk_30;

@@ -86,6 +86,15 @@ typedef struct Obj_00204740 {
 
 void func_002ED940(void *arg0);
 
+typedef struct Obj_002043E0 {
+    char *unk_0;
+    f32 unk_4;
+} Obj_002043E0;
+
+void func_002ED960(void *arg0, s32 (*arg1)(), void *arg2);
+
+s32 func_00204420();
+
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
 {
@@ -150,7 +159,20 @@ void func_00204090(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204270);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_002043E0);
+// passes the string arg1 and the float arg2 as one record to func_00204420, which func_002ED960
+// calls on arg0; func_00204420 compares the string with strcmp and uses the float where it is equal
+s32 func_002043E0(void *arg0, char *arg1, f32 arg2)
+{
+    Obj_002043E0 args;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    args.unk_0 = arg1;
+    args.unk_4 = arg2;
+    func_002ED960(arg0, func_00204420, &args);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204420);
 

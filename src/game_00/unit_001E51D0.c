@@ -160,6 +160,14 @@ extern char D_00501460[];
 
 void func_002CFA30(void *, void *);
 
+typedef struct Obj_001E5EF0 {
+    u8 pad_0[8];
+    s32 unk_8;
+    s32 unk_C;
+} Obj_001E5EF0;
+
+void func_002E4DB8(s32 arg0, f32 *arg1);
+
 void func_001E51D0(void)
 {
     if (D_0051F178[0] != 0) {
@@ -337,7 +345,55 @@ void func_001E5860(Obj_001E5860 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5C90);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5EF0);
+// Computes two floats from the size arg3 and passes them to func_002E4DB8. For arg2 1, 2 and 3 one of
+// them is arg3 scaled by the ratio of arg1's ints at +0x8 and +0xC (2 also multiplies by 1.29, 3 applies
+// arg4); any other arg2 multiplies one by arg4. An arg4 of zero is replaced by 1.05.
+void func_001E5EF0(s32 arg0, Obj_001E5EF0 *arg1, s32 arg2, f32 arg3, f32 arg4)
+{
+    f32 v[2];
+
+    if (arg4 == 0.0f)
+        arg4 = 1.05f;
+
+    switch (arg2) {
+    case 1:
+        if (arg1->unk_8 <= arg1->unk_C) {
+            v[0] = ((f32)arg1->unk_8 * arg3) / (f32)arg1->unk_C;
+            v[1] = arg3;
+        } else {
+            v[0] = arg3;
+            v[1] = ((f32)arg1->unk_C * arg3) / (f32)arg1->unk_8;
+        }
+        break;
+    case 2:
+        v[0] = arg3;
+        v[1] = 1.29f * (((f32)arg1->unk_C * arg3) / (f32)arg1->unk_8);
+        break;
+    case 3:
+        if (arg1->unk_8 <= arg1->unk_C) {
+            v[0] = (((f32)arg1->unk_8 * arg3) / (f32)arg1->unk_C) / arg4;
+            v[1] = arg3;
+        } else {
+            v[0] = arg3;
+            v[1] = arg4 * (((f32)arg1->unk_C * arg3) / (f32)arg1->unk_8);
+        }
+        break;
+    default:
+        if (arg1->unk_8 > arg1->unk_C) {
+            v[0] = arg3 * arg4;
+            v[1] = arg3;
+        } else {
+            v[0] = arg3;
+            v[1] = arg3 * arg4;
+        }
+        if (v[0] <= 0.0f)
+            v[0] = 1.0f;
+        if (v[1] <= 0.0f)
+            v[1] = 1.0f;
+        break;
+    }
+    func_002E4DB8(arg0, v);
+}
 
 // the same two vector steps as func_001E6240, then unk_50 set from func_001E6C00's result:
 // 50 above 4.5, otherwise 10 plus 40 times (result - 1.5) / 3, the factor kept above 0.0001

@@ -95,6 +95,12 @@ a `nop` in the slot, so no block or C spelling reaches those bytes (K1 §6 item 
 A block with any other instruction inside, a GNU `asm(...)` / `__asm__(...)`
 statement, and any other CodeWarrior `asm` function are `inline-asm` (error).
 
+A game compiled by ee-gcc (remediation 2026-12-22-remediation-202; the repository's pinned compiler says so) has the other
+spelling: ee-gcc knows only GNU's statement, `__asm__ __volatile__ ("..." : outputs : inputs : clobbers)`. There such a
+statement is judged as the block is above, by the instructions of its template: all COP2 is `vu0-asm`, `min.s`/`max.s` is
+`fpu-asm`, `sync`/`ei`/`di` is `kernel-asm`, and anything else is `inline-asm` (error), a float conversion included, since ee-gcc
+compiles the plain cast inline. A `long` is 8 bytes there (CodeWarrior's is 4), which `member-offset` counts with.
+
 Readability debt at bank time (round 26, WP8; BFM's inversions in this project's terms):
 `register-pin` (advisory) — a function whose body keeps a `register` declaration, or an
 `asm { }` block of nothing but register-to-register moves and `nop`s, used only to force
@@ -144,7 +150,7 @@ RULES = [
     ("byte-offset", "error", re.compile(r"(?:->|\.)\s*(?:pad|padding|filler|reserved|unused|dummy)(?:_?[0-9A-Fa-f]+)?\b")),
     # *(int *)&x  — an lvalue read through another type
     ("reinterpret-lvalue", "error", re.compile(r"\*\s*" + CAST_TYPE + r"\s*&\s*[A-Za-z_]")),
-    ("inline-asm", "error", re.compile(r"(?<![\w.])(?:__asm__|__asm|asm)\s*(?:volatile\s*)?\(")),
+    ("inline-asm", "error", re.compile(r"(?<![\w.])(?:__asm__|__asm|asm)\s*(?:(?:__volatile__|__volatile|volatile)\s*)?\(")),
     ("volatile", "advisory", re.compile(r"\bvolatile\b")),
     ("goto", "advisory", re.compile(r"\bgoto\b")),
     # community-alignment rules (remediation 20): the shapes the decomp community names as
@@ -240,6 +246,54 @@ COP1_MINMAX = re.compile(r"^(?:min|max)\.s$", re.I)
 # the SDK's ExitHandler() (`sync; ei`) at the end of an INTC handler, and EI()/DI(). No C
 # spelling emits them, so a block of nothing else is reported as `kernel-asm` (advisory).
 KERNEL_MNEMONIC = re.compile(r"^(?:sync(?:\.[lp])?|ei|di)$", re.I)
+
+
+# GNU's statement form (ee-gcc's only one): `__asm__ __volatile__ ("template" : outputs : inputs : clobbers)`
+GNU_ASM = re.compile(r"(?<![\w.])(?:__asm__|__asm|asm)\s*(?:(?:__volatile__|__volatile|volatile)\s*)?\(")
+ASM_TEXT_ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
+
+
+def is_gcc_repo(repo):
+    """Whether the repository's pinned compiler is an ee-gcc build: the workbench's config/toolchain.json, the public
+    repository's config/<SERIAL>/build.json."""
+    cfg = Path(repo) / "config"
+    for p in [cfg / "toolchain.json", *sorted(cfg.glob("*/build.json"))]:
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        cid = doc.get("compiler_id") or doc.get("version") if p.name == "toolchain.json" else (doc.get("compiler") or {}).get("id")
+        if cid:
+            return str(cid).startswith("ee-gcc")
+    return False
+
+
+def gnu_asm_statements(text):
+    """[(first line, last line, [(mnemonic, [operand, ...])])] for every GNU asm statement in comment-stripped text: the
+    instructions of its template, the string literals before the first `:`."""
+    out = []
+    for m in GNU_ASM.finditer(text):
+        i, depth, template, open_ = m.end(), 1, [], True
+        while i < len(text) and depth:
+            ch = text[i]
+            if ch == '"':
+                i += 1
+                while i < len(text) and text[i] != '"':
+                    if text[i] == "\\" and i + 1 < len(text):
+                        i += 1
+                        ch = ASM_TEXT_ESCAPES.get(text[i], text[i])
+                    else:
+                        ch = text[i]
+                    if open_:
+                        template.append(ch)
+                    i += 1
+            elif ch == ":" and depth == 1:
+                open_ = False
+            else:
+                depth += {"(": 1, ")": -1}.get(ch, 0)
+            i += 1
+        out.append((text.count("\n", 0, m.start()) + 1, text.count("\n", 0, i) + 1, _statements("".join(template))))
+    return out
 
 
 def fpu_statement(mn):
@@ -477,6 +531,8 @@ SCALAR_LAYOUT = {
     "long long": 8, "unsigned long long": 8, "s64": 8, "u64": 8, "double": 8, "f64": 8,
     "u128": 16, "s128": 16, "__int128": 16, "unsigned __int128": 16,
 }
+# ee-gcc's: a `long` is 8 bytes under every build from 2.9-ee-990721 to 3.2, and the other types are CodeWarrior's
+GCC_SCALAR_LAYOUT = dict(SCALAR_LAYOUT, **{"long": 8, "unsigned long": 8})
 OFFSET_NAME = re.compile(r"^_?unk_?(?:0x)?([0-9A-Fa-f]+)$")
 AGGREGATE = re.compile(r"\b(typedef\s+)?(struct|union)\s*(\w+)?\s*\{")
 
@@ -518,10 +574,10 @@ def _dims(s):
     return n
 
 
-def struct_layouts(text):
+def struct_layouts(text, gcc=False):
     """{name: (size, align)} for every aggregate in `text` it can size, plus a list of
     (struct name, line, [(member, offset)]) for the structs, in order of appearance."""
-    known = dict((k, (v, v)) for k, v in SCALAR_LAYOUT.items())
+    known = dict((k, (v, v)) for k, v in (GCC_SCALAR_LAYOUT if gcc else SCALAR_LAYOUT).items())
     for m in re.finditer(r"\btypedef\s+([A-Za-z_][\w ]*?)\s+(\w+)\s*;", text):
         base = " ".join(m.group(1).split())
         if base in known:
@@ -596,9 +652,9 @@ def struct_layouts(text):
     return known, structs
 
 
-def member_offset_findings(text, path=""):
+def member_offset_findings(text, path="", gcc=False):
     out = []
-    _, structs = struct_layouts(strip_comments(text))
+    _, structs = struct_layouts(strip_comments(text), gcc)
     for sname, line, members in structs:
         for name, off in members:
             mm = OFFSET_NAME.match(name)
@@ -707,11 +763,13 @@ def comment_field_findings(text, path=""):
     return out
 
 
-def lint_text(text, path="", draft=None):
+def lint_text(text, path="", draft=None, gcc=False):
     findings = []
     stripped = strip_comments(text)
     lines = stripped.splitlines()
-    for lineno, stmts in asm_statements(stripped):
+    gnu = gnu_asm_statements(stripped) if gcc else []
+    gnu_lines = {ln for ln, _end, _stmts in gnu}
+    for lineno, stmts in asm_statements(stripped) + [(ln, stmts) for ln, _end, stmts in gnu]:
         mnemonics = [mn for mn, _ in stmts]
         src = lines[lineno - 1].strip() if lineno <= len(lines) else "asm {"
         into = mmi_transfers(stmts)
@@ -722,7 +780,7 @@ def lint_text(text, path="", draft=None):
         if mnemonics and not foreign and any(COP2_MNEMONIC.match(x) for x in mnemonics):
             findings.append({"path": path, "line": lineno, "rule": "vu0-asm", "severity": "advisory",
                              "source": f"{src}  [{', '.join(mnemonics)}]"})
-        elif mnemonics and not foreign_fpu and any(COP1_CONV_ONLY.match(x) or COP1_MINMAX.match(x) for x in mnemonics):
+        elif mnemonics and not foreign_fpu and any(COP1_MINMAX.match(x) or (COP1_CONV_ONLY.match(x) and not gcc) for x in mnemonics):
             # a float-to-int conversion block: no C spelling reaches the inline
             # 0x46000024 under the pinned 2.x build (K9 C12, remediation 17); or a min.s/max.s clamp (remediation-193)
             findings.append({"path": path, "line": lineno, "rule": "fpu-asm", "severity": "advisory",
@@ -739,6 +797,8 @@ def lint_text(text, path="", draft=None):
             elif any(MMI_TRANSPOSE.match(x) or x.lower() in ("lq", "sq") for x in foreign) and any(COP2_MNEMONIC.match(x) for x in mnemonics):
                 hint = ("; pextlw/pextuw/pcpyld/pcpyud, the loads and dsll32/or they pack from, and the sw/sd/sq of their"
                         " rows are part of a VU0 block only on the path of a qmtc2/qmfc2 in the same block (K1 §6 item 12)")
+            elif gcc and any(COP1_CONV_ONLY.match(x) for x in mnemonics):
+                hint = "; ee-gcc compiles the plain cast inline: write (s32)f or (f32)n"
             findings.append({"path": path, "line": lineno, "rule": "inline-asm", "severity": "error",
                              "source": f"{src}  [not COP2: {', '.join(foreign) or 'empty block'}{hint}]"})
     vu0_fn = {ln: stmts for ln, stmts in asm_function_statements(stripped) if vu0_float_return(stmts)}
@@ -750,6 +810,8 @@ def lint_text(text, path="", draft=None):
         elif ASM_FUNC.search(line):
             findings.append({"path": path, "line": lineno, "rule": "inline-asm", "severity": "error", "source": line.strip()})
         hits = [(rule, sev) for rule, sev, rx in RULES if rx.search(line)]
+        if lineno in gnu_lines:      # judged above by its template
+            hits = [h for h in hits if h[0] != "inline-asm"]
         if ("reinterpret-lvalue", "error") in hits:  # `*(T *)&x[0]` is one finding, not two
             hits = [h for h in hits if h[0] != "overlay-cast"]
         for rule, sev in dict.fromkeys(hits):  # one finding per rule and line (register-name has two patterns)
@@ -789,10 +851,10 @@ def lint_text(text, path="", draft=None):
         findings.append({"path": path, "line": stripped.count("\n", 0, m.start()) + 1, "rule": "placeholder-left", "severity": "error",
                          "source": f"{m.group(0)}  [an m2c placeholder: write what the instructions do]"})
     findings.extend(trace_findings(text, stripped, path, draft))
-    findings.extend(member_offset_findings(text, path))
+    findings.extend(member_offset_findings(text, path, gcc))
     findings.extend(float_bits_findings(stripped, path))
     findings.extend(comment_field_findings(text, path))
-    findings.extend(readability_debt(text, path)[0])
+    findings.extend(readability_debt(text, path, gcc)[0])
     if any(f["rule"] in ("vu0-asm", "fpu-asm", "kernel-asm", "inline-asm") for f in findings):
         # an asm block's operands are `register` locals by necessity (the VU0 exception,
         # K9 C3): register-local says nothing new there
@@ -824,7 +886,7 @@ def _function_at(spans, line):
     return None
 
 
-def readability_debt(text, path=""):
+def readability_debt(text, path="", gcc=False):
     """(findings, pinned, fake): the register-pin / fake-body findings for one file and the
     names of the functions they sit in."""
     stripped = strip_comments(text)
@@ -837,7 +899,7 @@ def readability_debt(text, path=""):
             if fn:
                 pins.setdefault(fn, []).append(lineno)
     necessary = set()          # functions whose `register` locals feed a VU0 / FPU block (K9 C3, C12)
-    for lineno, stmts in asm_statements(stripped):
+    for lineno, stmts in asm_statements(stripped) + [(ln, st) for ln, _end, st in (gnu_asm_statements(stripped) if gcc else [])]:
         mnemonics = [mn for mn, _ in stmts]
         fn = _function_at(spans, lineno)
         if mnemonics and all(MOVE_MNEMONIC.match(mn) for mn in mnemonics):
@@ -1023,6 +1085,9 @@ def invented_name_findings(repo, paths):
     repo = Path(repo)
     if not (repo / "ledger" / "functions.jsonl").is_file():
         return []
+    if (repo / "config" / "ps2-mwcc" / "tree.json").is_file():       # an adopted tree: the other project's names stay (tree_lint.py)
+        import tree_lint
+        return tree_lint.names_findings(repo, paths, checked_type_names(repo))
     import cmodel
     from evidence_c import field_systematic, type_systematic
     heads, srcs = cmodel.source_paths(repo)
@@ -1413,8 +1478,8 @@ def call_shape_rows(repo, paths, whole):
     return list(dict.fromkeys(out))
 
 
-def lint_file(p, rel=None):
-    return lint_text(p.read_text(encoding="utf-8", errors="replace"), rel or str(p), draft_beside(p))
+def lint_file(p, rel=None, gcc=False):
+    return lint_text(p.read_text(encoding="utf-8", errors="replace"), rel or str(p), draft_beside(p), gcc)
 
 
 def main():
@@ -1446,13 +1511,16 @@ def main():
     else:
         paths = (sorted(p for p in (repo / "src").rglob("*") if p.suffix in SOURCE_SUFFIXES and p.is_file())
                  + sorted((repo / "include").rglob("*.h")))
-    findings = []
+    findings, gcc = [], is_gcc_repo(repo)
     for p in paths:
         if not p.is_file():
             print(f"not a file: {p}", file=sys.stderr)
             return 2
         rel = str(p.relative_to(repo)) if p.is_relative_to(repo) else str(p)
-        findings.extend(lint_file(p, rel))
+        findings.extend(lint_file(p, rel, gcc))
+    if (repo / "config" / "ps2-mwcc" / "tree.json").is_file():       # an adopted tree (S15)
+        import tree_lint
+        findings = [f for f in findings if not tree_lint.symbol_label(f)]
     findings.extend(invented_name_findings(repo, paths))
     for path, line, rule, text in call_shape_rows(repo, paths, not a.files):
         findings.append({"path": path, "line": line, "rule": rule, "severity": "error",
