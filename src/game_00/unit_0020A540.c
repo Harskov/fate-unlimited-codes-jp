@@ -1,4 +1,5 @@
 #include "common.h"
+#include "libc.h"
 
 extern s32 D_00522DD0[];
 
@@ -129,6 +130,10 @@ extern s32 D_003E0D08[];
 extern s32 D_003E0D90[];
 
 extern s32 D_003E0E18[];
+
+float sinf(float x);
+
+f32 func_0020D9E0(f32, f32);
 
 // fills the four handler slots with the timer-0 callbacks and returns the first slot's address
 s32 *func_0020A540(void)
@@ -542,7 +547,39 @@ void func_0020B5B0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020B5C0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020B6F0);
+void func_0020B6F0(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3)
+{
+    f32 q[4];
+    f32 dot;
+    f32 sine;
+    f32 omega;
+    f32 scale1;
+    f32 scale2;
+
+    dot = arg1[3] * arg2[3] + arg1[0] * arg2[0] + arg1[1] * arg2[1] + arg1[2] * arg2[2];
+    if (dot < 0.0f) {
+        dot = -dot;
+        q[3] = -arg2[3];
+        q[0] = -arg2[0];
+        q[1] = -arg2[1];
+        q[2] = -arg2[2];
+    } else {
+        memcpy(q, arg2, 0x10);
+    }
+    if (1.0f - dot > 0.000001) {
+        sine = sqrtf(1.0f - dot * dot);
+        omega = func_0020D9E0(sine, dot);
+        scale1 = sinf((1.0f - arg3) * omega) / sine;
+        scale2 = sinf(arg3 * omega) / sine;
+    } else {
+        scale1 = 1.0f - arg3;
+        scale2 = arg3;
+    }
+    arg0[3] = scale1 * arg1[3] + scale2 * q[3];
+    arg0[0] = scale1 * arg1[0] + scale2 * q[0];
+    arg0[1] = scale1 * arg1[1] + scale2 * q[1];
+    arg0[2] = scale1 * arg1[2] + scale2 * q[2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020B8E0);
 

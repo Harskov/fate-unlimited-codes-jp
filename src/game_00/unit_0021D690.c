@@ -236,6 +236,13 @@ void func_00102520(u64, s32, s32, s16);
 
 u64 func_0021D870(u32 arg0);
 
+typedef struct Obj_0021F0A0 {
+    /* 0x000000 */ u8 pad_0[0x460000];
+    /* 0x460000 */ s32 unk_460000;
+    /* 0x460004 */ s32 unk_460004;
+    /* 0x460008 */ s32 unk_460008;
+} Obj_0021F0A0;
+
 /* Swap the display buffer and send its DMA packet when the GS path is idle.
    Channel 2 sends the packet. Both exits use ExitHandler to restore interrupts. */
 int func_0021D690(void)
@@ -480,6 +487,18 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F000);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F040);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F0A0);
+s32 func_0021F0A0(Obj_0021F0A0 *arg0, s32 arg1)
+{
+    s32 size;
+    s32 avail;
+    s32 count;
+
+    size = arg0->unk_460008;
+    avail = size - arg0->unk_460004;
+    count = (arg1 < avail) ? arg1 : avail;
+    arg0->unk_460000 = (arg0->unk_460000 + count) % size;
+    arg0->unk_460004 = arg0->unk_460004 + count;
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F110);

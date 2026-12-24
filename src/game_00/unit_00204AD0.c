@@ -71,9 +71,28 @@ void *func_0020F180();
 
 void func_002C2B98();
 
+s32 func_002A91D0(void *arg0);
+
+void func_002A91E0(void *arg0, s32 arg1);
+
+s32 func_002A9248(void *arg0);
+
+void func_002A9258(void *arg0, s32 arg1);
+
+void func_002A9410(void *arg0, s32 arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204AD0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00204D80);
+void func_00204D80(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (func_002A91D0(arg0) == 0) {
+        func_002A91E0(arg0, arg2);
+    }
+    if (func_002A9248(arg0) == 0) {
+        func_002A9258(arg0, arg3);
+    }
+    func_002A9410(arg0, arg1);
+}
 
 // every caller passes arg1, which nothing reads
 void *func_00204E10(void *arg0, s32 arg1)

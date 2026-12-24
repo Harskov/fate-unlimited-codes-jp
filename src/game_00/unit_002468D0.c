@@ -111,6 +111,32 @@ void *func_002B53E0();
 
 Obj_00249A90 *func_00249A90(Obj_00249A90 *arg0, Sub_00249A90 *arg1);
 
+typedef struct Obj_0026A918 {
+    /* 0x00 */ u8 unk_0[0x30];
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+} Obj_0026A918;
+
+typedef struct Obj_00249AC4 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ f32 unk_4;
+} Obj_00249AC4;
+
+typedef struct Sub_00249AC0 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ void **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_00249AC0;
+
+typedef struct Obj_00249AC0 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_00249AC0 *unk_18;
+} Obj_00249AC0;
+
+s32 func_0026A1E8(void *arg0);
+
+void func_0026A918(void *arg0, Obj_0026A918 **out, s32 arg2);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002468D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002469B0);
@@ -371,7 +397,48 @@ Obj_00249A90 *func_00249A90(Obj_00249A90 *arg0, Sub_00249A90 *arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249AC0);
+/* adds arg1->unk_4 to one of two values of every item of kind 5 or 6, and keeps the sum
+   within -1 to 1 by one step of 1 */
+Obj_00249AC0 *func_00249AC0(Obj_00249AC0 *arg0, Obj_00249AC4 *arg1)
+{
+    Sub_00249AC0 *sub = arg0->unk_18;
+    s32 count = sub->unk_24;
+    void *item;
+    s32 i;
+    Obj_0026A918 *out[4]; /* the length is a guess: 3 or 4 fit the frame, and only out[0] is read */
+
+    for (i = 0; i < count; i++) {
+        f32 *value;
+
+        item = sub->unk_20[i];
+        switch (func_0026A1E8(item)) {
+        case 5:
+        case 6:
+            func_0026A918(item, out, 0);
+            if (out[0] != 0) {
+                if (arg1->unk_0 == 0) {
+                    out[0]->unk_30 += arg1->unk_4;
+                    value = &out[0]->unk_30;
+                    if (*value > 1.0f) {
+                        *value -= 1.0f;
+                    } else if (*value < -1.0f) {
+                        *value += 1.0f;
+                    }
+                } else {
+                    out[0]->unk_34 += arg1->unk_4;
+                    value = &out[0]->unk_34;
+                    if (*value > 1.0f) {
+                        *value -= 1.0f;
+                    } else if (*value < -1.0f) {
+                        *value += 1.0f;
+                    }
+                }
+            }
+            break;
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249C70);
 

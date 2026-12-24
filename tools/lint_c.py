@@ -19,7 +19,8 @@ through a pointer cast; inline asm). Default scope: every C and C++ source under
 end; a C++ translation unit is `unit_<ADDR>.cpp`, remediation 30) and include/**/*.h;
 FILE arguments narrow it (a wip attempt before `mark`, say).
 
-Rules (error): overlay-cast, byte-offset, reinterpret-lvalue, inline-asm, do-while-zero,
+Rules (error): overlay-cast, byte-offset, reinterpret-lvalue, inline-asm, do-while-zero, fixed-address (an address of the
+program written as a number and cast to a pointer, where a global belongs),
 typedef-redeclare, process-comment, fake-body-unexplained, member-offset, invented-name (a type or member
 declared outside the placeholder forms with no checked record, where a ledger is; remediation 2026-10-20-remediation-38;
 and an `inline` helper a file defines under another name than inline_<ADDR>, which no record can back; remediation-147),
@@ -40,7 +41,10 @@ kernel-asm, register-local, assign-in-condition, self-extern, register-pin, fake
 assigned a float's bits as a hex integer, 0x3F800000 for 1.0f; remediation 2026-10-20-remediation-38),
 extern-redeclare (one data object declared twice in a file, spelled differently; remediation 2026-10-15-remediation-19),
 comment-named-field (a comment above a struct says what an offset holds while its member keeps the placeholder;
-remediation 2026-10-15-remediation-20). byte-offset's third spelling, the escape: a byte pointer plus or minus a
+remediation 2026-10-15-remediation-20), pooled-float (an `extern f32` whose word in the original's small data is a constant nothing
+writes: the author's float literal; pooled_c.py, in the workbench alone; remediation 2026-12-24-remediation-217),
+dropped-argument (a definition that takes fewer parameters than its callers in assembly hand over; signature_c.py, in the workbench
+alone; remediation 2026-12-24-remediation-220). byte-offset's third spelling, the escape: a byte pointer plus or minus a
 constant returned, assigned or passed on (`return p + 0x10;`), unless the function subscripts it or steps it.
 (the full list with severities is RULES below and lint_text(); remediation 33, audit K33-8).
 
@@ -68,7 +72,8 @@ no C spelling for them (`_pextlw` is a `jal`; K1 §6 item 12). Since remediation
 the `lw`/`lwu`/`ld` words and the `dsll32`/`or` that pack a vector into a `qmtc2`, the `dsrl32`/MMI
 unpack of a `qmfc2` result, the `sw`/`sd`/`sq` of a value on either path (the transposed rows
 included), a word copied through one GPR by a load and the store right after it, and `.set noat` /
-`.set at`. On fate's 3.0.1 the MMI intrinsics compile, but its target moves the vector through `$at`,
+`.set at`. Since remediation-215 so do the `pextlb`/`pextlh` that widen a colour's bytes into a `qmtc2` and the `ppach`/`ppacb` that
+pack a `qmfc2` result into bytes. On fate's 3.0.1 the MMI intrinsics compile, but its target moves the vector through `$at`,
 which the compiler never allocates (the C spelling 32.48; the round's `probe/`). An `lq` straight
 into a `qmtc2` and any other GPR op stay foreign.
 The second such form is a COP1 float-to-int block (remediation 17, run
@@ -151,6 +156,9 @@ RULES = [
     # *(int *)&x  — an lvalue read through another type
     ("reinterpret-lvalue", "error", re.compile(r"\*\s*" + CAST_TYPE + r"\s*&\s*[A-Za-z_]")),
     ("inline-asm", "error", re.compile(r"(?<![\w.])(?:__asm__|__asm|asm)\s*(?:(?:__volatile__|__volatile|volatile)\s*)?\(")),
+    # *(s32 *)0x460004, ((s32 *)0x460004)[i]  — an address of the program (0x100000 to 0x1FFFFFF) as a number, where a global
+    # belongs. A hardware register (0x1000xxxx, 0x1200xxxx) and the scratchpad (0x7000xxxx) lie outside that range
+    ("fixed-address", "error", re.compile(r"\*\s*\)\s*\(?[^();,]*?\b0[xX]0*(?:1[0-9A-Fa-f]{6}|[1-9A-Fa-f][0-9A-Fa-f]{5})[uUlL]*\b")),
     ("volatile", "advisory", re.compile(r"\bvolatile\b")),
     ("goto", "advisory", re.compile(r"\bgoto\b")),
     # community-alignment rules (remediation 20): the shapes the decomp community names as
@@ -224,6 +232,11 @@ GPR_WRITERS = re.compile(r"^(?:mfc1|(?:qmfc2|cfc2)(?:\.n?i)?)$", re.I)
 # the four EE MMI ops of the sceVu0 matrix transpose (remediation 34, stretch-panic-usa run
 # 2026-09-30-029 F-1): part of a VU0 block only on their way into a qmtc2 (mmi_transfers)
 MMI_TRANSPOSE = re.compile(r"^(?:pextlw|pextuw|pcpyld|pcpyud)$", re.I)
+# the unpack of a colour's bytes on their way into a qmtc2 and the pack of a qmfc2 result into bytes, each against $zero
+# (remediation-215, persona-4 run 2026-12-24-013 F-3: func_004865C0, 276 of 276 bytes; 660 pextlb and 296 ppacb in its image)
+MMI_UNPACK_BYTES = re.compile(r"^pext[lu][bh]$", re.I)
+MMI_PACK_BYTES = re.compile(r"^ppac[bhw]$", re.I)
+ZERO_REG = re.compile(r"^(?:zero|r?0)$")
 # the GPR side of a VU0 block (remediation 2026-10-17-remediation-32: fate run 2026-10-17-040 F-2, stretch-panic run
 # 2026-10-17-039 F-2): the words a vector is packed from on its way into a qmtc2 (`lwu` x3, `dsll32`/`or`, `pcpyld`), the
 # unpack of a qmfc2 result (`dsrl32`, `pcpyud`) and the stores of a vector's words or rows (vector_stores), and a word copied
@@ -418,7 +431,8 @@ def mmi_transfers(stmts):
     whose result a later `qmtc2` moves into VU0, directly or through another of the four, and an
     `lq` that loads a row one of them reads. Since remediation-32 the same chain packs a vector from
     words (fate's func_00302978, 100: `lwu` x3, `dsll32`, `or`, `pcpyld`, `qmtc2`): a `dsll32`/`or`
-    on the chain and an `lw`/`lwu`/`ld` that loads a word it reads. A load straight into a `qmtc2`
+    on the chain and an `lw`/`lwu`/`ld` that loads a word it reads. So do the `pextlb`/`pextlh` that widen a colour's four bytes
+    (remediation-215). A load straight into a `qmtc2`
     stays foreign (`lqc2` is the VU0 load). Found backwards from each `qmtc2` operand; a GPR
     written again in between ends its chain. `stmts` is one block from asm_statements()."""
     to_vu0, to_mmi, keep = set(), set(), set()
@@ -429,7 +443,7 @@ def mmi_transfers(stmts):
         g = ops[0]
         if QMTC2.match(mn):
             to_vu0.add(g)
-        elif MMI_TRANSPOSE.match(mn) and len(ops) == 3:
+        elif (MMI_TRANSPOSE.match(mn) or MMI_UNPACK_BYTES.match(mn)) and len(ops) == 3:
             feeds = g in to_vu0 or g in to_mmi
             to_vu0.discard(g)
             to_mmi.discard(g)
@@ -456,7 +470,8 @@ def mmi_transfers(stmts):
 
 def vector_stores(stmts, into=None):
     """Indices of the statements of one asm block that take a vector's words out of VU0 or store a row on its way in
-    (remediation-32): the `dsrl32`/MMI unpack of a `qmfc2` result (every register it reads on that path) and an `sw`/`sd`/`sq`
+    (remediation-32): the `dsrl32`/MMI unpack of a `qmfc2` result (every register it reads on that path), its `ppach`/`ppacb` pack
+    into bytes (each other operand the zero register; remediation-215) and an `sw`/`sd`/`sq`
     of a value on it — a `qmfc2` result, an unpacked word, or a transposed row a `qmtc2` also moves (`into`, mmi_transfers):
     fate's func_00302978 (`qmfc2`, `dsrl32`, `pcpyud`, three `sw`) and stretch-panic's func_0012CA90 (the rows of the
     sceVu0InversMatrix transpose stored with `sq`), both 100 as one block. Found forwards; a GPR written again ends its value."""
@@ -474,6 +489,10 @@ def vector_stores(stmts, into=None):
         elif QMFC2.match(mn):
             vec.add(g)
         elif i in into and MMI_TRANSPOSE.match(mn):
+            vec.add(g)
+        elif MMI_PACK_BYTES.match(mn) and len(ops) == 3 and any(o in vec for o in ops[1:]) \
+                and all(o in vec or ZERO_REG.match(o) for o in ops[1:]):
+            keep.add(i)
             vec.add(g)
         elif VEC_UNPACK.match(mn) and len(ops) == 3 and all(o in vec for o in ops[1:] if not re.fullmatch(r"(?:0x)?[0-9a-f]+", o)):
             keep.add(i)
@@ -794,9 +813,10 @@ def lint_text(text, path="", draft=None, gcc=False):
             if any(x.lower() in ("mfc1", "mtc1") for x in foreign) and any(COP2_MNEMONIC.match(x) for x in mnemonics):
                 hint = ("; an mfc1/mtc1 is part of a VU0 block only as the scalar transfer whose GPR a qmtc2/qmfc2"
                         " in the same block moves (K9 C3)")
-            elif any(MMI_TRANSPOSE.match(x) or x.lower() in ("lq", "sq") for x in foreign) and any(COP2_MNEMONIC.match(x) for x in mnemonics):
-                hint = ("; pextlw/pextuw/pcpyld/pcpyud, the loads and dsll32/or they pack from, and the sw/sd/sq of their"
-                        " rows are part of a VU0 block only on the path of a qmtc2/qmfc2 in the same block (K1 §6 item 12)")
+            elif any(MMI_TRANSPOSE.match(x) or MMI_UNPACK_BYTES.match(x) or MMI_PACK_BYTES.match(x) or x.lower() in ("lq", "sq")
+                     for x in foreign) and any(COP2_MNEMONIC.match(x) for x in mnemonics):
+                hint = ("; pextlw/pextuw/pcpyld/pcpyud, pextlb/pextlh and ppach/ppacb, the loads and dsll32/or they read, and the"
+                        " sw/sd/sq of their rows are part of a VU0 block only on the path of a qmtc2/qmfc2 in the same block (K1 §6 item 12)")
             elif gcc and any(COP1_CONV_ONLY.match(x) for x in mnemonics):
                 hint = "; ee-gcc compiles the plain cast inline: write (s32)f or (f32)n"
             findings.append({"path": path, "line": lineno, "rule": "inline-asm", "severity": "error",
@@ -1149,6 +1169,27 @@ def invented_name_findings(repo, paths):
                                   + (moved_record(repo, tid or name, nm) if rel not in homes else "")})
     out.extend(inline_helper_findings(repo, {rel: items[rel] for rel in rels}))
     return out
+
+
+PROJECT_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
+
+
+def headers_of_attempts(repo, paths):
+    """The project's headers the attempts among `paths` include, at any depth, that are not among `paths` themselves: what an
+    attempt declares through a header written beside it is part of what the mark accepts (persona-4 run 2026-12-24-013 F-5: a
+    member named `callback` in a new include/obj_00609850.h passed the mark of 8 attempts that include it, and the same member
+    written inside an attempt was refused). A file of src/ brings none: the whole-tree run lints every header by itself."""
+    repo, seen, out = Path(repo).resolve(), {Path(p).resolve() for p in paths}, []
+    todo = [Path(p).resolve() for p in paths if (repo / "wip") in Path(p).resolve().parents]
+    while todo:
+        here = todo.pop()
+        for inc in PROJECT_INCLUDE.findall(here.read_text(encoding="utf-8", errors="replace")):
+            h = next((c for c in (here.parent / inc, repo / "include" / inc) if c.is_file()), None)
+            if h is not None and h.resolve() not in seen and (repo / "include") in h.resolve().parents:
+                seen.add(h.resolve())
+                out.append(h.resolve())
+                todo.append(h.resolve())
+    return sorted(out)
 
 
 INLINE_HELPER = re.compile(r"^[ \t]*(?:static[ \t]+)?(?:__inline__|__inline|inline)\b[^;{}()]*?(?<![:\w])(\w+)[ \t]*\([^;{}]*\)\s*\{", re.M)
@@ -1512,6 +1553,8 @@ def main():
         paths = (sorted(p for p in (repo / "src").rglob("*") if p.suffix in SOURCE_SUFFIXES and p.is_file())
                  + sorted((repo / "include").rglob("*.h")))
     findings, gcc = [], is_gcc_repo(repo)
+    own = len(paths)
+    paths += headers_of_attempts(repo, [p for p in paths if p.is_file()]) if a.files else []
     for p in paths:
         if not p.is_file():
             print(f"not a file: {p}", file=sys.stderr)
@@ -1522,6 +1565,18 @@ def main():
         import tree_lint
         findings = [f for f in findings if not tree_lint.symbol_label(f)]
     findings.extend(invented_name_findings(repo, paths))
+    if (Path(__file__).resolve().parent / "pooled_c.py").is_file():       # they read the split's data and code; the public tree has neither
+        import pooled_c
+        import signature_c
+        texts = {str(p.relative_to(repo)) if p.is_relative_to(repo) else str(p): p.read_text(encoding="utf-8", errors="replace") for p in paths[:own]}
+        findings.extend({"path": path, "line": line, "rule": "pooled-float", "severity": "advisory", "source": text}
+                        for path, line, text in pooled_c.rows(repo, texts))
+        findings.extend({"path": path, "line": line, "rule": "dropped-argument", "severity": "advisory", "source": text}
+                        for path, line, text in signature_c.rows(repo, texts, sys.modules[__name__]))
+    # an attempt answers for the errors of a header it includes, never for its advisories, which the header's own notes carry
+    theirs = {str(p.relative_to(repo)) for p in paths[own:]}
+    findings = [f for f in findings if f["path"] not in theirs or f["severity"] == "error"]
+    paths = paths[:own]
     for path, line, rule, text in call_shape_rows(repo, paths, not a.files):
         findings.append({"path": path, "line": line, "rule": rule, "severity": "error",
                          "source": f"{text}  [a 100 cannot show this; the registers at the call sites decide which side is wrong]"})

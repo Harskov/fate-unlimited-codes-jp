@@ -79,7 +79,19 @@ int func_0021F280(Obj38 *obj, s32 arg1, s32 arg2);
 
 int func_0021FA90(Obj0021F960 *obj, Elem0021F960 *src);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021F160);
+typedef struct Obj_0021F160 {
+    u8 pad_0[0x460000];
+    s32 unk_460000;
+    s32 unk_460004;
+    s32 unk_460008;
+} Obj_0021F160;
+
+void func_0021F160(Obj_0021F160 *obj)
+{
+    obj->unk_460004 = 0;
+    obj->unk_460000 = 0;
+    obj->unk_460008 = 0x460000;
+}
 
 int func_0021F190(Obj38 *obj, s32 arg1, s32 arg2)
 {

@@ -95,6 +95,20 @@ void func_002ED960(void *arg0, s32 (*arg1)(), void *arg2);
 
 s32 func_00204420();
 
+typedef struct Obj_00204800 {
+    /* 0x000 */ u8 pad_0[0x188];
+    /* 0x188 */ void *unk_188;
+    /* 0x18C */ void *unk_18C;
+} Obj_00204800;
+
+/* four bytes written one at a time and passed on as one word */
+typedef union Obj4 {
+    u8 b0[4];
+    s32 w0;
+} Obj4;
+
+void func_002A71D8(void *arg0, s32 arg1);
+
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
 {
@@ -225,7 +239,21 @@ s32 *func_002047F0(void)
     return D_003D7B18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204800);
+void func_00204800(Obj_00204800 *arg0, u32 arg1)
+{
+    Obj4 bytes;
+
+    bytes.b0[0] = arg1;
+    bytes.b0[1] = arg1 >> 8;
+    bytes.b0[2] = arg1 >> 16;
+    bytes.b0[3] = arg1 >> 24;
+    if (arg0->unk_188 != 0) {
+        func_002A71D8(arg0->unk_188, bytes.w0);
+    }
+    if (arg0->unk_18C != 0) {
+        func_002A71D8(arg0->unk_18C, bytes.w0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204860);
 

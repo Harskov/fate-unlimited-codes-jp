@@ -31,8 +31,11 @@ pipeline builds with, so the two cannot disagree.
 """
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
+import os
+import re
 import shlex
 import subprocess
 import sys
@@ -85,6 +88,39 @@ def present(cfg_dir, b):
     return orig
 
 
+SPLIT_KB = 2 * 1024 * 1024       # the free memory one split is given
+
+
+def splits_at_once(n):
+    """How many of `n` splits run side by side, within the free memory and the cores."""
+    try:
+        free = int(re.search(r"^MemAvailable:\s+(\d+) kB", Path("/proc/meminfo").read_text(encoding="utf-8"), re.M).group(1))
+    except (OSError, AttributeError):
+        return 1
+    return max(1, min(n, os.cpu_count() or 1, free // SPLIT_KB))
+
+
+def split(chosen, jobs):
+    """splat over every chosen release, `jobs` at a time: each release writes its own asm folder and linker script."""
+    try:
+        import splat  # noqa: F401
+    except ImportError:
+        fail("splat is not installed: python3 -m pip install -r requirements.txt")
+
+    def one(item):
+        cfg_dir, b, _orig = item
+        print(f"splat: splitting {b['serial']} into {b['asm_root']}/ ...", flush=True)
+        return b["serial"], subprocess.run([sys.executable, "-m", "splat", "split", str(cfg_dir / "splat.yaml")], cwd=ROOT,
+                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    failed = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for serial, cp in pool.map(one, chosen):
+            print(f"{cp.stdout.rstrip()}\nsplat: {serial} {'done' if cp.returncode == 0 else 'FAILED'}", flush=True)
+            failed += [serial] * (cp.returncode != 0)
+    if failed:
+        fail(f"splat failed on {', '.join(failed)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--version", action="append", help="a release id or serial (repeatable); default every one present in orig/")
@@ -120,19 +156,12 @@ def main():
         gap = dps2build.mwccgap_command(python=sys.executable, mwccgap=t["mwccgap"], wibo=t["wibo"], mwcc=t["mwcc"],
                                         as_path=t["as"], as_flags=b0["assembler"]["as_flags"], cflags=b0["compiler"]["flags"])
     vsrc = f"{here} vsrc --version $version --asm-root $asmroot $in $out"
+    if not a.no_split:
+        split(chosen, 1 if gcc else splits_at_once(len(chosen)))
     text, units, expected_all = "", [], []
     for i, (cfg_dir, b, orig) in enumerate(chosen):
         serial, basename = b["serial"], b.get("basename", b["serial"])
         broot, aroot = b["build_root"], b["asm_root"]
-        if not a.no_split:
-            try:
-                import splat  # noqa: F401
-            except ImportError:
-                fail("splat is not installed: python3 -m pip install -r requirements.txt")
-            print(f"splat: splitting {serial} into {aroot}/ ...")
-            cp = subprocess.run([sys.executable, "-m", "splat", "split", str(cfg_dir / "splat.yaml")], cwd=ROOT)
-            if cp.returncode != 0:
-                fail(f"splat failed on {serial}")
         ld = ROOT / broot / f"{basename}.ld"
         if not ld.is_file():
             fail(f"{ld.relative_to(ROOT)} missing: run without --no-split")
@@ -171,11 +200,13 @@ def main():
                                         cc_prefix=cc, env_prefix=env, ld_scripts=ld_scripts, mwccgap=gap, check=check, expected=expected,
                                         build_root=broot, version=None if b["primary"] else b["version"],
                                         vsrc_cmd=vsrc, rules=(i == 0), asm_root=aroot, primary_version=b["version"] if b["primary"] else None,
+                                        elf=str(orig.relative_to(ROOT)),
                                         **(dict(cpp_flags=dps2build.ee_gcc_cpp_flags(b0["compiler"]["flags"]), obj_cmd=f"{here} eeobj",
                                                 unit_cmd=f"{here} eeunit --original $original $in $out",
                                                 report_cmd=f"{here} eereport --original $original --symbols "
-                                                           f"{shlex.quote(str((chosen[0][0] / 'symbol_addrs.txt').relative_to(ROOT)))} $in $out",
-                                                elf=str(orig.relative_to(ROOT))) if gcc else {}),
+                                                           f"{shlex.quote(str((chosen[0][0] / 'symbol_addrs.txt').relative_to(ROOT)))} $in $out") if gcc else
+                                           dict(lit_cmd=f"{here} mwlit --original $original --symbols $symbols",
+                                                symbols=str((cfg_dir / "symbol_addrs.txt").relative_to(ROOT)))),
                                         header=f"# build.ninja for {', '.join(x[1]['serial'] for x in chosen)}; written by configure.py, do not edit")
         except dps2build.BuildError as e:
             fail(str(e))

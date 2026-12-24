@@ -67,6 +67,8 @@ void func_00203630();
 
 void func_002B5EE0(s32, f32 *);
 
+void func_002C4200();
+
 // unpacks the three 8-bit channels of unk_38, scales each by unk_54 and unk_58 into the range 0 to 1,
 // and passes them with a fourth value of 1 to func_002B5EE0
 void func_001F0DD0(Obj_001F1F50 *arg0)
@@ -97,7 +99,23 @@ void func_001F0F50(s32 arg0, Obj_001F1C20 *arg1)
     func_002C42A0(arg0, arg1->unk_10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0FA0);
+void func_001F0FA0(void *arg0, Obj_001F1C20 *p)
+{
+    s32 flags;
+
+    if (p == 0) {
+        return;
+    }
+    flags = p->flags;
+    if (flags & 0x100) {
+        return;
+    }
+    if (!(flags & 0x18)) {
+        return;
+    }
+    p->flags = flags | 0x100;
+    func_002C4200(arg0, p->unk_10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0FF0);
 
