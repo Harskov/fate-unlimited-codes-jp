@@ -4,7 +4,7 @@
 
 typedef struct Unk_0021A870 {
     /* 0x00 */ u16 unk_0;
-    /* 0x02 */ u16 unk_2;
+    /* 0x02 */ u16 count;
     /* 0x04 */ int unk_4;
     /* 0x08 */ int unk_8;
 } Unk_0021A870;
@@ -416,7 +416,7 @@ void func_0021A140(s32 arg0)
     }
     func_0020F230(D_00522DB0, D_00525960[arg0].unk_4);
     D_00525960[arg0].unk_4 = 0;
-    D_00525960[arg0].unk_2 = 0;
+    D_00525960[arg0].count = 0;
 }
 
 void func_0021A1B0(s32 arg0)
@@ -477,7 +477,7 @@ Obj_0021A3F0 *func_0021A3F0(s32 arg0)
     if (i == 0x100) {
         return 0;
     }
-    if (index >= D_00525960[i].unk_2) {
+    if (index >= D_00525960[i].count) {
         return 0;
     }
     return &((Obj_0021A3F0 *)D_00525960[i].unk_4)[index];
@@ -502,7 +502,7 @@ void func_0021A4B0(s32 arg0, s32 arg1, s32 arg2)
     if (r == 0) {
         *(long long *)1 = 0;
     }
-    if (D_00525960[i].unk_2 <= arg1) {
+    if (D_00525960[i].count <= arg1) {
         *(long long *)1 = 0;
     }
     elem = &((Elem_0021A4B0 *)D_00525960[i].unk_4)[arg1];
@@ -543,7 +543,7 @@ s32 func_0021A640(s32 arg0, s32 arg1, void *arg2, s32 arg3)
     }
     D_00525960[i].unk_4 = (int)arg2;
     D_00525960[i].unk_0 = arg0;
-    D_00525960[i].unk_2 = arg3;
+    D_00525960[i].count = arg3;
     D_00525960[i].unk_8 = arg1;
     return i;
 }
@@ -599,7 +599,7 @@ void func_0021A860(Unk_0021A860 *arg0)
 void func_0021A870(Unk_0021A870 *arg0)
 {
     arg0->unk_0 = 0;
-    arg0->unk_2 = 0;
+    arg0->count = 0;
     arg0->unk_4 = 0;
     arg0->unk_8 = 0;
 }

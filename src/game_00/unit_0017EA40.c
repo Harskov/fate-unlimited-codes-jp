@@ -139,19 +139,19 @@ void func_0017EA40(Obj_0017E940 *arg0)
 
     prev = 0;
     D_0051AD40[0] = 0;
-    for (node = (Obj_0017E940 *)D_0051AD48[0]; node != 0; node = node->unk_0) {
+    for (node = (Obj_0017E940 *)D_0051AD48[0]; node != 0; node = node->next) {
         if (node == arg0) {
             found = func_0017E7E0(arg0, (s32)prev);
             D_0051AD40[0] = (s32)found;
             if (found != 0) {
-                for (node = found->unk_0; node != 0; node = node->unk_0) {
+                for (node = found->next; node != 0; node = node->next) {
                     D_0051AD40[0] = (s32)node;
                 }
             } else {
                 node = (Obj_0017E940 *)D_0051AD48[0];
                 if (node != 0) {
                     D_0051AD40[0] = (s32)node;
-                    for (node = node->unk_0; node != 0; node = node->unk_0) {
+                    for (node = node->next; node != 0; node = node->next) {
                         D_0051AD40[0] = (s32)node;
                     }
                 }
@@ -170,7 +170,7 @@ void func_0017EB30(void)
 
     node = (Obj_0017E940 *)D_0051AD48[0];
     while (node != 0) {
-        next = node->unk_0;
+        next = node->next;
         func_0017EA40(node);
         node = next;
     }

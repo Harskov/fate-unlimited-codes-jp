@@ -14,8 +14,8 @@ Classes of evidence:
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
 | Types | 4 of 1648 (1644 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 559 of 5099 (4540 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 25 of 1368 (1339 placeholders, 4 awaiting evidence) |
+| Members the matched code reaches | 562 of 5099 (4537 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 25 of 1425 (1400 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -1100,6 +1100,8 @@ Classes of evidence:
 | `Obj_001771D0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001771D0 tests it against 0x2000000 |
 | `Obj_0017C950.flags_16` | 0x16 | behavioural | mask-test — checked: func_0017C950 tests it against 0x400 |
 | `Obj_0017C950.flags_94` | 0x94 | behavioural | mask-test — checked: func_0017C950 tests it against 0x1, 0x4, 0x10, 0x20, 0x40, 0x80, 0x100, 0x80000 |
+| `Obj_0017E940.flags` | 0x16 | behavioural | mask-test — checked: func_0017E7E0 tests it against 0x80, 0x100, 0x200 |
+| `Obj_0017E940.next` | 0x0 | behavioural | self-link — checked: func_0017E7E0 steps from one Obj_0017E940 to another through it |
 | `Obj_00183640.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00183640.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00184940.next` | 0x8 | behavioural | self-link — checked: func_00184940 steps from one Obj_00184940 to another through it |
@@ -1530,6 +1532,7 @@ Classes of evidence:
 | `Sub_00383B20.flags` | 0x0 | behavioural | mask-test — checked: func_00383B20 tests it against 0x1, 0x2 |
 | `Sub_00383CA0.flags` | 0x0 | behavioural | mask-test — checked: func_00383CA0 tests it against 0x1, 0x2 |
 | `Sub_00383ED0.flags` | 0x0 | behavioural | mask-test — checked: func_00383ED0 tests it against 0x1, 0x2 |
+| `Unk_0021A870.count` | 0x2 | behavioural | bound — checked: func_0021A3F0 bounds the index index with it |
 | `Unk_0021CA90.counter` | 0x4 | behavioural | counter — checked: func_0021CA90 steps it by a constant |
 | `Vec3.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Vec3, a vector of 3 floats |
 | `Vec3.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Vec3, a vector of 3 floats |
@@ -1568,14 +1571,3 @@ Classes of evidence:
 | `gMode` | 0x00522BD0 | anchored | prototype — checked: func_00206870 passes it as argument 3 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `gSemaId` | 0x003DF8F0 | anchored | prototype — checked: func_00252B80 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252B80 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252B80 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
 | `gSemaId_3DF8F8` | 0x003DF8F8 | anchored | prototype — checked: func_00252A60 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252A60 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252A60 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
-
-## Names awaiting their evidence
-
-Names given before the writer checked evidence, or whose facts it has not yet verified. The next name pass confirms each with a checked fact or returns it to its placeholder.
-
-| Kind | Name | Recorded |
-|---|---|---|
-| global | `f32` | no checked fact recorded |
-| global | `s32` | no checked fact recorded |
-| global | `s8` | no checked fact recorded |
-| global | `u32` | no checked fact recorded |

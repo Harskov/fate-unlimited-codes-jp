@@ -1,7 +1,7 @@
 #include "common.h"
 #include "game_01/unit_00302178.h"
 
-extern SDATA s32 D_0050904C;
+extern s32 D_0050904C SDATA;
 
 s32 func_00302178(s32 arg0)
 {

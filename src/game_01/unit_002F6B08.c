@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern SDATA s8 D_00508F4C;
+extern s8 D_00508F4C SDATA;
 
 void func_002F6B08(s8 arg0)
 {

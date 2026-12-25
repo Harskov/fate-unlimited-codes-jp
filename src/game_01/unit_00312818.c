@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern SDATA s32 D_00509088;
+extern s32 D_00509088 SDATA;
 
-extern SDATA s32 D_0050908C;
+extern s32 D_0050908C SDATA;
 
-extern SDATA s32 D_00509090;
+extern s32 D_00509090 SDATA;
 
 void func_00312818(s32 arg0, s32 arg1)
 {

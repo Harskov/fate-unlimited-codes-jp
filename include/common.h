@@ -16,7 +16,7 @@
 /* The RenderWare library keeps its small globals in the small-data section and reads them
    through $gp; the game's own code never does. SDATA on an extern says it is one of these. */
 #ifdef __MWERKS__
-#define SDATA __declspec(sdata)
+#define SDATA __attribute__((section(".sdata")))
 #else
 #define SDATA
 #endif

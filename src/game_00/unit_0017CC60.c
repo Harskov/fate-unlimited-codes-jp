@@ -101,7 +101,7 @@ s32 func_0017E7A0(void)
 
 Obj_0017E940 *func_0017E7E0(Obj_0017E940 *arg0, Obj_0017E940 *arg1)
 {
-    if (arg0->unk_16 & 0x80) {
+    if (arg0->flags & 0x80) {
         func_0017E940(arg0);
     }
     if (arg0->unk_1C != 0) {
@@ -109,7 +109,7 @@ Obj_0017E940 *func_0017E7E0(Obj_0017E940 *arg0, Obj_0017E940 *arg1)
         func_0015E7E0(arg0);
         return arg0;
     }
-    if ((arg0->unk_16 & 0x200) && arg0->unk_10 != 0 && (arg0->unk_16 & 0x100) && arg0->unk_C0 != 0 && arg0->unk_C0->unk_4 == arg0 && arg0->unk_C0->unk_C4 != 1) {
+    if ((arg0->flags & 0x200) && arg0->unk_10 != 0 && (arg0->flags & 0x100) && arg0->unk_C0 != 0 && arg0->unk_C0->unk_4 == arg0 && arg0->unk_C0->unk_C4 != 1) {
         arg0->unk_8 = 0;
         func_0015E7E0(arg0);
         return arg0;
@@ -118,14 +118,14 @@ Obj_0017E940 *func_0017E7E0(Obj_0017E940 *arg0, Obj_0017E940 *arg1)
         arg0->unk_CC->unk_8(arg0);
     }
     if (arg1 == 0) {
-        D_0051AD48[0] = (s32)arg0->unk_0;
+        D_0051AD48[0] = (s32)arg0->next;
     } else {
-        arg1->unk_0 = arg0->unk_0;
+        arg1->next = arg0->next;
     }
     if (arg0->unk_C0 != 0) {
         func_0017A460(arg0);
     }
-    arg0->unk_0 = (Obj_0017E940 *)D_0051AD50[0];
+    arg0->next = (Obj_0017E940 *)D_0051AD50[0];
     D_0051AD50[0] = (s32)arg0;
     func_0017E920();
     arg0->unk_10 = 0;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern SDATA s32 D_00508614;
+extern s32 D_00508614 SDATA;
 
 s32 func_0025EE70(s32 arg0)
 {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern SDATA f32 D_00508CB8;
+extern f32 D_00508CB8 SDATA;
 
 INCLUDE_ASM("asm/nonmatchings/game_render/unit_002A9BC0", func_002A9BC0);
 

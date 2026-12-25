@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern SDATA s32 D_00508ECC;
+extern s32 D_00508ECC SDATA;
 
-extern SDATA s32 D_00508ED0;
+extern s32 D_00508ED0 SDATA;
 
 void func_002E1268(s32 arg0, s32 arg1)
 {
