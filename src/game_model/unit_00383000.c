@@ -12,7 +12,7 @@ typedef struct Obj_003833C0 {
     /* 0x064 */ f32 unk_64[3];
     /* 0x070 */ f32 unk_70[16][3];
     /* 0x130 */ s32 unk_130;
-    /* 0x134 */ s32 unk_134;
+    /* 0x134 */ s32 counter;
     /* 0x138 */ s32 unk_138;
     u8 pad_13C[4];
     /* 0x140 */ s32 unk_140;
@@ -104,22 +104,22 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383000", func_00383110);
 
 void func_00383220(Obj_003833C0 *arg0, void *arg1)
 {
-    if (arg0->unk_134 >= 16) {
+    if (arg0->counter >= 16) {
         return;
     }
     if (arg1 != 0) {
-        func_0015D130(arg0->unk_70[arg0->unk_134], arg1);
+        func_0015D130(arg0->unk_70[arg0->counter], arg1);
     } else {
-        func_0015D130(arg0->unk_70[arg0->unk_134], arg0->unk_48);
+        func_0015D130(arg0->unk_70[arg0->counter], arg0->unk_48);
     }
-    arg0->unk_134++;
+    arg0->counter++;
 }
 
 void func_003832A0(Obj_003833C0 *arg0, f32 arg1)
 {
     arg0->unk_60 = 4;
     arg0->unk_130 = 0;
-    arg0->unk_134 = 0;
+    arg0->counter = 0;
     arg0->unk_140 = 0;
     arg0->unk_144 = arg1;
 }
@@ -130,7 +130,7 @@ void func_003832C0(Obj_003833C0 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg
 {
     arg0->unk_60 = 3;
     arg0->unk_130 = 0;
-    arg0->unk_134 = arg1;
+    arg0->counter = arg1;
     arg0->unk_138 = arg2;
     if (arg2 >= 0) {
         arg0->unk_138 = func_0020E5F0(arg2, 0, 0, arg1 / 2);

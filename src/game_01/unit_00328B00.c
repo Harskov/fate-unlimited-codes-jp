@@ -133,15 +133,15 @@ s32 func_00223CA0(void *arg0, s32 arg1, s32 arg2);
 s32 func_00329720(int i, void *v);
 
 typedef struct Obj_00328DD0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Obj_00328DD0;
 
 typedef struct Sub_00328DD0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Sub_00328DD0;
 
 typedef struct Elem_00328DD0 {
@@ -267,23 +267,23 @@ void *func_00328DD0(s32 arg0, s32 arg1, s32 arg2, Obj_00328DD0 *arg3, s32 arg4, 
 
     obj = func_00328EA0(arg0, arg1, arg2);
     if (obj != 0) {
-        f = arg3->unk_0;
+        f = arg3->x;
         p = *(void **)obj->unk_38;
         p->unk_70 = f;
         p->unk_6C = f;
-        g = arg3->unk_4;
+        g = arg3->y;
         p->unk_9C = g;
         p->unk_98 = g;
-        h = arg3->unk_8;
+        h = arg3->z;
         p->unk_C8 = h;
         p->unk_C4 = h;
-        f2 = arg5->unk_0;
+        f2 = arg5->x;
         p->unk_F4 = f2;
         p->unk_F0 = f2;
-        f3 = arg5->unk_4;
+        f3 = arg5->y;
         p->unk_114 = f3;
         p->unk_110 = f3;
-        f4 = arg5->unk_8;
+        f4 = arg5->z;
         p->unk_134 = f4;
         p->unk_130 = f4;
         p->unk_13C = 0;

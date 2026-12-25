@@ -75,8 +75,8 @@ typedef struct Node_00177B00 { struct Node_00177B00 *next; } Node_00177B00;
 
 typedef struct Node_00178060 {
     /* 0x00 */ int unk_0;
-    struct Node_00178060 *next;
-    struct Node_00178060 *prev;
+    /* 0x04 */ struct Node_00178060 *unk_4;
+    /* 0x08 */ struct Node_00178060 *unk_8;
 } Node_00178060;
 
 extern Handler jtbl_003D66B0[];
@@ -133,7 +133,7 @@ int func_0019C6F0(Obj_00177080 *obj, int arg1);
 
 typedef struct Obj_001771D0 {
     /* 0x0000 */ u8 unk_0[0x1E0];
-    /* 0x01E0 */ s32 unk_1E0;
+    /* 0x01E0 */ s32 flags;
     /* 0x01E4 */ u8 unk_1E4[0x21A8];
     /* 0x238C */ s32 unk_238C;
     /* 0x2390 */ u8 unk_2390[0x18];
@@ -230,7 +230,7 @@ s32 func_001771D0(Obj_001771D0 *arg0, s32 arg1)
     if (!(arg1 & 0x10000) && (D_0051D8A0[0] & 0x400)) {
         return 1;
     }
-    if ((arg1 & 0x20000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->unk_1E0 & 0x02000000)) {
+    if ((arg1 & 0x20000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->flags & 0x02000000)) {
         return 1;
     }
     return 0;
@@ -375,8 +375,8 @@ Obj_00177FE0 *func_00177FE0(int arg0, int arg1, int arg2, int arg3)
 void func_00178060(Node_00178060 *n)
 {
     n->unk_0 = 1;
-    n->next = n;
-    n->prev = n;
+    n->unk_4 = n;
+    n->unk_8 = n;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178080);

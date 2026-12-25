@@ -23,35 +23,35 @@ f32 func_00166F20(f32 *);
 void func_0016E920(void *, void *, void *);
 
 typedef struct Obj_0020D0D0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Obj_0020D0D0;
 
 void func_0015D130(void *, void *);
 
 typedef struct Obj_0020D610 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Obj_0020D610;
 
 typedef struct Sub_0020D610 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Sub_0020D610;
 
 typedef struct Elem_0020D610 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Elem_0020D610;
 
 typedef struct Node_0020D610 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Node_0020D610;
 
 s32 func_0020DF80(void *, s32, s32);
@@ -69,9 +69,9 @@ s32 func_0020D0D0(Obj_0020D0D0 *arg0, f32 *arg1, s32 arg2, s32 arg3)
         func_00165EE0(vec2, vec2);
         func_00165EA0(vec3, arg3, vec);
         f = func_0016E8F0(vec3, vec2);
-        arg0->unk_0 = vec[0] + 0.0f + f * vec2[0];
-        arg0->unk_4 = vec[1] + 0.0f + f * vec2[1];
-        arg0->unk_8 = vec[2] + 0.0f + f * vec2[2];
+        arg0->x = vec[0] + 0.0f + f * vec2[0];
+        arg0->y = vec[1] + 0.0f + f * vec2[1];
+        arg0->z = vec[2] + 0.0f + f * vec2[2];
         return 1;
     }
     return 0;
@@ -90,9 +90,9 @@ void func_0020D610(Obj_0020D610 *arg0, Sub_0020D610 *arg1, Elem_0020D610 *arg2, 
     h = (1.0f - fparg0) * 0.5f * (1.0f - fparg0);
     g = 0.0f + 0.5f + (1.0f - fparg0) * fparg0;
     f = fparg0 * 0.5f * fparg0;
-    arg0->unk_0 = arg1->unk_0 * h + arg2->unk_0 * g + arg3->unk_0 * f;
-    arg0->unk_4 = arg1->unk_4 * h + arg2->unk_4 * g + arg3->unk_4 * f;
-    arg0->unk_8 = arg1->unk_8 * h + arg2->unk_8 * g + arg3->unk_8 * f;
+    arg0->x = arg1->x * h + arg2->x * g + arg3->x * f;
+    arg0->y = arg1->y * h + arg2->y * g + arg3->y * f;
+    arg0->z = arg1->z * h + arg2->z * g + arg3->z * f;
 }
 
 s32 func_0020D6A0(void *arg0, s32 arg1, s32 arg2, s32 arg3)

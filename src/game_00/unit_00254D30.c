@@ -28,7 +28,7 @@ void func_00254FD0(Obj_00254FD0 *arg0);
 extern s32 D_00529910[];
 
 typedef struct Obj_00254E80 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
 } Obj_00254E80;
 
@@ -145,7 +145,7 @@ void func_00254E80(void)
         return;
     }
     for (i = 0; i < 0x77; i++) {
-        if ((D_005299D0[i].unk_0 & 1) && !(D_005299D0[i].unk_0 & 2)) {
+        if ((D_005299D0[i].flags & 1) && !(D_005299D0[i].flags & 2)) {
             func_00252D10((u8)D_003DF930[i]);
             memset(&D_005299D0[i], 0, 8U);
         }
@@ -160,8 +160,8 @@ s32 func_00254F20(s32 arg0)
     if (func_00255590() == 0) {
         return 0;
     }
-    if (D_005299D0[arg0].unk_0 & 1) {
-        if (D_005299D0[arg0].unk_0 & 2) {
+    if (D_005299D0[arg0].flags & 1) {
+        if (D_005299D0[arg0].flags & 2) {
             return 0;
         }
         if (arg0 >= 0 && arg0 < 0x77) {

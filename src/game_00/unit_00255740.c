@@ -22,7 +22,7 @@ typedef struct Obj_00257050 {
 
 typedef struct Obj_00256A90 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ u8 unk_8[0x18];
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ u8 unk_24[0xc];
@@ -43,7 +43,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_002568B0);
 
 void func_00256A90(Obj_00256A90 *arg0, f32 fparg0)
 {
-    if (!(arg0->unk_4 & 0x100000) && arg0->unk_20 != 0) {
+    if (!(arg0->flags & 0x100000) && arg0->unk_20 != 0) {
         func_0015F060(arg0->unk_30, arg0->unk_20, arg0->unk_24);
     }
     arg0->unk_64 = arg0->unk_64 + 0.0f + arg0->unk_70 * fparg0;

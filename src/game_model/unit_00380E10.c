@@ -67,7 +67,7 @@ void func_003820A0(Obj_00382840 *arg0);
 void func_00381FD0(Obj_00382840 *arg0);
 
 typedef struct Obj_003812F0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[8];
     /* 0x0C */ void *unk_C;
     /* 0x10 */ f32 unk_10;
@@ -128,7 +128,7 @@ void func_003812F0(Obj_003812F0 *arg0)
 {
     func_00327940(arg0->unk_C, 0, (f32)arg0->unk_10 / 0.01f);
     func_00327940(arg0->unk_C, 1, (f32)arg0->unk_14 / 0.01f);
-    if (!(arg0->unk_0 & 0x1000)) {
+    if (!(arg0->flags & 0x1000)) {
         func_00327290(arg0->unk_C, 2, func_0020BEF0(arg0->unk_34) * 0.005493164f);
     }
 }

@@ -11,7 +11,7 @@ typedef struct Obj_001A9A00 {
 
 typedef struct Obj_001A9D80 {
     unsigned char unk_0[0x1F4];
-    /* 0x1F4 */ int unk_1F4;
+    /* 0x1F4 */ int flags;
     unsigned char unk_1F8[0x49C - 0x1F8];
     float unk_49C;
     unsigned char unk_4A0[0x4EC - 0x4A0];
@@ -62,11 +62,11 @@ int func_00333670(void *arg0, int arg1);
 
 typedef struct Obj_001A7470 {
     /* 0x000 */ u8 unk_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags_1DC;
     /* 0x1E0 */ u8 unk_1E0[0xC];
-    /* 0x1EC */ s32 unk_1EC;
+    /* 0x1EC */ s32 flags_1EC;
     /* 0x1F0 */ u8 unk_1F0[0xA20];
-    /* 0xC10 */ s32 unk_C10;
+    /* 0xC10 */ s32 flags_C10;
 } Obj_001A7470;
 
 typedef struct Entry_001A7470 {
@@ -101,12 +101,12 @@ typedef struct Elem_001A7470 {
 
 typedef struct Node_001A7470 {
     /* 0x000 */ u8 unk_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
 } Node_001A7470;
 
 typedef struct Rec_001A7470 {
     /* 0x000 */ u8 unk_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
 } Rec_001A7470;
 
 void func_001A66B0(void *);
@@ -305,10 +305,10 @@ void func_001A7470(Obj_001A7470 *arg0)
     Item_001A7470 *p2;
 
     func_001A66B0(arg0);
-    if (!(arg0->unk_C10 & 1)) {
+    if (!(arg0->flags_C10 & 1)) {
         return;
     }
-    if (func_001AD2A0(arg0, 1) == 0 || (arg0->unk_1EC & 1) || (arg0->unk_1DC & 0x80)) {
+    if (func_001AD2A0(arg0, 1) == 0 || (arg0->flags_1EC & 1) || (arg0->flags_1DC & 0x80)) {
         return;
     }
     j = 0;
@@ -316,7 +316,7 @@ void func_001A7470(Obj_001A7470 *arg0)
     while (j < 2) {
         for (cur = q->unk_0->unk_C; cur != 0; cur = cur->unk_C) {
             sub2 = cur->unk_0;
-            if (sub2->unk_1DC & 8) {
+            if (sub2->flags & 8) {
                 func_001A7040(arg0, sub2);
             }
         }
@@ -328,7 +328,7 @@ void func_001A7470(Obj_001A7470 *arg0)
     while (i < 2) {
         for (p2 = p->unk_0->unk_C; p2 != 0; p2 = p2->unk_C) {
             sub = p2->unk_0;
-            if (!(sub->unk_1DC & 8)) {
+            if (!(sub->flags & 8)) {
                 func_001A7040(arg0, sub);
             }
         }
@@ -358,7 +358,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A9A50);
 void func_001A9D80(Obj_001A9D80 *o)
 {
     o->unk_49C = o->unk_4EC;
-    o->unk_1F4 = o->unk_1F4 & ~4;
+    o->flags = o->flags & ~4;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A9DA0);

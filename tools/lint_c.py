@@ -1346,6 +1346,14 @@ def call_shape_wrong(call, d):
 
 
 ASM_ROW = re.compile(r"^\s*/\*[^*]*\*/\s+([a-z][\w.]*)\s*(.*?)\s*$")
+ASM_WORD = re.compile(r"^(\s*/\*[^*]*\*/\s+)\.word\s+0x[0-9A-Fa-f]+\s*#\s*([a-z][\w.]*\s[^#\n]*?)\s*(?:#.*)?$")      # an instruction the split spells as its word
+
+
+def asm_row(line):
+    """(mnemonic, operands) of a line of the split's assembly, or None. An instruction the assembler would encode another way stands
+    there as `.word 0x46000024  # cvt.w.s $f0, $f0`, and reads and writes the registers its comment names."""
+    m = ASM_ROW.match(ASM_WORD.sub(r"\1\2", line))
+    return m.groups() if m else None
 ASM_ARGS = {"$a0": 1, "$a1": 2, "$a2": 3, "$a3": 4, "$t0": 5, "$t1": 6, "$t2": 7, "$t3": 8}      # the EE passes eight integer arguments
 ASM_FLOATS = {f"$f{n}": n - 11 for n in range(12, 20)}      # and eight float ones, counted apart ($f12 is the first)
 ASM_STORES = {"sb", "sh", "sw", "sd", "sq", "swl", "swr", "sdl", "sdr", "swc1", "sdc1", "sqc2"}
@@ -1358,12 +1366,12 @@ def asm_arguments(body, table=ASM_ARGS):
     0 when it shows none, and for a variadic function, which stores its argument registers to the stack in a row."""
     written, need, homed, last = set(), 0, 0, False
     for ln in body.split("\n"):
-        m = ASM_ROW.match(ln)
-        if not m:
+        row = asm_row(ln)
+        if not row:
             if re.match(r"^\s*(?:jlabel\s|\.?L\w+:)", ln):
                 break
             continue
-        mn, ops = m.group(1), m.group(2)
+        mn, ops = row
         args = [x.strip() for x in ops.split(",")] if ops else []
         into = mn in ("mtc1", "dmtc1")                          # its second operand is the one written
         both = mn in ASM_STORES or mn in ASM_NO_WRITE or mn.startswith(("b", "mtc", "ctc", "qmtc", "c.")) \
@@ -1461,9 +1469,9 @@ def asm_result_rows(repo, linted, defs):
                 continue
             rows = []
             for ln in text[m.end():m.end() + 4000].split("\n")[1:]:
-                r = ASM_ROW.match(ln)
+                r = asm_row(ln)
                 if r:
-                    rows.append(r.groups())
+                    rows.append(r)
                 elif re.match(r"^\s*(?:[jag]label\s|endlabel\s|\.?L\w+:)", ln):
                     rows.append((None, ""))
                     break

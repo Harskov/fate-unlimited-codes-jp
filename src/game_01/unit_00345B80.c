@@ -48,13 +48,13 @@ typedef struct Sub_00346060 {
     /* 0x2E4 */ u8 pad_2E4[0x8C];
 } Sub_00346060;
 
-extern char D_00506C70[];
+extern char gFormat_506C70[];
 
-extern char D_00506C80[];
+extern char gFormat_506C80[];
 
-extern char D_00506CA0[];
+extern char gFormat_506CA0[];
 
-extern char D_00506CC0[];
+extern char gFormat_506CC0[];
 
 extern s32 D_0051D894[];
 
@@ -126,17 +126,17 @@ void func_00346060(Obj_00346060 *arg0)
         local.unk_9C = y;
         local.unk_C8 = arg0->unk_C8;
         func_00339F40(&local);
-        sprintf(buf, D_00506C70);
+        sprintf(buf, gFormat_506C70);
         func_002146B0(x - 112.0f, y - 9.0f, 0, colors, 0, 4, 0, buf, arg0->unk_C);
         switch (mode) {
         case 1:
-            sprintf(buf, D_00506C80, func_001B03A0(), func_001B0380());
+            sprintf(buf, gFormat_506C80, func_001B03A0(), func_001B0380());
             break;
         case 2:
-            sprintf(buf, D_00506CA0, func_001B0390(), func_001B03A0());
+            sprintf(buf, gFormat_506CA0, func_001B0390(), func_001B03A0());
             break;
         case 3:
-            sprintf(buf, D_00506CC0, func_001B0390(), func_001B03A0());
+            sprintf(buf, gFormat_506CC0, func_001B0390(), func_001B03A0());
             break;
         }
         func_002146B0(x - 112.0f, y + 9.0f, 0, colors, 0, 4, 0, buf, arg0->unk_C);

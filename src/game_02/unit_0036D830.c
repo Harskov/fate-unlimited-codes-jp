@@ -7,7 +7,7 @@ extern s32 D_00532048[];
 extern s32 D_00532060[];
 
 typedef struct Obj_00532060 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     u8 pad_4[0xC];
     f32 unk_10;
     u8 pad_14[0x54];
@@ -159,8 +159,8 @@ void func_0036E1B0(s32 *arg0)
         return;
     }
     for (i = 0; i < 16; i++) {
-        if (bank->unk_0[i].unk_0 & 1) {
-            bank->unk_0[i].unk_0 &= ~2;
+        if (bank->unk_0[i].flags & 1) {
+            bank->unk_0[i].flags &= ~2;
         }
     }
 }
@@ -178,8 +178,8 @@ void func_0036E230(s32 *arg0)
         return;
     }
     for (i = 0; i < 16; i++) {
-        if (bank->unk_0[i].unk_0 & 1) {
-            bank->unk_0[i].unk_0 |= 2;
+        if (bank->unk_0[i].flags & 1) {
+            bank->unk_0[i].flags |= 2;
         }
     }
 }

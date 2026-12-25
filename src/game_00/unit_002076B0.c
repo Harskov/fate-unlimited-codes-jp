@@ -64,7 +64,7 @@ void func_00177580(void * *, void * *);
 void func_00179380(void *);
 
 typedef struct Obj_002084F0 {
-    s32 unk_0;
+    /* 0x00 */ s32 flags;
     u8 unk_4[8];
     s32 *unk_C;
     s32 unk_10;
@@ -129,7 +129,7 @@ typedef struct Elem_00207CE0 {
 
 typedef struct Obj_00207CE0 {
     /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 count;
     /* 0x08 */ u32 unk_8;
 } Obj_00207CE0;
 
@@ -323,7 +323,7 @@ s32 func_00207CE0(char *arg0, s32 arg1)
     hdr = (Obj_00207CE0 *)p;
     if (hdr->unk_8 < p) {
         hdr->unk_8 += p;
-        for (i = 0; i < hdr->unk_4; i++) {
+        for (i = 0; i < hdr->count; i++) {
             ((Elem_00207CE0 *)hdr->unk_8)[i].unk_24 += p;
         }
     }
@@ -489,7 +489,7 @@ s32 func_002084F0(Obj_002084F0 *arg0)
     if (arg0 != 0) {
         D_00522C80[0] -= 1;
         p = arg0->unk_C;
-        arg0->unk_0 = 0;
+        arg0->flags = 0;
         arg0->unk_1C = 0;
         arg0->unk_10 = 0;
         func_00179380(arg0->unk_4);
@@ -513,8 +513,8 @@ s32 func_00208570(s32 arg0, s32 arg1)
     for (node = D_00522C98[0]; node->unk_0 != (Obj_00208200 *)1; node = next) {
         next = node->next;
         obj = (Obj_002084F0 *)node->unk_0;
-        if ((arg0 == 0 || (obj->unk_0 & arg0)) && !(obj->unk_0 & arg1)) {
-            if ((obj->unk_0 & 0x10000) && obj->unk_10 != 0) {
+        if ((arg0 == 0 || (obj->flags & arg0)) && !(obj->flags & arg1)) {
+            if ((obj->flags & 0x10000) && obj->unk_10 != 0) {
                 func_0020F230(D_00522DB0, (void *)obj->unk_10);
             }
             func_002084F0(obj);

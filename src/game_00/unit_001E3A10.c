@@ -97,7 +97,7 @@ Obj_001E50E0 *func_001E50E0(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3);
 
 typedef struct Obj_001E4D30 {
     /* 0x00 */ u8 pad_0[0x4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ u8 pad_8[0x40];
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
@@ -109,7 +109,7 @@ typedef struct Obj_001E4D30 {
 
 typedef struct Obj_001E4DA0 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ u8 unk_8[0x40];
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
@@ -456,8 +456,8 @@ void func_001E4D30(Obj_001E4D30 *arg0, f32 *arg1, f32 *arg2)
     if (arg0 == 0) {
         return;
     }
-    if ((arg0->unk_4 & 0x4000) != 0) {
-        arg0->unk_4 |= 0x10;
+    if ((arg0->flags & 0x4000) != 0) {
+        arg0->flags |= 0x10;
         arg0->unk_54 = arg1[0];
         arg0->unk_58 = arg1[1];
         arg0->unk_5C = arg1[2];
@@ -472,15 +472,15 @@ void func_001E4DA0(Obj_001E4DA0 *arg0, f32 fparg0)
     if (arg0 == 0) {
         return;
     }
-    arg0->unk_4 |= 0x10;
-    if (arg0->unk_4 & 0x4000) {
+    arg0->flags |= 0x10;
+    if (arg0->flags & 0x4000) {
         arg0->unk_54 = fparg0;
         arg0->unk_58 = fparg0;
         arg0->unk_5C = fparg0;
         arg0->unk_48 = fparg0;
         arg0->unk_4C = fparg0;
         arg0->unk_50 = fparg0;
-    } else if (arg0->unk_4 & 0x8000) {
+    } else if (arg0->flags & 0x8000) {
         arg0->unk_48 = fparg0;
     }
 }

@@ -37,7 +37,7 @@ typedef struct Node_001D66F0 {
 
 typedef struct Sub_001D66F0 {
     /* 0x000 */ u8 unk_0[0x1C];
-    /* 0x01C */ s32 unk_1C;
+    /* 0x01C */ s32 flags;
     /* 0x020 */ u8 unk_20[0x44];
     /* 0x064 */ u8 unk_64[0xec];
     /* 0x150 */ s32 unk_150;
@@ -268,7 +268,7 @@ void func_001D66F0(Obj_001D66F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     cur = 0;
     while (p2 != (void *)1) {
         q = p2;
-        if ((p2->unk_1C & 0x80000000) || p2->unk_150 != arg1) {
+        if ((p2->flags & 0x80000000) || p2->unk_150 != arg1) {
             p = p->unk_8;
             p2 = p->unk_0;
         } else {
@@ -280,7 +280,7 @@ void func_001D66F0(Obj_001D66F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         cur->unk_AC8->unk_10 = 1;
         cur->unk_AA4 = 0;
         cur->unk_AA8 = 0;
-        cur->unk_1C &= 0xFEFFFFFF;
+        cur->flags &= 0xFEFFFFFF;
         func_001CBC70(q->unk_64);
     }
 }

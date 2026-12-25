@@ -45,7 +45,7 @@ typedef struct Obj_0031C5B0 {
 } Obj_0031C5B0;
 
 typedef struct Sub_0031C5B0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ f32 unk_4;
     /* 0x08 */ f32 unk_8;
     /* 0x0C */ f32 unk_C;
@@ -189,12 +189,12 @@ void func_0031C5B0(Obj_0031C5B0 *arg0, Sub_0031C5B0 *arg1)
         fabsf(sum - arg1->unk_8);
     }
     if (arg1->unk_8 < sum) {
-        if (!(arg1->unk_0 & 1)) {
+        if (!(arg1->flags & 1)) {
             arg1->unk_C = arg1->unk_8;
             v = arg1->unk_8;
             func_001E5320((Obj_0031C790 *)arg0, v / 60.0f);
             func_001E98B0(arg0);
-            arg1->unk_0 |= 2;
+            arg1->flags |= 2;
         } else {
             v = arg1->unk_4;
             func_001E5320((Obj_0031C790 *)arg0, v / 60.0f);

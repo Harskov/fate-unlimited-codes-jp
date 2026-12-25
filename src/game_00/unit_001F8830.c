@@ -77,7 +77,7 @@ typedef struct Elem_001F8C80 {
 
 typedef struct Obj_001F8C80 {
     /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 count;
     /* 0x08 */ u8 pad_8[0x8];
     /* 0x10 */ Elem_001F8C80 *unk_10;
 } Obj_001F8C80;
@@ -143,7 +143,7 @@ Obj_001F8C80 *func_001F8C80(s32 arg0, Obj_001F8C80 *arg1)
     s32 i;
     s32 ofs;
 
-    for (i = 0; i < arg1->unk_4; i++) {
+    for (i = 0; i < arg1->count; i++) {
         if (func_002DA380(arg0, elems[i].unk_4, 0x2C) == 0 || func_002DA3D0(arg0, &ofs, 4) == 0)
             return 0;
         elems[i].unk_0 = (s32)elems + ofs;
@@ -160,7 +160,7 @@ s32 func_001F8D40(Obj_001F8C80 *arg0, s32 arg1)
     s32 i;
     s32 offset;
 
-    for (i = 0; i < arg0->unk_4; i++) {
+    for (i = 0; i < arg0->count; i++) {
         offset = base[i].unk_0 - (s32)base;
         if (func_002DA298(arg1, base[i].unk_4, 0x2C) == 0 || func_002DA330(arg1, &offset, 4) == 0)
             return 0;

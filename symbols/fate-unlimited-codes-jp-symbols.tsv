@@ -2063,7 +2063,7 @@ func_00150CE8		function	library
 func_00150CF8		function	library		
 func_00150D08		function	library		
 func_00150D68		function	library		
-func_00150DA0		function	library		
+LSC_Create		function	library		renamed from func_00150DA0
 func_00150EA8		function	library		
 func_00150ED8		function	library		
 func_00150F28		function	library		

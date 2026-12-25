@@ -88,7 +88,7 @@ void func_0015D710(void *, void *);
 void func_00210D60(void *);
 
 typedef struct Obj_001984E0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[4];
@@ -188,7 +188,7 @@ void func_001984E0(Obj_001984E0 *arg0)
         i++;
         h += g;
     }
-    if (!v && (arg0->unk_0 & 0x100000)) {
+    if (!v && (arg0->flags & 0x100000)) {
         arg0->unk_48 = 0;
         func_00198190(arg0, vec);
     }

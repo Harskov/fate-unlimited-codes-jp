@@ -2,7 +2,7 @@
 
 typedef struct Obj_0015E5C0 {
     int unk_0;
-    /* 0x04 */ unsigned int flags;
+    /* 0x04 */ unsigned int unk_4;
 } Obj_0015E5C0;
 
 typedef struct Obj_0015E5F0 {
@@ -33,7 +33,7 @@ typedef struct Sub_0015D640 {
 
 typedef struct Obj_0015D700 {
     unsigned char pad_0[0x14];
-    /* 0x14 */ u32 unk_14;
+    /* 0x14 */ u32 flags;
     unsigned char pad_18[0xB0];
     /* 0xC8 */ Sub_0015D640 *unk_C8;
     unsigned char pad_CC[8];
@@ -115,7 +115,7 @@ typedef struct Sub_0015D220 {
 
 typedef struct Obj_0015D220 {
     /* 0x00 */ u8 pad_0[0x14];
-    /* 0x14 */ u32 unk_14;
+    /* 0x14 */ u32 flags;
     /* 0x18 */ u8 pad_18[0x3C];
     /* 0x54 */ f32 unk_54;
     /* 0x58 */ u8 pad_58[8];
@@ -148,7 +148,7 @@ typedef struct Elem_0015D9B0 {
 
 typedef struct Obj_0015D9B0 {
     /* 0x00 */ u8 unk_0[0x14];
-    /* 0x14 */ u32 unk_14;
+    /* 0x14 */ u32 flags;
     /* 0x18 */ u8 unk_18[0xB0];
     /* 0xC8 */ Sub_0015D9B0 *unk_C8;
     /* 0xCC */ u8 unk_CC[8];
@@ -400,7 +400,7 @@ s32 func_0015D500(Obj_0015D220 *arg0, f32 arg1)
         if (n >= 13) {
             return 0;
         }
-        if (arg0->unk_14 & 1) {
+        if (arg0->flags & 1) {
             range = &arg0->unk_C8->unk_34;
             if (range->unk_8 - range->unk_0 > n - 2) {
                 range->unk_0 += n - sub->unk_A0;
@@ -418,7 +418,7 @@ s32 func_0015D640(Obj_0015D700 *p)
     Sub_0015D220 *s = (Sub_0015D220 *)p->unk_D4;
 
     if (s != 0) {
-        if (p->unk_14 & 1) {
+        if (p->flags & 1) {
             p->unk_C8->unk_34 -= s->unk_A0 - 2;
             if (p->unk_C8->unk_34 == 0) {
                 (*(Elem_0015D640 **)(p->unk_C8->unk_70 + D_00508C20[0]))->unk_40 |= 0x800000;
@@ -513,7 +513,7 @@ s32 func_0015D9B0(Obj_0015D9B0 *arg0, f32 arg1)
         if (v >= 13) {
             return 0;
         }
-        if (arg0->unk_14 & 1) {
+        if (arg0->flags & 1) {
             if (arg0->unk_C8->unk_3C - arg0->unk_C8->unk_34 > v - 2) {
                 arg0->unk_C8->unk_34 += v - e->unk_A0;
                 e->unk_A0 = v;
@@ -562,7 +562,7 @@ void func_0015DD00(void)
 {
     Obj_0015E5C0 *p = (Obj_0015E5C0 *)D_0051A9B8[0];
 
-    p->flags = p->flags & 0xFFFF0000;
+    p->unk_4 = p->unk_4 & 0xFFFF0000;
 }
 
 void func_0015DD20(s32 arg0)
@@ -618,12 +618,12 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E530);
 
 void func_0015E5C0(Obj_0015E5C0 *p)
 {
-    p->flags &= ~0x800;
+    p->unk_4 &= ~0x800;
 }
 
 void func_0015E5E0(Obj_0015E5C0 *p)
 {
-    p->flags |= 0x800;
+    p->unk_4 |= 0x800;
 }
 
 void func_0015E5F0(s32 arg0, s32 arg1, u32 arg2, u32 arg3)

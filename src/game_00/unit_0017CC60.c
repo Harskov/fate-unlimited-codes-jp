@@ -83,12 +83,12 @@ typedef struct Obj_00182B00 {
 
 typedef struct Elem_0017F7A0 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ void (*unk_4)(void);
+    /* 0x04 */ void (*callback)(void);
 } Elem_0017F7A0;
 
 typedef struct Sub_0017F7A0 {
     /* 0x00 */ u8 unk_0[0x1C];
-    /* 0x1C */ s32 unk_1C;
+    /* 0x1C */ s32 counter;
     /* 0x20 */ u8 unk_20[0xA8];
     /* 0xC8 */ struct Elem_0017F7A0 *unk_C8;
 } Sub_0017F7A0;
@@ -333,11 +333,11 @@ s32 func_0017F7A0(Obj_0017F7A0 *arg0)
     s32 result;
 
     result = arg0->unk_8;
-    if (arg0->unk_CC != 0 && arg0->unk_CC->unk_C8 != 0 && arg0->unk_CC->unk_C8->unk_4 != 0) {
-        arg0->unk_CC->unk_C8->unk_4();
+    if (arg0->unk_CC != 0 && arg0->unk_CC->unk_C8 != 0 && arg0->unk_CC->unk_C8->callback != 0) {
+        arg0->unk_CC->unk_C8->callback();
     }
     if (arg0->unk_CC != 0) {
-        arg0->unk_CC->unk_1C--;
+        arg0->unk_CC->counter--;
     }
     if (arg0->unk_D0 != 0) {
         func_0017A4E0(arg0);

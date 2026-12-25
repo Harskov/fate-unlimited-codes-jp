@@ -36,7 +36,7 @@ typedef struct Sub_0036D0B0 {
 s32 func_0036D0B0(Obj_0036D0B0 *arg0, Sub_0036D0B0 *arg1);
 
 typedef struct Obj_0036CEB0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x5C];
     /* 0x60 */ s32 unk_60;
 } Obj_0036CEB0;
@@ -104,7 +104,7 @@ typedef struct Elem_0036CFD0 {
     /* 0x58 */ int unk_58;
     /* 0x5C */ int unk_5C;
     /* 0x60 */ int unk_60;
-    /* 0x64 */ int unk_64;
+    /* 0x64 */ int counter;
 } Elem_0036CFD0;
 
 int func_001AD2A0(void *arg0, int arg1);
@@ -172,7 +172,7 @@ typedef struct Obj_00369DB0 {
 } Obj_00369DB0;
 
 typedef struct Sub_00369DB0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x20];
     /* 0x24 */ f32 unk_24[4];
 } Sub_00369DB0;
@@ -221,7 +221,7 @@ void func_00369DB0(Obj_00369DB0 *arg0, Sub_00369DB0 *arg1, f32 *arg2, void *arg3
         return;
     }
     if (arg3 != 0) {
-        if (!(arg1->unk_0 & 3)) {
+        if (!(arg1->flags & 3)) {
             func_0016CFD0(arg3, arg3, arg0->unk_24);
             func_0016E9E0(arg1->unk_24, arg1->unk_24, arg3);
             func_0016CFD0(arg1->unk_24, arg1->unk_24, fparg0);
@@ -503,10 +503,10 @@ int func_0036CE00(Obj_0036CE00 *arg0, int arg1, int arg2, int arg3)
 
 void func_0036CEB0(Obj_0036CE00 *arg0, Obj_0036CEB0 *arg1, void *arg2, s32 arg3, s32 arg4)
 {
-    if (func_0036C420(arg2) != 0 || func_0036C3D0(arg2, (s32)arg0, (s32 *)arg1) != 0 || func_0036C320(arg2, arg0, arg1) != 0 || (arg1->unk_0 & 4) || arg1->unk_60 != 0) {
-        if (arg1->unk_0 & 0x20) {
+    if (func_0036C420(arg2) != 0 || func_0036C3D0(arg2, (s32)arg0, (s32 *)arg1) != 0 || func_0036C320(arg2, arg0, arg1) != 0 || (arg1->flags & 4) || arg1->unk_60 != 0) {
+        if (arg1->flags & 0x20) {
             func_0036CAB0(arg0, arg1, arg3, arg4);
-        } else if (arg1->unk_0 & 0x80) {
+        } else if (arg1->flags & 0x80) {
             func_0036C710(arg0, arg1, arg3, arg4);
         } else {
             func_0036D260(arg0, arg1, arg3, arg4);
@@ -533,9 +533,9 @@ int func_0036CFD0(Obj_0036CFD0 *arg0, int arg1, Obj_0036CE00 *arg2, Elem_0036CFD
     arg3->unk_54 = arg0->unk_53C;
     arg3->unk_5C = arg0->unk_40->unk_1C;
     if (func_001AD2A0(arg0, 1) != 0 && arg3->unk_60 != 0) {
-        arg3->unk_64++;
-        if (arg3->unk_64 >= 4) {
-            arg3->unk_64 = 0;
+        arg3->counter++;
+        if (arg3->counter >= 4) {
+            arg3->counter = 0;
             arg3->unk_60 = 0;
             func_0036D140(arg2, arg3, arg1, arg4);
         }

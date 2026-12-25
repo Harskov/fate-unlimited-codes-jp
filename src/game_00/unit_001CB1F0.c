@@ -113,7 +113,7 @@ typedef struct Obj_001CBB60 {
 } Obj_001CBB60;
 
 typedef struct Obj_001CB1F0 {
-    /* 0x000 */ s32 unk_0;
+    /* 0x000 */ s32 flags;
     /* 0x004 */ u8 pad_4[0x1C];
     /* 0x020 */ f32 unk_20;
     /* 0x024 */ u8 pad_24[0x204];
@@ -164,7 +164,7 @@ s32 func_001CB1F0(Obj_001CB1F0 *arg0, Sub_001CB1F0 *arg1, s32 arg2)
     default:
         return 0;
     }
-    if (arg0->unk_0 & 8) {
+    if (arg0->flags & 8) {
         return 0;
     }
     for (i = 0; i < 16; i++) {

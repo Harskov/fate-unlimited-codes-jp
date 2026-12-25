@@ -19,7 +19,7 @@ typedef struct Obj_001850A0 {
 } Obj_001850A0;
 
 typedef struct Obj36 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 counter;
     /* 0x04 */ Obj_001850A0 **unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
@@ -409,7 +409,7 @@ int func_00184740(Obj_001847B0 *arg0)
 
 int func_001847A0(Obj36 *arg0)
 {
-    return arg0->unk_0 > 0;
+    return arg0->counter > 0;
 }
 
 u16 func_001847B0(Obj_001847B0 *arg0)
@@ -545,7 +545,7 @@ void func_001851A0(Obj_001850A0 *arg0, u8 *arg1)
     u8 idx;
 
     e = &D_0051AED0[arg0->unk_4];
-    if (e->unk_0 < 2) {
+    if (e->counter < 2) {
         i = 0;
         if (arg1[0] != 0xFF) {
             do {
@@ -563,10 +563,10 @@ s32 func_00185210(s32 arg0, s32 arg1)
 
     p = &D_0051AED0[arg0];
     if (func_001847A0(p) == 1) {
-        p->unk_0++;
+        p->counter++;
         return 1;
     }
-    p->unk_0++;
+    p->counter++;
     p->unk_8 = arg1;
     p->unk_4 = func_0020F180(D_00522DB0, arg1 * 4);
     if (p->unk_4 != 0) {

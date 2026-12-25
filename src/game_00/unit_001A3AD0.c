@@ -35,7 +35,7 @@ f32 func_00333420(Arr220 *a);
 
 typedef struct Obj_001A46A0 {
     /* 0x000 */ u8 unk_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
     /* 0x1E0 */ u8 unk_1E0[0x54];
     /* 0x234 */ s32 unk_234;
     /* 0x238 */ u8 unk_238[4];
@@ -181,7 +181,7 @@ void func_001A4640(Obj_0019D1E0 *arg0, int arg1)
 
 f32 func_001A46A0(Obj_001A46A0 *arg0)
 {
-    if (arg0->unk_1DC & 0x20) {
+    if (arg0->flags & 0x20) {
         arg0 = (void *)func_0019CFF0((Obj_0019D1E0 *)arg0);
     }
     if (arg0->unk_23C < arg0->unk_234) {

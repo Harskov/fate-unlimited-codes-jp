@@ -216,9 +216,9 @@ typedef struct Obj_001607C0 {
 } Obj_001607C0;
 
 typedef struct Sub_001607C0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Sub_001607C0;
 
 typedef struct Elem_001607C0 {
@@ -481,7 +481,7 @@ void *func_001607C0(Obj_001607C0 *arg0, s32 arg1, s32 arg2, Sub_001607C0 *arg3, 
         }
         if (obj->unk_28) {
             scale = 0.01f;
-            func_0015EE20(obj->unk_125C, scale * (f32)arg3->unk_0, scale * (f32)arg3->unk_4, scale * arg3->unk_8);
+            func_0015EE20(obj->unk_125C, scale * (f32)arg3->x, scale * (f32)arg3->y, scale * arg3->z);
             func_0015F060((s32)obj->unk_44, obj->unk_28, (s32)obj->unk_125C);
             func_0015D130(obj->unk_C44, obj->unk_44);
         }

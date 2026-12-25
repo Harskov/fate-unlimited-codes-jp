@@ -168,11 +168,11 @@ typedef struct Obj_001B2FA0 {
 
 typedef struct Obj_001B2D60 {
     /* 0x000 */ u8 unk_0[0x1EC];
-    /* 0x1EC */ s32 unk_1EC;
+    /* 0x1EC */ s32 flags;
 } Obj_001B2D60;
 
 typedef struct Sub_001B2D60 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ s32 *unk_4;
 } Sub_001B2D60;
 
@@ -185,7 +185,7 @@ extern s32 D_0052C158[];
 void func_001E7BB0(s32 *, s32);
 
 typedef struct Sub_001B2EF0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ void *unk_4;
     /* 0x08 */ u8 unk_8[0xBC];
     /* 0xC4 */ s32 unk_C4;
@@ -388,12 +388,12 @@ void func_001B2C30(Obj *o)
 
 void func_001B2D60(Obj_001B2D60 *arg0, Sub_001B2D60 *arg1)
 {
-    if (arg0->unk_1EC & 0x2000) {
+    if (arg0->flags & 0x2000) {
         *arg1->unk_4 |= 0x10;
     } else {
         *arg1->unk_4 &= ~0x10;
     }
-    if (arg1->unk_0 & 2) {
+    if (arg1->flags & 2) {
         *arg1->unk_4 |= 0x1000;
     } else {
         *arg1->unk_4 &= ~0x1000;
@@ -432,7 +432,7 @@ void func_001B2EF0(Obj_001B2EF0 *arg0, s32 arg1)
 
     for (i = 0; i < 8; i++) {
         p = &arg0->unk_5D0[i];
-        if (arg0->unk_5D0[i].unk_0 & 1) {
+        if (arg0->unk_5D0[i].flags & 1) {
             if (arg1 != 0) {
                 func_001F27D0(p->unk_4, arg1);
             }

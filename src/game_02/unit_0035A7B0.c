@@ -8,7 +8,7 @@ typedef struct Obj_0035AC10 {
     u8 unk_0[0x3C];
     void *unk_3C;
     u8 pad_40[0x19C];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
 } Obj_0035AC10;
 
 s32 *func_0016D020(void *, s32);
@@ -38,7 +38,7 @@ int func_001619C0(Obj_0035B6B0 *h, int i);
 typedef struct Elem_0035B700 {
     /* 0x00 */ Obj_0035AC10 *unk_0;
     u8 pad_4[0x8];
-    /* 0x0C */ struct Elem_0035B700 *unk_C;
+    /* 0x0C */ struct Elem_0035B700 *next;
 } Elem_0035B700;
 
 typedef struct Obj_0035B700 {
@@ -156,7 +156,7 @@ typedef struct Obj_0035AE90 {
 
 typedef struct Sub_0035AE90 {
     /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 counter;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 unk_10;
@@ -294,9 +294,9 @@ s32 func_0035AE90(Obj_0035AE90 *arg0, Sub_0035AE90 *arg1)
     arg1->unk_8 = arg0->unk_53C;
     arg1->unk_10 = arg0->unk_40->unk_1C;
     if (func_001AD2A0(arg0, 1) && arg1->unk_0) {
-        arg1->unk_4++;
-        if (arg1->unk_4 >= 3) {
-            arg1->unk_4 = 0;
+        arg1->counter++;
+        if (arg1->counter >= 3) {
+            arg1->counter = 0;
             arg1->unk_0 = 0;
         }
     }
@@ -456,10 +456,10 @@ int func_0035B700(s32 *arg0)
                 while (node != 0) {
                     if (node != 0) {
                         obj = node->unk_0;
-                        if (obj != 0 && obj->unk_3C != 0 && !(obj->unk_1DC & 0x80) && func_001AD2A0(obj, 1) != 0)
+                        if (obj != 0 && obj->unk_3C != 0 && !(obj->flags & 0x80) && func_001AD2A0(obj, 1) != 0)
                             func_0035ACD0(obj);
                     }
-                    node = node->unk_C;
+                    node = node->next;
                 }
             }
             break;

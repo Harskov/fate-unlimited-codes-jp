@@ -39,8 +39,8 @@ typedef struct Obj_0020EB60 {
 extern s32 D_00522DA0[];
 
 typedef struct Obj_0020EFF0 {
-    /* 0x00 */ struct Obj_0020EFF0 *unk_0;
-    /* 0x04 */ struct Obj_0020EFF0 *unk_4;
+    /* 0x00 */ struct Obj_0020EFF0 *next;
+    /* 0x04 */ struct Obj_0020EFF0 *link;
     /* 0x08 */ u32 unk_8;
     /* 0x0C */ int unk_C;
 } Obj_0020EFF0;
@@ -148,7 +148,7 @@ void *func_0020EFF0(s32 arg0, s32 arg1)
             best_size = node->unk_8;
             best = node;
         }
-        node = node->unk_0;
+        node = node->next;
     } while (node != (Obj_0020EFF0 *)(arg0 + 4));
     end = (s32)best + best_size;
     if (((end + 0x3F) & ~0x3F) - end != 0) {
@@ -158,12 +158,12 @@ void *func_0020EFF0(s32 arg0, s32 arg1)
     if (best != 0 && best_size >= arg1 + 0x20) {
         node = (Obj_0020EFF0 *)(end - arg1 - 0x10);
         node->unk_C = 5;
-        node->unk_4 = best;
-        node->unk_0 = best->unk_0;
+        node->link = best;
+        node->next = best->next;
         node->unk_8 = arg1 + 0x10;
-        best->unk_0->unk_4 = node;
+        best->next->link = node;
         best->unk_8 = best_size - arg1 - 0x10;
-        best->unk_0 = node;
+        best->next = node;
         return node + 1;
     }
     return 0;

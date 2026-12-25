@@ -61,7 +61,7 @@ typedef struct Elem_00220440 {
 typedef struct Obj_00220440 {
     /* 0x00 */ u32 unk_0;
     /* 0x04 */ u32 unk_4;
-    /* 0x08 */ s32 unk_8;
+    /* 0x08 */ s32 count_8;
     /* 0x0C */ s32 unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
@@ -69,7 +69,7 @@ typedef struct Obj_00220440 {
     /* 0x44 */ s32 unk_44;
     /* 0x48 */ u8 unk_48[8];
     /* 0x50 */ Elem_00220440 *unk_50;
-    /* 0x54 */ s32 unk_54;
+    /* 0x54 */ s32 count_54;
     /* 0x58 */ s32 unk_58;
     /* 0x5C */ s32 unk_5C;
 } Obj_00220440;
@@ -226,13 +226,13 @@ s32 func_00220440(Obj_00220440 *arg0)
     arg0->unk_44 = 1;
     arg0->unk_58 = 0;
     arg0->unk_5C = 0;
-    for (i = 0; i < arg0->unk_54; i++) {
+    for (i = 0; i < arg0->count_54; i++) {
         arg0->unk_50[i].unk_0 = -1;
         arg0->unk_50[i].unk_8 = -1;
         arg0->unk_50[i].unk_10 = 0;
         arg0->unk_50[i].unk_14 = 0;
     }
-    for (i = 0; i < arg0->unk_8; i++) {
+    for (i = 0; i < arg0->count_8; i++) {
         func_00220640((u64 *)(arg0->unk_4 + i * 0x10), func_0021DC70(arg0->unk_0 + i * 0x800), 3, 0x80);
     }
     func_00220640((u64 *)(arg0->unk_4 + i * 0x10), func_0021DC70(arg0->unk_4), 2, 0);

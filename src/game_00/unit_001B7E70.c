@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct Obj_001B95C0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ f32 unk_C;
@@ -95,7 +95,7 @@ typedef struct Node_001B8480 {
 
 typedef struct Rec_001BAE10 {
     /* 0x000 */ u8 unk_0[0x1C];
-    /* 0x01C */ s32 unk_1C;
+    /* 0x01C */ s32 flags;
     /* 0x020 */ u8 unk_20[0x3C8];
     /* 0x3E8 */ f32 unk_3E8[4];
 } Rec_001BAE10;
@@ -236,9 +236,9 @@ s32 func_001B95C0(Obj_001B95C0 *arg0, void *arg1, f32 *arg2, f32 fparg0)
     if (0 < D_0051D754[0]) {
         p = arg0;
         do {
-            if ((p->unk_0 & 5) == 5 && !(p->unk_0 & 8)) {
+            if ((p->flags & 5) == 5 && !(p->flags & 8)) {
                 if (D_0051D75C[0] > 0) {
-                    if (p->unk_0 & 0x40) {
+                    if (p->flags & 0x40) {
                         func_0016CFD0(vec3, p->unk_10, p->unk_C);
                         if (j == 0) {
                             result = p->unk_8;
@@ -319,7 +319,7 @@ f32 func_001BAE10(Obj_001BAE10 *arg0)
     func_0015EE20(vec, 0.0f, 0.0f, 0.0f);
     p = arg0->unk_23E8;
     for (q = p->unk_0; q != (void *)1; q = p->unk_0) {
-        if (q && (q->unk_1C & 0x01000000)) {
+        if (q && (q->flags & 0x01000000)) {
             func_00165EA0(vec, obj->unk_30, q->unk_3E8);
             f = func_00166F20(vec);
             if (f < g) {

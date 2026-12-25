@@ -233,7 +233,7 @@ typedef struct Elem_0021A7B0 {
 
 typedef struct Sub_0021A7B0 {
     /* 0x00 */ struct Elem_0021A7B0 *unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 counter;
 } Sub_0021A7B0;
 
 s32 func_0021A7B0(Obj_0021A7B0 *arg0, Sub_0021A7B0 *arg1);
@@ -282,7 +282,7 @@ typedef struct Elem_0021C190 {
 typedef struct Obj_0021C190 {
     /* 0x0000 */ u8 unk_0[0x1690];
     /* 0x1690 */ struct Elem_0021C190 *unk_1690;
-    /* 0x1694 */ s32 unk_1694;
+    /* 0x1694 */ s32 count;
 } Obj_0021C190;
 
 typedef struct Node_0021C190 {
@@ -305,7 +305,7 @@ typedef struct Elem_0021C0E0 {
 typedef struct Obj_0021C0E0 {
     /* 0x0000 */ u8 unk_0[0x1690];
     /* 0x1690 */ struct Elem_0021C0E0 *unk_1690;
-    /* 0x1694 */ s32 unk_1694;
+    /* 0x1694 */ s32 count;
 } Obj_0021C0E0;
 
 typedef struct Node_0021C0E0 {
@@ -330,7 +330,7 @@ typedef struct Node_0021C920 {
 
 typedef struct Obj_0021C920 {
     /* 0x00 */ struct Node_0021C920 *unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 counter;
 } Obj_0021C920;
 
 typedef struct Elem_0021C920 {
@@ -360,7 +360,7 @@ typedef struct Obj_0021C240
   void *unk_10;
   u8 unk_14[0x167C];
   Elem_0021C240 *unk_1690;
-  s32 unk_1694;
+  /* 0x1694 */ s32 count;
 } Obj_0021C240;
 
 typedef struct Item_0021C240
@@ -378,7 +378,7 @@ typedef struct Node_0021C240
 {
   u8 unk_0[0x20];
   Sub_0021C240 **unk_20;
-  s32 unk_24;
+  /* 0x24 */ s32 count;
 } Node_0021C240;
 
 typedef struct Entry_0021C240
@@ -398,7 +398,7 @@ void *func_0016D020(void *, s32);
 typedef struct Sub_0021CA90 {
     /* 0x00 */ u8 pad_0[0x20];
     /* 0x20 */ Sub_0021BFD0 **unk_20;
-    /* 0x24 */ s32 unk_24;
+    /* 0x24 */ s32 count;
 } Sub_0021CA90;
 
 typedef struct Obj_0021CA90 {
@@ -408,7 +408,7 @@ typedef struct Obj_0021CA90 {
 
 typedef struct Unk_0021CA90 {
     /* 0x00 */ Obj96 *unk_0;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 counter;
 } Unk_0021CA90;
 
 extern char D_00501E40[];
@@ -530,7 +530,7 @@ s32 func_0021A7B0(Obj_0021A7B0 *arg0, Sub_0021A7B0 *arg1)
 {
     Elem_0021A7B0 *p;
 
-    p = &arg1->unk_0[arg1->unk_4];
+    p = &arg1->unk_0[arg1->counter];
     p->unk_0 = 0;
     p->unk_8 = arg0;
     p->unk_4 = arg0->unk_0;
@@ -539,7 +539,7 @@ s32 func_0021A7B0(Obj_0021A7B0 *arg0, Sub_0021A7B0 *arg1)
     p->unk_18 = p->unk_10 / 2.0f;
     p->unk_1C = p->unk_14 / 2.0f;
     p->unk_20 = (s32)arg0->unk_10;
-    arg1->unk_4++;
+    arg1->counter++;
     return (s32)arg0;
 }
 
@@ -753,7 +753,7 @@ void func_0021C0E0(Obj_0021C0E0 *arg0, s32 arg1, char *arg2)
     Sub_0021C0E0 *sub;
     s32 i;
 
-    for (i = 0; i < arg0->unk_1694; i++) {
+    for (i = 0; i < arg0->count; i++) {
         sub = arg0->unk_1690[i].unk_40;
         if (sub != 0 && strcmp(arg2, (char *)sub->unk_0->unk_10) == 0) {
             arg0->unk_1690[i].unk_50 = arg1;
@@ -766,7 +766,7 @@ void func_0021C190(Obj_0021C190 *arg0, char *arg1)
     Sub_0021C190 *sub;
     s32 i;
 
-    for (i = 0; i < arg0->unk_1694; i++) {
+    for (i = 0; i < arg0->count; i++) {
         sub = arg0->unk_1690[i].unk_40;
         if (sub != 0 && strcmp(arg1, (char *)sub->unk_0->unk_10) == 0) {
             arg0->unk_1690[i].unk_54 = 0;
@@ -786,11 +786,11 @@ void func_0021C240(Obj_0021C240 *arg0, s32 arg1, s32 arg2, char *arg3)
     rec = func_0016D020(arg0->unk_10, arg2);
     if (rec != 0 && rec->unk_E0 != 0) {
         node = rec->unk_E0->unk_18;
-        n = node->unk_24;
+        n = node->count;
         for (i = 0; i < n; i++) {
             sub = node->unk_20[i];
             if (sub != 0 && strcmp(arg3, (char *)sub->unk_0->unk_10) == 0) {
-                for (j = 0; j < arg0->unk_1694; j++) {
+                for (j = 0; j < arg0->count; j++) {
                     if (arg0->unk_1690[j].unk_40 == sub) {
                         arg0->unk_1690[j].unk_54 = arg1;
                     }
@@ -851,17 +851,17 @@ Sub_0021BFD0 *func_0021C920(Sub_0021BFD0 *arg0, Obj_0021C920 *arg1)
     sub = (void *)arg0->unk_0;
     if (sub != 0) {
         sub2 = sub->unk_0;
-        arg1->unk_0[arg1->unk_4].unk_54 = 0;
-        arg1->unk_0[arg1->unk_4].unk_40 = arg0;
-        arg1->unk_0[arg1->unk_4].unk_44 = sub2->unk_C;
-        arg1->unk_0[arg1->unk_4].unk_48 = sub2->unk_10;
-        arg1->unk_0[arg1->unk_4].unk_4C = 0;
-        arg1->unk_0[arg1->unk_4].unk_50 = 0;
-        func_0020D070(&arg1->unk_0[arg1->unk_4]);
+        arg1->unk_0[arg1->counter].unk_54 = 0;
+        arg1->unk_0[arg1->counter].unk_40 = arg0;
+        arg1->unk_0[arg1->counter].unk_44 = sub2->unk_C;
+        arg1->unk_0[arg1->counter].unk_48 = sub2->unk_10;
+        arg1->unk_0[arg1->counter].unk_4C = 0;
+        arg1->unk_0[arg1->counter].unk_50 = 0;
+        func_0020D070(&arg1->unk_0[arg1->counter]);
         if ((result = func_0026A1E8(arg0)) == 6 || result == 5) {
-            func_0026A8C0(arg0, (f32 *)&arg1->unk_0[arg1->unk_4], 0);
+            func_0026A8C0(arg0, (f32 *)&arg1->unk_0[arg1->counter], 0);
         }
-        arg1->unk_4++;
+        arg1->counter++;
     }
     return arg0;
 }
@@ -876,20 +876,20 @@ Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1)
     Elem_0021CA90 *sub2;
 
     sub = arg0->unk_18;
-    count = sub->unk_24;
+    count = sub->count;
     for (i = 0; i < count; i++) {
         ent = sub->unk_20[i];
         if (ent) {
             elem = ent->unk_0;
             if (elem) {
                 sub2 = elem->unk_0;
-                arg1->unk_0[arg1->unk_4].unk_54 = 0;
-                arg1->unk_0[arg1->unk_4].unk_40 = ent;
-                arg1->unk_0[arg1->unk_4].unk_44 = sub2->unk_C;
-                arg1->unk_0[arg1->unk_4].unk_48 = sub2->unk_10;
-                arg1->unk_0[arg1->unk_4].flags = 0;
-                arg1->unk_0[arg1->unk_4].unk_50 = 0;
-                func_0020D070(arg1->unk_0[arg1->unk_4].unk_0);
+                arg1->unk_0[arg1->counter].unk_54 = 0;
+                arg1->unk_0[arg1->counter].unk_40 = ent;
+                arg1->unk_0[arg1->counter].unk_44 = sub2->unk_C;
+                arg1->unk_0[arg1->counter].unk_48 = sub2->unk_10;
+                arg1->unk_0[arg1->counter].flags = 0;
+                arg1->unk_0[arg1->counter].unk_50 = 0;
+                func_0020D070(arg1->unk_0[arg1->counter].unk_0);
                 switch (func_0026A1E8(ent)) {
                 case 0:
                 case 1:
@@ -898,19 +898,19 @@ Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1)
                 case 4:
                     break;
                 case 5:
-                    func_0026A8C0(ent, arg1->unk_0[arg1->unk_4].unk_0[0], 0);
+                    func_0026A8C0(ent, arg1->unk_0[arg1->counter].unk_0[0], 0);
                     break;
                 case 6:
                     if (strstr(elem->unk_10, D_00501E38)) {
-                        func_0026A8C0(ent, arg1->unk_0[arg1->unk_4].unk_0[0], 0);
+                        func_0026A8C0(ent, arg1->unk_0[arg1->counter].unk_0[0], 0);
                         break;
                     }
                     strstr(elem->unk_10, D_00501E40);
-                    func_0026A8C0(ent, 0, arg1->unk_0[arg1->unk_4].unk_0[0]);
+                    func_0026A8C0(ent, 0, arg1->unk_0[arg1->counter].unk_0[0]);
                     func_0026A810(ent);
                     break;
                 }
-                arg1->unk_4++;
+                arg1->counter++;
             }
         }
     }

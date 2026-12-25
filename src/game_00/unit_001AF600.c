@@ -39,7 +39,7 @@ typedef struct Obj_001B0140 {
     /* 0x000 */ u8 pad_0[0x3C];
     /* 0x03C */ s32 unk_3C;
     /* 0x040 */ u8 pad_40[0x1A0];
-    /* 0x1E0 */ s32 unk_1E0;
+    /* 0x1E0 */ s32 flags;
     /* 0x1E4 */ u8 unk_1E4[0x280];
     /* 0x464 */ f32 unk_464;
     /* 0x468 */ u8 unk_468[0x28];
@@ -86,7 +86,7 @@ typedef struct Obj_001AF600 {
     /* 0x000 */ u8 unk_0[0x3C];
     /* 0x03C */ s32 unk_3C;
     /* 0x040 */ u8 unk_40[0x1A4];
-    /* 0x1E4 */ s32 unk_1E4;
+    /* 0x1E4 */ s32 flags;
     /* 0x1E8 */ u8 unk_1E8[0x278];
     /* 0x460 */ u8 unk_460[4];
     /* 0x464 */ f32 unk_464;
@@ -137,10 +137,10 @@ void func_001AF600(Obj_001AF600 *arg0)
 
     f = arg0->unk_464 - arg0->unk_510;
     if (f < -0.29999998f) {
-        arg0->unk_1E4 |= 4;
+        arg0->flags |= 4;
     }
     if (f < 0.005f) {
-        if (arg0->unk_1E4 & 4) {
+        if (arg0->flags & 4) {
             func_0015D130(vec, arg0->unk_460);
             func_001E9370(arg0->unk_3C, vec);
             func_001E8F00(arg0->unk_3C);
@@ -148,7 +148,7 @@ void func_001AF600(Obj_001AF600 *arg0)
             func_001B30E0(arg0);
         }
     } else {
-        arg0->unk_1E4 |= 4;
+        arg0->flags |= 4;
     }
 }
 
@@ -199,7 +199,7 @@ void func_001AF7F0(Obj_001B0140 *arg0)
     func_001AFA90(arg0, vec);
     func_001AF910(arg0, vec);
     func_0016CFD0(vec, vec, func_001B0230(arg0));
-    if (!(D_0051D8A0[0] & 0x100000) && !(arg0->unk_1E0 & 0x03000000) && !(arg0->unk_464 + vec[1] <= 7.0f)) {
+    if (!(D_0051D8A0[0] & 0x100000) && !(arg0->flags & 0x03000000) && !(arg0->unk_464 + vec[1] <= 7.0f)) {
         vec[1] = 7.0f - arg0->unk_464;
     }
     func_001E92E0(arg0->unk_3C, vec);

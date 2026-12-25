@@ -28,7 +28,7 @@ typedef struct Obj {
     u8 pad_2458[0x2508 - 0x2458];
     /* 0x2508 */ struct Obj *unk_2508;
     u8 pad_250C[0x2518 - 0x250C];
-    /* 0x2518 */ struct Obj *next;
+    /* 0x2518 */ struct Obj *unk_2518;
 } Obj;
 
 typedef struct Obj_0019E550 {
@@ -81,10 +81,10 @@ typedef struct Obj_001A2680 {
     /* 0x0018 */ u8 pad_18[0x1BC];
     /* 0x01D4 */ s32 unk_1D4;
     /* 0x01D8 */ u8 unk_1D8[4];
-    /* 0x01DC */ s32 unk_1DC;
+    /* 0x01DC */ s32 flags_1DC;
     /* 0x01E0 */ u8 unk_1E0[4];
-    /* 0x01E4 */ s32 unk_1E4;
-    /* 0x01E8 */ s32 unk_1E8;
+    /* 0x01E4 */ s32 flags_1E4;
+    /* 0x01E8 */ s32 flags_1E8;
     /* 0x01EC */ s32 unk_1EC;
     /* 0x01F0 */ s32 unk_1F0;
     /* 0x01F4 */ s32 unk_1F4;
@@ -129,9 +129,9 @@ typedef struct Obj_001A1B80 {
     /* 0x0000 */ u8 unk_0[0x1E4];
     /* 0x01E4 */ s32 unk_1E4;
     /* 0x01E8 */ u8 unk_1E8[4];
-    /* 0x01EC */ s32 unk_1EC;
+    /* 0x01EC */ s32 flags_1EC;
     /* 0x01F0 */ u8 unk_1F0[4];
-    /* 0x01F4 */ s32 unk_1F4;
+    /* 0x01F4 */ s32 flags_1F4;
     /* 0x01F8 */ u8 unk_1F8[0x32];
     /* 0x022A */ s16 unk_22A;
     /* 0x022C */ u8 unk_22C[0x9E4];
@@ -143,7 +143,7 @@ typedef struct Obj_001A1B80 {
 } Obj_001A1B80;
 
 typedef struct Elem_001A1B80 {
-    /* 0x000 */ s32 unk_0;
+    /* 0x000 */ s32 flags;
     /* 0x004 */ u8 unk_4[0x114];
     /* 0x118 */ f32 unk_118;
 } Elem_001A1B80;
@@ -251,7 +251,7 @@ s32 func_001A04B0(Obj *o)
             return 0xE4;
         }
     } else if (o->flags_1E0 & 0x2100000) {
-        p = o->next;
+        p = o->unk_2518;
         if (p != 0 && (p->flags_1E0 & 0x1000000) && (p->flags_1F4 & 0x400)
             && !(o->flags_1EC & 0x200) && (o->flags_14E0 & 0x30) == 0x30) {
             bits = o->flags_14CC;
@@ -338,16 +338,16 @@ void func_001A17A0(Obj *o)
 
 s32 func_001A1980(Obj_001A2680 *arg0)
 {
-    if ((arg0->unk_1DC & 0x800) && !(arg0->unk_1E4 & 6) && (arg0->unk_1E4 & 1)) {
-        arg0->unk_1DC &= ~0x800;
+    if ((arg0->flags_1DC & 0x800) && !(arg0->flags_1E4 & 6) && (arg0->flags_1E4 & 1)) {
+        arg0->flags_1DC &= ~0x800;
         if (arg0->unk_53C != arg0->unk_54C) {
             arg0->unk_544 = arg0->unk_53C;
             arg0->unk_53C = arg0->unk_54C;
         }
         arg0->unk_540 = -1;
     }
-    if (arg0->unk_1DC & 0x400) {
-        arg0->unk_1DC &= ~0xC00;
+    if (arg0->flags_1DC & 0x400) {
+        arg0->flags_1DC &= ~0xC00;
         arg0->unk_544 = arg0->unk_53C;
         arg0->unk_53C = arg0->unk_548;
         arg0->unk_540 = -1;
@@ -356,7 +356,7 @@ s32 func_001A1980(Obj_001A2680 *arg0)
         return 0;
     }
     arg0->unk_540 = arg0->unk_53C;
-    arg0->unk_1E4 |= 0x01000000;
+    arg0->flags_1E4 |= 0x01000000;
     arg0->unk_5C4 = 0;
     arg0->unk_5C8 = 0;
     arg0->unk_5CC = 0;
@@ -365,12 +365,12 @@ s32 func_001A1980(Obj_001A2680 *arg0)
     arg0->unk_2478 = 0;
     arg0->unk_245C = 0;
     arg0->unk_1D4 = 0;
-    arg0->unk_1E4 &= 0xD7FF3EBF;
+    arg0->flags_1E4 &= 0xD7FF3EBF;
     arg0->unk_1EC &= 0x80876200;
     arg0->unk_1F0 &= 0xFFB902B8;
     arg0->unk_1F4 &= 0xE02795FF;
     arg0->unk_1F8 &= ~0x9C;
-    if (!(arg0->unk_1E8 & 0x10000000)) {
+    if (!(arg0->flags_1E8 & 0x10000000)) {
         arg0->unk_1F0 &= 0xFFFEFFFF;
     }
     func_001CBC70(arg0->unk_C10);
@@ -397,13 +397,13 @@ s32 func_001A1B80(Obj_001A1B80 *arg0)
     q = (void *)&arg0->unk_C10;
     p = &arg0->unk_1D60[arg0->unk_1DD4];
     p2 = (void *)&p->unk_14;
-    if (arg0->unk_1EC & 0x40000) {
+    if (arg0->flags_1EC & 0x40000) {
         return 0;
     }
     if (arg0->unk_1DD4 == arg0->unk_1DD0) {
         return 0;
     }
-    if (!(q->unk_0 & 5)) {
+    if (!(q->flags & 5)) {
         return 0;
     }
     if (p->unk_C != -1 && !(q->unk_118 < p->unk_C)) {
@@ -418,7 +418,7 @@ s32 func_001A1B80(Obj_001A1B80 *arg0)
     if (p2->unk_4 != 0 && (arg0->unk_1E4 & p2->unk_4)) {
         return 0;
     }
-    if (!(arg0->unk_1F4 & 0x18000) && func_001A40B0(arg0) < p2->unk_8) {
+    if (!(arg0->flags_1F4 & 0x18000) && func_001A40B0(arg0) < p2->unk_8) {
         return 0;
     }
     if (!(func_001A40B0(arg0) < p2->unk_C)) {
@@ -487,8 +487,8 @@ void func_001A2680(Obj_001A2680 *o, s32 n)
     } else {
         o->unk_1DD0 = 0;
         o->unk_1DD4 = 0;
-        o->unk_1E4 &= ~0x40000;
-        o->unk_1E4 &= ~0x80000;
+        o->flags_1E4 &= ~0x40000;
+        o->flags_1E4 &= ~0x80000;
         i = 0;
         end = 0x48;
     }

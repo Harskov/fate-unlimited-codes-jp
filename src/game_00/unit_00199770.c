@@ -130,7 +130,7 @@ typedef struct Elem_0019B180 {
 } Elem_0019B180;
 
 typedef struct Obj_0019B180 {
-    /* 0x000 */ s32 unk_0;
+    /* 0x000 */ s32 flags;
     /* 0x004 */ u8 unk_4[0x18];
     /* 0x01C */ struct Elem_0019B180 *unk_1C;
     /* 0x020 */ u8 unk_20[0x268];
@@ -193,7 +193,7 @@ typedef struct Sub_0019BC90 {
 void func_001990B0(void *);
 
 typedef struct Obj_0019BF90 {
-    /* 0x000 */ int unk_0;
+    /* 0x000 */ int flags;
     /* 0x004 */ unsigned char unk_4[0xB0];
     /* 0x0B4 */ float unk_B4;
     /* 0x0B8 */ unsigned char unk_B8[0x204];
@@ -438,7 +438,7 @@ void func_0019B180(Obj_0019B180 *arg0)
     s32 v;
     Sub_0019B180 *p;
 
-    if (!(arg0->unk_0 & 0x800000)) {
+    if (!(arg0->flags & 0x800000)) {
         return;
     }
     func_0020CF00(vec, 1, p = &arg0->unk_1C->unk_4->unk_10);
@@ -457,7 +457,7 @@ void func_0019B180(Obj_0019B180 *arg0)
     v = arg0->unk_298 + 1;
     arg0->unk_298 = v;
     if (v >= arg0->unk_288) {
-        arg0->unk_0 &= 0xFF7FFFFF;
+        arg0->flags &= 0xFF7FFFFF;
     }
 }
 
@@ -617,13 +617,13 @@ void func_0019BF90(Obj_0019BF90 *o)
     if (D_00522EB0[0] > 10) {
         limit = o->unk_2C0;
         n = (s16)(limit * scale);
-        if ((o->unk_0 & 0x1000) && n > limit) {
+        if ((o->flags & 0x1000) && n > limit) {
             n = limit;
         }
     } else if (D_00522EB0[0] < -10) {
         limit = o->unk_2C4;
         n = (s16)(limit * scale);
-        if ((o->unk_0 & 0x1000) && n > limit) {
+        if ((o->flags & 0x1000) && n > limit) {
             n = limit;
         }
     } else {
@@ -633,13 +633,13 @@ void func_0019BF90(Obj_0019BF90 *o)
     if (D_00522EB2[0] < -10) {
         limit = o->unk_2D4;
         f = limit * fabsf(scale);
-        if ((o->unk_0 & 0x2000) && f > limit) {
+        if ((o->flags & 0x2000) && f > limit) {
             f = limit;
         }
     } else if (D_00522EB2[0] > 10) {
         limit = o->unk_2D0;
         f = limit * scale;
-        if ((o->unk_0 & 0x2000) && f < limit) {
+        if ((o->flags & 0x2000) && f < limit) {
             f = limit;
         }
     } else {

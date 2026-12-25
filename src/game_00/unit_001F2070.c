@@ -58,7 +58,7 @@ typedef struct Sub_001F27F0 {
     s32 unk_8;
     u8 unk_C[0x14];
     Elem_001F27F0 **unk_20;
-    s32 unk_24;
+    /* 0x24 */ s32 count;
 } Sub_001F27F0;
 
 typedef struct Obj_001F27F0 {
@@ -176,7 +176,7 @@ void func_001F27D0(Obj_001F27D0 *arg0, s32 arg1)
 Obj_001F27F0 *func_001F27F0(Obj_001F27F0 *arg0, Obj4 *arg1)
 {
     Sub_001F27F0 *sub = arg0->unk_18;
-    s32 count = sub->unk_24;
+    s32 count = sub->count;
     s32 i;
 
     for (i = 0; i < count; i++) {

@@ -13,7 +13,7 @@ typedef struct Obj_001C2AD0 {
     u8 unk_540[0x6F4];
     /* 0xC34 */ s32 flags_C34;
     u8 unk_C38[0x18D0];
-    /* 0x2508 */ struct Obj_001C2AD0 *next;
+    /* 0x2508 */ struct Obj_001C2AD0 *unk_2508;
 } Obj_001C2AD0;
 
 typedef struct Sub_001C12C0 {
@@ -87,9 +87,9 @@ typedef struct Sub_001C2530 {
 
 typedef struct Obj_001C24A0 {
     /* 0x00 */ u8 unk_0[0x54];
-    /* 0x54 */ s32 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
+    /* 0x54 */ s32 counter_54;
+    /* 0x58 */ s32 counter_58;
+    /* 0x5C */ s32 counter_5C;
 } Obj_001C24A0;
 
 typedef struct Obj_001C1D90 {
@@ -265,17 +265,17 @@ void func_001C24A0(s32 arg0, Obj_001C24A0 *arg1)
     if (arg0 == 0 || arg1 == 0) {
         return;
     }
-    arg1->unk_54++;
-    if (arg1->unk_54 >= 0x3D) {
-        arg1->unk_54 = 0;
+    arg1->counter_54++;
+    if (arg1->counter_54 >= 0x3D) {
+        arg1->counter_54 = 0;
     }
-    arg1->unk_58++;
-    if (arg1->unk_58 >= 0x3D) {
-        arg1->unk_58 = 0;
+    arg1->counter_58++;
+    if (arg1->counter_58 >= 0x3D) {
+        arg1->counter_58 = 0;
     }
-    arg1->unk_5C++;
-    if (arg1->unk_5C >= 0xB5) {
-        arg1->unk_5C = 0;
+    arg1->counter_5C++;
+    if (arg1->counter_5C >= 0xB5) {
+        arg1->counter_5C = 0;
     }
 }
 
@@ -456,7 +456,7 @@ s32 func_001C2B50(Obj_001C2AD0 *arg0)
         return 0;
     }
     if ((v & 0x2) || ((v & 0x400) && !(v & 0x20)) || ((w & 0x4) && (v & 0x8)) || (w & 0x80000)
-        || ((arg0->flags_C34 & 0x8) && (arg0->next->flags & 0x100008))) {
+        || ((arg0->flags_C34 & 0x8) && (arg0->unk_2508->flags & 0x100008))) {
         return 1;
     }
     return 0;

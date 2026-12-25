@@ -125,7 +125,7 @@ typedef struct Obj_00249AC4 {
 typedef struct Sub_00249AC0 {
     /* 0x00 */ u8 unk_0[0x20];
     /* 0x20 */ void **unk_20;
-    /* 0x24 */ s32 unk_24;
+    /* 0x24 */ s32 count;
 } Sub_00249AC0;
 
 typedef struct Obj_00249AC0 {
@@ -440,7 +440,7 @@ Obj_00249A90 *func_00249A90(Obj_00249A90 *arg0, Sub_00249A90 *arg1)
 Obj_00249AC0 *func_00249AC0(Obj_00249AC0 *arg0, Obj_00249AC4 *arg1)
 {
     Sub_00249AC0 *sub = arg0->unk_18;
-    s32 count = sub->unk_24;
+    s32 count = sub->count;
     void *item;
     s32 i;
     Obj_0026A918 *out[4]; /* the length is a guess: 3 or 4 fit the frame, and only out[0] is read */

@@ -40,7 +40,7 @@ typedef struct Sub_001B5F40 {
 typedef struct Obj_001B5F40 {
     /* 0x00 */ u8 unk_0[4];
     /* 0x04 */ u8 unk_4[0xc];
-    /* 0x10 */ s32 unk_10;
+    /* 0x10 */ s32 flags;
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ u8 unk_18[0x48];
     /* 0x60 */ s32 unk_60;
@@ -125,14 +125,14 @@ void func_001B5F40(Obj_001B5F40 *arg0)
     if (arg0 == 0) {
         return;
     }
-    if (arg0->unk_10 & 6) {
+    if (arg0->flags & 6) {
         p = arg0->unk_6C;
         for (q = p->unk_0; q != (void **)1; q = p->unk_0) {
             func_00177580((void **)D_0051D730[0], q);
             p = p->unk_8;
         }
     } else {
-        if ((arg0->unk_10 & 0x80000000) && arg0->unk_60 != 0) {
+        if ((arg0->flags & 0x80000000) && arg0->unk_60 != 0) {
             func_0020F230(D_00522DB0, arg0->unk_60);
             arg0->unk_60 = 0;
         }

@@ -43,9 +43,9 @@ int func_00333630(Sub_001BBEB0 *, int);
 
 typedef struct Elem_001BBFD0 {
     /* 0x000 */ u8 pad_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags_1DC;
     /* 0x1E0 */ u8 pad_1E0[0x4];
-    /* 0x1E4 */ s32 unk_1E4;
+    /* 0x1E4 */ s32 flags_1E4;
     /* 0x1E8 */ u8 pad_1E8[0x2508 - 0x1E8];
     /* 0x1EC */ struct Elem_001BBFD0 *unk_2508;
 } Elem_001BBFD0;
@@ -165,13 +165,13 @@ int func_001BBFD0(Obj_001BBFD0 *arg0, int arg1)
         return 0;
     }
     f = 360.0f / 65536.0f * func_001BC150(arg0, arg1);
-    if (e->unk_1DC & 0x200000) {
-        if (e->unk_1E4 & 0x10000) {
+    if (e->flags_1DC & 0x200000) {
+        if (e->flags_1E4 & 0x10000) {
             flag = 0;
         } else {
             flag = 1;
         }
-    } else if (e->unk_1E4 & 0x10000) {
+    } else if (e->flags_1E4 & 0x10000) {
         flag = 1;
     } else {
         flag = 0;

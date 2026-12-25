@@ -16,7 +16,7 @@ typedef struct Sub {
 
 typedef struct Obj_0019DCC0 {
     /* 0x0000 */ u8 pad[0x1DC];
-    /* 0x01DC */ s32 unk_1DC;
+    /* 0x01DC */ s32 flags;
     /* 0x01E0 */ u8 unk_1E0[0x4C];
     /* 0x022C */ struct Sub_0019DCF0 *unk_22C;
     /* 0x0230 */ u8 unk_230[0x22E0];
@@ -55,12 +55,12 @@ void func_00358030(Obj_0019DAF0 *, s32, s32, s32);
 
 typedef struct Obj_0019E200 {
     /* 0x0000 */ u8 unk_0[0x1E0];
-    /* 0x01E0 */ s32 unk_1E0;
+    /* 0x01E0 */ s32 flags_1E0;
     /* 0x01E4 */ u32 unk_1E4;
     /* 0x01E8 */ u32 unk_1E8;
     /* 0x01EC */ u32 unk_1EC;
     /* 0x01F0 */ u32 unk_1F0;
-    /* 0x01F4 */ u32 unk_1F4;
+    /* 0x01F4 */ u32 flags_1F4;
     /* 0x01F8 */ unsigned char pad_1F8[0x12B8];
     /* 0x14B0 */ f32 unk_14B0;
     /* 0x14B4 */ f32 unk_14B4;
@@ -99,7 +99,7 @@ extern s32 D_0051D8BC[];
 
 typedef struct Obj_0019DA50 {
     /* 0x0000 */ u8 unk_0[0x1E8];
-    /* 0x01E8 */ s32 unk_1E8;
+    /* 0x01E8 */ s32 flags;
     /* 0x01EC */ u8 unk_1EC[0x228C];
     /* 0x2478 */ s32 unk_2478;
     /* 0x247C */ u8 unk_247C[0x4C];
@@ -113,7 +113,7 @@ s32 func_0019E000(void *);
 
 typedef struct Obj_0019E3C0 {
     /* 0x0000 */ u8 unk_0[0x1E0];
-    /* 0x01E0 */ s32 unk_1E0;
+    /* 0x01E0 */ s32 flags;
     /* 0x01E4 */ u8 unk_1E4[0xC];
     /* 0x01F0 */ s32 unk_1F0;
     /* 0x01F4 */ u8 unk_1F4[0x228C];
@@ -153,7 +153,7 @@ s32 func_0019DA50(Obj_0019DA50 *arg0)
     if (func_00333630(arg0, 3U) == 0 && arg0->unk_24C8 <= 0 && arg0->unk_24CC <= 0) {
         return 0;
     }
-    if (arg0->unk_1E8 & 0x800000) {
+    if (arg0->flags & 0x800000) {
         return 0;
     }
     if (func_00333630(arg0, 2U) != 0) {
@@ -250,7 +250,7 @@ void func_0019DCF0(Obj_0019DCC0 *arg0)
 
     sub = arg0->unk_22C->unk_18;
     v = 0;
-    if (arg0->unk_1DC & 0x60) {
+    if (arg0->flags & 0x60) {
         return;
     }
     if (arg0->unk2510 != 0 && arg0->unk2510->unk_24D0 >= D_0051D8BC[0] - 1) {
@@ -281,7 +281,7 @@ void func_0019E200(Obj_0019E200 *arg0, Obj_0019E200 *arg1)
 
     arg0->unk_1E4 &= ~0x00100000;
     arg0->unk_1EC &= ~0x00800000;
-    arg0->unk_1F4 &= ~0x1000;
+    arg0->flags_1F4 &= ~0x1000;
     n = arg0->unk_2454;
     if (n >= 2) {
         func_001A3890(arg0, n * 100, 1, 1);
@@ -310,10 +310,10 @@ void func_0019E2D0(Obj_0019E200 *arg0)
     w = 0;
     if (sub != 0) {
         v = 1;
-        if ((sub->unk_1E0 & 0x100008) != 0x100008) {
+        if ((sub->flags_1E0 & 0x100008) != 0x100008) {
             v = 0;
         }
-        if (v != 0 || (sub->unk_1E0 & 0x600000) || (sub->unk_1F4 & 0x4000)) {
+        if (v != 0 || (sub->flags_1E0 & 0x600000) || (sub->flags_1F4 & 0x4000)) {
             if (arg0->unk_2454 > 0 && func_0019E000(sub) == 0) {
                 arg0->unk_1E4 |= 0x100000;
             }
@@ -338,11 +338,11 @@ void func_0019E3C0(Obj_0019E3C0 *arg0)
         arg0->unk_24C4 = func_0020E5F0(arg0->unk_24C4, -1, 0, 0xF423F);
         arg0->unk_24C8 = func_0020E5F0(arg0->unk_24C8, -1, 0, 0xF423F);
         arg0->unk_24CC = func_0020E5F0(arg0->unk_24CC, -1, 0, 0xF423F);
-        if (!(arg0->unk_1E0 & 0x100000) && !(arg0->unk_1E0 & 0x200)) {
+        if (!(arg0->flags & 0x100000) && !(arg0->flags & 0x200)) {
             arg0->unk_2480 = func_0020E5F0(arg0->unk_2480, -1, 0, 0xF423F);
         }
     }
-    if (!(arg0->unk_1E0 & 0x700000)) {
+    if (!(arg0->flags & 0x700000)) {
         arg0->unk_1F0 &= 0xFFE7FFF7;
     }
     arg0->unk_24D8 = func_0020E5F0(arg0->unk_24D8, 1, 0, 0x98967F);

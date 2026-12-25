@@ -75,7 +75,7 @@ Sub_001CB090 *func_0019CFF0(Sub_001CB090 *arg0);
 
 typedef struct Obj_001CA0E0 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[0xc];
     /* 0x18 */ u8 unk_18[4];
@@ -106,7 +106,7 @@ void func_001CA0E0(f32 *arg0, void *arg1, void *arg2, Obj_001CA0E0 *arg3)
     if (func_001A6300(arg3) == 0) {
         return;
     }
-    if (arg3->unk_4 & 4) {
+    if (arg3->flags & 4) {
         if (arg1 != 0) {
             func_0015D130(arg1, arg3->unk_C);
         }

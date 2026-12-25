@@ -49,7 +49,7 @@ typedef struct Obj_001C8830 {
     /* 0x000 */ u8 pad_0[0x8];
     /* 0x008 */ s32 unk_8;
     /* 0x00C */ u8 pad_C[0x1D0];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
     /* 0x1E0 */ u8 pad_1E0[0x40];
     /* 0x220 */ Sub_001C8830 unk_220;
 } Obj_001C8830;
@@ -104,7 +104,7 @@ void func_001C8830(Obj_001C8830 *arg0, s32 arg1)
         switch (D_0051D894[0]) {
         case 7:
         case 8:
-            if (!(arg0->unk_1DC & 8)) {
+            if (!(arg0->flags & 8)) {
                 arg0->unk_220.unk_1C = e->unk_10;
                 arg0->unk_220.unk_2C = e->unk_14;
             }
@@ -114,7 +114,7 @@ void func_001C8830(Obj_001C8830 *arg0, s32 arg1)
     case 0:
         switch (D_0051D894[0]) {
         case 7:
-            if (!(arg0->unk_1DC & 8)) {
+            if (!(arg0->flags & 8)) {
                 s = &arg0->unk_220;
                 v = s->unk_1C;
                 v -= D_0051D8C4[0] / 60.0f * 100.0f * 0.75f;

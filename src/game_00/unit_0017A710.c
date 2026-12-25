@@ -37,7 +37,7 @@ void func_0017A830();
 
 typedef struct Sub_0017C830 {
     /* 0x00 */ u8 unk_0[0x14];
-    /* 0x14 */ s32 unk_14;
+    /* 0x14 */ s32 flags;
     /* 0x18 */ u8 unk_18[0x64];
     /* 0x7C */ f32 unk_7C;
     /* 0x80 */ u8 unk_80[0x48];
@@ -57,18 +57,18 @@ s32 func_001837C0(s32);
 
 typedef struct Sub_0017C950 {
     /* 0x0000 */ u8 unk_0[0x1E0];
-    /* 0x01E0 */ s32 unk_1E0;
+    /* 0x01E0 */ s32 flags;
     /* 0x01E4 */ u8 unk_1E4[0x21C4];
     /* 0x23A8 */ s32 unk_23A8;
 } Sub_0017C950;
 
 typedef struct Obj_0017C950 {
     /* 0x00 */ u8 unk_0[0x16];
-    /* 0x16 */ u16 unk_16;
+    /* 0x16 */ u16 flags_16;
     /* 0x18 */ u8 unk_18[8];
     /* 0x20 */ u8 unk_20[0x60];
     /* 0x80 */ u8 unk_80[0x14];
-    /* 0x94 */ s32 unk_94;
+    /* 0x94 */ s32 flags_94;
     /* 0x98 */ u8 unk_98[0x24];
     /* 0xBC */ f32 unk_BC;
     /* 0xC0 */ u8 unk_C0[0x10];
@@ -192,7 +192,7 @@ void func_0017C830(void)
             }
             v = p->unk_C8;
             func_0017CB60(v);
-            if (p->unk_14 & 0x10000000) {
+            if (p->flags & 0x10000000) {
                 func_0017AC30(p, v, 0);
             } else {
                 func_0017BC90(p, v, 0);
@@ -209,7 +209,7 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
     if (arg0 == 0 || arg1 == 0) {
         return 1;
     }
-    flags = arg1->unk_94;
+    flags = arg1->flags_94;
     if (flags & 1) {
         return 1;
     }
@@ -220,7 +220,7 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
         return 1;
     }
     if (flags & 0x80000) {
-        if (arg1->unk_16 & 0x400) {
+        if (arg1->flags_16 & 0x400) {
             func_0015D130(vec, arg1->unk_80);
         } else {
             func_0015D130(vec, arg1->unk_20);
@@ -230,7 +230,7 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
             return 1;
         }
     }
-    if (arg1->unk_94 & 0x20) {
+    if (arg1->flags_94 & 0x20) {
         if (arg1->unk_D0 && (D_0051D8A0[0] & 0x200000) && arg1->unk_D0->unk_23A8) {
             return 1;
         }
@@ -242,13 +242,13 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
             return 1;
         }
     }
-    if (!(arg1->unk_94 & 0x40) && (D_0051D8A0[0] & 0x400)) {
+    if (!(arg1->flags_94 & 0x40) && (D_0051D8A0[0] & 0x400)) {
         return 1;
     }
-    if ((arg1->unk_94 & 0x80) && (D_0051D8A0[0] & 0x400) && arg1->unk_D0 && (arg1->unk_D0->unk_1E0 & 0x02000000)) {
+    if ((arg1->flags_94 & 0x80) && (D_0051D8A0[0] & 0x400) && arg1->unk_D0 && (arg1->unk_D0->flags & 0x02000000)) {
         return 1;
     }
-    if ((arg1->unk_94 & 0x100) && arg1->unk_D0 && func_0019C740(arg1->unk_D0) == 0) {
+    if ((arg1->flags_94 & 0x100) && arg1->unk_D0 && func_0019C740(arg1->unk_D0) == 0) {
         return 1;
     }
     return 0;

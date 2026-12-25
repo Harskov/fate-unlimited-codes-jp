@@ -31,7 +31,7 @@ typedef struct Elem_001E7BB0 {
 } Elem_001E7BB0;
 
 typedef struct Obj_001E7BB0 {
-    /* 0x000 */ s32 unk_0;
+    /* 0x000 */ s32 flags;
     /* 0x004 */ u8 unk_4[0x34];
     /* 0x038 */ s32 unk_38;
     /* 0x03C */ u8 unk_3C[0x160];
@@ -57,7 +57,7 @@ void func_001E8BC0(void *);
 extern u32 D_00523AFC[];
 
 typedef struct Obj_001E7A40 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x34];
     /* 0x38 */ s32 unk_38;
 } Obj_001E7A40;
@@ -130,30 +130,30 @@ void func_001E7A40(Obj_001E7A40 *arg0)
     s32 v;
 
     v = arg0->unk_38;
-    if ((arg0->unk_0 & 0x400003) || v == 0) {
+    if ((arg0->flags & 0x400003) || v == 0) {
         return;
     }
     D_0051F350[0] = 1;
-    if (!(D_00523AFC[0] & 0x80) || (arg0->unk_0 & 0x10)) {
+    if (!(D_00523AFC[0] & 0x80) || (arg0->flags & 0x10)) {
         D_0051F350[0] = 0;
     }
     if (D_0051F350[0] != 0) {
         D_0052C158[0](0xE, 1);
     }
-    if (!(arg0->unk_0 & 8)) {
+    if (!(arg0->flags & 8)) {
         func_00202010(1);
         func_00201E40(1);
     }
-    if (arg0->unk_0 & 0x01000000) {
+    if (arg0->flags & 0x01000000) {
         func_00202010(2);
         func_00201E40(1);
     }
-    if (arg0->unk_0 & 0x200) {
+    if (arg0->flags & 0x200) {
         D_0052C158[0](0x14, 1);
     } else {
         D_0052C158[0](0x14, 2);
     }
-    if (arg0->unk_0 & 0x1000) {
+    if (arg0->flags & 0x1000) {
         func_00302160(1);
         func_00302178(1);
     }
@@ -167,25 +167,25 @@ void func_001E7BB0(Obj_001E7BB0 *arg0, s32 arg1)
 
     w = 1;
     v = arg0->unk_38;
-    if ((arg0->unk_0 & 0x400003) || v == 0 || arg1 < 0 || arg1 >= arg0->unk_19C) {
+    if ((arg0->flags & 0x400003) || v == 0 || arg1 < 0 || arg1 >= arg0->unk_19C) {
         return;
     }
     sub = arg0->unk_1A0[arg1].unk_C;
     func_001E8C60(arg0);
-    if (!(D_00523AFC[0] & 0x80) || (arg0->unk_0 & 0x10)) {
+    if (!(D_00523AFC[0] & 0x80) || (arg0->flags & 0x10)) {
         w = 0;
     }
     if (w != 0) {
         D_0052C158[0](0xE, 1);
     }
-    if (arg0->unk_0 & 0x1000) {
+    if (arg0->flags & 0x1000) {
         func_00302160(1);
         func_00302178(1);
     }
     if (sub->unk_2 & 4) {
         sub->unk_48(sub);
     }
-    if (arg0->unk_0 & 0x1000) {
+    if (arg0->flags & 0x1000) {
         func_00302160(0);
         func_00302178(0);
     }

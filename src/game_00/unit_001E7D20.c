@@ -51,16 +51,16 @@ void func_00201E40(s32);
 extern void (*D_0052C158[])(s32, s32);
 
 typedef struct Obj_001E7F00 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x34];
     /* 0x38 */ s32 unk_38;
 } Obj_001E7F00;
 
 typedef struct Sub_001E7F00 {
     /* 0x00 */ u8 unk_0[2];
-    /* 0x02 */ u8 unk_2;
+    /* 0x02 */ u8 flags;
     /* 0x03 */ u8 unk_3[0x45];
-    /* 0x48 */ void (*unk_48)(void *);
+    /* 0x48 */ void (*callback)(void *);
 } Sub_001E7F00;
 
 typedef struct Elem_001E7F00 {
@@ -77,7 +77,7 @@ extern s32 D_00524798[];
 f32 *func_002B06A8(void *);
 
 typedef struct Obj_001E7D20 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x34];
     /* 0x38 */ s32 unk_38;
 } Obj_001E7D20;
@@ -125,10 +125,10 @@ void func_001E7D20(Obj_001E7D20 *arg0, s32 arg1, s32 arg2)
     s32 v;
 
     v = arg0->unk_38;
-    if ((arg0->unk_0 & 0x400003) || (arg1 & 0x400003) || v == 0) {
+    if ((arg0->flags & 0x400003) || (arg1 & 0x400003) || v == 0) {
         return;
     }
-    if ((D_00523AFC[0] & 0x80) && !(arg0->unk_0 & 0x10)) {
+    if ((D_00523AFC[0] & 0x80) && !(arg0->flags & 0x10)) {
         D_0052C158[0](0xE, 1);
     }
     func_00202010(1);
@@ -155,12 +155,12 @@ void func_001E7F00(Obj_001E7F00 *arg0, s32 arg1)
     s32 v;
 
     v = arg0->unk_38;
-    if ((arg0->unk_0 & 0x400003) || v == 0) {
+    if ((arg0->flags & 0x400003) || v == 0) {
         return;
     }
     obj = func_0016D020(arg0, arg1);
-    if (obj != 0 && obj->unk_E0 != 0 && (obj->unk_E0->unk_2 & 4) && func_002E5148(D_00524798[0], func_002B06A8(obj->unk_E0)) != 0) {
-        obj->unk_E0->unk_48(obj->unk_E0);
+    if (obj != 0 && obj->unk_E0 != 0 && (obj->unk_E0->flags & 4) && func_002E5148(D_00524798[0], func_002B06A8(obj->unk_E0)) != 0) {
+        obj->unk_E0->callback(obj->unk_E0);
     }
 }
 

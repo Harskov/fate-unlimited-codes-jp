@@ -10,7 +10,7 @@ typedef struct Node_002113E0 { struct Node_002113E0 *next; } Node_002113E0;
 typedef struct Obj_00211370 {
     /* 0x00 */ struct Obj_00211370 *link_0;
     /* 0x04 */ struct Obj_00211370 *link_4;
-    /* 0x08 */ s32 (*unk_8)();
+    /* 0x08 */ s32 (*callback)();
     /* 0x0C */ Node_002113E0 **unk_C;
     /* 0x10 */ u8 unk_10[0x10];
     /* 0x20 */ u8 unk_20;
@@ -60,8 +60,8 @@ void func_00211190(s32 arg0)
     Obj_00211370 *obj;
 
     obj = func_00210CB0(arg0);
-    if (obj->unk_8) {
-        obj->unk_8(func_00210CA0(obj), 0);
+    if (obj->callback) {
+        obj->callback(func_00210CA0(obj), 0);
     }
 }
 
@@ -115,7 +115,7 @@ void *func_00211370(Obj_00211370 *arg0, Obj_00211370 *arg1, s32 (*arg2)())
     arg1->link_4 = arg0;
     first->link_4 = arg1;
     arg0->link_0 = arg1;
-    arg1->unk_8 = arg2;
+    arg1->callback = arg2;
     arg1->unk_C = 0;
     arg1->unk_21 = 0;
     arg1->unk_20 = 0;
@@ -193,7 +193,7 @@ void func_00211600(Obj_00211370 *arg0, s32 arg1)
 
     arg0->link_0 = arg0;
     arg0->link_4 = arg0;
-    arg0->unk_8 = 0;
+    arg0->callback = 0;
     arg0->unk_C = 0;
     arg0->unk_20 = 0;
     arg0->unk_21 = 0;

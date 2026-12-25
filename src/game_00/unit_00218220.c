@@ -21,7 +21,7 @@ void func_00218550(s32 arg0);
 typedef struct Obj_00218EC0 {
     /* 0x00 */ u8 unk_0;
     /* 0x01 */ u8 pad_1[3];
-    /* 0x04 */ struct Obj_00218EC0 *unk_4;
+    /* 0x04 */ struct Obj_00218EC0 *next;
 } Obj_00218EC0;
 
 extern void (*D_003DF4E0[])(Obj_00218EC0 *);
@@ -192,6 +192,6 @@ void func_00218EC0(Obj_00218EC0 **arg0)
     }
     while (p != 0) {
         D_003DF4E0[p->unk_0](p);
-        p = p->unk_4;
+        p = p->next;
     }
 }

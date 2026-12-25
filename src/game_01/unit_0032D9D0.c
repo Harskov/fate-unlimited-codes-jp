@@ -32,7 +32,7 @@ typedef struct Obj_0032F210 {
     /* 0x210 */ u8 unk_210[0x80];
     /* 0x290 */ u8 unk_290[0x48];
     /* 0x2D8 */ s32 unk_2D8;
-    /* 0x2DC */ s32 unk_2DC;
+    /* 0x2DC */ s32 flags;
     /* 0x2E0 */ u8 unk_2E0[8];
     /* 0x2E8 */ s32 unk_2E8;
 } Obj_0032F210;
@@ -53,7 +53,7 @@ typedef struct Obj_0032F370 {
     /* 0x210 */ u8 unk_210[0x80];
     /* 0x290 */ u8 unk_290[0x48];
     /* 0x2D8 */ s32 unk_2D8;
-    /* 0x2DC */ s32 unk_2DC;
+    /* 0x2DC */ s32 flags;
     /* 0x2E0 */ u8 unk_2E0[8];
     /* 0x2E8 */ s32 unk_2E8;
 } Obj_0032F370;
@@ -97,11 +97,11 @@ void func_0032F210(Obj_0032F210 *arg0)
     s32 v;
 
     v = arg0->unk_2D8;
-    if (arg0->unk_2DC & 8) {
-        func_00215AF0(0, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->unk_2DC, arg0->unk_2E8, arg0->unk_70, arg0->unk_9C, arg0->unk_C);
+    if (arg0->flags & 8) {
+        func_00215AF0(0, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->flags, arg0->unk_2E8, arg0->unk_70, arg0->unk_9C, arg0->unk_C);
         return;
     }
-    func_00215AF0(arg0->unk_290, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->unk_2DC, arg0->unk_2E8, 0.0f, 0.0f, arg0->unk_C);
+    func_00215AF0(arg0->unk_290, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->flags, arg0->unk_2E8, 0.0f, 0.0f, arg0->unk_C);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_0032D9D0", func_0032F2A0);
@@ -116,11 +116,11 @@ void func_0032F370(Obj_0032F370 *arg0)
     s32 v;
 
     v = arg0->unk_2D8;
-    if (arg0->unk_2DC & 8) {
-        func_00216E30(0, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->unk_2DC, arg0->unk_2E8, arg0->unk_70, arg0->unk_9C, arg0->unk_C);
+    if (arg0->flags & 8) {
+        func_00216E30(0, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->flags, arg0->unk_2E8, arg0->unk_70, arg0->unk_9C, arg0->unk_C);
         return;
     }
-    func_00216E30(arg0->unk_290, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->unk_2DC, arg0->unk_2E8, 0.0f, 0.0f, arg0->unk_C);
+    func_00216E30(arg0->unk_290, arg0->unk_210, arg0->unk_10, arg0->unk_14, arg0->unk_0, v, arg0->flags, arg0->unk_2E8, 0.0f, 0.0f, arg0->unk_C);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_0032D9D0", func_0032F400);

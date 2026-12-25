@@ -5,7 +5,7 @@ extern s32 D_005231D8[];
 
 typedef struct Obj_00210CA0 {
     u8 unk_0[8];
-    /* 0x08 */ s32 (*unk_8)(void *, s32);
+    /* 0x08 */ s32 (*callback)(void *, s32);
     u8 unk_C[0x24];
 } Obj_00210CA0;
 
@@ -214,11 +214,11 @@ s32 func_00211070(void *arg0, s32 arg1)
 
     obj = func_00210CB0(arg0);
     result = -1;
-    if (obj->unk_8) {
+    if (obj->callback) {
         if (func_00210E10((Obj_00210E10 *)obj)) {
             func_00210D90((Obj_00210E10 *)obj);
         }
-        result = obj->unk_8(func_00210CA0(obj), arg1);
+        result = obj->callback(func_00210CA0(obj), arg1);
         func_00210F70((Obj_00210F70 *)D_005231E0);
     }
     return result;

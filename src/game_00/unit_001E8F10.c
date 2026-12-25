@@ -6,7 +6,7 @@ typedef struct Sub_001EB670 {
 } Sub_001EB670;
 
 typedef struct Obj_001E98F0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x34];
     /* 0x38 */ s32 unk_38;
     /* 0x3C */ u8 unk_3C[0x8];
@@ -47,7 +47,7 @@ typedef struct Elem_001EB170 {
 
 typedef struct Obj_001EB170 {
     /* 0x000 */ u8 unk_0[0x19C];
-    /* 0x19C */ s32 unk_19C;
+    /* 0x19C */ s32 count;
     /* 0x1A0 */ Elem_001EB170 *unk_1A0;
 } Obj_001EB170;
 
@@ -78,9 +78,9 @@ typedef struct Sub_001EB2D0 {
 } Sub_001EB2D0;
 
 typedef struct Elem_001EB2D0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Elem_001EB2D0;
 
 void func_0020C680(void *, void *, s32);
@@ -113,7 +113,7 @@ void *func_00161970(void *, s32);
 void func_0016F640(void *, void *);
 
 typedef struct Obj_001E9590 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[0x48];
     /* 0x4C */ f32 unk_4C;
 } Obj_001E9590;
@@ -131,9 +131,9 @@ typedef struct Sub_001EB1D0 {
 } Sub_001EB1D0;
 
 typedef struct Elem_001EB1D0 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Elem_001EB1D0;
 
 typedef struct Obj_001EB250 {
@@ -149,9 +149,9 @@ typedef struct Sub_001EB250 {
 } Sub_001EB250;
 
 typedef struct Elem_001EB250 {
-    /* 0x00 */ f32 unk_0;
-    /* 0x04 */ f32 unk_4;
-    /* 0x08 */ f32 unk_8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 } Elem_001EB250;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E8F10", func_001E8F10);
@@ -271,7 +271,7 @@ void func_001E9590(Obj_001E91D0 *arg0, s32 arg1)
     }
     obj = (void *)func_0016D020(arg0, 0);
     if (obj != 0) {
-        if (!(obj->unk_0 & 0x80)) {
+        if (!(obj->flags & 0x80)) {
             func_001E9710(arg0, 0);
         }
         func_0015D130(vec, func_0020CE80((void *)func_001A2DD0(arg0, 0)));
@@ -292,7 +292,7 @@ void func_001E9590(Obj_001E91D0 *arg0, s32 arg1)
         func_00165EA0(vec, vec, func_0020CE80((void *)func_001A2DD0(arg0, 0)));
         func_0016E9E0(arg0->unk_120, arg0->unk_120, vec);
         func_0020D0C0(arg0->unk_F0);
-        obj->unk_0 &= ~0xE80;
+        obj->flags &= ~0xE80;
         func_001E9710(arg0, 0);
     }
 }
@@ -325,7 +325,7 @@ Elem_001EB170 *func_001EB170(Obj_001EB170 *arg0, s32 arg1)
     s32 v;
 
     if (arg0->unk_1A0 != 0) {
-        for (i = 0; i < arg0->unk_19C; i++) {
+        for (i = 0; i < arg0->count; i++) {
             v = arg0->unk_1A0[i].unk_C;
             if (v == arg1) {
                 return &arg0->unk_1A0[i];
@@ -339,18 +339,18 @@ void func_001EB1D0(Obj_001EB1D0 *arg0, Sub_001EB1D0 *arg1, s32 arg2, Elem_001EB1
 {
     func_0020D070(arg0);
     func_0020C4F0(arg0, arg0, (f32)arg1->unk_C * 182.04445f);
-    arg0->unk_30 = arg3->unk_0;
-    arg0->unk_34 = arg3->unk_4;
-    arg0->unk_38 = arg3->unk_8;
+    arg0->unk_30 = arg3->x;
+    arg0->unk_34 = arg3->y;
+    arg0->unk_38 = arg3->z;
 }
 
 void func_001EB250(Obj_001EB250 *arg0, Sub_001EB250 *arg1, s32 arg2, Elem_001EB250 *arg3)
 {
     func_0020D070(arg0);
     func_0020C5C0(arg0, arg0, (f32)arg1->unk_C * 182.04445f);
-    arg0->unk_30 = arg3->unk_0;
-    arg0->unk_34 = arg3->unk_4;
-    arg0->unk_38 = arg3->unk_8;
+    arg0->unk_30 = arg3->x;
+    arg0->unk_34 = arg3->y;
+    arg0->unk_38 = arg3->z;
 }
 
 void func_001EB2D0(Obj_001EB2D0 *arg0, Sub_001EB2D0 *arg1, s32 arg2, Elem_001EB2D0 *arg3)
@@ -361,9 +361,9 @@ void func_001EB2D0(Obj_001EB2D0 *arg0, Sub_001EB2D0 *arg1, s32 arg2, Elem_001EB2
         func_0020C5C0(arg0, arg0, (f32)arg1->unk_8 * 182.04445f);
         func_0020C4F0(arg0, arg0, (f32)arg1->unk_4 * 182.04445f);
     }
-    arg0->unk_30 = arg3->unk_0;
-    arg0->unk_34 = arg3->unk_4;
-    arg0->unk_38 = arg3->unk_8;
+    arg0->unk_30 = arg3->x;
+    arg0->unk_34 = arg3->y;
+    arg0->unk_38 = arg3->z;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E8F10", func_001EB3D0);
@@ -372,7 +372,7 @@ void func_001EB670(Obj_001E98F0 *arg0, s32 arg1)
 {
     f32 value;
 
-    if (arg0->unk_0 & 0x80) {
+    if (arg0->flags & 0x80) {
         value = arg0->unk_44;
         if (arg0->unk_48 != 0 && arg0->unk_50 != 0) {
             func_002CFDF0(arg0->unk_50->unk_20, value);

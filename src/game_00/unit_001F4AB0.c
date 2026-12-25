@@ -141,7 +141,7 @@ typedef struct Obj_001F4B50 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ u8 unk_4[0x1C];
     /* 0x20 */ u8 unk_20[0xc];
-    /* 0x2C */ s32 unk_2C;
+    /* 0x2C */ s32 counter;
 } Obj_001F4B50;
 
 typedef struct Sub_001F4B50 {
@@ -198,9 +198,9 @@ void *func_001F4B50(Obj_001F4B50 *arg0, Sub_001F4B50 *arg1, s32 arg2)
     arg0->unk_0 |= 0x40000;
     arg1->unk_0 |= 0x80000;
     arg1->unk_30 = arg0;
-    arg0->unk_2C++;
+    arg0->counter++;
     func_001795F0(arg1, arg1->unk_20, arg0->unk_20);
-    arg1->unk_2C = arg0->unk_2C;
+    arg1->unk_2C = arg0->counter;
     if (arg2 >= 0) {
         arg1->unk_2C = arg2;
     }

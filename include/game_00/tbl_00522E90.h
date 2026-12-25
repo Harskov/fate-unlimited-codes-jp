@@ -4,7 +4,7 @@
    halfword at +0 in the record its argument's +4 selects; func_00176140 returns the
    base for its case 35. */
 typedef struct Rec00522E90 {
-    /* 0x00 */ short unk_0;
+    /* 0x00 */ short flags;
     unsigned char unk_2[0x62];
 } Rec00522E90;
 

@@ -117,9 +117,9 @@ typedef struct Obj_00167D40 {
     /* 0x040 */ u8 unk_40[0x19C];
     /* 0x1DC */ s32 unk_1DC;
     /* 0x1E0 */ u8 unk_1E0[4];
-    /* 0x1E4 */ s32 unk_1E4;
+    /* 0x1E4 */ s32 flags_1E4;
     /* 0x1E8 */ u8 unk_1E8[0xC];
-    /* 0x1F4 */ s32 unk_1F4;
+    /* 0x1F4 */ s32 flags_1F4;
     /* 0x1F8 */ u8 unk_1F8[0x268];
     /* 0x460 */ u8 unk_460[4];
     /* 0x464 */ f32 unk_464;
@@ -240,12 +240,12 @@ f32 func_00167D10(f32 *arg0, f32 *arg1)
 void func_00167D40(Obj_00167D40 *arg0)
 {
     func_0015D130(arg0->unk_460, func_00167DE0(arg0->unk_3C, 0));
-    if (arg0->unk_1E4 & 4) {
+    if (arg0->flags_1E4 & 4) {
         if (arg0->unk_470 <= arg0->unk_464) {
-            arg0->unk_1E4 &= ~8;
+            arg0->flags_1E4 &= ~8;
         } else {
-            arg0->unk_1E4 |= 8;
-            if (arg0->unk_1F4 & 4) {
+            arg0->flags_1E4 |= 8;
+            if (arg0->flags_1F4 & 4) {
                 func_001A9D80(arg0);
             }
         }

@@ -28,7 +28,7 @@ typedef struct Obj_0037F7A0 {
     /* 0x014 */ u8 pad_14[0x34];
     /* 0x048 */ Elem_0037F7A0 unk_48[16];
     /* 0x108 */ u8 pad_108[4];
-    /* 0x10C */ s32 unk_10C;
+    /* 0x10C */ s32 counter;
 } Obj_0037F7A0;
 
 typedef struct Obj_0037FB40 {
@@ -144,16 +144,16 @@ void func_0037F7A0(Elem_0037F7A0 *arg0)
     Obj_0037F7A0 *o;
 
     o = (Obj_0037F7A0 *)D_005361A0[0];
-    if (o->unk_10C >= 16) {
+    if (o->counter >= 16) {
         return;
     }
     if (arg0 == 0) {
-        func_0015D130(&o->unk_48[o->unk_10C], &o->unk_8);
+        func_0015D130(&o->unk_48[o->counter], &o->unk_8);
     } else {
-        func_0015D130(&o->unk_48[o->unk_10C], arg0);
+        func_0015D130(&o->unk_48[o->counter], arg0);
     }
     o = (Obj_0037F7A0 *)D_005361A0[0];
-    o->unk_10C++;
+    o->counter++;
 }
 
 // !FAKE: the object pointer is loaded again before every store; the plain D_005361A0[0] cast shares one load, the volatile view forces the reloads

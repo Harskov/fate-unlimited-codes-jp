@@ -32,7 +32,7 @@ typedef struct Item001AE860 {
 typedef struct Obj_001AE7A0 {
     unsigned char unk_0[0x19C];
     /* 0x19C */ int unk_19C;
-    /* 0x1A0 */ Item001AE860 *cursor;
+    /* 0x1A0 */ Item001AE860 *unk_1A0;
 } Obj_001AE7A0;
 
 typedef struct Ctx001AE860 {
@@ -67,7 +67,7 @@ typedef struct Obj_001AE9F0 {
 
 typedef struct Obj_001AF130 {
     /* 0x000 */ u8 unk_0[0x1DC];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
     /* 0x1E0 */ u8 unk_1E0[0x280];
     /* 0x460 */ u8 unk_460[4];
 } Obj_001AF130;
@@ -91,8 +91,8 @@ typedef struct Obj_001AF3F0 {
     /* 0x00 */ unsigned char unk_0[0x3C];
     /* 0x3C */ void *unk_3C;
     /* 0x40 */ unsigned char unk_40[0x1E0 - 0x40];
-    /* 0x44 */ int unk_1E0;
-    /* 0x48 */ int unk_1E4;
+    /* 0x44 */ int flags_1E0;
+    /* 0x48 */ int flags_1E4;
     /* 0x4C */ unsigned char unk_1E8[0x1F4 - 0x1E8];
     /* 0x50 */ int unk_1F4;
     /* 0x54 */ unsigned char unk_1F8[0x464 - 0x1F8];
@@ -141,7 +141,7 @@ void func_001AE860(Ctx001AE860 *c, int id, int on, int mask, int keep)
     int i;
     Item001AE860 *it;
 
-    it = c->unk_3C->cursor;
+    it = c->unk_3C->unk_1A0;
     if (it == 0)
         return;
 
@@ -216,7 +216,7 @@ void func_001AF130(void)
     i = 0;
     for (j = 0; j < 0xA; j++) {
         obj = func_0019D0B0(j);
-        if (obj != 0 && !(obj->unk_1DC & 0x80) && !(obj->unk_1DC & 8)) {
+        if (obj != 0 && !(obj->flags & 0x80) && !(obj->flags & 8)) {
             func_0016E9E0(D_0051C8E8, D_0051C8E8, obj->unk_460);
             i++;
         }
@@ -236,7 +236,7 @@ void func_001AF3F0(Obj_001AF3F0 *arg0)
     int low;
 
     low = 0;
-    if ((arg0->unk_1E0 & 0x8) && (arg0->unk_1E0 & 0x100000)) {
+    if ((arg0->flags_1E0 & 0x8) && (arg0->flags_1E0 & 0x100000)) {
         v = arg0->unk_464;
         f = func_00167DE0(arg0->unk_3C, 0x12)->unk_4;
         if (!(v <= f)) {
@@ -254,14 +254,14 @@ void func_001AF3F0(Obj_001AF3F0 *arg0)
         v += arg0->unk_498;
     }
     if (v < -0.29999998f) {
-        arg0->unk_1E4 |= 0x4;
+        arg0->flags_1E4 |= 0x4;
     }
     if (v < 0.005f) {
         low = 1;
     }
     if (low) {
-        if (arg0->unk_464 <= arg0->unk_470 && (arg0->unk_1E4 & 0x4)) {
-            if (!(arg0->unk_1E0 & 0x3000000) && fabsf(arg0->unk_4CC > 0.01f)) {
+        if (arg0->unk_464 <= arg0->unk_470 && (arg0->flags_1E4 & 0x4)) {
+            if (!(arg0->flags_1E0 & 0x3000000) && fabsf(arg0->unk_4CC > 0.01f)) {
                 arg0->unk_4D0 = arg0->unk_4C8;
                 arg0->unk_4D4 = arg0->unk_4CC;
                 arg0->unk_4D8 = -arg0->unk_4CC * 0.1f;
@@ -270,9 +270,9 @@ void func_001AF3F0(Obj_001AF3F0 *arg0)
             arg0->unk_498 = 0.0f;
             arg0->unk_49C = 0.0f;
             arg0->unk_1F4 |= 0x8;
-            arg0->unk_1E4 &= ~0xC;
+            arg0->flags_1E4 &= ~0xC;
         }
     } else {
-        arg0->unk_1E4 |= 0x4;
+        arg0->flags_1E4 |= 0x4;
     }
 }

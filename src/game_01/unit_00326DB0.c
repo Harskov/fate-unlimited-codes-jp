@@ -13,7 +13,7 @@ void func_00326DB0(Obj_00326DB0 *arg0, s32 arg1, s32 arg2)
     arg0->unk_24 = 2;
     arg0->unk_18 = arg1;
     arg0->unk_2D0 = arg2;
-    arg0->unk_0 |= 0x402;
+    arg0->flags_0 |= 0x402;
 }
 
 void func_00326DD0(Obj_00326DB0 *arg0, s32 arg1, s32 *arg2)
@@ -21,14 +21,14 @@ void func_00326DD0(Obj_00326DB0 *arg0, s32 arg1, s32 *arg2)
     arg0->unk_24 = 2;
     arg0->unk_18 = arg1;
     arg0->unk_2D0 = *arg2;
-    arg0->unk_0 |= 0x402;
+    arg0->flags_0 |= 0x402;
 }
 
 void func_00326E00(Obj_00326DB0 *arg0, s32 arg1)
 {
     arg0->unk_24 = 2;
     arg0->unk_18 = arg1;
-    arg0->unk_0 |= 0x402;
+    arg0->flags_0 |= 0x402;
 }
 
 void func_00326E20(Obj_00326DB0 *arg0, s32 arg1, s32 arg2)
@@ -44,14 +44,14 @@ void func_00326E60(Obj_00326DB0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 void func_00326EB0(Obj_00326DB0 *arg0, s32 arg1, s32 arg2)
 {
     arg0->unk_1EC[arg1].unk_10 = arg2 << 8;
-    arg0->unk_0 |= 2;
+    arg0->flags_0 |= 2;
 }
 
 void func_00326EE0(Obj_00326DB0 *arg0, s32 arg1)
 {
     arg0->unk_1EC[arg1].unk_0 = 0;
     arg0->unk_1EC[arg1].unk_10 = 0;
-    arg0->unk_0 |= 2;
+    arg0->flags_0 |= 2;
 }
 
 void func_00326F10(Obj_00326DB0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
@@ -75,7 +75,7 @@ void func_00326F30(Obj_00326DB0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     arg0->unk_1EC[arg1].unk_1C = arg0->unk_1EC[arg1].unk_24.w0;
     arg0->unk_1EC[arg1].unk_0 = arg7;
     arg0->unk_1EC[arg1].unk_10 = 0;
-    arg0->unk_0 |= 2;
+    arg0->flags_0 |= 2;
 }
 
 void func_00326F80(Obj_00326DB0 *arg0, s32 arg1, u32 arg2)
@@ -87,7 +87,7 @@ void func_00326F80(Obj_00326DB0 *arg0, s32 arg1, u32 arg2)
     arg0->unk_1EC[arg1].unk_24.b0[3] = arg2 >> 24;
     arg0->unk_1EC[arg1].unk_0 = 0;
     arg0->unk_1EC[arg1].unk_10 = 0;
-    arg0->unk_0 |= 2;
+    arg0->flags_0 |= 2;
 }
 
 void func_00326FD0(Obj_00326DB0 *arg0, s32 arg1)
@@ -112,7 +112,7 @@ void func_00327070(Obj_00326DB0 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fpa
     f32 f;
 
     f = fparg0;
-    if (arg0->unk_0 & 4) {
+    if (arg0->flags_0 & 4) {
         f = (f32)f * 0.01f;
     }
     func_003270E0(arg0, arg1, f, fparg1, fparg2, fparg3);
@@ -128,5 +128,5 @@ void func_003270E0(Obj_00326DB0 *a0, s32 a1, f32 f0, f32 f1, f32 f2, f32 f3)
     a0->unk_18C[a1].unk_14 = f3;
     a0->unk_18C[a1].unk_C = 0;
     a0->unk_18C[a1].unk_1C = 0;
-    a0->unk_0 |= 0x602;
+    a0->flags_0 |= 0x602;
 }

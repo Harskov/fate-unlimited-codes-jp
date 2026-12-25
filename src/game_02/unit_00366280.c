@@ -33,7 +33,7 @@ typedef struct Sub_00532058 {
 typedef struct Obj_00532058 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
-    /* 0x08 */ struct Obj_00532058 *unk_8;
+    /* 0x08 */ struct Obj_00532058 *next;
     /* 0x0C */ Sub_00532058 *unk_C;
 } Obj_00532058;
 
@@ -51,7 +51,7 @@ typedef struct Sub_00532050 {
 typedef struct Obj_00532050 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
-    /* 0x08 */ struct Obj_00532050 *unk_8;
+    /* 0x08 */ struct Obj_00532050 *next;
     /* 0x0C */ Sub_00532050 *unk_C;
 } Obj_00532050;
 
@@ -90,7 +90,7 @@ void func_00369AB0(void)
     Sub_00532050 *sub;
     f32 f;
 
-    for (node = (Obj_00532058 *)D_00532058[0]; node != 0; node = node->unk_8) {
+    for (node = (Obj_00532058 *)D_00532058[0]; node != 0; node = node->next) {
         obj = node->unk_C;
         src = obj->unk_0;
         obj->unk_10 += (src->unk_24 - obj->unk_10) * src->unk_30;
@@ -98,7 +98,7 @@ void func_00369AB0(void)
         if (func_0020E740(0.0f, 100.0f) < src->unk_28) {
             obj->unk_10 += src->unk_2C;
         }
-        for (link = (Obj_00532050 *)D_00532050[0]; link != 0; link = link->unk_8) {
+        for (link = (Obj_00532050 *)D_00532050[0]; link != 0; link = link->next) {
             sub = link->unk_C;
             if (sub->unk_6C != 0 && *sub->unk_6C != 0) {
                 f = obj->unk_10 * 4.0f;

@@ -58,7 +58,7 @@ typedef struct Obj_00190F40 {
     /* 0x34 */ s32 unk_34;
     /* 0x38 */ u8 pad_38[0x24];
     /* 0x5C */ s16 unk_5C;
-    /* 0x5E */ s16 unk_5E;
+    /* 0x5E */ s16 counter;
     /* 0x60 */ s16 unk_60;
     /* 0x62 */ s16 unk_62;
     /* 0x64 */ u8 pad_64[0x1C];
@@ -168,9 +168,9 @@ Obj_00190F40 *func_00190F40(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         }
         memset(elem, 0, 0x44);
         func_001795F0(elem, &elem->unk_4, &obj->unk_4);
-        obj->unk_5E++;
+        obj->counter++;
     }
-    if (obj->unk_5E) {
+    if (obj->counter) {
         if (func_00190540(obj)) {
             return obj;
         }

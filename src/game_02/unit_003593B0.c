@@ -11,7 +11,7 @@ typedef struct Obj_00359500 {
     /* 0x0000 */ u8 pad_0[0xC];
     /* 0x000C */ s32 unk_C;
     /* 0x0010 */ u8 unk_10[0x1D0];
-    /* 0x01E0 */ s32 unk_1E0;
+    /* 0x01E0 */ s32 flags;
     /* 0x01E4 */ u8 unk_1E4[0x2340];
     /* 0x2524 */ Sub_00359500 unk_2524;
 } Obj_00359500;
@@ -43,7 +43,7 @@ typedef struct Sub_0035A080 {
     /* 0x000 */ u8 unk_0[0x3C];
     /* 0x03C */ s32 unk_3C;
     /* 0x040 */ u8 unk_40[0x19C];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
 } Sub_0035A080;
 
 typedef struct Node_0035A080 {
@@ -114,7 +114,7 @@ void func_00359590(Obj_00359500 *arg0)
     if (arg0 == 0) {
         return;
     }
-    if (func_001AD1D0() == 0 && func_001AD250(arg0, 0) == 0 && !(arg0->unk_1E0 & 0x03000000)) {
+    if (func_001AD1D0() == 0 && func_001AD250(arg0, 0) == 0 && !(arg0->flags & 0x03000000)) {
         switch (arg0->unk_C) {
         case 2:
             func_00359550(arg0);
@@ -170,7 +170,7 @@ void func_0035A080(void)
         while (i < 2) {
             for (q = p->unk_0->unk_C; q != 0; q = q->unk_C) {
                 sub = q->unk_0;
-                if (sub->unk_3C != 0 && !(sub->unk_1DC & 0x80)) {
+                if (sub->unk_3C != 0 && !(sub->flags & 0x80)) {
                     func_001E8F00(sub->unk_3C);
                 }
             }

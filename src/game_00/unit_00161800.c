@@ -148,7 +148,7 @@ typedef struct Obj_00161A00 {
 } Obj_00161A00;
 
 typedef struct Sub_00161A00 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[4];
@@ -230,12 +230,12 @@ typedef struct Elem_00166B90 {
 typedef struct Obj_00166BF8 {
     /* 0x00 */ u8 pad_0[8];
     /* 0x08 */ Elem_00166B90 *unk_8[12];
-    /* 0x38 */ s32 unk_38;
+    /* 0x38 */ s32 count;
 } Obj_00166BF8;
 
 typedef struct Obj_00166B90 {
     /* 0x00 */ u8 pad_0[0xC];
-    /* 0x0C */ s32 unk_C;
+    /* 0x0C */ s32 count;
     /* 0x10 */ Obj_00166BF8 *unk_10[0x20];
     /* 0x90 */ s32 unk_90;
     /* 0x94 */ s32 unk_94;
@@ -281,11 +281,11 @@ void *func_00161A00(Obj_00161A00 *arg0, Holder *arg1, Sub_00161A00 *arg2, Elem_0
 
     obj = func_00197FF0(arg2->unk_8, arg0, arg2->unk_10, arg2->unk_14);
     if (obj != 0) {
-        obj->unk_48 = !(arg2->unk_0 & 0x01000000) ? func_00161970(arg1, arg3->unk_0) : func_001F5AA0(arg0->unk_40, arg1, arg3->unk_0);
+        obj->unk_48 = !(arg2->flags & 0x01000000) ? func_00161970(arg1, arg3->unk_0) : func_001F5AA0(arg0->unk_40, arg1, arg3->unk_0);
         obj->unk_2C = arg3->unk_4 * 0.01f;
         obj->unk_30 = arg3->unk_8 * 0.01f;
         obj->unk_34 = arg3->unk_C * 0.01f;
-        obj->unk_4 = arg2->unk_0;
+        obj->unk_4 = arg2->flags;
         obj->unk_8 = arg2->unk_4;
         obj->unk_5C = arg2->unk_18;
         obj->unk_60 = arg2->unk_1C;
@@ -526,9 +526,9 @@ void func_00166B90(Obj_00166B90 *o)
     if (!o->unk_94 || !o->unk_90) {
         return;
     }
-    for (i = 0; i < o->unk_C; i++) {
+    for (i = 0; i < o->count; i++) {
         g = o->unk_10[i];
-        for (j = 0; j < g->unk_38; j++) {
+        for (j = 0; j < g->count; j++) {
             e = g->unk_8[j];
             c = &e->unk_C;
             if (c) {

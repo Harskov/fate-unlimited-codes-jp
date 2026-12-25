@@ -33,7 +33,7 @@ void func_0020D040(f32 (*arg0)[4], f32 (*arg1)[4]);
 
 typedef struct Sub_001DEA20 {
     /* 0x000 */ u8 unk_0[0xABC];
-    /* 0xABC */ s32 *unk_ABC;
+    /* 0xABC */ s32 *flags;
 } Sub_001DEA20;
 
 typedef struct Obj_001DEA20 {
@@ -73,7 +73,7 @@ typedef struct Obj_001DF390 {
     /* 0x000 */ u8 unk_0[8];
     /* 0x008 */ s32 unk_8;
     /* 0x00C */ u8 unk_C[0x1D0];
-    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1DC */ s32 flags;
     /* 0x1E0 */ u8 unk_1E0[0x280];
     /* 0x460 */ f32 unk_460[4];
 } Obj_001DF390;
@@ -189,7 +189,7 @@ void func_001DEA20(s32 *arg0)
     Obj_001DEA20 *obj;
 
     obj = func_0018A100(arg0);
-    if (obj->unk_158 != 0 && obj->unk_158->unk_ABC != 0 && *obj->unk_158->unk_ABC & 0x400000) {
+    if (obj->unk_158 != 0 && obj->unk_158->flags != 0 && *obj->unk_158->flags & 0x400000) {
         func_001DEAB0((Obj_001DEAB0 *)obj, 9);
     }
     if (obj->unk_158 != 0) {
@@ -252,7 +252,7 @@ void func_001DF390(Obj_001DF390 *arg0, Sub_001DF390 *arg1)
     if (arg1->unk_0 == (void *)arg0 || arg1->unk_0->unk_8 == arg0->unk_8) {
         return;
     }
-    if (arg0->unk_1DC & 8) {
+    if (arg0->flags & 8) {
         return;
     }
     f = func_00167D10(arg1->unk_4, arg0->unk_460);

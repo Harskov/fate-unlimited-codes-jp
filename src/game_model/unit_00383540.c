@@ -69,7 +69,7 @@ typedef struct Node_003836C0 {
 } Node_003836C0;
 
 typedef struct Sub_003836C0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ struct Node_003836C0 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -105,7 +105,7 @@ typedef struct Node_00383830 {
 } Node_00383830;
 
 typedef struct Sub_00383830 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ struct Node_00383830 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -127,7 +127,7 @@ typedef struct Node_00383CA0 {
 } Node_00383CA0;
 
 typedef struct Sub_00383CA0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ struct Node_00383CA0 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -149,7 +149,7 @@ typedef struct Node_00383B20 {
 } Node_00383B20;
 
 typedef struct Sub_00383B20 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ struct Node_00383B20 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -166,7 +166,7 @@ typedef struct Obj_00383550 {
 } Obj_00383550;
 
 typedef struct Sub_00383550 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
@@ -183,7 +183,7 @@ typedef struct Obj_003839B0 {
 } Obj_003839B0;
 
 typedef struct Sub_003839B0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
@@ -200,7 +200,7 @@ void func_00383550(Obj_00383550 *arg0, Sub_00383550 *arg1)
     s32 v;
     Elem_00383550 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, (void *)(arg1->unk_8 + 0xB0), arg1->unk_C);
@@ -229,7 +229,7 @@ void func_003836C0(Obj_003836C0 *arg0, Sub_003836C0 *arg1)
     s32 v;
     Elem_003836C0 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, arg1->unk_8->unk_B0, arg1->unk_C);
@@ -253,7 +253,7 @@ void func_00383830(Obj_00383830 *arg0, Sub_00383830 *arg1)
     s32 v;
     Elem_00383830 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, arg1->unk_8->unk_B0, arg1->unk_C);
@@ -282,7 +282,7 @@ void func_003839B0(Obj_003839B0 *arg0, Sub_003839B0 *arg1)
     s32 v;
     Elem_003839B0 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, (void *)(arg1->unk_8 + 0xB0), arg1->unk_C);
@@ -311,7 +311,7 @@ void func_00383B20(Obj_00383B20 *arg0, Sub_00383B20 *arg1)
     s32 v;
     Elem_00383B20 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, arg1->unk_8->unk_B0, arg1->unk_C);
@@ -340,7 +340,7 @@ void func_00383CA0(Obj_00383CA0 *arg0, Sub_00383CA0 *arg1)
     s32 v;
     Elem_00383CA0 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, arg1, v = sub->unk_3C, 2);
         func_0036A830(arg0, arg1, v, arg1->unk_8->unk_B0, arg1->unk_C);

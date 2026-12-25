@@ -25,7 +25,7 @@ typedef struct Obj84 {
     /* 0x1C */ Sub_00194B10 *unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ u8 pad_24[4];
-    /* 0x28 */ s16 unk_28;
+    /* 0x28 */ s16 counter;
     /* 0x2A */ s16 unk_2A;
     /* 0x2C */ u8 pad_2C[4];
     /* 0x30 */ s16 unk_30;
@@ -101,9 +101,9 @@ Obj84 *func_00194B10(s32 arg0, Sub_00194B10 *arg1, s32 arg2, s32 arg3, s32 arg4,
         }
         memset(q->unk_4, 0, 0x5DC);
         func_001795F0(q, q->unk_4, p->unk_C);
-        p->unk_28++;
+        p->counter++;
     }
-    if (p->unk_28) {
+    if (p->counter) {
         return p;
     }
     func_00210D60((Obj50 *)p);

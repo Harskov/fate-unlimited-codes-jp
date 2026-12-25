@@ -124,7 +124,7 @@ int func_001BF3F0(void *arg0, Obj_0019D1E0 *arg1, s32 arg2, Obj_001BF3F0 *arg3)
     if (func_001C2AD0(arg0) != 0 && (arg1->flags & 0x2000)) {
         return 1;
     }
-    if ((arg1->unk_C10.unk_0 & 3) || (arg1->unk_1E4 & 0x80000) || (arg1->unk_C10.unk_24 & 4)) {
+    if ((arg1->unk_C10.flags_0 & 3) || (arg1->flags_1E4 & 0x80000) || (arg1->unk_C10.flags_24 & 4)) {
         switch (arg1->unk_C) {
         case 1:
             limit = 3.5f;

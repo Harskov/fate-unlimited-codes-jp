@@ -33,10 +33,10 @@ typedef struct Obj_001C0B08 {
 } Obj_001C0B08;
 
 typedef struct Sub_001C0A60 {
-    /* 0x000 */ int unk_0;
+    /* 0x000 */ int flags_0;
     /* 0x004 */ float unk_4;
     unsigned char pad_8[0x1C];
-    /* 0x024 */ int unk_24;
+    /* 0x024 */ int flags_24;
     unsigned char pad_28[0x2F4];
 } Sub_001C0A60;
 
@@ -53,9 +53,9 @@ typedef struct Obj_0019D1E0 {
     unsigned char pad_44[0x198];
     /* 0x01DC */ int flags_1DC;
     /* 0x01E0 */ int flags;
-    /* 0x01E4 */ int unk_1E4;
+    /* 0x01E4 */ int flags_1E4;
     /* 0x01E8 */ int unk_1E8;
-    /* 0x01EC */ int unk_1EC;
+    /* 0x01EC */ int flags_1EC;
     /* 0x01F0 */ int flags_1F0;
     /* 0x01F4 */ int flags_1F4;
     /* 0x01F8 */ int unk_1F8;

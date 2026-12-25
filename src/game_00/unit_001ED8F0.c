@@ -56,7 +56,7 @@ typedef struct Obj_001F0AF0 {
 
 typedef struct Obj_001F03E0 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[0xc];
     /* 0x18 */ f32 unk_18;
@@ -64,7 +64,7 @@ typedef struct Obj_001F03E0 {
 
 typedef struct Sub_001F03E0 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[0xc];
     /* 0x18 */ f32 unk_18;
@@ -104,7 +104,7 @@ extern f32 D_003D75C0[];
 
 typedef struct Obj_001EE390 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ u8 unk_C[0xc];
     /* 0x18 */ f32 unk_18;
@@ -112,7 +112,7 @@ typedef struct Obj_001EE390 {
 
 typedef struct Sub_001EE390 {
     /* 0x00 */ u8 unk_0[4];
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 flags;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ f32 unk_C;
     /* 0x10 */ f32 unk_10;
@@ -145,12 +145,12 @@ s32 func_001EE390(Obj_001EE390 *arg0, Sub_001EE390 *arg1)
     s32 flags;
     s32 v;
 
-    if (arg0->unk_4 & 4) {
+    if (arg0->flags & 4) {
         func_0020CF00((s32)vec, 3, arg0->unk_8);
     } else {
         func_0015F060((s32)vec, arg0->unk_8, (s32)arg0->unk_C);
     }
-    if (arg1->unk_4 & 4) {
+    if (arg1->flags & 4) {
         func_0017A230(vec2, &arg1->unk_C, &arg1->unk_18, 0.5f);
         func_00165EA0(vec3, vec, vec2);
         func_0020D070(vec4);
@@ -161,7 +161,7 @@ s32 func_001EE390(Obj_001EE390 *arg0, Sub_001EE390 *arg1)
         func_0020CF80(vec4, (void *)arg1->unk_8);
         func_0015EFF0((s32)vec3, vec4, (s32)vec3);
     }
-    flags = arg1->unk_4;
+    flags = arg1->flags;
     g = 3.4028235e38f;
     if (flags & 0x100) {
         g = vec3[1] - arg1->unk_10;
@@ -218,12 +218,12 @@ s32 func_001F03E0(Obj_001F03E0 *arg0, Sub_001F03E0 *arg1)
     f32 vec2[4];
     f32 vec3[4];
 
-    if (arg0->unk_4 & 4) {
+    if (arg0->flags & 4) {
         func_0020CF00((s32)vec, 3, arg0->unk_8);
     } else {
         func_0015F060((s32)vec, arg0->unk_8, (s32)arg0->unk_C);
     }
-    if (arg1->unk_4 & 4) {
+    if (arg1->flags & 4) {
         func_0020CF00((s32)vec2, 3, arg1->unk_8);
     } else {
         func_0015F060((s32)vec2, arg1->unk_8, (s32)arg1->unk_C);

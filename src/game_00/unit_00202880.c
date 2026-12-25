@@ -174,7 +174,7 @@ typedef struct Sub_00203520 {
 
 typedef struct Obj_00203520 {
     /* 0x00 */ u8 unk_0[0xC];
-    /* 0x0C */ s32 unk_C;
+    /* 0x0C */ s32 flags;
     /* 0x10 */ u8 unk_10[0x1C];
     /* 0x2C */ struct Sub_00203520 *unk_2C;
     /* 0x30 */ void *unk_30;
@@ -191,7 +191,7 @@ s32 func_00203520(Obj_00203520 *arg0);
 typedef struct Obj5C Obj5C;
 
 typedef struct Elem_00203C20 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 pad_4[0x8];
     /* 0x0C */ s32 unk_C;
 } Elem_00203C20;
@@ -203,7 +203,7 @@ typedef struct Obj_00203C20 {
     /* 0x03C */ u8 pad_3C[0x1C];
     /* 0x058 */ Obj5C *unk_58;
     /* 0x05C */ u8 pad_5C[0x140];
-    /* 0x19C */ s32 unk_19C;
+    /* 0x19C */ s32 count;
     /* 0x1A0 */ Elem_00203C20 *unk_1A0;
 } Obj_00203C20;
 
@@ -227,7 +227,7 @@ extern s32 D_0052479C[];
 
 typedef struct Obj_00203980 {
     /* 0x00 */ u8 unk_0[0xC];
-    /* 0x0C */ s32 unk_C;
+    /* 0x0C */ s32 flags;
     /* 0x10 */ u8 unk_10[0x18];
     /* 0x28 */ void *unk_28;
     /* 0x2C */ void *unk_2C;
@@ -397,7 +397,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203460);
 
 s32 func_00203520(Obj_00203520 *arg0)
 {
-    if (arg0->unk_C & 1) {
+    if (arg0->flags & 1) {
         func_00203460(arg0);
     }
     arg0->unk_2C = func_00202E90(0x80);
@@ -407,7 +407,7 @@ s32 func_00203520(Obj_00203520 *arg0)
     func_00202D30((Obj_00202D30 *)arg0->unk_2C, (Obj_00202D30 *)D_00520074[0]);
     func_00202D80((s32)arg0->unk_2C, arg0->unk_54);
     func_00202C80((Obj_00202C80 *)arg0->unk_2C, arg0->unk_48);
-    arg0->unk_C &= ~0x1000;
+    arg0->flags &= ~0x1000;
     func_002C3E88(D_0052479C[0], arg0->unk_2C);
     arg0->unk_34 = func_00202E90(0x80);
     if (arg0->unk_34) {
@@ -416,8 +416,8 @@ s32 func_00203520(Obj_00203520 *arg0)
             arg0->unk_2C->unk_60 = arg0->unk_30;
             arg0->unk_3C = func_00202AB0(0x80);
             if (arg0->unk_3C) {
-                arg0->unk_C |= 1;
-                arg0->unk_C &= ~2;
+                arg0->flags |= 1;
+                arg0->flags &= ~2;
                 return 1;
             }
             return 0;
@@ -482,9 +482,9 @@ void func_00203980(Obj_00203980 *arg0, s32 arg1)
     if (arg1) {
         func_00202D30(arg0->unk_2C, arg0->unk_28);
     }
-    if (arg0->unk_C & 0x1000) {
+    if (arg0->flags & 0x1000) {
         func_00202D80((s32)arg0->unk_2C, arg0->unk_54);
-        arg0->unk_C &= ~0x1000;
+        arg0->flags &= ~0x1000;
     }
     func_00202C80(arg0->unk_2C, arg0->unk_48);
 }
@@ -587,8 +587,8 @@ Obj5C *func_00203C20(Obj_00203C20 *arg0)
     p->unk_20 = 0;
     p->unk_28 = 0;
     if (arg0->unk_1A0 != 0) {
-        for (i = 0; i < arg0->unk_19C; i++) {
-            if (arg0->unk_1A0[i].unk_0 & 0x2) {
+        for (i = 0; i < arg0->count; i++) {
+            if (arg0->unk_1A0[i].flags & 0x2) {
                 func_00203EA0(arg0->unk_1A0[i].unk_C, p, i);
                 func_002036C0((s32)p->unk_10, -1, 0.0f);
             }

@@ -12,10 +12,10 @@ Classes of evidence:
 | Named with checked evidence | Count |
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
-| Functions, library included | 939 of 8234 (7295 placeholders, 0 awaiting evidence) |
+| Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
 | Types | 4 of 1646 (1642 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 303 of 5072 (4769 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 21 of 1428 (1407 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 559 of 5072 (4513 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 25 of 1428 (1403 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -230,7 +230,7 @@ Classes of evidence:
 | `sceDeci2ExLock` | 0x00104700 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDeci2ExLock, SDK 1.4.2-3.1.0, relocation-masked sha1 62c1f5ed8846 — checked: SCE database libkernl sceDeci2ExLock (relocation-masked sha1 62c1f5ed8846); byte-identical (relocations masked) to persona-4:sceDeci2ExLock |
 | `sceDeci2ExUnLock` | 0x00104728 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDeci2ExUnLock, SDK 1.4.2-3.1.0, relocation-masked sha1 38fa368f5fb6 — checked: SCE database libkernl sceDeci2ExUnLock (relocation-masked sha1 38fa368f5fb6); byte-identical (relocations masked) to persona-4:sceDeci2ExUnLock |
 | `kputs` | 0x00104750 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl kputs, SDK 1.4.2-3.1.0, relocation-masked sha1 cd6fc4ceb3d2 — checked: SCE database libkernl kputs (relocation-masked sha1 cd6fc4ceb3d2); byte-identical (relocations masked) to persona-4:kputs |
-| `QueueInit` | 0x00104778 | anchored | byte-identical (relocations masked) to persona-4:QueueInit; named there from: byte-identical (relocations masked) to stretch-panic:QueueInit; named there … — checked: byte-identical (relocations masked) to persona-4:QueueInit; SCE database libkernl QueueInit (relocation-masked sha1 e684f85e06c2, 240 static bits, … |
+| `QueueInit` | 0x00104778 | anchored | byte-identical (relocations masked) to persona-4:QueueInit; named in stretch-panic:QueueInit from: the SCE database's relocations of matched SDK functions call … — checked: byte-identical (relocations masked) to persona-4:QueueInit; SCE database libkernl QueueInit (relocation-masked sha1 e684f85e06c2, 240 static bits, … |
 | `QueuePeekWriteDone` | 0x001047A0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl QueuePeekWriteDone, SDK 1.4.2-3.1.0, relocation-masked sha1 ac83a8a92cee — checked: SCE database libkernl QueuePeekWriteDone (relocation-masked sha1 ac83a8a92cee); byte-identical (relocations masked) to persona-4:QueuePeekWriteDone |
 | `QueuePeekReadDone` | 0x001047E0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl QueuePeekReadDone, SDK 1.4.2-3.1.0, relocation-masked sha1 1122dd834e37 — checked: SCE database libkernl QueuePeekReadDone (relocation-masked sha1 1122dd834e37); byte-identical (relocations masked) to persona-4:QueuePeekReadDone |
 | `sceTtyHandler` | 0x00104820 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceTtyHandler, SDK 2.0.0-3.1.0, relocation-masked sha1 a4d9032b7fe7 — checked: SCE database libkernl sceTtyHandler (relocation-masked sha1 a4d9032b7fe7); byte-identical (relocations masked) to persona-4:sceTtyHandler |
@@ -250,10 +250,10 @@ Classes of evidence:
 | `sceVprintf` | 0x00105ED8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceVprintf, SDK 3.0.0-3.1.0, relocation-masked sha1 dce1031d825f — checked: SCE database libkernl sceVprintf (relocation-masked sha1 dce1031d825f); byte-identical (relocations masked) to persona-4:sceVprintf |
 | `scePrintf` | 0x00105F48 | anchored | the SCE database's relocations of 63 matched SDK call sites call 0x00105F48 scePrintf — checked: the SCE database's relocations of 63 matched SDK call site(s) name it (WaitDma +56) |
 | `kprintf` | 0x00105FC8 | anchored | the SCE database's relocations of matched SDK functions call func_00105FC8 kprintf — checked: the SCE database's relocations of 8 matched SDK call site(s) name it (sceTtyHandler +100) |
-| `_set_sreg` | 0x00106048 | anchored | byte-identical (relocations masked) to persona-4:_set_sreg; named there from: byte-identical (relocations masked) to stretch-panic:_set_sreg; named there … — checked: byte-identical (relocations masked) to persona-4:_set_sreg; SCE database libkernl _set_sreg (relocation-masked sha1 8c030130a877, 224 static bits, … |
+| `_set_sreg` | 0x00106048 | anchored | byte-identical (relocations masked) to persona-4:_set_sreg; named in fate-unlimited-codes-jp:_set_sreg from: SCE symbol database match below the scanner's … — checked: byte-identical (relocations masked) to persona-4:_set_sreg; SCE database libkernl _set_sreg (relocation-masked sha1 8c030130a877, 224 static bits, … |
 | `_change_addr` | 0x00106068 | anchored | SCE symbol database match below the scanner's floor (96 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _change_addr, SDK 1.4.2-3.1.0, … — checked: SCE database libkernl _change_addr (relocation-masked sha1 9590a4359f35, 96 static bits, … |
-| `sceSifGetSreg` | 0x00106078 | anchored | byte-identical (relocations masked) to persona-4:sceSifGetSreg; named there from: byte-identical (relocations masked) to stretch-panic:sceSifGetSreg; named … — checked: byte-identical (relocations masked) to persona-4:sceSifGetSreg; SCE database libkernl sceSifGetSreg (relocation-masked sha1 f17faf3a6111, 160 static … |
-| `sceSifSetSreg` | 0x00106090 | anchored | byte-identical (relocations masked) to persona-4:sceSifSetSreg; named there from: byte-identical (relocations masked) to stretch-panic:sceSifSetSreg; named … — checked: byte-identical (relocations masked) to persona-4:sceSifSetSreg; SCE database libkernl sceSifSetSreg (relocation-masked sha1 47760f568f1c, 192 static … |
+| `sceSifGetSreg` | 0x00106078 | anchored | byte-identical (relocations masked) to persona-4:sceSifGetSreg; named in stretch-panic:sceSifGetSreg from: the SCE database's relocations of matched SDK … — checked: byte-identical (relocations masked) to persona-4:sceSifGetSreg; SCE database libkernl sceSifGetSreg (relocation-masked sha1 f17faf3a6111, 160 static … |
+| `sceSifSetSreg` | 0x00106090 | anchored | byte-identical (relocations masked) to persona-4:sceSifSetSreg; named in fate-unlimited-codes-jp:sceSifSetSreg from: SCE symbol database match below the … — checked: byte-identical (relocations masked) to persona-4:sceSifSetSreg; SCE database libkernl sceSifSetSreg (relocation-masked sha1 47760f568f1c, 192 static … |
 | `sceSifSetDmaInternal` | 0x001060C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSetDmaInternal, SDK 3.1.0, relocation-masked sha1 58101b656fc4 — checked: SCE database libkernl sceSifSetDmaInternal (relocation-masked sha1 58101b656fc4); byte-identical (relocations masked) to persona-4:sceSifSetDmaInternal |
 | `sceSifSetDma` | 0x00106188 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSetDma, SDK 3.1.0, relocation-masked sha1 05d6d82955b8 — checked: SCE database libkernl sceSifSetDma (relocation-masked sha1 05d6d82955b8); byte-identical (relocations masked) to persona-4:sceSifSetDma |
 | `sceSifInitCmd` | 0x00106248 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifInitCmd, SDK 2.8.0-3.1.0, relocation-masked sha1 125aae804e45 — checked: SCE database libkernl sceSifInitCmd (relocation-masked sha1 125aae804e45) |
@@ -266,10 +266,10 @@ Classes of evidence:
 | `sceSifSendCmd` | 0x00106730 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSendCmd, SDK 1.4.2-3.1.0, relocation-masked sha1 72105d7d51f5 — checked: SCE database libkernl sceSifSendCmd (relocation-masked sha1 72105d7d51f5); byte-identical (relocations masked) to persona-4:sceSifSendCmd |
 | `isceSifSendCmd` | 0x00106770 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl isceSifSendCmd, SDK 1.4.2-3.1.0, relocation-masked sha1 1b477088e114 — checked: SCE database libkernl isceSifSendCmd (relocation-masked sha1 1b477088e114); byte-identical (relocations masked) to persona-4:isceSifSendCmd |
 | `_sceSifCmdIntrHdlr` | 0x001067B0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceSifCmdIntrHdlr, SDK 2.8.0-3.1.0, relocation-masked sha1 6234a354b35a — checked: SCE database libkernl _sceSifCmdIntrHdlr (relocation-masked sha1 6234a354b35a); byte-identical (relocations masked) to persona-4:_sceSifCmdIntrHdlr |
-| `sceSifWriteBackDCache` | 0x001068F8 | propagated | byte-identical (relocations masked) to persona-4:sceSifWriteBackDCache; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:sceSifWriteBackDCache |
-| `sceSifExitRpc` | 0x00106B48 | propagated | byte-identical (relocations masked) to persona-4:sceSifExitRpc; named there from: byte-identical (relocations masked) to stretch-panic:sceSifExitRpc; named … — checked: byte-identical (relocations masked) to persona-4:sceSifExitRpc |
-| `_sceRpcGetPacket` | 0x00106B70 | propagated | byte-identical (relocations masked) to persona-4:_sceRpcGetPacket; named there from: byte-identical (relocations masked) to stretch-panic:_sceRpcGetPacket; … — checked: byte-identical (relocations masked) to persona-4:_sceRpcGetPacket |
-| `_sceRpcFreePacket` | 0x00106C18 | anchored | byte-identical (relocations masked) to persona-4:_sceRpcFreePacket; named there from: byte-identical (relocations masked) to stretch-panic:_sceRpcFreePacket; … — checked: byte-identical (relocations masked) to persona-4:_sceRpcFreePacket; SCE database libkernl _sceRpcFreePacket (relocation-masked sha1 9eb531b872c1, 224 static … |
+| `sceSifWriteBackDCache` | 0x001068F8 | propagated | byte-identical (relocations masked) to persona-4:sceSifWriteBackDCache; named in fate-unlimited-codes-jp:sceSifWriteBackDCache from: the SCE database's … — checked: byte-identical (relocations masked) to persona-4:sceSifWriteBackDCache |
+| `sceSifExitRpc` | 0x00106B48 | propagated | byte-identical (relocations masked) to persona-4:sceSifExitRpc; named in stretch-panic:sceSifExitRpc from: the SCE database's relocations of matched SDK … — checked: byte-identical (relocations masked) to persona-4:sceSifExitRpc |
+| `_sceRpcGetPacket` | 0x00106B70 | propagated | byte-identical (relocations masked) to persona-4:_sceRpcGetPacket; named in stretch-panic:_sceRpcGetPacket from: the SCE database's relocations of matched SDK … — checked: byte-identical (relocations masked) to persona-4:_sceRpcGetPacket |
+| `_sceRpcFreePacket` | 0x00106C18 | anchored | byte-identical (relocations masked) to persona-4:_sceRpcFreePacket; named in stretch-panic:_sceRpcFreePacket from: the SCE database's relocations of matched … — checked: byte-identical (relocations masked) to persona-4:_sceRpcFreePacket; SCE database libkernl _sceRpcFreePacket (relocation-masked sha1 9eb531b872c1, 224 static … |
 | `_sceRpcGetFPacket` | 0x00106C38 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceRpcGetFPacket, SDK 1.4.2-3.1.0, relocation-masked sha1 7e78ca9317d3 — checked: SCE database libkernl _sceRpcGetFPacket (relocation-masked sha1 7e78ca9317d3); byte-identical (relocations masked) to persona-4:_sceRpcGetFPacket |
 | `_sceRpcGetFPacket2` | 0x00106C68 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceRpcGetFPacket2, SDK 1.4.2-3.1.0, relocation-masked sha1 921859b429c3 — checked: SCE database libkernl _sceRpcGetFPacket2 (relocation-masked sha1 921859b429c3); byte-identical (relocations masked) to persona-4:_sceRpcGetFPacket2 |
 | `_request_end` | 0x00106CA8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _request_end, SDK 2.8.0-3.1.0, relocation-masked sha1 1c1cf4d4ec11 — checked: SCE database libkernl _request_end (relocation-masked sha1 1c1cf4d4ec11); byte-identical (relocations masked) to persona-4:_request_end |
@@ -314,22 +314,22 @@ Classes of evidence:
 | `sceIoctl` | 0x001092E8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceIoctl, SDK 3.0.0-3.1.0, relocation-masked sha1 1a39f034f634 — checked: SCE database libkernl sceIoctl (relocation-masked sha1 1a39f034f634); byte-identical (relocations masked) to persona-4:sceIoctl |
 | `sceIoctl2` | 0x00109670 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceIoctl2, SDK 3.0.0-3.1.0, relocation-masked sha1 d129a9a95242 — checked: SCE database libkernl sceIoctl2 (relocation-masked sha1 d129a9a95242); byte-identical (relocations masked) to persona-4:sceIoctl2 |
 | `_sceCallCode` | 0x00109858 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceCallCode, SDK 3.0.0-3.1.0, relocation-masked sha1 e321676468fc — checked: SCE database libkernl _sceCallCode (relocation-masked sha1 e321676468fc); byte-identical (relocations masked) to persona-4:_sceCallCode |
-| `sceRemove` | 0x00109A08 | anchored | byte-identical (relocations masked) to persona-4:sceRemove; named there from: byte-identical (relocations masked) to stretch-panic:sceRemove; named there … — checked: byte-identical (relocations masked) to persona-4:sceRemove; SCE database libkernl sceRemove (relocation-masked sha1 f3e4a8c54bdf, 218 static bits, … |
+| `sceRemove` | 0x00109A08 | anchored | byte-identical (relocations masked) to persona-4:sceRemove; named in fate-unlimited-codes-jp:sceRemove from: SCE symbol database match below the scanner's … — checked: byte-identical (relocations masked) to persona-4:sceRemove; SCE database libkernl sceRemove (relocation-masked sha1 f3e4a8c54bdf, 218 static bits, … |
 | `sceMkdir` | 0x00109A28 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceMkdir, SDK 3.0.0-3.1.0, relocation-masked sha1 a76e1a1e7a50 — checked: SCE database libkernl sceMkdir (relocation-masked sha1 a76e1a1e7a50); byte-identical (relocations masked) to persona-4:sceMkdir |
-| `sceRmdir` | 0x00109BE0 | anchored | byte-identical (relocations masked) to persona-4:sceRmdir; named there from: byte-identical (relocations masked) to stretch-panic:sceRmdir; named there … — checked: byte-identical (relocations masked) to persona-4:sceRmdir; SCE database libkernl sceRmdir (relocation-masked sha1 704245056576, 218 static bits, … |
+| `sceRmdir` | 0x00109BE0 | anchored | byte-identical (relocations masked) to persona-4:sceRmdir; named in fate-unlimited-codes-jp:sceRmdir from: SCE symbol database match below the scanner's floor … — checked: byte-identical (relocations masked) to persona-4:sceRmdir; SCE database libkernl sceRmdir (relocation-masked sha1 704245056576, 218 static bits, … |
 | `sceFormat` | 0x00109C00 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceFormat, SDK 3.0.0-3.1.0, relocation-masked sha1 b334fee9c5fe — checked: SCE database libkernl sceFormat (relocation-masked sha1 b334fee9c5fe); byte-identical (relocations masked) to persona-4:sceFormat |
 | `sceAddDrv` | 0x00109E80 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceAddDrv, SDK 3.0.0-3.1.0, relocation-masked sha1 2202d29d487e — checked: SCE database libkernl sceAddDrv (relocation-masked sha1 2202d29d487e); byte-identical (relocations masked) to persona-4:sceAddDrv |
-| `sceDelDrv` | 0x00109FB0 | anchored | byte-identical (relocations masked) to persona-4:sceDelDrv; named there from: byte-identical (relocations masked) to stretch-panic:sceDelDrv; named there … — checked: byte-identical (relocations masked) to persona-4:sceDelDrv; SCE database libkernl sceDelDrv (relocation-masked sha1 29ae6c1c7903, 218 static bits, … |
+| `sceDelDrv` | 0x00109FB0 | anchored | byte-identical (relocations masked) to persona-4:sceDelDrv; named in fate-unlimited-codes-jp:sceDelDrv from: SCE symbol database match below the scanner's … — checked: byte-identical (relocations masked) to persona-4:sceDelDrv; SCE database libkernl sceDelDrv (relocation-masked sha1 29ae6c1c7903, 218 static bits, … |
 | `sceDopen` | 0x00109FD0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDopen, SDK 2.3.4-3.1.0, relocation-masked sha1 42ba6a03bb1d — checked: SCE database libkernl sceDopen (relocation-masked sha1 42ba6a03bb1d); byte-identical (relocations masked) to persona-4:sceDopen |
 | `sceDclose` | 0x0010A098 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDclose, SDK 3.0.0-3.1.0, relocation-masked sha1 ce616982c919 — checked: SCE database libkernl sceDclose (relocation-masked sha1 ce616982c919); byte-identical (relocations masked) to persona-4:sceDclose |
 | `sceDread` | 0x0010A200 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDread, SDK 3.0.0-3.1.0, relocation-masked sha1 d002e0cd6f22 — checked: SCE database libkernl sceDread (relocation-masked sha1 d002e0cd6f22); byte-identical (relocations masked) to persona-4:sceDread |
 | `sceGetstat` | 0x0010A358 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceGetstat, SDK 3.0.0-3.1.0, relocation-masked sha1 3cd3aba3cced — checked: SCE database libkernl sceGetstat (relocation-masked sha1 3cd3aba3cced); byte-identical (relocations masked) to persona-4:sceGetstat |
 | `sceChstat` | 0x0010A510 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceChstat, SDK 3.0.0-3.1.0, relocation-masked sha1 de600a83e460 — checked: SCE database libkernl sceChstat (relocation-masked sha1 de600a83e460); byte-identical (relocations masked) to persona-4:sceChstat |
 | `sceRename` | 0x0010A760 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceRename, SDK 3.0.0-3.1.0, relocation-masked sha1 d211158e5355 — checked: SCE database libkernl sceRename (relocation-masked sha1 d211158e5355); byte-identical (relocations masked) to persona-4:sceRename |
-| `sceChdir` | 0x0010A968 | anchored | byte-identical (relocations masked) to persona-4:sceChdir; named there from: byte-identical (relocations masked) to stretch-panic:sceChdir; named there … — checked: byte-identical (relocations masked) to persona-4:sceChdir; SCE database libkernl sceChdir (relocation-masked sha1 613eaad85fd7, 218 static bits, … |
+| `sceChdir` | 0x0010A968 | anchored | byte-identical (relocations masked) to persona-4:sceChdir; named in fate-unlimited-codes-jp:sceChdir from: SCE symbol database match below the scanner's floor … — checked: byte-identical (relocations masked) to persona-4:sceChdir; SCE database libkernl sceChdir (relocation-masked sha1 613eaad85fd7, 218 static bits, … |
 | `sceSync` | 0x0010A988 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSync, SDK 3.0.0-3.1.0, relocation-masked sha1 2b8f9c5b93f8 — checked: SCE database libkernl sceSync (relocation-masked sha1 2b8f9c5b93f8); byte-identical (relocations masked) to persona-4:sceSync |
 | `sceMount` | 0x0010AB38 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceMount, SDK 3.0.0-3.1.0, relocation-masked sha1 453fa1bf6aa0 — checked: SCE database libkernl sceMount (relocation-masked sha1 453fa1bf6aa0); byte-identical (relocations masked) to persona-4:sceMount |
-| `sceUmount` | 0x0010ADB8 | anchored | byte-identical (relocations masked) to persona-4:sceUmount; named there from: byte-identical (relocations masked) to stretch-panic:sceUmount; named there … — checked: byte-identical (relocations masked) to persona-4:sceUmount; SCE database libkernl sceUmount (relocation-masked sha1 28c5bdcd2537, 218 static bits, … |
+| `sceUmount` | 0x0010ADB8 | anchored | byte-identical (relocations masked) to persona-4:sceUmount; named in fate-unlimited-codes-jp:sceUmount from: SCE symbol database match below the scanner's … — checked: byte-identical (relocations masked) to persona-4:sceUmount; SCE database libkernl sceUmount (relocation-masked sha1 28c5bdcd2537, 218 static bits, … |
 | `sceLseek64` | 0x0010ADD8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceLseek64, SDK 3.0.0-3.1.0, relocation-masked sha1 c553523d21fd — checked: SCE database libkernl sceLseek64 (relocation-masked sha1 c553523d21fd) |
 | `sceDevctl` | 0x0010B018 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceDevctl, SDK 3.0.0-3.1.0, relocation-masked sha1 9f6b308edc9c — checked: SCE database libkernl sceDevctl (relocation-masked sha1 9f6b308edc9c); byte-identical (relocations masked) to persona-4:sceDevctl |
 | `sceSymlink` | 0x0010B2C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSymlink, SDK 3.0.0-3.1.0, relocation-masked sha1 4a52cdf6b309 — checked: SCE database libkernl sceSymlink (relocation-masked sha1 4a52cdf6b309); byte-identical (relocations masked) to persona-4:sceSymlink |
@@ -351,11 +351,11 @@ Classes of evidence:
 | `sceSifUnloadModule` | 0x0010C1C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifUnloadModule, SDK 2.3.0-3.1.0, relocation-masked sha1 7b3482c642e6 — checked: SCE database libkernl sceSifUnloadModule (relocation-masked sha1 7b3482c642e6); byte-identical (relocations masked) to persona-4:sceSifUnloadModule |
 | `sceSifSearchModuleByName` | 0x0010C250 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSearchModuleByName, SDK 2.3.0-3.1.0, relocation-masked sha1 … — checked: SCE database libkernl sceSifSearchModuleByName (relocation-masked sha1 7aff60ca9a0d); byte-identical (relocations masked) to persona-4:sceSifSearchModuleByName |
 | `sceSifSearchModuleByAddress` | 0x0010C2F0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSearchModuleByAddress, SDK 2.3.0-3.1.0, relocation-masked sha1 … — checked: SCE database libkernl sceSifSearchModuleByAddress (relocation-masked sha1 962f229b3550); byte-identical (relocations masked) to persona-4:sceSifSearchModuleByAddress |
-| `sceSifLoadModuleBuffer` | 0x0010C380 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadModuleBuffer; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadModuleBuffer; SCE database libkernl sceSifLoadModuleBuffer (relocation-masked sha1 17046b8835f5, 218 … |
+| `sceSifLoadModuleBuffer` | 0x0010C380 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadModuleBuffer; named in fate-unlimited-codes-jp:sceSifLoadModuleBuffer from: SCE symbol database … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadModuleBuffer; SCE database libkernl sceSifLoadModuleBuffer (relocation-masked sha1 17046b8835f5, 218 … |
 | `_sceSifLoadModule` | 0x0010C3C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceSifLoadModule, SDK 2.2.0-3.1.0, relocation-masked sha1 94e15346f1af — checked: SCE database libkernl _sceSifLoadModule (relocation-masked sha1 94e15346f1af); byte-identical (relocations masked) to persona-4:_sceSifLoadModule |
-| `sceSifLoadModule` | 0x0010C5E8 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadModule; named there from: byte-identical (relocations masked) to stretch-panic:sceSifLoadModule; … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadModule; SCE database libkernl sceSifLoadModule (relocation-masked sha1 8166143678ce, 250 static … |
+| `sceSifLoadModule` | 0x0010C5E8 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadModule; named in fate-unlimited-codes-jp:sceSifLoadModule from: SCE symbol database match below the … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadModule; SCE database libkernl sceSifLoadModule (relocation-masked sha1 8166143678ce, 250 static … |
 | `_sceSifLoadElfPart` | 0x0010C628 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl _sceSifLoadElfPart, SDK 2.0.0-3.1.0, relocation-masked sha1 389cb9c41401 — checked: SCE database libkernl _sceSifLoadElfPart (relocation-masked sha1 389cb9c41401); byte-identical (relocations masked) to persona-4:_sceSifLoadElfPart |
-| `sceSifLoadElfPart` | 0x0010C730 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadElfPart; named there from: byte-identical (relocations masked) to stretch-panic:sceSifLoadElfPart; … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadElfPart; SCE database libkernl sceSifLoadElfPart (relocation-masked sha1 e29f42449c27, 218 static … |
+| `sceSifLoadElfPart` | 0x0010C730 | anchored | byte-identical (relocations masked) to persona-4:sceSifLoadElfPart; named in fate-unlimited-codes-jp:sceSifLoadElfPart from: SCE symbol database match below … — checked: byte-identical (relocations masked) to persona-4:sceSifLoadElfPart; SCE database libkernl sceSifLoadElfPart (relocation-masked sha1 e29f42449c27, 218 static … |
 | `sceSifLoadElf` | 0x0010C750 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifLoadElf, SDK 1.4.2-3.1.0, relocation-masked sha1 3f54f74d35af — checked: SCE database libkernl sceSifLoadElf (relocation-masked sha1 3f54f74d35af); byte-identical (relocations masked) to persona-4:sceSifLoadElf |
 | `sceSifGetIopAddr` | 0x0010C778 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifGetIopAddr, SDK 1.4.2-3.1.0, relocation-masked sha1 a1cc3b2776e3 — checked: SCE database libkernl sceSifGetIopAddr (relocation-masked sha1 a1cc3b2776e3); byte-identical (relocations masked) to persona-4:sceSifGetIopAddr |
 | `sceSifSetIopAddr` | 0x0010C868 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSetIopAddr, SDK 2.0.0-3.1.0, relocation-masked sha1 61165350e86b — checked: SCE database libkernl sceSifSetIopAddr (relocation-masked sha1 61165350e86b); byte-identical (relocations masked) to persona-4:sceSifSetIopAddr |
@@ -375,7 +375,7 @@ Classes of evidence:
 | `InitTLB` | 0x0010CF00 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl InitTLB, SDK 2.4.0-3.1.0, relocation-masked sha1 459b65d97611 — checked: SCE database libkernl InitTLB (relocation-masked sha1 459b65d97611); byte-identical (relocations masked) to persona-4:InitTLB |
 | `InitTLB32MB` | 0x0010CF40 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl InitTLB32MB, SDK 2.4.0-3.1.0, relocation-masked sha1 81508695ccf3 — checked: SCE database libkernl InitTLB32MB (relocation-masked sha1 81508695ccf3); byte-identical (relocations masked) to persona-4:InitTLB32MB |
 | `DIntr` | 0x0010D4A0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl DIntr, SDK 3.0.0-3.1.0, relocation-masked sha1 d1bfd6de1bb2 — checked: SCE database libkernl DIntr (relocation-masked sha1 d1bfd6de1bb2); byte-identical (relocations masked) to persona-4:DIntr |
-| `EIntr` | 0x0010D4F0 | anchored | byte-identical (relocations masked) to persona-4:EIntr; named there from: byte-identical (relocations masked) to stretch-panic:EIntr; named there from … — checked: byte-identical (relocations masked) to persona-4:EIntr; SCE database libkernl EIntr (relocation-masked sha1 34ff265caf27, 192 static bits, below … |
+| `EIntr` | 0x0010D4F0 | anchored | byte-identical (relocations masked) to persona-4:EIntr; named in stretch-panic:EIntr from: the SCE database's relocations of matched SDK functions call … — checked: byte-identical (relocations masked) to persona-4:EIntr; SCE database libkernl EIntr (relocation-masked sha1 34ff265caf27, 192 static bits, below … |
 | `supplement_crt0` | 0x0010D508 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl supplement_crt0, SDK 3.0.0-3.1.0, relocation-masked sha1 5bfe37752de0 — checked: SCE database libkernl supplement_crt0 (relocation-masked sha1 5bfe37752de0); byte-identical (relocations masked) to persona-4:supplement_crt0 |
 | `kFindAddress` | 0x0010D5C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl kFindAddress, SDK 2.5.0-3.1.0, relocation-masked sha1 26a2b72a186c — checked: SCE database libkernl kFindAddress (relocation-masked sha1 26a2b72a186c); byte-identical (relocations masked) to persona-4:kFindAddress |
 | `FindAddress` | 0x0010D600 | anchored | SCE symbol database match below the scanner's floor (128 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl FindAddress, SDK 2.4.0-3.1.0, … — checked: SCE database libkernl FindAddress (relocation-masked sha1 2128efeacbdb, 128 static bits, … |
@@ -388,7 +388,7 @@ Classes of evidence:
 | `TerminateLibrary` | 0x0010DA98 | anchored | the SCE database's relocations of matched SDK functions call func_0010DA98 TerminateLibrary — checked: the SCE database's relocations of 3 matched SDK call site(s) name it (ExecPS2 +52) |
 | `ExecPS2` | 0x0010DAA0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl ExecPS2, SDK 2.5.0-3.1.0, relocation-masked sha1 eeca3aad9e4d — checked: SCE database libkernl ExecPS2 (relocation-masked sha1 eeca3aad9e4d); byte-identical (relocations masked) to persona-4:ExecPS2 |
 | `LoadExecPS2` | 0x0010DB10 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl LoadExecPS2, SDK 2.5.0-3.1.0, relocation-masked sha1 463d748f95eb — checked: SCE database libkernl LoadExecPS2 (relocation-masked sha1 463d748f95eb); byte-identical (relocations masked) to persona-4:LoadExecPS2 |
-| `Exit` | 0x0010DB58 | propagated | byte-identical (relocations masked) to persona-4:Exit; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:Exit; named … — checked: byte-identical (relocations masked) to persona-4:Exit |
+| `Exit` | 0x0010DB58 | propagated | byte-identical (relocations masked) to persona-4:Exit; named in fate-unlimited-codes-jp:Exit from: the SCE database's relocations of matched SDK functions call … — checked: byte-identical (relocations masked) to persona-4:Exit |
 | `ExecOSD` | 0x0010DB80 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl ExecOSD, SDK 2.5.0-3.1.0, relocation-masked sha1 b8c7cde14b60 — checked: SCE database libkernl ExecOSD (relocation-masked sha1 b8c7cde14b60); byte-identical (relocations masked) to persona-4:ExecOSD |
 | `InitAlarm` | 0x0010DC38 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl InitAlarm, SDK 2.3.0-3.1.0, relocation-masked sha1 ada22800325a — checked: SCE database libkernl InitAlarm (relocation-masked sha1 ada22800325a); byte-identical (relocations masked) to persona-4:InitAlarm |
 | `SetT2` | 0x0010DD10 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl SetT2, SDK 2.8.0-3.1.0, relocation-masked sha1 047e9f891909 — checked: SCE database libkernl SetT2 (relocation-masked sha1 047e9f891909); byte-identical (relocations masked) to persona-4:SetT2 |
@@ -419,13 +419,13 @@ Classes of evidence:
 | `iGetTimerCount` | 0x0010ECE8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl iGetTimerCount, SDK 2.8.0-3.1.0, relocation-masked sha1 e53fe06f8452 — checked: SCE database libkernl iGetTimerCount (relocation-masked sha1 e53fe06f8452); byte-identical (relocations masked) to persona-4:iGetTimerCount |
 | `iSetTimerHandler` | 0x0010EDA8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl iSetTimerHandler, SDK 3.1.0, relocation-masked sha1 deb108d3f1d5 — checked: SCE database libkernl iSetTimerHandler (relocation-masked sha1 deb108d3f1d5); byte-identical (relocations masked) to persona-4:iSetTimerHandler |
 | `SetTimerHandler` | 0x0010EEB8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl SetTimerHandler, SDK 2.8.0-3.1.0, relocation-masked sha1 1c21c4f5b5a8 — checked: SCE database libkernl SetTimerHandler (relocation-masked sha1 1c21c4f5b5a8); byte-identical (relocations masked) to persona-4:SetTimerHandler |
-| `TimerUSec2BusClock` | 0x0010EFE0 | propagated | byte-identical (relocations masked) to persona-4:TimerUSec2BusClock; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:TimerUSec2BusClock |
-| `_InitAlarm` | 0x0010F0E0 | propagated | byte-identical (relocations masked) to persona-4:_InitAlarm; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:_InitAlarm … — checked: byte-identical (relocations masked) to persona-4:_InitAlarm |
+| `TimerUSec2BusClock` | 0x0010EFE0 | propagated | byte-identical (relocations masked) to persona-4:TimerUSec2BusClock; named in fate-unlimited-codes-jp:TimerUSec2BusClock from: the SCE database's relocations … — checked: byte-identical (relocations masked) to persona-4:TimerUSec2BusClock |
+| `_InitAlarm` | 0x0010F0E0 | propagated | byte-identical (relocations masked) to persona-4:_InitAlarm; named in fate-unlimited-codes-jp:_InitAlarm from: the SCE database's relocations of matched SDK … — checked: byte-identical (relocations masked) to persona-4:_InitAlarm |
 | `SetTimerAlarm` | 0x0010F190 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl SetTimerAlarm, SDK 2.8.0-3.1.0, relocation-masked sha1 71f5fd41393b — checked: SCE database libkernl SetTimerAlarm (relocation-masked sha1 71f5fd41393b); byte-identical (relocations masked) to persona-4:SetTimerAlarm |
 | `iSetTimerAlarm` | 0x0010F2C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl iSetTimerAlarm, SDK 2.8.0-3.1.0, relocation-masked sha1 d06bcf31e535 — checked: SCE database libkernl iSetTimerAlarm (relocation-masked sha1 d06bcf31e535); byte-identical (relocations masked) to persona-4:iSetTimerAlarm |
 | `ReleaseTimerAlarm` | 0x0010F3B0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl ReleaseTimerAlarm, SDK 2.8.0-3.1.0, relocation-masked sha1 b9f2c66d3657 — checked: SCE database libkernl ReleaseTimerAlarm (relocation-masked sha1 b9f2c66d3657); byte-identical (relocations masked) to persona-4:ReleaseTimerAlarm |
 | `iReleaseTimerAlarm` | 0x0010F458 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl iReleaseTimerAlarm, SDK 2.8.0-3.1.0, relocation-masked sha1 60d307d13b92 — checked: SCE database libkernl iReleaseTimerAlarm (relocation-masked sha1 60d307d13b92); byte-identical (relocations masked) to persona-4:iReleaseTimerAlarm |
-| `sceSifInitRebootNotify` | 0x0010F4D0 | anchored | byte-identical (relocations masked) to persona-4:sceSifInitRebootNotify; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:sceSifInitRebootNotify; SCE database libkernl sceSifInitRebootNotify (relocation-masked sha1 027c8faca4c6, 186 … |
+| `sceSifInitRebootNotify` | 0x0010F4D0 | anchored | byte-identical (relocations masked) to persona-4:sceSifInitRebootNotify; named in fate-unlimited-codes-jp:sceSifInitRebootNotify from: the SCE database's … — checked: byte-identical (relocations masked) to persona-4:sceSifInitRebootNotify; SCE database libkernl sceSifInitRebootNotify (relocation-masked sha1 027c8faca4c6, 186 … |
 | `sceSifSetRebootNotifyBuffer` | 0x0010F4F8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifSetRebootNotifyBuffer, SDK 2.8.0-3.1.0, relocation-masked sha1 … — checked: SCE database libkernl sceSifSetRebootNotifyBuffer (relocation-masked sha1 6ba88c729124); byte-identical (relocations masked) to persona-4:sceSifSetRebootNotifyBuffer |
 | `sceSifAddRebootNotifyHandler` | 0x0010F578 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifAddRebootNotifyHandler, SDK 2.8.0-3.1.0, relocation-masked sha1 … — checked: SCE database libkernl sceSifAddRebootNotifyHandler (relocation-masked sha1 ddd9b94c6df9); byte-identical (relocations masked) to persona-4:sceSifAddRebootNotifyHandler |
 | `sceSifRemoveRebootNotifyHandler` | 0x0010F630 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libkernl sceSifRemoveRebootNotifyHandler, SDK 2.8.0-3.1.0, relocation-masked sha1 … — checked: SCE database libkernl sceSifRemoveRebootNotifyHandler (relocation-masked sha1 … |
@@ -542,17 +542,17 @@ Classes of evidence:
 | `_decodeOrSkip` | 0x00117560 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _decodeOrSkip, SDK 3.0.0-3.1.0, relocation-masked sha1 b4d89a7d0f6f — checked: SCE database libmpeg _decodeOrSkip (relocation-masked sha1 b4d89a7d0f6f); byte-identical (relocations masked) to persona-4:_decodeOrSkip |
 | `sceMpegClearRefBuff` | 0x001175A8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg sceMpegClearRefBuff, SDK 3.0.0-3.1.0, relocation-masked sha1 6b4debd993ea — checked: SCE database libmpeg sceMpegClearRefBuff (relocation-masked sha1 6b4debd993ea); byte-identical (relocations masked) to persona-4:sceMpegClearRefBuff |
 | `sceMpegGetPictureRAW8xy` | 0x00117600 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg sceMpegGetPictureRAW8xy, SDK 3.0.0-3.1.0, relocation-masked sha1 … — checked: SCE database libmpeg sceMpegGetPictureRAW8xy (relocation-masked sha1 f25c86ccd2f9); byte-identical (relocations masked) to persona-4:sceMpegGetPictureRAW8xy |
-| `sceMpegSetDefaultPtsGap` | 0x00117650 | anchored | byte-identical (relocations masked) to persona-4:sceMpegSetDefaultPtsGap; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:sceMpegSetDefaultPtsGap; SCE database libmpeg sceMpegSetDefaultPtsGap (relocation-masked sha1 6da65ad51815, 192 … |
+| `sceMpegSetDefaultPtsGap` | 0x00117650 | anchored | byte-identical (relocations masked) to persona-4:sceMpegSetDefaultPtsGap; named in fate-unlimited-codes-jp:sceMpegSetDefaultPtsGap from: SCE symbol database … — checked: byte-identical (relocations masked) to persona-4:sceMpegSetDefaultPtsGap; SCE database libmpeg sceMpegSetDefaultPtsGap (relocation-masked sha1 6da65ad51815, 192 … |
 | `sceMpegResetDefaultPtsGap` | 0x00117668 | anchored | SCE symbol database match below the scanner's floor (160 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg sceMpegResetDefaultPtsGap, SDK … — checked: SCE database libmpeg sceMpegResetDefaultPtsGap (relocation-masked sha1 5c186a8452d7, 160 … |
 | `sceMpegSetImageBuff` | 0x00117680 | anchored | SCE symbol database match below the scanner's floor (128 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg sceMpegSetImageBuff, SDK … — checked: SCE database libmpeg sceMpegSetImageBuff (relocation-masked sha1 66236389fe8a, 128 static … |
 | `sceMpegDispWidth` | 0x00117690 | anchored | SCE symbol database match below the scanner's floor (96 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg sceMpegDispWidth, SDK … — checked: SCE database libmpeg sceMpegDispWidth (relocation-masked sha1 6bbe41ef1acd, 96 static … |
 | `_sceMpegSetBrokenLink` | 0x001176D0 | anchored | SCE symbol database match below the scanner's floor (128 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _sceMpegSetBrokenLink, SDK … — checked: SCE database libmpeg _sceMpegSetBrokenLink (relocation-masked sha1 aec0c427021a, 128 … |
-| `_sceMpegSetPtm` | 0x001176E0 | anchored | byte-identical (relocations masked) to persona-4:_sceMpegSetPtm; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:_sceMpegSetPtm; SCE database libmpeg _sceMpegSetPtm (relocation-masked sha1 402a17010fbe, 192 static … |
+| `_sceMpegSetPtm` | 0x001176E0 | anchored | byte-identical (relocations masked) to persona-4:_sceMpegSetPtm; named in fate-unlimited-codes-jp:_sceMpegSetPtm from: SCE symbol database match below the … — checked: byte-identical (relocations masked) to persona-4:_sceMpegSetPtm; SCE database libmpeg _sceMpegSetPtm (relocation-masked sha1 402a17010fbe, 192 static … |
 | `_decPicture` | 0x001176F8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _decPicture, SDK 3.0.0-3.1.0, relocation-masked sha1 f291ef599136 — checked: SCE database libmpeg _decPicture (relocation-masked sha1 f291ef599136); byte-identical (relocations masked) to persona-4:_decPicture |
 | `_sceMpegAlalcInit` | 0x001177C8 | anchored | the SCE database's relocations of matched SDK functions call func_001177C8 _sceMpegAlalcInit — checked: the SCE database's relocations of 1 matched SDK call site(s) name it (sceMpegCreate +120) |
 | `_sceMpegAlalcSetDynamic` | 0x001177E0 | anchored | the SCE database's relocations of matched SDK functions call func_001177E0 _sceMpegAlalcSetDynamic — checked: the SCE database's relocations of 1 matched SDK call site(s) name it (sceMpegCreate +460) |
 | `_sceMpegAlalcFree` | 0x001177F0 | anchored | the SCE database's relocations of matched SDK functions call func_001177F0 _sceMpegAlalcFree — checked: the SCE database's relocations of 1 matched SDK call site(s) name it (_initSeq +216) |
-| `_sceMpegAlalcAlloc` | 0x00117800 | propagated | byte-identical (relocations masked) to persona-4:_sceMpegAlalcAlloc; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:_sceMpegAlalcAlloc |
+| `_sceMpegAlalcAlloc` | 0x00117800 | propagated | byte-identical (relocations masked) to persona-4:_sceMpegAlalcAlloc; named in fate-unlimited-codes-jp:_sceMpegAlalcAlloc from: the SCE database's relocations … — checked: byte-identical (relocations masked) to persona-4:_sceMpegAlalcAlloc |
 | `_cpr8` | 0x001178D8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _cpr8, SDK 3.0.0-3.1.0, relocation-masked sha1 6fffa54b68fc — checked: SCE database libmpeg _cpr8 (relocation-masked sha1 6fffa54b68fc); byte-identical (relocations masked) to persona-4:_cpr8 |
 | `_dispRefImage` | 0x00117B68 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _dispRefImage, SDK 3.0.0-3.1.0, relocation-masked sha1 20e9bb99534d — checked: SCE database libmpeg _dispRefImage (relocation-masked sha1 20e9bb99534d); byte-identical (relocations masked) to persona-4:_dispRefImage |
 | `_dispRefImageField` | 0x00117E28 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libmpeg _dispRefImageField, SDK 3.0.0-3.1.0, relocation-masked sha1 4fd503b7bd7c — checked: SCE database libmpeg _dispRefImageField (relocation-masked sha1 4fd503b7bd7c); byte-identical (relocations masked) to persona-4:_dispRefImageField |
@@ -693,20 +693,20 @@ Classes of evidence:
 | `_realloc_r` | 0x00123540 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc _realloc_r, SDK 1.6.5-3.0.0, relocation-masked sha1 bd05f0ebbaf3 — checked: SCE database libc _realloc_r (relocation-masked sha1 bd05f0ebbaf3) |
 | `__srefill` | 0x00123AD0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc __srefill, SDK 1.6.5-3.0.0, relocation-masked sha1 0163531c0a1f — checked: SCE database libc __srefill (relocation-masked sha1 0163531c0a1f) |
 | `finite` | 0x00123C90 | anchored | the SCE database's relocations of matched SDK functions call func_00123C90 finite — checked: the SCE database's relocations of 6 matched SDK call site(s) name it (pow +316) |
-| `isinf` | 0x00123CB0 | propagated | byte-identical (relocations masked) to stretch-panic:isinf; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:isinf; named … — checked: byte-identical (relocations masked) to stretch-panic:isinf |
-| `isnan` | 0x00123CF8 | propagated | byte-identical (relocations masked) to stretch-panic:isnan; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:isnan; named … — checked: byte-identical (relocations masked) to stretch-panic:isnan |
+| `isinf` | 0x00123CB0 | propagated | byte-identical (relocations masked) to stretch-panic:isinf; named there from: the SCE database's relocations of matched SDK functions call func_001147A8 isinf — checked: byte-identical (relocations masked) to stretch-panic:isinf |
+| `isnan` | 0x00123CF8 | propagated | byte-identical (relocations masked) to stretch-panic:isnan; named there from: the SCE database's relocations of matched SDK functions call func_001147F0 isnan — checked: byte-identical (relocations masked) to stretch-panic:isnan |
 | `scalbn` | 0x00123D30 | anchored | the SCE database's relocations of matched SDK functions call func_00123D30 scalbn — checked: the SCE database's relocations of 5 matched SDK call site(s) name it (__ieee754_pow +3264) |
 | `_sbrk_r` | 0x00123EE8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc _sbrk_r, SDK 1.4.2-3.0.0, relocation-masked sha1 612777cf7736 — checked: SCE database libc _sbrk_r (relocation-masked sha1 612777cf7736); byte-identical (relocations masked) to stretch-panic:_sbrk_r |
-| `finitef` | 0x00123F78 | propagated | byte-identical (relocations masked) to stretch-panic:finitef; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:finitef; named … — checked: byte-identical (relocations masked) to stretch-panic:finitef |
-| `isnanf` | 0x00123FA0 | propagated | byte-identical (relocations masked) to stretch-panic:isnanf; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:isnanf; named … — checked: byte-identical (relocations masked) to stretch-panic:isnanf |
-| `scalbnf` | 0x00123FC8 | propagated | byte-identical (relocations masked) to stretch-panic:scalbnf; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:scalbnf; named … — checked: byte-identical (relocations masked) to stretch-panic:scalbnf |
+| `finitef` | 0x00123F78 | propagated | byte-identical (relocations masked) to stretch-panic:finitef; named in fate-unlimited-codes-jp:finitef from: the SCE database's relocations of matched SDK … — checked: byte-identical (relocations masked) to stretch-panic:finitef |
+| `isnanf` | 0x00123FA0 | propagated | byte-identical (relocations masked) to stretch-panic:isnanf; named there from: the SCE database's relocations of matched SDK functions call func_00114D40 … — checked: byte-identical (relocations masked) to stretch-panic:isnanf |
+| `scalbnf` | 0x00123FC8 | propagated | byte-identical (relocations masked) to stretch-panic:scalbnf; named there from: the SCE database's relocations of matched SDK functions call func_00114D68 … — checked: byte-identical (relocations masked) to stretch-panic:scalbnf |
 | `_sprintf_r` | 0x00124128 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc _sprintf_r, SDK 1.6.1-3.0.0, relocation-masked sha1 3d22e79d4456 — checked: SCE database libc _sprintf_r (relocation-masked sha1 3d22e79d4456) |
 | `sprintf` | 0x00124190 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc sprintf, SDK 1.6.1-3.0.0, relocation-masked sha1 16fe70c10502 — checked: SCE database libc sprintf (relocation-masked sha1 16fe70c10502) |
 | `sscanf` | 0x00124208 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc sscanf, SDK 1.6.5-3.0.0, relocation-masked sha1 5b239c8b9aee — checked: SCE database libc sscanf (relocation-masked sha1 5b239c8b9aee) |
 | `__sread` | 0x00124290 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc __sread, SDK 1.4.2-3.0.0, relocation-masked sha1 16be9fdcaded — checked: SCE database libc __sread (relocation-masked sha1 16be9fdcaded); byte-identical (relocations masked) to stretch-panic:__sread |
 | `__swrite` | 0x001242F8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc __swrite, SDK 1.4.2-3.0.0, relocation-masked sha1 83aa27776170 — checked: SCE database libc __swrite (relocation-masked sha1 83aa27776170); byte-identical (relocations masked) to stretch-panic:__swrite |
 | `__sseek` | 0x00124378 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc __sseek, SDK 1.4.2-3.0.0, relocation-masked sha1 483d0652b33b — checked: SCE database libc __sseek (relocation-masked sha1 483d0652b33b); byte-identical (relocations masked) to stretch-panic:__sseek |
-| `__sclose` | 0x001243E0 | anchored | byte-identical (relocations masked) to stretch-panic:__sclose; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:__sclose; named … — checked: byte-identical (relocations masked) to stretch-panic:__sclose; SCE database libc __sclose (relocation-masked sha1 8b6fe9aff1f1, 250 static bits, below … |
+| `__sclose` | 0x001243E0 | anchored | byte-identical (relocations masked) to stretch-panic:__sclose; named in fate-unlimited-codes-jp:__sclose from: SCE symbol database match below the scanner's … — checked: byte-identical (relocations masked) to stretch-panic:__sclose; SCE database libc __sclose (relocation-masked sha1 8b6fe9aff1f1, 250 static bits, below … |
 | `strcasecmp` | 0x00124400 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc strcasecmp, SDK 1.6.5-2.8.0, relocation-masked sha1 a02c570a2d1e — checked: SCE database libc strcasecmp (relocation-masked sha1 a02c570a2d1e) |
 | `strcat` | 0x001244B8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc strcat, SDK 1.6.3-3.1.0, relocation-masked sha1 a9f8fc5d20cb — checked: SCE database libc strcat (relocation-masked sha1 a9f8fc5d20cb); byte-identical (relocations masked) to persona-4:strcat |
 | `strchr` | 0x001245E8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libc strchr, SDK 1.6.3-3.1.0, relocation-masked sha1 5805a9aa176f — checked: SCE database libc strchr (relocation-masked sha1 5805a9aa176f); byte-identical (relocations masked) to persona-4:strchr |
@@ -762,7 +762,7 @@ Classes of evidence:
 | `tan` | 0x0012E580 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm tan, SDK 1.6.5-2.3.0, relocation-masked sha1 b36f45303670 — checked: SCE database libm tan (relocation-masked sha1 b36f45303670) |
 | `atanf` | 0x0012E610 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm atanf, SDK 1.4.2-3.0.0, relocation-masked sha1 cdec2e2cfc7d — checked: SCE database libm atanf (relocation-masked sha1 cdec2e2cfc7d); byte-identical (relocations masked) to stretch-panic:atanf |
 | `cosf` | 0x0012E8B8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm cosf, SDK 1.4.2-3.0.0, relocation-masked sha1 4abe8df831f4 — checked: SCE database libm cosf (relocation-masked sha1 4abe8df831f4); byte-identical (relocations masked) to stretch-panic:cosf |
-| `fabsf` | 0x0012E9A0 | anchored | byte-identical (relocations masked) to stretch-panic:fabsf; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:fabsf; named … — checked: byte-identical (relocations masked) to stretch-panic:fabsf; SCE database libm fabsf (relocation-masked sha1 ff32a5fc0ed8, 224 static bits, below the … |
+| `fabsf` | 0x0012E9A0 | anchored | byte-identical (relocations masked) to stretch-panic:fabsf; named there from: the SCE database's relocations of matched SDK functions call func_00114C10 fabsf — checked: byte-identical (relocations masked) to stretch-panic:fabsf; SCE database libm fabsf (relocation-masked sha1 ff32a5fc0ed8, 224 static bits, below the … |
 | `floorf` | 0x0012E9C0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm floorf, SDK 1.4.2-3.0.0, relocation-masked sha1 77ab02417656 — checked: SCE database libm floorf (relocation-masked sha1 77ab02417656); byte-identical (relocations masked) to stretch-panic:floorf |
 | `sinf` | 0x0012EAA8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm sinf, SDK 1.4.2-3.0.0, relocation-masked sha1 9d9761eb28a4 — checked: SCE database libm sinf (relocation-masked sha1 9d9761eb28a4); byte-identical (relocations masked) to stretch-panic:sinf |
 | `log10` | 0x0012EB98 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libm log10, SDK 2.3.0, relocation-masked sha1 c4dfac5fe1ac — checked: SCE database libm log10 (relocation-masked sha1 c4dfac5fe1ac) |
@@ -809,39 +809,39 @@ Classes of evidence:
 | `__negsf2` | 0x00133050 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libgcc __negsf2, SDK 1.4.2-2.8.0, relocation-masked sha1 e2b62b7f9d13 — checked: SCE database libgcc __negsf2 (relocation-masked sha1 e2b62b7f9d13); byte-identical (relocations masked) to stretch-panic:__negsf2 |
 | `__make_fp` | 0x00133088 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libgcc __make_fp, SDK 1.4.2-2.8.0, relocation-masked sha1 9ddb04cffdc5 — checked: SCE database libgcc __make_fp (relocation-masked sha1 9ddb04cffdc5); byte-identical (relocations masked) to stretch-panic:__make_fp |
 | `fptodp` | 0x001330B8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libgcc fptodp, SDK 1.4.2-2.8.0, relocation-masked sha1 6761db1ebd64 — checked: SCE database libgcc fptodp (relocation-masked sha1 6761db1ebd64); byte-identical (relocations masked) to stretch-panic:fptodp |
-| `ADXB_DecodeHeaderAdx` | 0x00135450 | anchored | its message 'E1060101 ADXB_DecodeHeaderAdx:' gives this name — checked: references the string 'E1060101 ADXB_DecodeHeaderAdx: ' |
-| `adxf_ChkPrmPt` | 0x00138EB8 | anchored | its message 'E9040801:partition ID is range outsi…' gives this name — checked: references the string 'E9040801:partition ID is range outsi…' |
+| `ADXB_DecodeHeaderAdx` | 0x00135450 | propagated | byte-identical (relocations masked) to persona-4:ADXB_DecodeHeaderAdx; named in fate-unlimited-codes-jp:ADXB_DecodeHeaderAdx from: its message 'E1060101 … — checked: byte-identical (relocations masked) to persona-4:ADXB_DecodeHeaderAdx |
+| `adxf_ChkPrmPt` | 0x00138EB8 | propagated | byte-identical (relocations masked) to persona-4:adxf_ChkPrmPt; named in fate-unlimited-codes-jp:adxf_ChkPrmPt from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxf_ChkPrmPt |
 | `adxf_GetPtStat` | 0x00139A90 | anchored | its message "E0041303:illigal parameter 'ptid'.(adxf_GetPtStat)" gives this name — checked: references the string "E0041303:illigal parameter 'ptid'.(adxf_" |
 | `adxf_CreateAdxFs` | 0x00139FD8 | anchored | its message 'E04041201:not enough ADXF handle (ad…' gives this name — checked: references the string 'E04041201:not enough ADXF handle (ad…' |
 | `adxf_SetFileInfoEx` | 0x0013A070 | anchored | its message 'E9081901:illigal parameter fname=nul…' gives this name — checked: references the string 'E9081901:illigal parameter fname=nul…' |
-| `adxf_ReadSj32` | 0x0013ACD8 | anchored | its message "E9040811:'adxf' is NULL.(adxf_ReadSj32)" gives this name — checked: references the string "E9040811:'adxf' is NULL.(adxf_ReadSj32)" |
+| `adxf_ReadSj32` | 0x0013ACD8 | propagated | byte-identical (relocations masked) to persona-4:adxf_ReadSj32; named in fate-unlimited-codes-jp:adxf_ReadSj32 from: its message "E9040811:'adxf' is … — checked: byte-identical (relocations masked) to persona-4:adxf_ReadSj32 |
 | `adxf_ReadNw32` | 0x0013AE30 | anchored | its message "E9040816:'adxf' is NULL.(adxf_ReadNw32)" gives this name — checked: references the string "E9040816:'adxf' is NULL.(adxf_ReadNw32)" |
-| `adxf_ReadNw` | 0x0013B090 | anchored | its message "E0120401:'buf' isn't 64byte alignment.(adxf_ReadNw)" gives this name — checked: references the string "E0120401:'buf' isn't 64byte alignment.(a" |
+| `adxf_ReadNw` | 0x0013B090 | propagated | byte-identical (relocations masked) to persona-4:adxf_ReadNw; named in fate-unlimited-codes-jp:adxf_ReadNw from: its message "E0120401:'buf' isn't 64byte … — checked: byte-identical (relocations masked) to persona-4:adxf_ReadNw |
 | `adxf_Stop` | 0x0013B108 | anchored | its message "E9040822:'adxf' is NULL.(adxf_Stop)" gives this name — checked: references the string "E9040822:'adxf' is NULL.(adxf_Stop)" |
 | `adxf_StopNw` | 0x0013B230 | anchored | its message "E2092301:'adxf' is NULL.(adxf_StopNw)" gives this name — checked: references the string "E2092301:'adxf' is NULL.(adxf_StopNw)" |
 | `adxf_Seek` | 0x0013B520 | anchored | its message "E9040825:'adxf' is NULL.(adxf_Seek)" gives this name — checked: references the string "E9040825:'adxf' is NULL.(adxf_Seek)" |
 | `adxf_GetFsizeSct` | 0x0013B6F8 | anchored | its message "E9040828:'adxf' is NULL.(adxf_GetFsizeSct)" gives this name — checked: references the string "E9040828:'adxf' is NULL.(adxf_GetFsizeSc" |
 | `adxf_GetFsizeByte64` | 0x0013B800 | anchored | its message "E2005101911:'adxf' is NULL.(adxf_GetFsizeByte64)" gives this name — checked: references the string "E2005101911:'adxf' is NULL.(adxf_GetFsiz" |
-| `adxf_GetNumReqSct` | 0x0013B910 | anchored | its message "E9040830:'adxf' is NULL.(adxf_GetNumReqSct)" gives this name — checked: references the string "E9040830:'adxf' is NULL.(adxf_GetNumReqS" |
+| `adxf_GetNumReqSct` | 0x0013B910 | propagated | byte-identical (relocations masked) to persona-4:adxf_GetNumReqSct; named in fate-unlimited-codes-jp:adxf_GetNumReqSct from: its message "E9040830:'adxf' is … — checked: byte-identical (relocations masked) to persona-4:adxf_GetNumReqSct |
 | `adxf_GetNumReadSct` | 0x0013B998 | anchored | its message "E9040831:'adxf' is NULL.(adxf_GetNumReadSct)" gives this name — checked: references the string "E9040831:'adxf' is NULL.(adxf_GetNumRead" |
-| `adxf_GetStat` | 0x0013BA00 | anchored | its message "E9040832:'adxf' is NULL.(adxf_GetStat)" gives this name — checked: references the string "E9040832:'adxf' is NULL.(adxf_GetStat)" |
+| `adxf_GetStat` | 0x0013BA00 | propagated | byte-identical (relocations masked) to persona-4:adxf_GetStat; named in fate-unlimited-codes-jp:adxf_GetStat from: its message "E9040832:'adxf' is … — checked: byte-identical (relocations masked) to persona-4:adxf_GetStat |
 | `ADXT_Finish` | 0x0013C698 | anchored | its message 'E2006100201: ADXT_Finish function ha…' gives this name — checked: references the string 'E2006100201: ADXT_Finish function ha…' |
-| `adxt_EntryFnameRange` | 0x0013C8B8 | anchored | its message 'E02080848 adxt_EntryFnameRange: para…' gives this name — checked: references the string 'E02080848 adxt_EntryFnameRange: para…' |
-| `adxt_EntryAfs` | 0x0013C978 | anchored | its message 'E02080855 adxt_EntryAfs: parameter e…' gives this name — checked: references the string 'E02080855 adxt_EntryAfs: parameter e…' |
+| `adxt_EntryFnameRange` | 0x0013C8B8 | propagated | byte-identical (relocations masked) to persona-4:adxt_EntryFnameRange; named in fate-unlimited-codes-jp:adxt_EntryFnameRange from: its message "…" gives this … — checked: byte-identical (relocations masked) to persona-4:adxt_EntryFnameRange |
+| `adxt_EntryAfs` | 0x0013C978 | propagated | byte-identical (relocations masked) to persona-4:adxt_EntryAfs; named in fate-unlimited-codes-jp:adxt_EntryAfs from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_EntryAfs |
 | `adxt_StartSeamless` | 0x0013CA70 | anchored | its message 'E02080850 adxt_StartSeamless: parame…' gives this name — checked: references the string 'E02080850 adxt_StartSeamless: parame…' |
 | `adxt_SetSeamlessLp` | 0x0013CB60 | anchored | its message 'E02080851 adxt_SetSeamlessLp: parame…' gives this name — checked: references the string 'E02080851 adxt_SetSeamlessLp: parame…' |
-| `adxt_StartFnameRangeLp` | 0x0013CC50 | anchored | its message 'E02080852 adxt_StartFnameRangeLp: pa…' gives this name — checked: references the string 'E02080852 adxt_StartFnameRangeLp: pa…' |
-| `adxt_StartAfsLp` | 0x0013CD50 | anchored | its message 'E0405100 adxt_StartAfsLp: parameter …' gives this name — checked: references the string 'E0405100 adxt_StartAfsLp: parameter …' |
+| `adxt_StartFnameRangeLp` | 0x0013CC50 | propagated | byte-identical (relocations masked) to persona-4:adxt_StartFnameRangeLp; named in fate-unlimited-codes-jp:adxt_StartFnameRangeLp from: its message "…" gives … — checked: byte-identical (relocations masked) to persona-4:adxt_StartFnameRangeLp |
+| `adxt_StartAfsLp` | 0x0013CD50 | propagated | byte-identical (relocations masked) to persona-4:adxt_StartAfsLp; named in fate-unlimited-codes-jp:adxt_StartAfsLp from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_StartAfsLp |
 | `adxt_GetNumFiles` | 0x0013CE40 | anchored | its message 'E02080854 adxt_GetNumFiles: paramete…' gives this name — checked: references the string 'E02080854 adxt_GetNumFiles: paramete…' |
-| `adxt_ResetEntry` | 0x0013CEA8 | anchored | its message 'E02080849 adxt_ResetEntry: parameter…' gives this name — checked: references the string 'E02080849 adxt_ResetEntry: parameter…' |
-| `ADXRNA_GetStat` | 0x0013F490 | anchored | byte-identical (relocations masked) to persona-4:ADXRNA_GetStat; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:ADXRNA_GetStat; references the string D_004E62E8 'ADXRNA_GetStat: not implemented\n' |
+| `adxt_ResetEntry` | 0x0013CEA8 | propagated | byte-identical (relocations masked) to persona-4:adxt_ResetEntry; named in fate-unlimited-codes-jp:adxt_ResetEntry from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_ResetEntry |
+| `ADXRNA_GetStat` | 0x0013F490 | anchored | byte-identical (relocations masked) to persona-4:ADXRNA_GetStat; named in fate-unlimited-codes-jp:ADXRNA_GetStat from: debug string D_004E62E8 begins with this … — checked: byte-identical (relocations masked) to persona-4:ADXRNA_GetStat; references the string D_004E62E8 'ADXRNA_GetStat: not implemented\n' |
 | `adxsjd_decode_prep` | 0x0013FAA0 | anchored | it prints 'E04102501 adxsjd_decode_prep: ' when its own data check fails; its other message, ADXB_DecodeHeader, follows a negative result of func_001357E8 and … — checked: references the string 'E04102501 adxsjd_decode_prep: ' |
 | `adxsjd_decexec_start` | 0x0013FF30 | anchored | its message 'E07021901 adxsjd_decexec_start:' gives this name — checked: references the string 'E07021901 adxsjd_decexec_start: ' |
 | `adxstmf_stat_exec` | 0x00141F98 | anchored | its message "E02110501 adxstmf_stat_exec: can't open" gives this name — checked: references the string "E02110501 adxstmf_stat_exec: can't open " |
 | `adxt_Create` | 0x00143338 | anchored | its message 'E02080804 adxt_Create: parameter error' gives this name — checked: references the string 'E02080804 adxt_Create: parameter error' |
-| `adxt_Destroy` | 0x001437A8 | anchored | its message 'E02080805 adxt_Destroy: parameter error' gives this name — checked: references the string 'E02080805 adxt_Destroy: parameter error' |
+| `adxt_Destroy` | 0x001437A8 | propagated | byte-identical (relocations masked) to persona-4:adxt_Destroy; named in fate-unlimited-codes-jp:adxt_Destroy from: its message 'E02080805 adxt_Destroy: … — checked: byte-identical (relocations masked) to persona-4:adxt_Destroy |
 | `adxt_StartSj` | 0x00143C60 | anchored | its message 'E02080812 adxt_StartSj: parameter error' gives this name — checked: references the string 'E02080812 adxt_StartSj: parameter error' |
-| `adxt_Stop` | 0x00143DE8 | anchored | its message 'E02080813 adxt_Stop: parameter error' gives this name — checked: references the string 'E02080813 adxt_Stop: parameter error' |
+| `adxt_Stop` | 0x00143DE8 | propagated | byte-identical (relocations masked) to persona-4:adxt_Stop; named in fate-unlimited-codes-jp:adxt_Stop from: its message 'E02080813 adxt_Stop: parameter error' … — checked: byte-identical (relocations masked) to persona-4:adxt_Stop |
 | `adxt_GetStat` | 0x00143EE0 | anchored | its message 'E02080814 adxt_GetStat: parameter error' gives this name — checked: references the string 'E02080814 adxt_GetStat: parameter error' |
 | `adxt_GetTime` | 0x00144278 | anchored | its message 'E02080815 adxt_GetTime: parameter error' gives this name — checked: references the string 'E02080815 adxt_GetTime: parameter error' |
 | `adxt_GetNumSmpl` | 0x00144630 | anchored | its message 'E02080817 adxt_GetNumSmpl: parameter…' gives this name — checked: references the string 'E02080817 adxt_GetNumSmpl: parameter…' |
@@ -850,68 +850,69 @@ Classes of evidence:
 | `adxt_GetHdrLen` | 0x001447C8 | anchored | its message 'E02080822 adxt_GetHdrLen: parameter …' gives this name — checked: references the string 'E02080822 adxt_GetHdrLen: parameter …' |
 | `adxt_GetFmtBps` | 0x00144850 | anchored | its message 'E02080821 adxt_GetFmtBps: parameter …' gives this name — checked: references the string 'E02080821 adxt_GetFmtBps: parameter …' |
 | `adxt_SetOutPan` | 0x001448F0 | anchored | its message 'E02080825 adxt_SetOutPan: Null point…' gives this name — checked: references the string 'E02080825 adxt_SetOutPan: Null point…' |
-| `adxt_GetOutPan` | 0x00144AA0 | anchored | its message 'E02080826 adxt_GetOutPan: parameter …' gives this name — checked: references the string 'E02080826 adxt_GetOutPan: parameter …' |
+| `adxt_GetOutPan` | 0x00144AA0 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetOutPan; named in fate-unlimited-codes-jp:adxt_GetOutPan from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_GetOutPan |
 | `adxt_SetOutBalance` | 0x00144B20 | anchored | its message 'E02080870 adxt_SetOutBalance: parame…' gives this name — checked: references the string 'E02080870 adxt_SetOutBalance: parame…' |
 | `adxt_GetOutBalance` | 0x00144BE0 | anchored | its message 'E02080871 adxt_GetOutBalance: parame…' gives this name — checked: references the string 'E02080871 adxt_GetOutBalance: parame…' |
-| `adxt_SetOutVol` | 0x00144C50 | anchored | its message 'E02080823 adxt_SetOutVol: parameter …' gives this name — checked: references the string 'E02080823 adxt_SetOutVol: parameter …' |
+| `adxt_SetOutVol` | 0x00144C50 | propagated | byte-identical (relocations masked) to persona-4:adxt_SetOutVol; named in fate-unlimited-codes-jp:adxt_SetOutVol from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_SetOutVol |
 | `adxt_GetOutVol` | 0x00144CF8 | anchored | its message 'E02080824 adxt_GetOutVol: parameter …' gives this name — checked: references the string 'E02080824 adxt_GetOutVol: parameter …' |
-| `adxt_SetSvrFreq` | 0x00144FC8 | anchored | its message 'E02080840 adxt_SetSvrFreq: parameter…' gives this name — checked: references the string 'E02080840 adxt_SetSvrFreq: parameter…' |
-| `adxt_SetReloadTime` | 0x00145060 | anchored | its message 'E02080838 adxt_SetReloadTime: parame…' gives this name — checked: references the string 'E02080838 adxt_SetReloadTime: parame…' |
-| `adxt_ResetReloadTime` | 0x00145140 | anchored | its message 'E03111501 adxt_ResetReloadTime: para…' gives this name — checked: references the string 'E03111501 adxt_ResetReloadTime: para…' |
-| `adxt_SetReloadSct` | 0x00145200 | anchored | its message 'E02080839 adxt_SetReloadSct: paramet…' gives this name — checked: references the string 'E02080839 adxt_SetReloadSct: paramet…' |
-| `adxt_GetNumSctIbuf` | 0x00145298 | anchored | its message 'E02080834 adxt_GetNumSctIbuf: parame…' gives this name — checked: references the string 'E02080834 adxt_GetNumSctIbuf: parame…' |
-| `adxt_GetNumSmplObuf` | 0x00145340 | anchored | its message 'E02080837 adxt_GetNumSmplObuf: param…' gives this name — checked: references the string 'E02080837 adxt_GetNumSmplObuf: param…' |
-| `adxt_GetIbufRemainTime` | 0x001453E8 | anchored | its message 'E02080835 adxt_GetIbufRemainTime: pa…' gives this name — checked: references the string 'E02080835 adxt_GetIbufRemainTime: pa…' |
+| `adxt_SetSvrFreq` | 0x00144FC8 | propagated | byte-identical (relocations masked) to persona-4:adxt_SetSvrFreq; named in fate-unlimited-codes-jp:adxt_SetSvrFreq from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_SetSvrFreq |
+| `adxt_SetReloadTime` | 0x00145060 | propagated | byte-identical (relocations masked) to persona-4:adxt_SetReloadTime; named in fate-unlimited-codes-jp:adxt_SetReloadTime from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_SetReloadTime |
+| `adxt_ResetReloadTime` | 0x00145140 | propagated | byte-identical (relocations masked) to persona-4:adxt_ResetReloadTime; named in fate-unlimited-codes-jp:adxt_ResetReloadTime from: its message "…" gives this … — checked: byte-identical (relocations masked) to persona-4:adxt_ResetReloadTime |
+| `adxt_SetReloadSct` | 0x00145200 | propagated | byte-identical (relocations masked) to persona-4:adxt_SetReloadSct; named in fate-unlimited-codes-jp:adxt_SetReloadSct from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_SetReloadSct |
+| `adxt_GetNumSctIbuf` | 0x00145298 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetNumSctIbuf; named in fate-unlimited-codes-jp:adxt_GetNumSctIbuf from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_GetNumSctIbuf |
+| `adxt_GetNumSmplObuf` | 0x00145340 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetNumSmplObuf; named in fate-unlimited-codes-jp:adxt_GetNumSmplObuf from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_GetNumSmplObuf |
+| `adxt_GetIbufRemainTime` | 0x001453E8 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetIbufRemainTime; named in fate-unlimited-codes-jp:adxt_GetIbufRemainTime from: its message "…" gives … — checked: byte-identical (relocations masked) to persona-4:adxt_GetIbufRemainTime |
 | `adxt_IsCompleted` | 0x001455F8 | anchored | its message 'E02080802 adxt_IsCompleted: paramete…' gives this name — checked: references the string 'E02080802 adxt_IsCompleted: paramete…' |
-| `adxt_GetErrCode` | 0x00145898 | anchored | its message 'E02080843 adxt_GetErrCode: parameter…' gives this name — checked: references the string 'E02080843 adxt_GetErrCode: parameter…' |
-| `adxt_ClearErrCode` | 0x001458F8 | anchored | its message 'E02080844 adxt_ClearErrCode: paramet…' gives this name — checked: references the string 'E02080844 adxt_ClearErrCode: paramet…' |
+| `adxt_GetErrCode` | 0x00145898 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetErrCode; named in fate-unlimited-codes-jp:adxt_GetErrCode from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_GetErrCode |
+| `adxt_ClearErrCode` | 0x001458F8 | propagated | byte-identical (relocations masked) to persona-4:adxt_ClearErrCode; named in fate-unlimited-codes-jp:adxt_ClearErrCode from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_ClearErrCode |
 | `adxt_GetLpCnt` | 0x00145970 | anchored | its message 'E02080829 adxt_GetLpCnt: parameter e…' gives this name — checked: references the string 'E02080829 adxt_GetLpCnt: parameter e…' |
 | `adxt_SetLpFlg` | 0x001459E0 | anchored | its message 'E02080828 adxt_SetLpFlg: parameter e…' gives this name — checked: references the string 'E02080828 adxt_SetLpFlg: parameter e…' |
 | `adxt_GetInputSj` | 0x00145B48 | anchored | its message 'E02080833 adxt_GetInputSj: parameter…' gives this name — checked: references the string 'E02080833 adxt_GetInputSj: parameter…' |
 | `adxt_SetWaitPlayStart` | 0x00145BB8 | anchored | its message 'E02080830 adxt_SetWaitPlayStart: par…' gives this name — checked: references the string 'E02080830 adxt_SetWaitPlayStart: par…' |
 | `adxt_IsReadyPlayStart` | 0x00145C20 | anchored | its message 'E02080831 adxt_IsReadyPlayStart: par…' gives this name — checked: references the string 'E02080831 adxt_IsReadyPlayStart: par…' |
-| `adxt_Pause` | 0x00145C90 | anchored | its message 'E02080846 adxt_Pause: parameter error' gives this name — checked: references the string 'E02080846 adxt_Pause: parameter error' |
-| `adxt_GetStatPause` | 0x00145DF8 | anchored | its message 'E02080847 adxt_GetStatPause: paramet…' gives this name — checked: references the string 'E02080847 adxt_GetStatPause: paramet…' |
+| `adxt_Pause` | 0x00145C90 | propagated | byte-identical (relocations masked) to persona-4:adxt_Pause; named in fate-unlimited-codes-jp:adxt_Pause from: its message 'E02080846 adxt_Pause: parameter … — checked: byte-identical (relocations masked) to persona-4:adxt_Pause |
+| `adxt_GetStatPause` | 0x00145DF8 | propagated | byte-identical (relocations masked) to persona-4:adxt_GetStatPause; named in fate-unlimited-codes-jp:adxt_GetStatPause from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_GetStatPause |
 | `adxt_GetDecNumSmpl` | 0x001464B8 | anchored | its message 'E02080818 adxt_GetDecNumSmpl: parame…' gives this name — checked: references the string 'E02080818 adxt_GetDecNumSmpl: parame…' |
 | `adxt_GetDecDtLen` | 0x00146528 | anchored | its message 'E04041901 adxt_GetDecDtLen: paramete…' gives this name — checked: references the string 'E04041901 adxt_GetDecDtLen: paramete…' |
 | `adxt_SetKeyString` | 0x001469B0 | anchored | its message 'E02080860 adxt_SetKeyString: paramet…' gives this name — checked: references the string 'E02080860 adxt_SetKeyString: paramet…' |
-| `adxt_StartAfs` | 0x00146BB8 | anchored | its message 'E02080811 adxt_StartAfs: parameter e…' gives this name — checked: references the string 'E02080811 adxt_StartAfs: parameter e…' |
+| `adxt_StartAfs` | 0x00146BB8 | propagated | byte-identical (relocations masked) to persona-4:adxt_StartAfs; named in fate-unlimited-codes-jp:adxt_StartAfs from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_StartAfs |
 | `adxt_StartFnameRange` | 0x00146D10 | anchored | its message 'E02080807 adxt_StartFnameRange: para…' gives this name — checked: references the string 'E02080807 adxt_StartFnameRange: para…' |
 | `adxt_StartMem2` | 0x00146ED0 | anchored | it prints 'E02080809 adxt_StartMem2: parameter …' when one of its three arguments is invalid — checked: references the string 'E02080809 adxt_StartMem2: parameter …' |
 | `adxt_StartMemIdx` | 0x00146FF8 | anchored | its message 'E02080810 adxt_StartMemIdx: paramete…' gives this name — checked: references the string 'E02080810 adxt_StartMemIdx: paramete…' |
-| `adxt_trap_entry` | 0x001472E0 | anchored | its message 'E8101201 adxt_trap_entry: not enough…' gives this name — checked: references the string 'E8101201 adxt_trap_entry: not enough…' |
+| `adxt_trap_entry` | 0x001472E0 | propagated | byte-identical (relocations masked) to persona-4:adxt_trap_entry; named in fate-unlimited-codes-jp:adxt_trap_entry from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_trap_entry |
 | `adxt_stat_decinfo` | 0x00147920 | anchored | its message "E9081001 adxt_stat_decinfo: can't play this number of channels" gives this name — checked: references the string "E9081001 adxt_stat_decinfo: can't play t" |
-| `adxt_ExecHndl` | 0x00148708 | anchored | its message 'E02080842 adxt_ExecHndl: parameter e…' gives this name — checked: references the string 'E02080842 adxt_ExecHndl: parameter e…' |
-| `DTR_ExecHndl` | 0x0014C7C0 | anchored | byte-identical (relocations masked) to persona-4:DTR_ExecHndl; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:DTR_ExecHndl … — checked: byte-identical (relocations masked) to persona-4:DTR_ExecHndl; references the string D_004E8070 'DTR_ExecHndl: Internal Error\n'; references the string D_004E8090 'DTR_ExecHndl: Internal Error len\n'; references the string D_004E80E8 'DTR_ExecHndl: Internal Error cks.data\n'; references the string D_004E8110 'DTR_ExecHndl: Internal Error ckd.data\n' |
-| `DTR_Init` | 0x0014CBF0 | anchored | byte-identical (relocations masked) to persona-4:DTR_Init; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:DTR_Init; named … — checked: byte-identical (relocations masked) to persona-4:DTR_Init; references the string D_004E8138 'DTR_Init: in (%d)\n'; references the string D_004E8150 'DTR_Init: out\n' |
-| `DTX_Create` | 0x0014D108 | anchored | byte-identical (relocations masked) to persona-4:DTX_Create; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:DTX_Create … — checked: byte-identical (relocations masked) to persona-4:DTX_Create; references the string D_004E8230 "DTX_Create: can't create DTX of server\n" |
-| `DTX_Init` | 0x0014D498 | anchored | its message 'E0092101: DTX_Init bind errr' gives this name — checked: references the string 'E0092101: DTX_Init bind errr\n' |
-| `dvCiGetFileSize` | 0x0014DAC8 | anchored | its message 'E0092901:fname is null.(dvCiGetFileS…' gives this name — checked: references the string 'E0092901:fname is null.(dvCiGetFileS…' |
-| `dvCiOpen` | 0x0014DBE0 | anchored | its message 'E0092908:fname is null.(dvCiOpen)' gives this name — checked: references the string 'E0092908:fname is null.(dvCiOpen)' |
-| `dvCiReqRd` | 0x0014DE80 | anchored | its message 'E0092913:nsct < 0.(dvCiReqRd)' gives this name — checked: references the string 'E0092913:nsct < 0.(dvCiReqRd)' |
-| `dvCiLoadDirInfo` | 0x0014ED58 | anchored | its message "E0111501:can't read filelist.(dvCiLoadDirInfo)" gives this name — checked: references the string "E0111501:can't read filelist.(dvCiLoadDi" |
+| `adxt_ExecHndl` | 0x00148708 | propagated | byte-identical (relocations masked) to persona-4:adxt_ExecHndl; named in fate-unlimited-codes-jp:adxt_ExecHndl from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:adxt_ExecHndl |
+| `DTR_ExecHndl` | 0x0014C7C0 | anchored | byte-identical (relocations masked) to persona-4:DTR_ExecHndl; named in fate-unlimited-codes-jp:DTR_ExecHndl from: debug string D_004E8070 begins with this … — checked: byte-identical (relocations masked) to persona-4:DTR_ExecHndl; references the string D_004E8070 'DTR_ExecHndl: Internal Error\n'; references the string D_004E8090 'DTR_ExecHndl: Internal Error len\n'; references the string D_004E80E8 'DTR_ExecHndl: Internal Error cks.data\n'; references the string D_004E8110 'DTR_ExecHndl: Internal Error ckd.data\n' |
+| `DTR_Init` | 0x0014CBF0 | anchored | byte-identical (relocations masked) to persona-4:DTR_Init; named in fate-unlimited-codes-jp:DTR_Init from: debug string D_004E8138 begins with this name and … — checked: byte-identical (relocations masked) to persona-4:DTR_Init; references the string D_004E8138 'DTR_Init: in (%d)\n'; references the string D_004E8150 'DTR_Init: out\n' |
+| `DTX_Create` | 0x0014D108 | anchored | byte-identical (relocations masked) to persona-4:DTX_Create; named in fate-unlimited-codes-jp:DTX_Create from: debug string D_004E8230 begins with this name … — checked: byte-identical (relocations masked) to persona-4:DTX_Create; references the string D_004E8230 "DTX_Create: can't create DTX of server\n" |
+| `DTX_Init` | 0x0014D498 | propagated | byte-identical (relocations masked) to persona-4:DTX_Init; named in fate-unlimited-codes-jp:DTX_Init from: its message 'E0092101: DTX_Init bind errr' gives … — checked: byte-identical (relocations masked) to persona-4:DTX_Init |
+| `dvCiGetFileSize` | 0x0014DAC8 | propagated | byte-identical (relocations masked) to persona-4:dvCiGetFileSize; named in fate-unlimited-codes-jp:dvCiGetFileSize from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:dvCiGetFileSize |
+| `dvCiOpen` | 0x0014DBE0 | propagated | byte-identical (relocations masked) to persona-4:dvCiOpen; named in fate-unlimited-codes-jp:dvCiOpen from: its message 'E0092908:fname is null.(dvCiOpen)' … — checked: byte-identical (relocations masked) to persona-4:dvCiOpen |
+| `dvCiReqRd` | 0x0014DE80 | propagated | byte-identical (relocations masked) to persona-4:dvCiReqRd; named in fate-unlimited-codes-jp:dvCiReqRd from: its message 'E0092913:nsct < 0.(dvCiReqRd)' gives … — checked: byte-identical (relocations masked) to persona-4:dvCiReqRd |
+| `dvCiLoadDirInfo` | 0x0014ED58 | propagated | byte-identical (relocations masked) to persona-4:dvCiLoadDirInfo; named in fate-unlimited-codes-jp:dvCiLoadDirInfo from: its message "E0111501:can't read … — checked: byte-identical (relocations masked) to persona-4:dvCiLoadDirInfo |
 | `htCiOpen` | 0x0014F820 | anchored | its message 'E0092708:fname is null.(htCiOpen)' gives this name — checked: references the string 'E0092708:fname is null.(htCiOpen)' |
-| `htCiReqRd` | 0x0014FB00 | anchored | its message 'E0092713:nsct < 0.(htCiReqRd)' gives this name — checked: references the string 'E0092713:nsct < 0.(htCiReqRd)' |
-| `htCiLoadDirInfo` | 0x00150A20 | anchored | its message "E0111501:can't read filelist.(htCiLoadDirInfo)" gives this name — checked: references the string "E0111501:can't read filelist.(htCiLoadDi" |
+| `htCiReqRd` | 0x0014FB00 | propagated | byte-identical (relocations masked) to persona-4:htCiReqRd; named in fate-unlimited-codes-jp:htCiReqRd from: its message 'E0092713:nsct < 0.(htCiReqRd)' gives … — checked: byte-identical (relocations masked) to persona-4:htCiReqRd |
+| `htCiLoadDirInfo` | 0x00150A20 | propagated | byte-identical (relocations masked) to persona-4:htCiLoadDirInfo; named in fate-unlimited-codes-jp:htCiLoadDirInfo from: its message "E0111501:can't read … — checked: byte-identical (relocations masked) to persona-4:htCiLoadDirInfo |
+| `LSC_Create` | 0x00150DA0 | propagated | byte-identical (relocations masked) to persona-4:LSC_Create; named there from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:LSC_Create |
 | `mfci_get_adr_size` | 0x00152220 | anchored | its message "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size)" gives this name — checked: references the string "E01100308:length of '%s' is over %d byte" |
 | `mfCiOpen` | 0x00152468 | anchored | its message 'E01100301:fname is null.(mfCiOpen)' gives this name — checked: references the string 'E01100301:fname is null.(mfCiOpen)' |
-| `mfCiReqRd` | 0x00152648 | anchored | its message 'E01100308:nsct < 0.(mfCiReqRd)' gives this name — checked: references the string 'E01100308:nsct < 0.(mfCiReqRd)' |
-| `mfCiOpenEntry` | 0x00152948 | anchored | its message 'E1041001:invalid entry number.(mfCiO…' gives this name — checked: references the string 'E1041001:invalid entry number.(mfCiO…' |
-| `PS2RNA_SetupVoice` | 0x001536D0 | anchored | byte-identical (relocations masked) to persona-4:PS2RNA_SetupVoice; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:PS2RNA_SetupVoice; references the string D_004E98F0 'PS2RNA_SetupVoice:Illigal parameter(…'; references the string D_004E9920 'PS2RNA_SetupVoice:Illigal parameter(…'; references the string D_004E9950 'PS2RNA_SetupVoice:The set-up value e…' |
-| `ps2rna_init_psj` | 0x00153790 | anchored | its message 'PS2RNA: E01112903: Failed, sceSifAll…' gives this name — checked: references the string 'PS2RNA: E01112903: Failed, sceSifAll…' |
-| `PS2RNA_Init` | 0x00153F70 | anchored | its message "E0100302: PS2RNA_Init can't create DTX" gives this name — checked: references the string "E0100302: PS2RNA_Init can't create DTX\n" |
+| `mfCiReqRd` | 0x00152648 | propagated | byte-identical (relocations masked) to persona-4:mfCiReqRd; named in fate-unlimited-codes-jp:mfCiReqRd from: its message 'E01100308:nsct < 0.(mfCiReqRd)' gives … — checked: byte-identical (relocations masked) to persona-4:mfCiReqRd |
+| `mfCiOpenEntry` | 0x00152948 | propagated | byte-identical (relocations masked) to persona-4:mfCiOpenEntry; named in fate-unlimited-codes-jp:mfCiOpenEntry from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:mfCiOpenEntry |
+| `PS2RNA_SetupVoice` | 0x001536D0 | anchored | byte-identical (relocations masked) to persona-4:PS2RNA_SetupVoice; named in fate-unlimited-codes-jp:PS2RNA_SetupVoice from: debug string D_004E98F0 begins … — checked: byte-identical (relocations masked) to persona-4:PS2RNA_SetupVoice; references the string D_004E98F0 'PS2RNA_SetupVoice:Illigal parameter(…'; references the string D_004E9920 'PS2RNA_SetupVoice:Illigal parameter(…'; references the string D_004E9950 'PS2RNA_SetupVoice:The set-up value e…' |
+| `ps2rna_init_psj` | 0x00153790 | propagated | byte-identical (relocations masked) to persona-4:ps2rna_init_psj; named in fate-unlimited-codes-jp:ps2rna_init_psj from: its message "…" gives this name — checked: byte-identical (relocations masked) to persona-4:ps2rna_init_psj |
+| `PS2RNA_Init` | 0x00153F70 | propagated | byte-identical (relocations masked) to persona-4:PS2RNA_Init; named in fate-unlimited-codes-jp:PS2RNA_Init from: its message "E0100302: PS2RNA_Init can't … — checked: byte-identical (relocations masked) to persona-4:PS2RNA_Init |
 | `PS2RNA_Start` | 0x00154C78 | anchored | debug string D_004E9C48 begins with this name and only this function references it — checked: references the string D_004E9C48 'PS2RNA_Start: not implemented\n' |
 | `PS2RNA_ClearBuf` | 0x00154ED0 | anchored | debug string D_004E9C68 begins with this name and only this function references it — checked: references the string D_004E9C68 'PS2RNA_ClearBuf: not implemented\n' |
 | `PS2RNA_SetPcmType` | 0x00154F18 | anchored | debug string D_004E9C90 begins with this name and only this function references it — checked: references the string D_004E9C90 'PS2RNA_SetPcmType: not implemented\n' |
 | `PS2RNA_SetStartSmpl` | 0x001552C8 | anchored | debug string D_004E9CB8 begins with this name and only this function references it — checked: references the string D_004E9CB8 'PS2RNA_SetStartSmpl: not implemented\n' |
-| `PS2RNA_SetBitPerSmpl` | 0x00155478 | anchored | byte-identical (relocations masked) to persona-4:PS2RNA_SetBitPerSmpl; named there from: byte-identical (relocations masked) to … — checked: byte-identical (relocations masked) to persona-4:PS2RNA_SetBitPerSmpl; references the string D_004E9D20 'PS2RNA_SetBitPerSmpl: not support %d…' |
+| `PS2RNA_SetBitPerSmpl` | 0x00155478 | anchored | byte-identical (relocations masked) to persona-4:PS2RNA_SetBitPerSmpl; named in fate-unlimited-codes-jp:PS2RNA_SetBitPerSmpl from: debug string D_004E9D20 … — checked: byte-identical (relocations masked) to persona-4:PS2RNA_SetBitPerSmpl; references the string D_004E9D20 'PS2RNA_SetBitPerSmpl: not support %d…' |
 | `PS2RNA_GetStartSmpl` | 0x001554C8 | anchored | debug string D_004E9D50 begins with this name and only this function references it — checked: references the string D_004E9D50 'PS2RNA_GetStartSmpl: not implemented\n' |
 | `PS2RNA_IsOverflow` | 0x00155600 | anchored | debug string D_004E9D78 begins with this name and only this function references it — checked: references the string D_004E9D78 'PS2RNA_IsOverflow: not implemented\n' |
 | `PS2RNA_ClearOverflow` | 0x00155648 | anchored | debug string D_004E9DA0 begins with this name and only this function references it — checked: references the string D_004E9DA0 'PS2RNA_ClearOverflow: not implemented\n' |
 | `PS2RNA_DiscardData` | 0x00155698 | anchored | debug string D_004E9DC8 begins with this name and only this function references it — checked: references the string D_004E9DC8 'PS2RNA_DiscardData: not implemented\n' |
 | `PS2RNA_SetTotalNumSmpl` | 0x001556E0 | anchored | debug string D_004E9DF0 begins with this name and only this function references it — checked: references the string D_004E9DF0 'PS2RNA_SetTotalNumSmpl: not implemen…' |
 | `PS2RNA_SetStmHdInfo` | 0x00155728 | anchored | debug string D_004E9E20 begins with this name and only this function references it — checked: references the string D_004E9E20 'PS2RNA_SetStmHdInfo: not implemented\n' |
-| `SJX_Init` | 0x00158838 | anchored | its message "E0100301: SJX_Init can't allocate IOP Heap" gives this name — checked: references the string "E0100301: SJX_Init can't allocate IOP He" |
+| `SJX_Init` | 0x00158838 | propagated | byte-identical (relocations masked) to persona-4:SJX_Init; named in fate-unlimited-codes-jp:SJX_Init from: its message "E0100301: SJX_Init can't allocate IOP … — checked: byte-identical (relocations masked) to persona-4:SJX_Init |
 | `_dpfge` | 0x001598E0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): gcc_wrapper _dpfge, SDK 2.4.1-3.1.0, relocation-masked sha1 d1daff441c90 — checked: SCE database gcc_wrapper _dpfge (relocation-masked sha1 d1daff441c90) |
 | `_dpfgt` | 0x00159910 | anchored | SCE symbol database match below the scanner's floor (250 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): gcc_wrapper _dpfgt, SDK 2.4.1-3.1.0, … — checked: SCE database gcc_wrapper _dpfgt (relocation-masked sha1 b13860d2d979, 250 static bits, … |
 | `_dpflt` | 0x00159930 | anchored | SCE symbol database match below the scanner's floor (250 static bits, sce-symbol-scanner data via PS2Recomp, GPL-3.0): gcc_wrapper _dpflt, SDK 2.4.1-3.1.0, … — checked: SCE database gcc_wrapper _dpflt (relocation-masked sha1 3a9a0b7baebc, 250 static bits, … |
@@ -925,7 +926,7 @@ Classes of evidence:
 | `memcardInit` | 0x00244EB0 | propagated | stores the result of sceMcInit() in D_0052450C — checked: calls sceMcInit |
 | `PS2AllMatProcessInitData` | 0x002CD260 | anchored | its message 'PS2AllMatProcessInitData; cluster %s…' gives this name — checked: references the string 'PS2AllMatProcessInitData; cluster %s…' |
 | `sceCdCallback` | 0x003536C8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdCallback, SDK 2.7.1-3.1.0, relocation-masked sha1 e5f6e260e31c — checked: SCE database libcdvd sceCdCallback (relocation-masked sha1 e5f6e260e31c); byte-identical (relocations masked) to persona-4:sceCdCallback |
-| `_sceCd_cd_callback` | 0x00353730 | propagated | byte-identical (relocations masked) to persona-4:_sceCd_cd_callback; named there from: byte-identical (relocations masked) to stretch-panic:_sceCd_cd_callback; … — checked: byte-identical (relocations masked) to persona-4:_sceCd_cd_callback |
+| `_sceCd_cd_callback` | 0x00353730 | propagated | byte-identical (relocations masked) to persona-4:_sceCd_cd_callback; named in fate-unlimited-codes-jp:_sceCd_cd_callback from: the SCE database's relocations … — checked: byte-identical (relocations masked) to persona-4:_sceCd_cd_callback |
 | `_sceCd_cd_read_intr` | 0x00353940 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd _sceCd_cd_read_intr, SDK 2.5.2-3.1.0, relocation-masked sha1 30c09dc74df9 — checked: SCE database libcdvd _sceCd_cd_read_intr (relocation-masked sha1 30c09dc74df9); byte-identical (relocations masked) to persona-4:_sceCd_cd_read_intr |
 | `cmd_sem_init` | 0x003539F8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd cmd_sem_init, SDK 3.0.0-3.1.0, relocation-masked sha1 077e08d41ef5 — checked: SCE database libcdvd cmd_sem_init (relocation-masked sha1 077e08d41ef5); byte-identical (relocations masked) to persona-4:cmd_sem_init |
 | `cdvd_exit` | 0x00353AE0 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd cdvd_exit, SDK 2.6.0-3.1.0, relocation-masked sha1 b42afae5a30c — checked: SCE database libcdvd cdvd_exit (relocation-masked sha1 b42afae5a30c); byte-identical (relocations masked) to persona-4:cdvd_exit |
@@ -948,7 +949,7 @@ Classes of evidence:
 | `sceCdStatus` | 0x00355010 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdStatus, SDK 1.6.3-2.2.2, relocation-masked sha1 f57a1aa834c8 — checked: SCE database libcdvd sceCdStatus (relocation-masked sha1 f57a1aa834c8) |
 | `sceCdBreak` | 0x003550C8 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdBreak, SDK 2.2.4-3.0.1, relocation-masked sha1 ac78b2f3535e — checked: SCE database libcdvd sceCdBreak (relocation-masked sha1 ac78b2f3535e); byte-identical (relocations masked) to persona-4:sceCdBreak |
 | `sceCdMmode` | 0x00355180 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdMmode, SDK 2.6.0-3.1.0, relocation-masked sha1 a5cfb223a730 — checked: SCE database libcdvd sceCdMmode (relocation-masked sha1 a5cfb223a730); byte-identical (relocations masked) to persona-4:sceCdMmode |
-| `sceCdChgSys` | 0x00355250 | anchored | byte-identical (relocations masked) to persona-4:sceCdChgSys; named there from: byte-identical (relocations masked) to fate-unlimited-codes-jp:sceCdChgSys … — checked: byte-identical (relocations masked) to persona-4:sceCdChgSys; SCE database libcdvd sceCdChgSys (relocation-masked sha1 632be54fff49, 250 static bits, … |
+| `sceCdChgSys` | 0x00355250 | anchored | byte-identical (relocations masked) to persona-4:sceCdChgSys; named there from: debug string D_007546F0 begins with this name and only this function … — checked: byte-identical (relocations masked) to persona-4:sceCdChgSys; SCE database libcdvd sceCdChgSys (relocation-masked sha1 632be54fff49, 250 static bits, … |
 | `sceCdReadClock` | 0x00355278 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdReadClock, SDK 3.0.0-3.1.0, relocation-masked sha1 a444a34068c1 — checked: SCE database libcdvd sceCdReadClock (relocation-masked sha1 a444a34068c1) |
 | `sceCdStInit` | 0x00355338 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdStInit, SDK 1.6.1-3.0.2, relocation-masked sha1 e030eed7c6e9 — checked: SCE database libcdvd sceCdStInit (relocation-masked sha1 e030eed7c6e9); byte-identical (relocations masked) to stretch-panic:sceCdStInit |
 | `sceCdStStart` | 0x00355368 | anchored | SCE symbol database match (sce-symbol-scanner data via PS2Recomp, GPL-3.0): libcdvd sceCdStStart, SDK 1.6.1-3.0.2, relocation-masked sha1 abe94f67c07a — checked: SCE database libcdvd sceCdStStart (relocation-masked sha1 abe94f67c07a); byte-identical (relocations masked) to stretch-panic:sceCdStStart |
@@ -974,21 +975,41 @@ Classes of evidence:
 
 | Member | Offset | Class | Evidence |
 |---|---|---|---|
+| `Elem_0017F7A0.callback` | 0x4 | behavioural | callback — checked: func_0017F7A0 calls through it |
 | `Elem_00183FA0.callback` | 0x4 | behavioural | callback — checked: func_00183FA0 calls through it |
+| `Elem_001A1B80.flags` | 0x0 | behavioural | mask-test — checked: func_001A1B80 tests it against 0x5 |
 | `Elem_001B2500.flags` | 0x0 | behavioural | mask-test — checked: func_001B2500 tests it against 0x2000000 |
 | `Elem_001B2FA0.counter` | 0x28 | behavioural | counter — checked: func_001B2FA0 steps it by a constant |
 | `Elem_001B42A0.next` | 0x8 | behavioural | self-link — checked: it points to another Elem_001B42A0 |
+| `Elem_001BBFD0.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001BBFD0 tests it against 0x200000 |
+| `Elem_001BBFD0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001BBFD0 tests it against 0x10000 |
+| `Elem_001C3420.flags` | 0x90 | behavioural | mask-test — checked: func_001C3420 tests it against 0x1, 0x2 |
 | `Elem_001C3A10.flags` | 0x1DC | behavioural | mask-test — checked: func_001C3A10 tests it against 0x1000 |
 | `Elem_001D6790.flags_10` | 0x10 | behavioural | mask-test — checked: func_001D6790 tests it against 0x80000000 |
 | `Elem_001D6790.flags_1C` | 0x1C | behavioural | mask-test — checked: func_001D6790 tests it against 0x80000000 |
 | `Elem_001E3150.next` | 0xC | behavioural | self-link — checked: func_001E3150 steps from one Elem_001E3150 to another through it |
+| `Elem_001EB1D0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Elem_001EB1D0, a vector of 3 floats |
+| `Elem_001EB1D0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Elem_001EB1D0, a vector of 3 floats |
+| `Elem_001EB1D0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Elem_001EB1D0, a vector of 3 floats |
+| `Elem_001EB250.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Elem_001EB250, a vector of 3 floats |
+| `Elem_001EB250.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Elem_001EB250, a vector of 3 floats |
+| `Elem_001EB250.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Elem_001EB250, a vector of 3 floats |
+| `Elem_001EB2D0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Elem_001EB2D0, a vector of 3 floats |
+| `Elem_001EB2D0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Elem_001EB2D0, a vector of 3 floats |
+| `Elem_001EB2D0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Elem_001EB2D0, a vector of 3 floats |
 | `Elem_001EB6C0.flags` | 0x0 | behavioural | mask-test — checked: func_001EB6C0 tests it against 0x740000 |
 | `Elem_001FDF60.flags` | 0x8 | behavioural | mask-test — checked: func_001FDF60 tests it against 0x1 |
+| `Elem_00203C20.flags` | 0x0 | behavioural | mask-test — checked: func_00203C20 tests it against 0x2 |
+| `Elem_0020D610.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Elem_0020D610, a vector of 3 floats |
+| `Elem_0020D610.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Elem_0020D610, a vector of 3 floats |
+| `Elem_0020D610.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Elem_0020D610, a vector of 3 floats |
 | `Elem_0021AF20.flags` | 0x10 | behavioural | mask-test — checked: func_0021AF20 tests it against 0x1 |
 | `Elem_002238B0.flags` | 0xC | behavioural | mask-test — checked: func_002238B0 tests it against 0x8000000 |
 | `Elem_00333240.next` | 0xC | behavioural | self-link — checked: func_00333240 steps from one Elem_00333240 to another through it |
 | `Elem_00358250.flags_10` | 0x10 | behavioural | mask-test — checked: func_00358250 tests it against 0x80000000 |
 | `Elem_00358250.flags_1C` | 0x1C | behavioural | mask-test — checked: func_00358250 tests it against 0x80000000 |
+| `Elem_0035B700.next` | 0xC | behavioural | self-link — checked: func_0035B700 steps from one Elem_0035B700 to another through it |
+| `Elem_0036CFD0.counter` | 0x64 | behavioural | counter — checked: func_0036CFD0 steps it by a constant |
 | `Ent0051AC78.counter` | 0xC4 | behavioural | func_0017A590 adds one to the halfword — checked: func_0017A590 steps it by a constant |
 | `Ent0051AC78.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Ent0051AC78 |
 | `Flags.flags` | 0x0 | behavioural | mask-test — checked: func_001990C0 tests it against 0x20 |
@@ -1008,11 +1029,15 @@ Classes of evidence:
 | `Node@unit_001768D0.flags` | 0x0 | behavioural | func_001777F0 tests it against 0x8 — checked: func_001777F0 tests it against 0x8 |
 | `Node@unit_00222930.next` | 0x8 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node@unit_00222930 |
 | `Node_00177B00.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00177B00 |
-| `Node_00178060.next` | 0x4 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00178060 |
-| `Node_00178060.prev` | 0x8 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00178060 |
 | `Node_0017B990.link` | 0x8 | behavioural | self-link — checked: func_0017B990 steps from one Node_0017B990 to another through it |
+| `Node_001A7470.flags` | 0x1DC | behavioural | mask-test — checked: func_001A7470 tests it against 0x8 |
 | `Node_001DC530.flags` | 0x1C | behavioural | mask-test — checked: func_001DC530 tests it against 0x80000000 |
+| `Node_0020D610.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Node_0020D610, a vector of 3 floats |
+| `Node_0020D610.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Node_0020D610, a vector of 3 floats |
+| `Node_0020D610.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Node_0020D610, a vector of 3 floats |
 | `Node_002113E0.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_002113E0 |
+| `Node_0021C240.count` | 0x24 | behavioural | bound — checked: func_0021C240 bounds the index i with it |
+| `Node_00358970.flags` | 0x1C | behavioural | mask-test — checked: func_00358970 tests it against 0x80000000 |
 | `Obj0021F960.semaId` | 0x40 | anchored | prototype — checked: func_0021F960 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)); func_0021F960 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)) |
 | `Obj0021FC00.counter` | 0x10 | behavioural | counter — checked: func_0021FCF0 steps it by a constant |
 | `Obj0021FC00.semaId` | 0x40 | anchored | prototype — checked: func_0021FC00 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)); func_0021FC00 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_0021FCA0 passes it as argument 0 of DeleteSema (s32 DeleteSema(s32 sema_id)) |
@@ -1029,7 +1054,10 @@ Classes of evidence:
 | `Obj16@unit_001F2070.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj16@unit_001F2070, a vector of 4 floats |
 | `Obj24.lbn` | 0x0 | anchored | prototype — checked: func_00206600 passes it as argument 0 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `Obj28.flags` | 0x4 | behavioural | func_001A6370 tests bit 0x1 of the word — checked: func_001A6370 tests it against 0x1 |
+| `Obj36@unit_00183660.counter` | 0x0 | behavioural | counter — checked: func_00185210 steps it by a constant |
 | `Obj40.flags` | 0x10 | behavioural | mask-test — checked: func_001C7880 tests it against 0x10 |
+| `Obj84@unit_00192510.counter` | 0x28 | behavioural | counter — checked: func_00194B10 steps it by a constant |
+| `Obj84@unit_00259200.counter` | 0x30 | behavioural | counter — checked: func_0025C5E0 steps it by a constant |
 | `Obj96.flags` | 0x4C | behavioural | mask-test — checked: func_0021B0D0 tests it against 0x4 |
 | `Obj@unit_0019D960.flags_1E8` | 0x1E8 | behavioural | mask-test — checked: func_0019DA00 tests it against 0x200000 |
 | `Obj@unit_0019D960.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_0019DA00 tests it against 0x2000000 |
@@ -1039,7 +1067,6 @@ Classes of evidence:
 | `Obj@unit_0019E550.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001A04B0 tests it against 0x200 |
 | `Obj@unit_0019E550.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A04B0 tests it against 0x200 |
 | `Obj@unit_0019E550.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001A04B0 tests it against 0x8, 0x20, 0x40, 0x80, 0x100, 0x400 |
-| `Obj@unit_0019E550.next` | 0x2518 | behavioural | self-link — checked: it points to another Obj@unit_0019E550 |
 | `Obj@unit_001AB610.flags` | 0x1DC | behavioural | mask-test — checked: func_001AD2A0 tests it against 0x80 |
 | `Obj@unit_001AB610.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001ABFD0 tests it against 0x2600008 |
 | `Obj@unit_001AB610.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001ABFD0 tests it against 0x4 |
@@ -1059,22 +1086,37 @@ Classes of evidence:
 | `Obj_0015D130.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_0015D130, a vector of 3 floats |
 | `Obj_0015D130.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_0015D130, a vector of 3 floats |
 | `Obj_0015D130.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_0015D130, a vector of 3 floats |
+| `Obj_0015D220.flags` | 0x14 | behavioural | mask-test — checked: func_0015D500 tests it against 0x1 |
+| `Obj_0015D700.flags` | 0x14 | behavioural | mask-test — checked: func_0015D640 tests it against 0x1 |
+| `Obj_0015D9B0.flags` | 0x14 | behavioural | mask-test — checked: func_0015D9B0 tests it against 0x1 |
 | `Obj_0015DD60.counter` | 0x4 | behavioural | counter — checked: func_0015DD60 steps it by a constant |
-| `Obj_0015E5C0.flags` | 0x4 | behavioural | mask-test — checked: func_0015DD00 tests it against 0xffff0000 |
 | `Obj_0015E5F0.next` | 0x0 | behavioural | self-link — checked: it points to another Obj_0015E5F0 |
+| `Obj_00166B90.count` | 0xC | behavioural | bound — checked: func_00166B90 bounds the index i with it |
+| `Obj_00166BF8.count` | 0x38 | behavioural | bound — checked: func_00166B90 bounds the index j with it |
+| `Obj_00167D40.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_00167D40 tests it against 0x4 |
+| `Obj_00167D40.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_00167D40 tests it against 0x4 |
 | `Obj_001768D0.count` | 0x64 | behavioural | the member's name already given, with the facts that support it — checked: func_001775A0 bounds the index i with it |
 | `Obj_00177080.flags` | 0x1E0 | behavioural | mask-test — checked: func_00177080 tests it against 0x2000000 |
+| `Obj_001771D0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001771D0 tests it against 0x2000000 |
+| `Obj_0017C950.flags_16` | 0x16 | behavioural | mask-test — checked: func_0017C950 tests it against 0x400 |
+| `Obj_0017C950.flags_94` | 0x94 | behavioural | mask-test — checked: func_0017C950 tests it against 0x1, 0x4, 0x10, 0x20, 0x40, 0x80, 0x100, 0x80000 |
 | `Obj_00183640.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00183640.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_00183640 |
 | `Obj_00184940.next` | 0x8 | behavioural | self-link — checked: func_00184940 steps from one Obj_00184940 to another through it |
 | `Obj_00185750.flags` | 0x1E0 | behavioural | mask-test — checked: func_00185750 tests it against 0x2000000 |
 | `Obj_00185890.flags` | 0x1E0 | behavioural | func_00185890 tests it against 0x2000000 — checked: func_00185890 tests it against 0x2000000 |
-| `Obj_0018BE30.link` | 0xC | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018BE30.link_8` | 0x8 | behavioural | self-link — checked: it points to another Obj_0018BE30 |
 | `Obj_0018D000.flags` | 0x0 | behavioural | mask-test — checked: func_0018D000 tests it against 0x400000, 0x800000 |
+| `Obj_00190F40.counter` | 0x5E | behavioural | counter — checked: func_00190F40 steps it by a constant |
+| `Obj_001984E0.flags` | 0x0 | behavioural | mask-test — checked: func_001984E0 tests it against 0x100000 |
+| `Obj_0019B180.flags` | 0x0 | behavioural | mask-test — checked: func_0019B180 tests it against 0x800000 |
+| `Obj_0019BF90.flags` | 0x0 | behavioural | mask-test — checked: func_0019BF90 tests it against 0x1000, 0x2000 |
 | `Obj_0019C6F0.flags` | 0x1DC | behavioural | mask-test — checked: func_0019C6F0 tests it against 0x400080 |
+| `Obj_0019D0F0.count` | 0x18 | behavioural | bound — checked: func_0019D0F0 bounds the index i with it |
 | `Obj_0019D1E0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001C0690 tests it against 0x8 |
 | `Obj_0019D1E0.flags_1DC` | 0x1DC | behavioural | func_001A44A0 tests bit 0x20 of the word — checked: func_001A44A0 tests it against 0x20 |
+| `Obj_0019D1E0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001BF3F0 tests it against 0x80000 |
+| `Obj_0019D1E0.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001AB9A0 tests it against 0x4 |
 | `Obj_0019D1E0.flags_1F0` | 0x1F0 | behavioural | func_001A3E30 tests bit 0x10 of the word — checked: func_001A3E30 tests it against 0x10 |
 | `Obj_0019D1E0.flags_1F4` | 0x1F4 | behavioural | func_001BB7A0 tests bit 0x20000 of the word — checked: func_001BB7A0 tests it against 0x20000 |
 | `Obj_0019D1E0.link_24F8` | 0x24F8 | behavioural | func_0019D880 stores another Obj_0019D1E0 in it — checked: func_0019D880 stores another Obj_0019D1E0 in it |
@@ -1082,8 +1124,19 @@ Classes of evidence:
 | `Obj_0019D1E0.link_2500` | 0x2500 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
 | `Obj_0019D1E0.link_2504` | 0x2504 | behavioural | func_0019D1E0 stores another Obj_0019D1E0 in it — checked: func_0019D1E0 stores another Obj_0019D1E0 in it |
 | `Obj_0019D1E0.link_2508` | 0x2508 | behavioural | the member points to its own type — checked: func_001AB770 stores another Obj_0019D1E0 in it |
+| `Obj_0019DA50.flags` | 0x1E8 | behavioural | mask-test — checked: func_0019DA50 tests it against 0x800000 |
 | `Obj_0019DAF0.flags` | 0x1DC | behavioural | mask-test — checked: func_0019DB50 tests it against 0x2000; func_0019DC10 tests it against 0x2000 |
+| `Obj_0019DCC0.flags` | 0x1DC | behavioural | mask-test — checked: func_0019DCF0 tests it against 0x60 |
+| `Obj_0019E200.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0019E2D0 tests it against 0x100008, 0x600000 |
+| `Obj_0019E200.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_0019E2D0 tests it against 0x4000 |
+| `Obj_0019E3C0.flags` | 0x1E0 | behavioural | mask-test — checked: func_0019E3C0 tests it against 0x200, 0x100000, 0x700000 |
 | `Obj_0019E550.flags` | 0x8 | behavioural | mask-test — checked: func_001A2680 tests it against 0x10 |
+| `Obj_001A1B80.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A1B80 tests it against 0x40000 |
+| `Obj_001A1B80.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001A1B80 tests it against 0x18000 |
+| `Obj_001A2680.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001A1980 tests it against 0x400, 0x800 |
+| `Obj_001A2680.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001A1980 tests it against 0x1, 0x6 |
+| `Obj_001A2680.flags_1E8` | 0x1E8 | behavioural | mask-test — checked: func_001A1980 tests it against 0x10000000 |
+| `Obj_001A46A0.flags` | 0x1DC | behavioural | mask-test — checked: func_001A46A0 tests it against 0x20 |
 | `Obj_001A47D0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A47D0 tests it against 0x3000000 |
 | `Obj_001A47D0.flags_1F0` | 0x1F0 | behavioural | mask-test — checked: func_001A47D0 tests it against 0x1000 |
 | `Obj_001A5550.flags` | 0x1E8 | behavioural | mask-test — checked: func_001A5550 tests it against 0x2, 0x4, 0x4000000, 0x8000000 |
@@ -1093,47 +1146,85 @@ Classes of evidence:
 | `Obj_001A67F0.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A67F0 tests it against 0x1, 0x10 |
 | `Obj_001A67F0.flags_1F0` | 0x1F0 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x1, 0x2, 0x4, 0x8 |
 | `Obj_001A67F0.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x4000 |
+| `Obj_001A7470.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001A7470 tests it against 0x80 |
+| `Obj_001A7470.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A7470 tests it against 0x1 |
+| `Obj_001A7470.flags_C10` | 0xC10 | behavioural | mask-test — checked: func_001A7470 tests it against 0x1 |
 | `Obj_001A9A00.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001A9A00 tests it against 0x20000 |
 | `Obj_001A9A00.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001A9A00 tests it against 0x10000100 |
+| `Obj_001A9D80.flags` | 0x1F4 | behavioural | mask-test — checked: func_001A9D80 tests it against 0xfffffffb |
 | `Obj_001AB040.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001AB040 tests it against 0x8, 0x80, 0x1000 |
 | `Obj_001AB040.flags_23A4` | 0x23A4 | behavioural | mask-test — checked: func_001AB040 tests it against 0x1 |
-| `Obj_001AE7A0.cursor` | 0x1A0 | behavioural | the member's name already given, with the facts that support it — checked: func_001AE860 steps it by a constant |
+| `Obj_001ACC40.flags` | 0x1DC | behavioural | mask-test — checked: func_001ACC40 tests it against 0x80, 0x100 |
+| `Obj_001AF130.flags` | 0x1DC | behavioural | mask-test — checked: func_001AF130 tests it against 0x8, 0x80 |
+| `Obj_001AF3F0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001AF3F0 tests it against 0x8, 0x100000, 0x3000000 |
+| `Obj_001AF3F0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001AF3F0 tests it against 0x4 |
+| `Obj_001AF600.flags` | 0x1E4 | behavioural | mask-test — checked: func_001AF600 tests it against 0x4 |
+| `Obj_001B0140.flags` | 0x1E0 | behavioural | mask-test — checked: func_001AF7F0 tests it against 0x3000000 |
 | `Obj_001B1360.flags` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: func_001B2E60 tests it against 0x2 |
+| `Obj_001B2D60.flags` | 0x1EC | behavioural | mask-test — checked: func_001B2D60 tests it against 0x2000 |
+| `Obj_001B5F40.flags` | 0x10 | behavioural | mask-test — checked: func_001B5F40 tests it against 0x6, 0x80000000 |
+| `Obj_001B6190.flags` | 0x20 | behavioural | mask-test — checked: func_001B6190 tests it against 0x2 |
 | `Obj_001B7600.flags` | 0x0 | behavioural | mask-test — checked: func_001B7600 tests it against 0x1 |
+| `Obj_001B95C0.flags` | 0x0 | behavioural | mask-test — checked: func_001B95C0 tests it against 0x5, 0x8, 0x40 |
+| `Obj_001C24A0.counter_54` | 0x54 | behavioural | counter — checked: func_001C24A0 steps it by a constant |
+| `Obj_001C24A0.counter_58` | 0x58 | behavioural | counter — checked: func_001C24A0 steps it by a constant |
+| `Obj_001C24A0.counter_5C` | 0x5C | behavioural | counter — checked: func_001C24A0 steps it by a constant |
 | `Obj_001C2A10.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001C2A10 tests it against 0x100008, 0xe00000 |
 | `Obj_001C2A10.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_001C2A10 tests it against 0x4000 |
 | `Obj_001C2AD0.flags` | 0x1E0 | behavioural | mask-test — checked: func_001C2AD0 tests it against 0x800000 |
 | `Obj_001C2AD0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_001C2B50 tests it against 0x4, 0xc, 0x80000 |
 | `Obj_001C2AD0.flags_C34` | 0xC34 | behavioural | mask-test — checked: func_001C2B50 tests it against 0x8 |
-| `Obj_001C2AD0.next` | 0x2508 | behavioural | self-link — checked: it points to another Obj_001C2AD0 |
 | `Obj_001C41A0.count` | 0xB4 | behavioural | bound; counter — checked: func_001C41A0 bounds the index i with it; func_001C41A0 steps it by a constant |
 | `Obj_001C42B0.flags` | 0x0 | behavioural | mask-test — checked: func_001C41A0 tests it against 0x8, 0x10 |
 | `Obj_001C4FA0.flags` | 0x1E4 | behavioural | mask-test — checked: func_001C4FA0 tests it against 0x4 |
 | `Obj_001C6580.counter` | 0xB0 | behavioural | func_001C0810 adds one to the halfword — checked: func_001C0810 steps it by a constant |
+| `Obj_001C8830.flags` | 0x1DC | behavioural | mask-test — checked: func_001C8830 tests it against 0x8 |
+| `Obj_001CA0E0.flags` | 0x4 | behavioural | mask-test — checked: func_001CA0E0 tests it against 0x4 |
 | `Obj_001CA550.count` | 0x314 | behavioural | bound — checked: func_001CA300 bounds the index i with it; func_001CA420 bounds the index i with it; func_001CA550 bounds the index i with it |
 | `Obj_001CA7F0.flags` | 0x0 | behavioural | mask-test — checked: func_001CA7F0 tests it against 0x8 |
 | `Obj_001CAE20.flags` | 0x28 | behavioural | mask-test — checked: func_001CAC30 tests it against 0x1, 0x2, 0x3, 0x200, 0x400, 0x800, 0x1000, 0x1002, …; func_001CAE20 tests it against 0x1, 0x2, 0x3, 0x200, 0x400, 0x800, 0x2000, 0x4000 |
 | `Obj_001CB090.counter_114` | 0x114 | behavioural | counter — checked: func_001CB090 steps it by a constant |
 | `Obj_001CB090.counter_1A8` | 0x1A8 | behavioural | counter — checked: func_001CB090 steps it by a constant |
+| `Obj_001CB1F0.flags` | 0x0 | behavioural | mask-test — checked: func_001CB1F0 tests it against 0x8 |
 | `Obj_001CBB60.flags` | 0x1E4 | behavioural | mask-test — checked: func_001CBB60 tests it against 0x20000000 |
 | `Obj_001D7310.flags_38C` | 0x38C | behavioural | mask-test — checked: func_001D71C0 tests it against 0x1, 0x2, 0x4, 0x8, 0x10 |
 | `Obj_001D7310.flags_8C` | 0x8C | behavioural | mask-test — checked: func_001D71C0 tests it against 0x80000 |
 | `Obj_001D77F0.flags` | 0x28 | behavioural | mask-test — checked: func_001D77F0 tests it against 0x2 |
+| `Obj_001D9AE0.counter` | 0x3D4 | behavioural | counter — checked: func_001DC240 steps it by a constant |
 | `Obj_001D9AE0.flags` | 0x1C | behavioural | mask-test — checked: func_001D9AE0 tests it against 0x80000000 |
+| `Obj_001D9AE0.flags_10` | 0x10 | behavioural | mask-test — checked: func_001DC240 tests it against 0x10000000 |
+| `Obj_001D9AE0.flags_64` | 0x64 | behavioural | mask-test — checked: func_001DC240 tests it against 0x8 |
+| `Obj_001D9AE0.flags_8C` | 0x8C | behavioural | mask-test — checked: func_001DBB60 tests it against 0x2, 0x10 |
+| `Obj_001DBB60.flags` | 0x1DC | behavioural | mask-test — checked: func_001DBB60 tests it against 0x2 |
+| `Obj_001DC110.flags` | 0x458 | behavioural | mask-test — checked: func_001DC110 tests it against 0x1, 0x2, 0x4 |
+| `Obj_001DF390.flags` | 0x1DC | behavioural | mask-test — checked: func_001DF390 tests it against 0x8 |
 | `Obj_001E3150.flags` | 0x1DC | behavioural | mask-test — checked: func_001E3150 tests it against 0x4000, 0x8000 |
+| `Obj_001E4D30.flags` | 0x4 | behavioural | mask-test — checked: func_001E4D30 tests it against 0x4000 |
+| `Obj_001E4DA0.flags` | 0x4 | behavioural | mask-test — checked: func_001E4DA0 tests it against 0x4000, 0x8000 |
 | `Obj_001E50E0.counter` | 0xA | behavioural | counter — checked: func_001E4BF0 steps it by a constant |
 | `Obj_001E50E0.flags` | 0x4 | behavioural | mask-test — checked: func_001E4BF0 tests it against 0x1 |
 | `Obj_001E50E0.link` | 0xC | behavioural | self-link — checked: func_001E4E60 steps from one Obj_001E50E0 to another through it |
 | `Obj_001E50E0.link_10` | 0x10 | behavioural | self-link — checked: func_001E4BF0 stores another Obj_001E50E0 in it |
 | `Obj_001E52A0.flags` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: func_001E52A0 tests it against 0x80 |
+| `Obj_001E7A40.flags` | 0x0 | behavioural | mask-test — checked: func_001E7A40 tests it against 0x8, 0x10, 0x200, 0x1000, 0x400003, 0x1000000 |
+| `Obj_001E7BB0.flags` | 0x0 | behavioural | mask-test — checked: func_001E7BB0 tests it against 0x10, 0x1000, 0x400003 |
+| `Obj_001E7D20.flags` | 0x0 | behavioural | mask-test — checked: func_001E7D20 tests it against 0x10, 0x400003 |
+| `Obj_001E7F00.flags` | 0x0 | behavioural | mask-test — checked: func_001E7F00 tests it against 0x400003 |
+| `Obj_001E9590.flags` | 0x0 | behavioural | mask-test — checked: func_001E9590 tests it against 0x80 |
+| `Obj_001E98F0.flags` | 0x0 | behavioural | mask-test — checked: func_001EB670 tests it against 0x80 |
+| `Obj_001EB170.count` | 0x19C | behavioural | bound — checked: func_001EB170 bounds the index i with it |
 | `Obj_001EB6C0.count` | 0x68 | behavioural | bound — checked: func_001EB6C0 bounds the index i with it |
 | `Obj_001EC070.count` | 0x0 | behavioural | bound — checked: func_001EC070 bounds the index i with it |
+| `Obj_001EE390.flags` | 0x4 | behavioural | mask-test — checked: func_001EE390 tests it against 0x4 |
+| `Obj_001F03E0.flags` | 0x4 | behavioural | mask-test — checked: func_001F03E0 tests it against 0x4 |
+| `Obj_001F14B0.flags` | 0x0 | behavioural | mask-test — checked: func_001F16A0 tests it against 0x200 |
 | `Obj_001F14B0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_001F14B0 |
 | `Obj_001F1C20.flags` | 0x0 | behavioural | mask-test — checked: func_001F1C20 tests it against 0x2 |
 | `Obj_001F1F50.flags` | 0x0 | behavioural | mask-test — checked: func_001F1ED0 tests it against 0x40 |
 | `Obj_001F2EF0.flags` | 0x4C | behavioural | mask-test — checked: func_001F2EF0 tests it against 0x2 |
 | `Obj_001F2FB0.flags_2` | 0x2 | behavioural | mask-test — checked: func_001F35C0 tests it against 0x4 |
 | `Obj_001F2FB0.flags_4C` | 0x4C | behavioural | mask-test — checked: func_001F3190 tests it against 0x2 |
+| `Obj_001F4B50.counter` | 0x2C | behavioural | counter — checked: func_001F4B50 steps it by a constant |
 | `Obj_001F4FD0.flags` | 0x0 | behavioural | mask-test — checked: func_001F4FD0 tests it against 0x400000 |
 | `Obj_001F5490.flags` | 0x0 | behavioural | mask-test — checked: func_001F5490 tests it against 0x80000000 |
 | `Obj_001F5980.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_001F5980 |
@@ -1142,6 +1233,7 @@ Classes of evidence:
 | `Obj_001F80D0.count` | 0x30 | behavioural | bound — checked: func_001F80D0 bounds the index i with it |
 | `Obj_001F8430.count` | 0x30 | behavioural | bound — checked: func_001F82B0 bounds the index i with it |
 | `Obj_001F8430.flags` | 0x0 | behavioural | mask-test — checked: func_001F82B0 tests it against 0x400 |
+| `Obj_001F8C80.count` | 0x4 | behavioural | bound — checked: func_001F8C80 bounds the index i with it; func_001F8D40 bounds the index i with it |
 | `Obj_001F9060.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_001F9060, a vector of 3 floats |
 | `Obj_001F9060.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_001F9060, a vector of 3 floats |
 | `Obj_001F9060.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_001F9060, a vector of 3 floats |
@@ -1152,28 +1244,53 @@ Classes of evidence:
 | `Obj_00200650.counter` | 0x34 | behavioural | counter — checked: func_00200650 steps it by a constant |
 | `Obj_00202470.flags` | 0x2 | behavioural | mask-test — checked: func_00202470 tests it against 0x4 |
 | `Obj_00203230.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_00203230 |
+| `Obj_00203520.flags` | 0xC | behavioural | mask-test — checked: func_00203520 tests it against 0x1 |
+| `Obj_00203980.flags` | 0xC | behavioural | mask-test — checked: func_00203980 tests it against 0x1000 |
+| `Obj_00203C20.count` | 0x19C | behavioural | bound — checked: func_00203C20 bounds the index i with it |
 | `Obj_00204EE0.link` | 0x0 | behavioural | self-link — checked: func_00204EE0 stores another Obj_00204EE0 in it |
+| `Obj_00207CE0.count` | 0x4 | behavioural | bound — checked: func_00207CE0 bounds the index i with it |
+| `Obj_002084F0.flags` | 0x0 | behavioural | mask-test — checked: func_00208570 tests it against 0x10000 |
+| `Obj_00208A00.flags` | 0x0 | behavioural | mask-test — checked: func_00209600 tests it against 0x10, 0x20 |
 | `Obj_00208CB0.flags` | 0x0 | behavioural | mask-test — checked: func_00208CB0 tests it against 0x100 |
 | `Obj_00208CB0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_00208CB0 |
 | `Obj_00209750.flags` | 0x0 | behavioural | mask-test — checked: func_00209750 tests it against 0x10, 0x20 |
+| `Obj_0020D0D0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_0020D0D0, a vector of 3 floats |
+| `Obj_0020D0D0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_0020D0D0, a vector of 3 floats |
+| `Obj_0020D0D0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_0020D0D0, a vector of 3 floats |
+| `Obj_0020D610.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_0020D610, a vector of 3 floats |
+| `Obj_0020D610.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_0020D610, a vector of 3 floats |
+| `Obj_0020D610.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_0020D610, a vector of 3 floats |
+| `Obj_0020EFF0.link` | 0x4 | behavioural | func_0020EFF0 stores the block before a new block in this member, and stores the new block in the following block's — checked: func_0020EFF0 stores another Obj_0020EFF0 in it |
+| `Obj_0020EFF0.next` | 0x0 | behavioural | func_0020EFF0 walks the circular list of memory blocks through this member until it is back at the first block — checked: func_0020EFF0 steps from one Obj_0020EFF0 to another through it |
 | `Obj_0020F0E0.flags` | 0xC | behavioural | mask-test — checked: func_0020F230 tests it against 0x4 |
 | `Obj_0020F0E0.link_0` | 0x0 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
 | `Obj_0020F0E0.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_0020F0E0 |
 | `Obj_0020FC50.counter` | 0xA | behavioural | counter — checked: func_0020FC50 steps it by a constant |
+| `Obj_00210CA0.callback` | 0x8 | behavioural | callback — checked: func_00211070 calls through it |
 | `Obj_00210CB0.callback` | 0x8 | behavioural | callback — checked: func_0015BD90 calls through it |
 | `Obj_00210D40.link_0` | 0x0 | behavioural | self-link — checked: it points to another Obj_00210D40 |
 | `Obj_00210D40.link_4` | 0x4 | behavioural | self-link — checked: it points to another Obj_00210D40 |
+| `Obj_00211370.callback` | 0x8 | behavioural | callback — checked: func_00211190 calls through it |
 | `Obj_00211370.link_0` | 0x0 | behavioural | self-link — checked: func_00211370 steps from one Obj_00211370 to another through it |
 | `Obj_00211370.link_4` | 0x4 | behavioural | self-link — checked: func_00211370 stores another Obj_00211370 in it |
+| `Obj_00218EC0.next` | 0x4 | behavioural | self-link — checked: func_00218EC0 steps from one Obj_00218EC0 to another through it |
 | `Obj_0021AF20.counter_17B8` | 0x17B8 | behavioural | counter — checked: func_0021AF20 steps it by a constant |
 | `Obj_0021AF20.counter_17BC` | 0x17BC | behavioural | counter — checked: func_0021AF20 steps it by a constant |
 | `Obj_0021BFD0.count` | 0x1694 | behavioural | bound — checked: func_0021BFD0 bounds the index i with it |
+| `Obj_0021C0E0.count` | 0x1694 | behavioural | bound — checked: func_0021C0E0 bounds the index i with it |
+| `Obj_0021C190.count` | 0x1694 | behavioural | bound — checked: func_0021C190 bounds the index i with it |
+| `Obj_0021C240.count` | 0x1694 | behavioural | bound — checked: func_0021C240 bounds the index j with it |
+| `Obj_0021C920.counter` | 0x4 | behavioural | counter — checked: func_0021C920 steps it by a constant |
+| `Obj_00220440.count_54` | 0x54 | behavioural | bound — checked: func_00220440 bounds the index i with it |
+| `Obj_00220440.count_8` | 0x8 | behavioural | bound — checked: func_00220440 bounds the index i with it |
 | `Obj_002238B0.flags` | 0x4 | behavioural | mask-test — checked: func_002238B0 tests it against 0x1 |
 | `Obj_002240B0.flags` | 0x8 | behavioural | mask-test — checked: func_00227080 tests it against 0x80, 0x100 |
 | `Obj_002240B0.flags_10` | 0x10 | behavioural | func_00222A70 tests bits 0x7F of the word — checked: func_00222A70 tests it against 0x7f |
 | `Obj_00225720.count` | 0x6 | behavioural | sys_bp compares the index i with it before each pass of the loop — checked: sys_bp bounds the index i with it |
 | `Obj_0022E284.count` | 0x24 | behavioural | bound — checked: func_0022E250 bounds the index i with it |
 | `Obj_002522E0.counter` | 0xC | behavioural | counter — checked: func_00251CE0 steps it by a constant |
+| `Obj_00254E80.flags` | 0x0 | behavioural | mask-test — checked: func_00254E80 tests it against 0x1, 0x2; func_00254F20 tests it against 0x1, 0x2 |
+| `Obj_00256A90.flags` | 0x4 | behavioural | mask-test — checked: func_00256A90 tests it against 0x100000 |
 | `Obj_00257050.flags` | 0x0 | behavioural | mask-test — checked: func_00257050 tests it against 0x100000 |
 | `Obj_002A5558.flags` | 0xF0 | behavioural | the member's name already given, with the facts that support it — checked: func_002A5558 tests it against 0x1 |
 | `Obj_0031C3E0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_0031C3E0 |
@@ -1181,7 +1298,14 @@ Classes of evidence:
 | `Obj_00324A30.flags_0` | 0x0 | behavioural | mask-test — checked: func_003241B0 tests it against 0x4, 0x8, 0x100000 |
 | `Obj_003269A0.flags` | 0x0 | behavioural | mask-test — checked: func_00326CD0 tests it against 0x2, 0x4 |
 | `Obj_00326DB0.flags` | 0x2DC | behavioural | func_0032D1C0 reads the word it points to and tests that word against 0x1 and 0x4 — checked: func_0032D1C0 tests it against 0x1, 0x4 |
+| `Obj_00326DB0.flags_0` | 0x0 | behavioural | mask-test — checked: func_00327070 tests it against 0x4; func_003276B0 tests it against 0x4; func_00327730 tests it against 0x4; func_003277A0 tests it against 0x4; func_00327850 tests it against 0x4; func_003278E0 tests it against 0x4; func_00327940 tests it against 0x4 |
+| `Obj_003273F0.flags` | 0x0 | behavioural | mask-test — checked: func_00327630 tests it against 0x4 |
+| `Obj_00328DD0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_00328DD0, a vector of 3 floats |
+| `Obj_00328DD0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_00328DD0, a vector of 3 floats |
+| `Obj_00328DD0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_00328DD0, a vector of 3 floats |
 | `Obj_0032C980_B.counter` | 0x0 | behavioural | counter — checked: func_0032C980 steps it by a constant |
+| `Obj_0032F210.flags` | 0x2DC | behavioural | mask-test — checked: func_0032F210 tests it against 0x8 |
+| `Obj_0032F370.flags` | 0x2DC | behavioural | mask-test — checked: func_0032F370 tests it against 0x8 |
 | `Obj_00330410.flags` | 0x0 | behavioural | mask-test — checked: func_00330410 tests it against 0x100000 |
 | `Obj_00333240.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_00333240 tests it against 0x80 |
 | `Obj_00333240.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_00333240 tests it against 0x3000000 |
@@ -1189,11 +1313,8 @@ Classes of evidence:
 | `Obj_00333770.flags` | 0x0 | behavioural | mask-test — checked: func_003337D0 tests it against 0x200, 0x400 |
 | `Obj_00341EA0.counter` | 0x2D8 | behavioural | counter — checked: func_00341EA0 steps it by a constant |
 | `Obj_003493B0.counter` | 0x2DC | behavioural | counter — checked: func_003493B0 steps it by a constant |
-| `Obj_003560E0.counter_3C` | 0x3C | behavioural | counter — checked: func_003560E0 steps it by a constant |
-| `Obj_003560E0.counter_40` | 0x40 | behavioural | counter — checked: func_003560E0 steps it by a constant |
-| `Obj_003560E0.counter_44` | 0x44 | behavioural | counter — checked: func_003560E0 steps it by a constant |
-| `Obj_003560E0.counter_48` | 0x48 | behavioural | counter — checked: func_003560E0 steps it by a constant |
 | `Obj_00357EE0.flags` | 0x1DC | behavioural | mask-test — checked: func_00357EE0 tests it against 0x60, 0x20000000 |
+| `Obj_00358450.counter` | 0x2530 | behavioural | counter — checked: func_00358450 steps it by a constant |
 | `Obj_00358C00.flags_10` | 0x10 | behavioural | mask-test — checked: func_00358C00 tests it against 0x1, 0x2 |
 | `Obj_00358C00.flags_14` | 0x14 | behavioural | mask-test — checked: func_00358C00 tests it against 0x400000 |
 | `Obj_00358C00.flags_18` | 0x18 | behavioural | mask-test — checked: func_00358C00 tests it against 0x4, 0x8, 0x20 |
@@ -1201,6 +1322,8 @@ Classes of evidence:
 | `Obj_003591D0.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_003591D0 tests it against 0x18, 0x100000 |
 | `Obj_003591D0.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_003591D0 tests it against 0x4 |
 | `Obj_003591D0.flags_1F4` | 0x1F4 | behavioural | mask-test — checked: func_003591D0 tests it against 0x18000 |
+| `Obj_00359500.flags` | 0x1E0 | behavioural | mask-test — checked: func_00359590 tests it against 0x3000000 |
+| `Obj_0035AC10.flags` | 0x1DC | behavioural | mask-test — checked: func_0035B700 tests it against 0x80 |
 | `Obj_0035F5D0.counter_1E00` | 0x1E00 | behavioural | counter — checked: func_0035F5D0 steps it by a constant |
 | `Obj_0035F5D0.counter_1EF0` | 0x1EF0 | behavioural | counter — checked: func_0035F5D0 steps it by a constant |
 | `Obj_0035FAD0.counter_6090` | 0x6090 | behavioural | counter — checked: func_0035F810 steps it by a constant; func_0035FAD0 steps it by a constant |
@@ -1211,49 +1334,93 @@ Classes of evidence:
 | `Obj_0035FAD0.counter_BE50` | 0xBE50 | behavioural | counter — checked: func_0035F810 steps it by a constant |
 | `Obj_00360350.counter_1C20` | 0x1C20 | behavioural | counter — checked: func_00360350 steps it by a constant |
 | `Obj_00360350.counter_1D10` | 0x1D10 | behavioural | counter — checked: func_00360350 steps it by a constant |
+| `Obj_0036CEB0.flags` | 0x0 | behavioural | mask-test — checked: func_0036CEB0 tests it against 0x4, 0x20, 0x80 |
 | `Obj_0036E510.count` | 0x4 | behavioural | bound — checked: func_0036E510 bounds the index j with it |
 | `Obj_0036E510.flags` | 0x0 | behavioural | mask-test — checked: func_0036E510 tests it against 0x1 |
 | `Obj_0036E8C0.next` | 0x8 | behavioural | self-link — checked: func_0036E510 steps from one Obj_0036E8C0 to another through it |
 | `Obj_0036F7F0.flags` | 0x0 | behavioural | mask-test: the code tests bits 0x1 and 0x2 of the word — checked: func_0036F7F0 tests it against 0x1, 0x2; func_00371610 tests it against 0x1, 0x2 |
 | `Obj_00377630.flags` | 0x0 | behavioural | mask-test — checked: func_003773D0 tests it against 0x1, 0x2; func_00377500 tests it against 0x1, 0x2 |
+| `Obj_00378F40.flags` | 0x0 | behavioural | mask-test — checked: func_00377DF0 tests it against 0x4 |
 | `Obj_0037AF70.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x1000000 |
 | `Obj_0037AF70.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_0037AF70 tests it against 0x80, 0x400000 |
+| `Obj_0037B180.flags` | 0x1E4 | behavioural | mask-test — checked: func_0037B180 tests it against 0x80 |
 | `Obj_0037B4A0.flags` | 0x0 | behavioural | mask-test — checked: func_0037B4A0 tests it against 0x1 |
+| `Obj_0037BB20.flags` | 0x0 | behavioural | mask-test — checked: func_0037BB20 tests it against 0x1 |
+| `Obj_0037BC60.flags` | 0x0 | behavioural | mask-test — checked: func_0037BC60 tests it against 0x1 |
+| `Obj_0037BD40.flags` | 0x1E4 | behavioural | mask-test — checked: func_0037BD40 tests it against 0x80 |
+| `Obj_0037BE80.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0037BE80 tests it against 0x1000000 |
+| `Obj_0037BE80.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_0037BE80 tests it against 0x80 |
+| `Obj_0037BE80.next` | 0x2508 | behavioural | self-link — checked: func_0037BE80 steps from one Obj_0037BE80 to another through it |
+| `Obj_0037BF40.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_0037BF40 tests it against 0x1000000 |
+| `Obj_0037BF40.flags_1E4` | 0x1E4 | behavioural | mask-test — checked: func_0037BF40 tests it against 0x80 |
 | `Obj_0037C120.flags` | 0x0 | behavioural | mask-test — checked: func_0037C120 tests it against 0x1 |
+| `Obj_0037C170.flags` | 0x0 | behavioural | mask-test — checked: func_0037BD40 tests it against 0x1, 0x40; func_0037BDF0 tests it against 0x1, 0x40; func_0037BE80 tests it against 0x1, 0x40; func_0037BF40 tests it against 0x1, 0x40; func_0037C090 tests it against 0x1, 0x40 |
 | `Obj_0037E6F0.flags` | 0x4 | behavioural | mask-test — checked: func_0037E4D0 tests it against 0x2 |
+| `Obj_0037F7A0.counter` | 0x10C | behavioural | counter — checked: func_0037F7A0 steps it by a constant |
 | `Obj_00380E10.flags` | 0x0 | behavioural | mask-test — checked: func_00380E10 tests it against 0x4 |
 | `Obj_003812B0.flags` | 0x0 | behavioural | mask-test — checked: func_003812B0 tests it against 0x100 |
+| `Obj_003812F0.flags` | 0x0 | behavioural | mask-test — checked: func_003812F0 tests it against 0x1000 |
 | `Obj_00382840.counter` | 0x2A0 | behavioural | counter — checked: func_00382840 steps it by a constant |
 | `Obj_00382840.flags` | 0x0 | behavioural | mask-test — checked: func_00382840 tests it against 0x1, 0x8 |
+| `Obj_003833C0.counter` | 0x134 | behavioural | counter — checked: func_00383220 steps it by a constant |
 | `Obj_0051C858.next` | 0xC | behavioural | self-link — checked: func_001B2C30 steps from one Obj_0051C858 to another through it |
 | `Obj_0051D8B0@unit_0019CB40.counter_30` | 0x30 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
 | `Obj_0051D8B0@unit_0019CB40.counter_34` | 0x34 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
+| `Obj_0051D9A8@unit_0037A940.flags` | 0x0 | behavioural | mask-test — checked: func_0037AAF0 tests it against 0x20 |
 | `Obj_00522E90.flags` | 0x14 | behavioural | mask-test — checked: func_001C8750 tests it against 0x800 |
+| `Obj_00532050.next` | 0x8 | behavioural | self-link — checked: func_00369AB0 steps from one Obj_00532050 to another through it |
+| `Obj_00532058.next` | 0x8 | behavioural | self-link — checked: func_00369AB0 steps from one Obj_00532058 to another through it |
+| `Obj_00532060.flags` | 0x0 | behavioural | mask-test — checked: func_0036E1B0 tests it against 0x1; func_0036E230 tests it against 0x1 |
 | `Rec0051A424.flags` | 0x0 | behavioural | mask-test — checked: func_0015B240 tests it against 0x4 |
 | `Rec0051D890.counter` | 0x4 | behavioural | counter — checked: func_001A37D0 steps it by a constant |
 | `Rec0051D890.flags` | 0x0 | behavioural | mask-test — checked: func_0019A9A0 tests it against 0x2000000 |
+| `Rec00522E90.flags` | 0x0 | behavioural | mask-test — checked: func_0019D4E0 tests it against 0xfffffff7 |
+| `Rec_001A7470.flags` | 0x1DC | behavioural | mask-test — checked: func_001A7470 tests it against 0x8 |
+| `Rec_001BAE10.flags` | 0x1C | behavioural | mask-test — checked: func_001BAE10 tests it against 0x1000000 |
 | `Slot@unit_001B3230.flags` | 0x0 | behavioural | mask-test — checked: func_001B35E0 tests it against 0x1 |
 | `Sub_0015D220.count` | 0xA2 | behavioural | bound; counter — checked: func_0015D010 bounds the index sub with it; func_0015D010 steps it by a constant; func_0015D220 bounds the index sub with it |
 | `Sub_0015D400.callback` | 0x8 | behavioural | func_0015D2F0 calls through it — checked: func_0015D2F0 calls through it |
 | `Sub_0015E650.next` | 0x8 | behavioural | self-link — checked: func_0015E650 steps from one Sub_0015E650 to another through it |
+| `Sub_001607C0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Sub_001607C0, a vector of 3 floats |
+| `Sub_001607C0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Sub_001607C0, a vector of 3 floats |
+| `Sub_001607C0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Sub_001607C0, a vector of 3 floats |
+| `Sub_00161A00.flags` | 0x0 | behavioural | mask-test — checked: func_00161A00 tests it against 0x1000000 |
 | `Sub_00166AF0.flags` | 0x8 | behavioural | mask-test — checked: func_00166AF0 tests it against 0x1 |
 | `Sub_001777F0.count` | 0x38 | behavioural | func_001777F0 compares the index j with it before each pass of the loop — checked: func_001777F0 bounds the index j with it |
+| `Sub_0017C830.flags` | 0x14 | behavioural | mask-test — checked: func_0017C830 tests it against 0x10000000 |
+| `Sub_0017C950.flags` | 0x1E0 | behavioural | mask-test — checked: func_0017C950 tests it against 0x2000000 |
+| `Sub_0017F7A0.counter` | 0x1C | behavioural | counter — checked: func_0017F7A0 steps it by a constant |
 | `Sub_00183FA0.counter` | 0x1C | behavioural | counter — checked: func_00183FA0 steps it by a constant |
 | `Sub_0018E6D0.next` | 0x8 | behavioural | self-link — checked: it points to another Sub_0018E6D0 |
 | `Sub_0019D1E0.flags` | 0x0 | behavioural | func_0019D1E0 tests it against 0x1 — checked: func_0019D1E0 tests it against 0x1 |
 | `Sub_001A67F0.flags_24` | 0x24 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x10, 0x20, 0x40, 0x80 |
 | `Sub_001A67F0.flags_28` | 0x28 | behavioural | mask-test — checked: func_001A67F0 tests it against 0x8, 0x10, 0x10000 |
+| `Sub_001ACC40.flags` | 0x0 | behavioural | mask-test — checked: func_001ACC40 tests it against 0x1 |
 | `Sub_001AD9C0.count` | 0x8 | behavioural | bound — checked: func_001AD9C0 bounds the index i with it |
 | `Sub_001AE6A0.count` | 0x24 | behavioural | func_001AE6A0 compares the index i with it before each pass of the loop — checked: func_001AE6A0 bounds the index i with it |
 | `Sub_001B2500.flags` | 0x8 | behavioural | mask-test — checked: func_001B2500 tests it against 0x10 |
+| `Sub_001B2D60.flags` | 0x0 | behavioural | mask-test — checked: func_001B2D60 tests it against 0x2 |
+| `Sub_001B2EF0.flags` | 0x0 | behavioural | mask-test — checked: func_001B2EF0 tests it against 0x1 |
 | `Sub_001B2FA0.flags` | 0x0 | behavioural | mask-test — checked: func_001B2FA0 tests it against 0x1 |
+| `Sub_001C0A60.flags_0` | 0x0 | behavioural | mask-test — checked: func_001BF3F0 tests it against 0x3 |
+| `Sub_001C0A60.flags_24` | 0x24 | behavioural | mask-test — checked: func_001BF3F0 tests it against 0x4 |
 | `Sub_001C4E70.flags` | 0x24 | behavioural | mask-test — checked: func_001C4DE0 tests it against 0x80000000; func_001C4E70 tests it against 0x80000000 |
 | `Sub_001C4FE0.counter_128` | 0x128 | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
 | `Sub_001C4FE0.counter_12C` | 0x12C | behavioural | counter — checked: func_001C4FE0 steps it by a constant |
 | `Sub_001CB090.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001CB090 tests it against 0x8 |
 | `Sub_001CB090.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_001CB090 tests it against 0x100000 |
 | `Sub_001CB090.flags_1FC` | 0x1FC | behavioural | mask-test — checked: func_001CB090 tests it against 0x10 |
+| `Sub_001D66F0.flags` | 0x1C | behavioural | mask-test — checked: func_001D66F0 tests it against 0x80000000 |
 | `Sub_001D6790.next` | 0x8 | behavioural | self-link — checked: it points to another Sub_001D6790 |
+| `Sub_001DBB60.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_001DBB60 tests it against 0x2, 0x80 |
+| `Sub_001DBB60.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_001DBB60 tests it against 0x11, 0x20, 0x40, 0x80 |
+| `Sub_001DBB60.flags_1F0` | 0x1F0 | behavioural | mask-test — checked: func_001DBB60 tests it against 0x8 |
+| `Sub_001DEA20.flags` | 0xABC | behavioural | mask-test — checked: func_001DEA20 tests it against 0x400000 |
+| `Sub_001E7F00.callback` | 0x48 | behavioural | callback — checked: func_001E7F00 calls through it |
+| `Sub_001E7F00.flags` | 0x2 | behavioural | mask-test — checked: func_001E7F00 tests it against 0x4 |
+| `Sub_001EE390.flags` | 0x4 | behavioural | mask-test — checked: func_001EE390 tests it against 0x4, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800 |
+| `Sub_001F03E0.flags` | 0x4 | behavioural | mask-test — checked: func_001F03E0 tests it against 0x4 |
+| `Sub_001F27F0.count` | 0x24 | behavioural | bound — checked: func_001F27F0 bounds the index i with it |
 | `Sub_001F3190.count` | 0x24 | behavioural | bound — checked: func_001F3190 bounds the index i with it |
 | `Sub_001F4AB0.next` | 0x8 | behavioural | self-link — checked: func_001F4AB0 steps from one Sub_001F4AB0 to another through it |
 | `Sub_001F4B00.next` | 0x8 | behavioural | self-link — checked: func_001F4B00 steps from one Sub_001F4B00 to another through it |
@@ -1262,18 +1429,108 @@ Classes of evidence:
 | `Sub_00203AB0.flags` | 0xC | behavioural | mask-test — checked: func_00203AB0 tests it against 0x1 |
 | `Sub_00207830.count` | 0x4 | behavioural | bound — checked: func_00207830 bounds the index j with it |
 | `Sub_00208200.next` | 0x8 | behavioural | self-link — checked: func_00208200 steps from one Sub_00208200 to another through it |
+| `Sub_0020D610.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Sub_0020D610, a vector of 3 floats |
+| `Sub_0020D610.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Sub_0020D610, a vector of 3 floats |
+| `Sub_0020D610.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Sub_0020D610, a vector of 3 floats |
+| `Sub_0021A7B0.counter` | 0x4 | behavioural | counter — checked: func_0021A7B0 steps it by a constant |
+| `Sub_0021CA90.count` | 0x24 | behavioural | bound — checked: func_0021CA90 bounds the index i with it |
 | `Sub_0021CD10.count` | 0x24 | behavioural | bound — checked: func_0021CD10 bounds the index i with it |
+| `Sub_00249AC0.count` | 0x24 | behavioural | bound — checked: func_00249AC0 bounds the index i with it |
 | `Sub_00251CE0.flags` | 0x8 | behavioural | mask-test — checked: func_00251CE0 tests it against 0x1, 0x20 |
+| `Sub_0031C5B0.flags` | 0x0 | behavioural | mask-test — checked: func_0031C5B0 tests it against 0x1 |
 | `Sub_00328D10.next` | 0x8 | behavioural | self-link — checked: func_00328D10 steps from one Sub_00328D10 to another through it |
+| `Sub_00328DD0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Sub_00328DD0, a vector of 3 floats |
+| `Sub_00328DD0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Sub_00328DD0, a vector of 3 floats |
+| `Sub_00328DD0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Sub_00328DD0, a vector of 3 floats |
 | `Sub_00329380.count` | 0x6 | behavioural | bound — checked: func_00329380 bounds the index i with it |
 | `Sub_00332AD0.next` | 0x8 | behavioural | self-link — checked: func_00332AD0 steps from one Sub_00332AD0 to another through it |
 | `Sub_00346AB0.flags` | 0x1E8 | behavioural | mask-test — checked: func_00346AB0 tests it against 0x8000000 |
+| `Sub_00358450.flags` | 0x1C | behavioural | mask-test — checked: func_00358450 tests it against 0x80000000 |
+| `Sub_00358E10.flags` | 0x1E0 | behavioural | mask-test — checked: func_00358E10 tests it against 0x2000 |
+| `Sub_00358EE0.flags` | 0x1E0 | behavioural | mask-test — checked: func_00358EE0 tests it against 0x2000 |
 | `Sub_003591D0.flags` | 0x1F8 | behavioural | mask-test — checked: func_003591D0 tests it against 0x8 |
+| `Sub_0035A080.flags` | 0x1DC | behavioural | mask-test — checked: func_0035A080 tests it against 0x80 |
+| `Sub_0035AE90.counter` | 0x4 | behavioural | counter — checked: func_0035AE90 steps it by a constant |
+| `Sub_00369DB0.flags` | 0x0 | behavioural | mask-test — checked: func_00369DB0 tests it against 0x3 |
 | `Sub_0036E6D0.flags` | 0x1DC | behavioural | mask-test — checked: func_0036E6D0 tests it against 0x80000 |
+| `Sub_0036F100.flags` | 0x0 | behavioural | mask-test — checked: func_0036F100 tests it against 0x1, 0x2 |
+| `Sub_0036F2A0.flags` | 0x0 | behavioural | mask-test — checked: func_0036F2A0 tests it against 0x1, 0x2 |
+| `Sub_0036F440.flags` | 0x0 | behavioural | mask-test — checked: func_0036F440 tests it against 0x1, 0x2 |
+| `Sub_0036F630.flags` | 0x0 | behavioural | mask-test — checked: func_0036F630 tests it against 0x1, 0x2 |
+| `Sub_0036FD50.flags` | 0x0 | behavioural | mask-test — checked: func_0036FD50 tests it against 0x1, 0x2 |
+| `Sub_0036FED0.flags` | 0x0 | behavioural | mask-test — checked: func_0036FED0 tests it against 0x1, 0x2 |
+| `Sub_00370040.flags` | 0x0 | behavioural | mask-test — checked: func_00370040 tests it against 0x1, 0x2 |
+| `Sub_003701C0.flags` | 0x0 | behavioural | mask-test — checked: func_003701C0 tests it against 0x1, 0x2 |
+| `Sub_003704A0.flags` | 0x0 | behavioural | mask-test — checked: func_003704A0 tests it against 0x1, 0x2 |
+| `Sub_00370620.flags` | 0x0 | behavioural | mask-test — checked: func_00370620 tests it against 0x1, 0x2 |
+| `Sub_003707A0.flags` | 0x0 | behavioural | mask-test — checked: func_003707A0 tests it against 0x1, 0x2 |
+| `Sub_00371250.flags` | 0x0 | behavioural | mask-test — checked: func_00371250 tests it against 0x1, 0x2 |
+| `Sub_00371A10.flags` | 0x0 | behavioural | mask-test — checked: func_00371A10 tests it against 0x1, 0x2 |
+| `Sub_00371BB0.flags` | 0x0 | behavioural | mask-test — checked: func_00371BB0 tests it against 0x1, 0x2 |
+| `Sub_00371D50.flags` | 0x0 | behavioural | mask-test — checked: func_00371D50 tests it against 0x1, 0x2 |
+| `Sub_00371EF0.flags` | 0x0 | behavioural | mask-test — checked: func_00371EF0 tests it against 0x1, 0x2 |
+| `Sub_00372090.flags` | 0x0 | behavioural | mask-test — checked: func_00372090 tests it against 0x1, 0x2 |
+| `Sub_00372230.flags` | 0x0 | behavioural | mask-test — checked: func_00372230 tests it against 0x1, 0x2 |
+| `Sub_00372660.flags` | 0x0 | behavioural | mask-test — checked: func_00372660 tests it against 0x1, 0x2 |
+| `Sub_003728C0.flags` | 0x0 | behavioural | mask-test — checked: func_003728C0 tests it against 0x1, 0x2 |
+| `Sub_00372A40.flags` | 0x0 | behavioural | mask-test — checked: func_00372A40 tests it against 0x1, 0x2 |
+| `Sub_00372BD0.flags` | 0x0 | behavioural | mask-test — checked: func_00372BD0 tests it against 0x1, 0x2 |
+| `Sub_00372D50.flags` | 0x0 | behavioural | mask-test — checked: func_00372D50 tests it against 0x1, 0x2 |
+| `Sub_00372EE0.flags` | 0x0 | behavioural | mask-test — checked: func_00372EE0 tests it against 0x1, 0x2 |
+| `Sub_00373020.flags` | 0x0 | behavioural | mask-test — checked: func_00373020 tests it against 0x1, 0x2 |
+| `Sub_00373190.flags` | 0x0 | behavioural | mask-test — checked: func_00373190 tests it against 0x1, 0x2 |
+| `Sub_00373C80.flags` | 0x0 | behavioural | mask-test — checked: func_00373C80 tests it against 0x1, 0x2 |
+| `Sub_00373E10.flags` | 0x0 | behavioural | mask-test — checked: func_00373E10 tests it against 0x1, 0x2 |
+| `Sub_00374100.flags` | 0x0 | behavioural | mask-test — checked: func_00374100 tests it against 0x1, 0x2 |
+| `Sub_00374490.flags` | 0x0 | behavioural | mask-test — checked: func_00374490 tests it against 0x1, 0x2 |
+| `Sub_00374610.flags` | 0x0 | behavioural | mask-test — checked: func_00374610 tests it against 0x1, 0x2 |
+| `Sub_00374790.flags` | 0x0 | behavioural | mask-test — checked: func_00374790 tests it against 0x1, 0x2 |
+| `Sub_00374910.flags` | 0x0 | behavioural | mask-test — checked: func_00374910 tests it against 0x1, 0x2 |
+| `Sub_00374BF0.flags` | 0x0 | behavioural | mask-test — checked: func_00374BF0 tests it against 0x1, 0x2 |
+| `Sub_00374DA0.flags` | 0x0 | behavioural | mask-test — checked: func_00374DA0 tests it against 0x1, 0x2 |
+| `Sub_00374F50.flags` | 0x0 | behavioural | mask-test — checked: func_00374F50 tests it against 0x1, 0x2 |
+| `Sub_003750F0.flags` | 0x0 | behavioural | mask-test — checked: func_003750F0 tests it against 0x1, 0x2 |
+| `Sub_00375290.flags` | 0x0 | behavioural | mask-test — checked: func_00375290 tests it against 0x1, 0x2 |
+| `Sub_003756F0.flags` | 0x0 | behavioural | mask-test — checked: func_003756F0 tests it against 0x1, 0x2 |
+| `Sub_00375EC0.flags` | 0x0 | behavioural | mask-test — checked: func_00375EC0 tests it against 0x1, 0x2 |
+| `Sub_003766A0.flags` | 0x0 | behavioural | mask-test — checked: func_003766A0 tests it against 0x1, 0x2 |
+| `Sub_00376FC0.flags` | 0x0 | behavioural | mask-test — checked: func_00376FC0 tests it against 0x1, 0x2 |
+| `Sub_003770F0.flags` | 0x0 | behavioural | mask-test — checked: func_003770F0 tests it against 0x1, 0x2 |
 | `Sub_00377630.flags_1DC` | 0x1DC | behavioural | mask-test — checked: func_00377630 tests it against 0x8000080 |
 | `Sub_00377630.flags_1E0` | 0x1E0 | behavioural | mask-test — checked: func_00377630 tests it against 0x2722020 |
 | `Sub_00377630.flags_1EC` | 0x1EC | behavioural | mask-test — checked: func_00377630 tests it against 0x8000 |
+| `Sub_00379960.flags` | 0x0 | behavioural | mask-test — checked: func_00379960 tests it against 0x1, 0x2 |
+| `Sub_00379AD0.flags` | 0x0 | behavioural | mask-test — checked: func_00379AD0 tests it against 0x1, 0x2 |
+| `Sub_00379C40.flags` | 0x0 | behavioural | mask-test — checked: func_00379C40 tests it against 0x1, 0x2 |
+| `Sub_00379DC0.flags` | 0x0 | behavioural | mask-test — checked: func_00379DC0 tests it against 0x1, 0x2 |
+| `Sub_00379F30.flags` | 0x0 | behavioural | mask-test — checked: func_00379F30 tests it against 0x1, 0x2 |
+| `Sub_0037A0B0.flags` | 0x0 | behavioural | mask-test — checked: func_0037A0B0 tests it against 0x1, 0x2 |
+| `Sub_0037A230.flags` | 0x0 | behavioural | mask-test — checked: func_0037A230 tests it against 0x1, 0x2 |
+| `Sub_0037B180.flags` | 0x1E8 | behavioural | mask-test — checked: func_0037B180 tests it against 0x40, 0x8000000 |
+| `Sub_0037BB70.flags` | 0x0 | behavioural | mask-test — checked: func_0037BB70 tests it against 0x1 |
+| `Sub_0037BC00.flags` | 0x0 | behavioural | mask-test — checked: func_0037BC00 tests it against 0x1 |
+| `Sub_0037CBC0.flags` | 0x0 | behavioural | mask-test — checked: func_0037CBC0 tests it against 0x1, 0x2 |
+| `Sub_0037CCD0.flags` | 0x0 | behavioural | mask-test — checked: func_0037CCD0 tests it against 0x1, 0x2 |
+| `Sub_0037CDE0.flags` | 0x0 | behavioural | mask-test — checked: func_0037CDE0 tests it against 0x1, 0x2 |
+| `Sub_0037CEF0.flags` | 0x0 | behavioural | mask-test — checked: func_0037CEF0 tests it against 0x1, 0x2 |
+| `Sub_0037D170.flags` | 0x0 | behavioural | mask-test — checked: func_0037D170 tests it against 0x1, 0x2 |
+| `Sub_0037D2F0.flags` | 0x0 | behavioural | mask-test — checked: func_0037D2F0 tests it against 0x1, 0x2 |
+| `Sub_0037D420.flags` | 0x0 | behavioural | mask-test — checked: func_0037D420 tests it against 0x1, 0x2 |
+| `Sub_0037D760.flags` | 0x0 | behavioural | mask-test — checked: func_0037D760 tests it against 0x1, 0x2 |
+| `Sub_0037D8D0.flags` | 0x0 | behavioural | mask-test — checked: func_0037D8D0 tests it against 0x1, 0x2 |
+| `Sub_0037DA40.flags` | 0x0 | behavioural | mask-test — checked: func_0037DA40 tests it against 0x1, 0x2 |
+| `Sub_0037DBC0.flags` | 0x0 | behavioural | mask-test — checked: func_0037DBC0 tests it against 0x1, 0x2 |
+| `Sub_0037DD30.flags` | 0x0 | behavioural | mask-test — checked: func_0037DD30 tests it against 0x1, 0x2 |
+| `Sub_0037DEB0.flags` | 0x0 | behavioural | mask-test — checked: func_0037DEB0 tests it against 0x1, 0x2 |
 | `Sub_0037E710.flags` | 0x4 | behavioural | mask-test — checked: func_0037E710 tests it against 0x1 |
+| `Sub_00383550.flags` | 0x0 | behavioural | mask-test — checked: func_00383550 tests it against 0x1, 0x2 |
+| `Sub_003836C0.flags` | 0x0 | behavioural | mask-test — checked: func_003836C0 tests it against 0x1, 0x2 |
+| `Sub_00383830.flags` | 0x0 | behavioural | mask-test — checked: func_00383830 tests it against 0x1, 0x2 |
+| `Sub_003839B0.flags` | 0x0 | behavioural | mask-test — checked: func_003839B0 tests it against 0x1, 0x2 |
+| `Sub_00383B20.flags` | 0x0 | behavioural | mask-test — checked: func_00383B20 tests it against 0x1, 0x2 |
+| `Sub_00383CA0.flags` | 0x0 | behavioural | mask-test — checked: func_00383CA0 tests it against 0x1, 0x2 |
+| `Sub_00383ED0.flags` | 0x0 | behavioural | mask-test — checked: func_00383ED0 tests it against 0x1, 0x2 |
+| `Unk_0021CA90.counter` | 0x4 | behavioural | counter — checked: func_0021CA90 steps it by a constant |
 | `Vec3.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Vec3, a vector of 3 floats |
 | `Vec3.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Vec3, a vector of 3 floats |
 | `Vec3.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Vec3, a vector of 3 floats |
@@ -1303,6 +1560,10 @@ Classes of evidence:
 | `gFormat_5024C0` | 0x005024C0 | anchored | sys_bp passes it to sprintf as the format string — checked: sys_bp passes it as argument 1 of sprintf (int sprintf(char *buf, const char *format, … |
 | `gFormat_5068B0` | 0x005068B0 | anchored | prototype — checked: func_0033F840 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gFormat_5068B8` | 0x005068B8 | anchored | prototype — checked: func_0033F840 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
+| `gFormat_506C70` | 0x00506C70 | anchored | prototype — checked: func_00346060 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
+| `gFormat_506C80` | 0x00506C80 | anchored | prototype — checked: func_00346060 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
+| `gFormat_506CA0` | 0x00506CA0 | anchored | prototype — checked: func_00346060 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
+| `gFormat_506CC0` | 0x00506CC0 | anchored | prototype — checked: func_00346060 passes it as argument 1 of sprintf (int sprintf(char *buf, const char … |
 | `gHandlerId` | 0x00522D68 | anchored | prototype — checked: func_0020A650 passes it as argument 1 of RemoveIntcHandler (s32 RemoveIntcHandler(s32 … |
 | `gMode` | 0x00522BD0 | anchored | prototype — checked: func_00206870 passes it as argument 3 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `gSemaId` | 0x003DF8F0 | anchored | prototype — checked: func_00252B80 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252B80 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252B80 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |

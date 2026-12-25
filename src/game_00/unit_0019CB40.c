@@ -76,7 +76,7 @@ typedef struct Sub_0019D0F0 {
 
 typedef struct Obj_0019D0F0 {
     /* 0x0000 */ u8 unk_0[0x18];
-    /* 0x0018 */ s32 unk_18;
+    /* 0x0018 */ s32 count;
     /* 0x001C */ s32 unk_1C[366];
     /* 0x05D4 */ struct Sub_0019D0F0 unk_5D4[39];
     /* 0x244C */ u8 unk_244C[0xA4];
@@ -141,7 +141,7 @@ int func_0019CBB0(int arg0, int arg1, int arg2)
                 sum += n->unk_0->flags & arg2;
                 break;
             case 1:
-                sum += n->unk_0->unk_1E4 & arg2;
+                sum += n->unk_0->flags_1E4 & arg2;
                 break;
             case 2:
                 sum += n->unk_0->unk_1E8 & arg2;
@@ -153,7 +153,7 @@ int func_0019CBB0(int arg0, int arg1, int arg2)
                 sum += n->unk_0->unk_1F8 & arg2;
                 break;
             case 3:
-                sum += n->unk_0->unk_1EC & arg2;
+                sum += n->unk_0->flags_1EC & arg2;
                 break;
             case 4:
                 sum += n->unk_0->flags_1F0 & arg2;
@@ -243,7 +243,7 @@ void func_0019D0F0(Obj_0019D0F0 *arg0)
         func_0020F230(D_00522DB0, arg0->unk_24F0);
     }
     func_0019D6A0(arg0);
-    for (i = 0; i < arg0->unk_18; i++) {
+    for (i = 0; i < arg0->count; i++) {
         func_00203B00(arg0->unk_1C[i]);
         func_001F5340(arg0->unk_1C[i]);
     }
@@ -352,9 +352,9 @@ void func_0019D4E0(Obj_0019D1E0 *c, int clear)
     if (c->unk_0 < 2) {
         r = &D_00522E90[c->unk_4];
         if (clear != 0) {
-            r->unk_0 = r->unk_0 & ~8;
+            r->flags = r->flags & ~8;
         } else {
-            r->unk_0 = r->unk_0 | 8;
+            r->flags = r->flags | 8;
         }
     }
 }

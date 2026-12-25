@@ -58,7 +58,7 @@ typedef struct Node_00371250 {
 } Node_00371250;
 
 typedef struct Sub_00371250 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_4[4];
     /* 0x08 */ struct Node_00371250 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -137,7 +137,7 @@ void func_00371250(Obj_00371250 *arg0, Sub_00371250 *arg1)
     s32 v;
     Elem_00371250 *sub;
 
-    if ((arg1->unk_0 & 1) && (arg1->unk_0 & 2)) {
+    if ((arg1->flags & 1) && (arg1->flags & 2)) {
         sub = arg0->unk_4;
         func_0036CE00(arg0, (s32)arg1, v = sub->unk_3C, 3);
         func_0036A830(arg0, arg1, v, arg1->unk_8->unk_B0, arg1->unk_C);

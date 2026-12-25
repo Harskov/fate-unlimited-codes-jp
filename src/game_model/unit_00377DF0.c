@@ -41,7 +41,7 @@ typedef struct Elem_00378F40 {
 } Elem_00378F40;
 
 typedef struct Obj_00378F40 {
-    /* 0x000 */ s32 unk_0;
+    /* 0x000 */ s32 flags;
     /* 0x004 */ s32 unk_4;
     u8 pad_8[4];
     /* 0x00C */ s32 unk_C;
@@ -282,7 +282,7 @@ void func_00377DF0(Obj_00378F40 *arg0, Elem_00378F40 *arg1, f32 arg2)
                     }
                     func_0036BC90(mat, arg1->unk_8, 0, result);
                     func_00378070(mat, arg0, arg1, sub, obj, arg2);
-                    if (arg0->unk_0 & 4) {
+                    if (arg0->flags & 4) {
                         func_00377F50(mat, arg0, arg2);
                     }
                     func_0015D130(func_0020CE80(mat), func_0020CE80(arg1->unk_8->unk_10));
@@ -455,7 +455,7 @@ s32 func_00378F40(Obj_00378F40 *arg0, Obj_00378F78 *arg1, s32 arg2, u8 arg3, s32
     if (arg7 <= 0)
         arg7 = 1;
 
-    arg0->unk_0 = 0;
+    arg0->flags = 0;
     arg0->unk_4 = arg2;
     arg0->unk_C = D_004E0980[arg2];
     arg0->unk_10 = arg1;

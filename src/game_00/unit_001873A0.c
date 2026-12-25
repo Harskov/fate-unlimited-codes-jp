@@ -11,7 +11,7 @@ typedef struct Obj_0018BE30 {
     s32 unk_0;
     s32 unk_4;
     /* 0x08 */ struct Obj_0018BE30 *link_8;
-    /* 0x0C */ struct Obj_0018BE30 *link;
+    /* 0x0C */ struct Obj_0018BE30 *unk_C;
 } Obj_0018BE30;
 
 extern f32 D_0051A610[];
@@ -208,7 +208,7 @@ void func_0018BE30(s32 *arg0)
 {
     Obj_0018BE30 *node;
 
-    node = ((Obj_0018BE30 *)func_0018A100(arg0))->link;
+    node = ((Obj_0018BE30 *)func_0018A100(arg0))->unk_C;
     while (node->unk_0 != 1) {
         func_0018BDA0(node->unk_0);
         node = node->link_8;

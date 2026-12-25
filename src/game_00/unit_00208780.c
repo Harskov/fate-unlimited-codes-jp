@@ -44,7 +44,7 @@ void func_00177580(void * *, void * *);
 void func_00179380(s32 *arg0);
 
 typedef struct Obj_00208A00 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 *unk_C;
@@ -201,7 +201,7 @@ s32 func_00208A00(Obj_00208A00 *arg0)
         return 0;
     D_00522D00[0] -= 1;
     p = arg0->unk_C;
-    arg0->unk_0 = 0;
+    arg0->flags = 0;
     arg0->unk_14 = 0;
     arg0->unk_3C = 0;
     arg0->unk_10 = 0;
@@ -318,10 +318,10 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00208780", func_002095C0);
 
 void func_00209600(Obj_00208A00 *arg0)
 {
-    if (arg0->unk_0 & 0x20) {
+    if (arg0->flags & 0x20) {
         func_00208300(&arg0->unk_3C, arg0->unk_10, arg0->unk_1C, arg0->unk_28);
         func_00208A00(arg0);
-    } else if (arg0->unk_0 & 0x10) {
+    } else if (arg0->flags & 0x10) {
         if (func_00208300(&arg0->unk_3C, arg0->unk_10, arg0->unk_1C, arg0->unk_28) != 0) {
             func_0020F230(D_00522DB0, arg0->unk_10);
             arg0->unk_10 = 0;

@@ -82,7 +82,7 @@ void func_001C3300(Sub_001C3A10 *arg0);
 
 typedef struct Elem_001C3420 {
     /* 0x00 */ u8 unk_0[0x90];
-    /* 0x90 */ s32 unk_90;
+    /* 0x90 */ s32 flags;
 } Elem_001C3420;
 
 typedef struct Obj_001C3420 {
@@ -126,16 +126,16 @@ void func_001C3420(Obj_001C3420 *arg0, Sub_001C3420 *arg1)
     if (!sub || !arg1) {
         return;
     }
-    if (sub->unk_90 & 1) {
-        if (sub->unk_90 & 2) {
-            sub->unk_90 &= ~2;
+    if (sub->flags & 1) {
+        if (sub->flags & 2) {
+            sub->flags &= ~2;
             arg1->unk_54 = -1;
             func_001C46F0(arg0);
         } else {
-            sub->unk_90 |= 2;
+            sub->flags |= 2;
             arg1->unk_54 = 1;
         }
-        sub->unk_90 &= ~1;
+        sub->flags &= ~1;
     } else {
         arg1->unk_54 = 0;
     }
