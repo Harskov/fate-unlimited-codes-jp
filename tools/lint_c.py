@@ -552,6 +552,48 @@ SCALAR_LAYOUT = {
 }
 # ee-gcc's: a `long` is 8 bytes under every build from 2.9-ee-990721 to 3.2, and the other types are CodeWarrior's
 GCC_SCALAR_LAYOUT = dict(SCALAR_LAYOUT, **{"long": 8, "unsigned long": 8})
+
+
+# --- what a declaration says beside its type and its name ---------------------------
+# `extern s32 D_x SDATA;` places D_x in the small-data section through a macro of include/common.h. The word is no part of the type
+# and it is not the name, wherever it stands: before the type, before the name or after it.
+ATTRIBUTE = r"(?:__attribute__|__attribute)\s*\(\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\)|__declspec\s*\([^()]*\)"
+STRING_OR_CHAR = r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
+OBJECT_MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(?:[ \t]+([^\n]*?))?[ \t]*$", re.M)
+DECLARATION_WORDS = {"extern", "static", "const", "volatile", "register", "inline", "__inline"}
+
+
+def decorations(texts):
+    """The macros of `texts` that stand for an attribute and nothing else in every definition that is not empty."""
+    bodies = {}
+    for t in texts:
+        for name, body in OBJECT_MACRO.findall(strip_comments(t)):
+            bodies.setdefault(name, set()).add(body)
+    return {n for n, bs in bodies.items() if any(bs) and all(re.fullmatch(rf"(?:\s*(?:{ATTRIBUTE}))*\s*", b) for b in bs)}
+
+
+def undecorated(text, names=()):
+    """`text` with its attributes, and the macros `names` that stand for one, blanked: every other character keeps its place."""
+    words = "".join(rf"|\b{re.escape(n)}\b" for n in sorted(names))
+    return re.sub(rf"({STRING_OR_CHAR})|\b(?:{ATTRIBUTE}){words}",
+                  lambda m: m.group(0) if m.group(1) else re.sub(r"[^\n]", " ", m.group(0)), text)
+
+
+def data_name(decl):
+    """The object a declaration without parentheses declares (`extern s32 D_x[4];`), or None. A reader that has no header at hand
+    knows a decoration by its place: with a type and a name accounted for, a further word in capitals is one."""
+    head = re.sub(r"\b(?:struct|union|enum|class)\s+[A-Za-z_]\w*", " int ", undecorated(decl).split("=", 1)[0].rsplit("}", 1)[-1].split(";", 1)[0])
+    words = [w for w in re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", " ", head)) if w not in DECLARATION_WORDS]
+    basic = [i for i, w in enumerate(words) if w in SCALAR_LAYOUT or w == "void"]
+    words = words[basic[-1] + 1:] if basic else words
+    while len(words) > (1 if basic else 2):
+        caps = [i for i, w in enumerate(words) if re.fullmatch(r"[A-Z][A-Z0-9_]*", w)]
+        if not caps:
+            break
+        del words[0 if caps[0] == 0 and not basic else caps[-1]]
+    return words[-1] if words else None
+
+
 OFFSET_NAME = re.compile(r"^_?unk_?(?:0x)?([0-9A-Fa-f]+)$")
 AGGREGATE = re.compile(r"\b(typedef\s+)?(struct|union)\s*(\w+)?\s*\{")
 
@@ -850,12 +892,13 @@ def lint_text(text, path="", draft=None, gcc=False):
     # one data object declared twice, spelled differently (`extern int D_x[];` beside `extern s32 D_x[];`): one declaration
     # per object (remediation 2026-10-15-remediation-19, fate run 031 F-5 and NEW-8)
     first = {}
-    for m in EXTERN_DATA.finditer(stripped):
-        decl, ln = " ".join(m.group(0).split()), stripped.count("\n", 0, m.start()) + 1
-        if m.group(2) in first and first[m.group(2)][1] != decl:
+    for m in EXTERN_DATA.finditer(undecorated(stripped)):
+        decl, ln = " ".join(stripped[m.start():m.end()].split()), stripped.count("\n", 0, m.start()) + 1
+        name = data_name(m.group(0))
+        if name in first and first[name][1] != decl:
             findings.append({"path": path, "line": ln, "rule": "extern-redeclare", "severity": "advisory",
-                             "source": f"{decl}  [line {first[m.group(2)][0]} declares it as {first[m.group(2)][1]}]"})
-        first.setdefault(m.group(2), (ln, decl))
+                             "source": f"{decl}  [line {first[name][0]} declares it as {first[name][1]}]"})
+        first.setdefault(name, (ln, decl))
     for m in COMMENT.finditer(text):
         pm = PROCESS_COMMENT.search(m.group(0))
         if pm:
