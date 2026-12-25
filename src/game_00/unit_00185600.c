@@ -31,7 +31,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00185600", func_00185600);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00185600", func_001856A0);
 
-int func_00185740(void)
+int func_00185740(s32 arg0)
 {
     return 1;
 }

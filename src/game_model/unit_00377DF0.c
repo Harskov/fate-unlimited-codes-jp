@@ -301,7 +301,7 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378350);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_003784B0);
 
-s32 func_00378610(Obj_00378610 *arg0, Sub_00378610 *arg1)
+s32 func_00378610(Obj_00378610 *arg0, Sub_00378610 *arg1, s32 arg2)
 {
     f32 vec[4];
     f32 vec2[4];

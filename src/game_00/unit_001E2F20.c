@@ -102,7 +102,7 @@ void func_001E3120(Obj_001E3120 *p, s32 arg1)
     p->unk_B7 = 0xFF;
 }
 
-void func_001E3140(Obj_001E3140 *p, s32 arg1)
+void func_001E3140(Obj_001E3140 *p, s32 arg1, s32 arg2)
 {
     p->unk_B8 = arg1;
 }
@@ -170,7 +170,7 @@ s32 func_001E3560(Obj_001E3560 *arg0, s32 arg1)
     return arg0->unk_6C[idx].unk_E0;
 }
 
-void func_001E35B0(s32 arg0, s32 arg1)
+void func_001E35B0(s32 arg0, s32 arg1, s32 arg2)
 {
     if (arg0 != 0) {
         if (arg1 != 0) {
@@ -185,7 +185,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E3600);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E36C0);
 
-void func_001E37F0(void)
+void func_001E37F0(s32 arg0, s32 arg1)
 {
 }
 

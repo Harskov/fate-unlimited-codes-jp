@@ -85,7 +85,7 @@ int toupper(int c);
 
 s32 func_00208120(char *, void *, s32, s32);
 
-int func_002062B0(void)
+int func_002062B0(s32 arg0)
 {
     return 0;
 }
@@ -100,7 +100,7 @@ int func_002062D0(void)
     return -2;
 }
 
-int func_002062E0(void)
+int func_002062E0(s32 arg0)
 {
     return 0;
 }

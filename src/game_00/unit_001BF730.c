@@ -45,7 +45,7 @@ typedef struct Sub_001BF920 {
     /* 0x10EC */ Rec_001BF920 unk_10EC[16];
 } Sub_001BF920;
 
-int func_001BF730(void *arg0, int arg1)
+int func_001BF730(void *arg0, int arg1, s32 arg2)
 {
     if (arg0 == 0)
         return 0;
@@ -58,7 +58,7 @@ int func_001BF730(void *arg0, int arg1)
     return arg1;
 }
 
-int func_001BF7C0(int a, int b)
+int func_001BF7C0(int a, int b, s32 arg2)
 {
     return a != 0 ? b : 0;
 }

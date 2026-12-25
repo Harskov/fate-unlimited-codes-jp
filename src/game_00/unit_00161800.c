@@ -377,7 +377,7 @@ Sub_00161F40 *func_00161F40(s32 arg0, s32 arg1, s32 arg2, Obj_00161F40 *arg3)
     return result;
 }
 
-void func_001620E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Obj_001620E0 *arg4, s32 arg5)
+void func_001620E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Obj_001620E0 *arg4, s32 arg5, s32 arg6)
 {
     s32 index = arg5 - 1999;
 

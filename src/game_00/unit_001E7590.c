@@ -114,7 +114,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7590", func_001E78F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7590", func_001E7960);
 
-void func_001E79D0(int *arg0)
+void func_001E79D0(int *arg0, s32 arg1)
 {
     if (*arg0 & 0x1000) {
         func_00302160(0);
@@ -125,7 +125,7 @@ void func_001E79D0(int *arg0)
     }
 }
 
-void func_001E7A40(Obj_001E7A40 *arg0)
+void func_001E7A40(Obj_001E7A40 *arg0, s32 arg1)
 {
     s32 v;
 

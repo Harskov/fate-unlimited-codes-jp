@@ -108,12 +108,12 @@ void func_00369AB0(void)
     }
 }
 
-int func_00369C00(void)
+int func_00369C00(s32 arg0)
 {
     return 0;
 }
 
-int func_00369C10(void)
+int func_00369C10(s32 arg0)
 {
     return 0;
 }

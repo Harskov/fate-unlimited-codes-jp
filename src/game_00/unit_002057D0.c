@@ -189,7 +189,7 @@ void func_00206210(void)
 {
 }
 
-void func_00206220(void)
+void func_00206220(s32 arg0)
 {
 }
 
@@ -201,7 +201,7 @@ void func_00206240(void)
 {
 }
 
-void func_00206250(void)
+void func_00206250(s32 arg0)
 {
 }
 
@@ -209,18 +209,18 @@ void func_00206260(void)
 {
 }
 
-void func_00206270(void)
+void func_00206270(s32 arg0)
 {
 }
 
-void func_00206280(void)
+void func_00206280(s32 arg0)
 {
 }
 
-void func_00206290(void)
+void func_00206290(s32 arg0)
 {
 }
 
-void func_002062A0(void)
+void func_002062A0(s32 arg0, s32 arg1)
 {
 }

@@ -162,7 +162,7 @@ s32 func_00166F30(s32 a0, Obj_00166F30 *a1)
     return a0;
 }
 
-int func_00166F60(void)
+int func_00166F60(s32 arg0)
 {
     Obj0051E444 *p = D_0051E444[0];
     if (p != 0)

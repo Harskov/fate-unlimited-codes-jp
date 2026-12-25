@@ -231,7 +231,7 @@ s32 func_001D65D0(s32 arg0, s32 arg1, s32 arg2)
     return func_001A27C0(arg0, v);
 }
 
-void func_001D6650(void)
+void func_001D6650(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
@@ -243,7 +243,7 @@ void func_001D6660(s32 arg0, s32 arg1, s32 arg2)
     D_0051EE90[arg2] = arg1;
 }
 
-void func_001D66A0(void)
+void func_001D66A0(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 

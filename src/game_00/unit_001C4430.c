@@ -285,12 +285,12 @@ s32 func_001C48D0(Obj_001C48D0 *arg0, Sub_001C48D0 *arg1, void *arg2, f32 fparg0
     return 0;
 }
 
-int func_001C4980(void)
+int func_001C4980(s32 arg0, s32 arg1)
 {
     return 0;
 }
 
-int func_001C4990(void)
+int func_001C4990(s32 arg0, s32 arg1)
 {
     return 0;
 }

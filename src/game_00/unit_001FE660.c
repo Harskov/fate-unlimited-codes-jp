@@ -116,7 +116,7 @@ void *func_001FEFB0(s32 arg0, s32 arg1)
     return func_0020F180(D_00522DB0, arg0);
 }
 
-void func_001FEFC0(void)
+void func_001FEFC0(s32 arg0)
 {
     Obj_001FEFC0 *p;
 

@@ -188,7 +188,7 @@ void func_003262A0(s32 arg0, Obj_003262A0 *arg1, s32 arg2)
     }
 }
 
-void func_00326370(s32 arg0, Obj_00326370 *arg1)
+void func_00326370(s32 arg0, Obj_00326370 *arg1, s32 arg2)
 {
     f32 delta;
     f32 f;

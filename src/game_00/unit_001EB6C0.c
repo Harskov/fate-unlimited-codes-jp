@@ -156,7 +156,7 @@ s32 func_001EBDC0(s32 arg0)
     return arg0;
 }
 
-int func_001EBE10(void)
+int func_001EBE10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6)
 {
     return 0;
 }

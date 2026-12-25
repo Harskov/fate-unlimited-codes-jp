@@ -352,7 +352,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F6750);
 
 /* sets up every record: its header word, the value func_001F51B0 gives for its index,
    and three entries, each cleared, given its row of D_003D7610 and pointed at its row of D_003D7650 */
-void func_001F6D60(Obj_001F6D60 *arg0)
+void func_001F6D60(Obj_001F6D60 *arg0, s32 arg1)
 {
     Sub_001F6D60 *rec;
     s32 j;
@@ -452,7 +452,7 @@ s32 func_001F79E0(Obj_001F79E0 *arg0, s32 arg1)
     return 0;
 }
 
-void func_001F7A30(Obj_001F7A30 *arg0)
+void func_001F7A30(Obj_001F7A30 *arg0, s32 arg1)
 {
     arg0->unk_20 = &D_003D7690[0];
     arg0->unk_24 = &D_003D7750[0];

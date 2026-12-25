@@ -36,7 +36,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_003216C0", func_00323A70);
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003216C0", func_00323E50);
 
-void func_003241B0(void *arg0, Obj_00324A30 *arg1, s32 arg2)
+void func_003241B0(void *arg0, Obj_00324A30 *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 skip;
 
@@ -59,7 +59,7 @@ void func_003241B0(void *arg0, Obj_00324A30 *arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_003216C0", func_00324260);
 
-void func_00324A30(void *arg0, Obj_00324A30 *arg1)
+void func_00324A30(void *arg0, Obj_00324A30 *arg1, s32 arg2, s32 arg3)
 {
     s32 v;
 
@@ -73,7 +73,7 @@ void func_00324A30(void *arg0, Obj_00324A30 *arg1)
     return;
 }
 
-void func_00324A80(void *arg0, Obj_00324A30 *arg1)
+void func_00324A80(void *arg0, Obj_00324A30 *arg1, s32 arg2, s32 arg3)
 {
     s32 v;
 

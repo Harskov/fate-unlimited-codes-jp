@@ -31,7 +31,7 @@ typedef struct Elem_002210E0 {
 } Elem_002210E0;
 
 typedef struct Obj_002210E0 {
-    u8 unk_0[4];
+    s32 unk_0;
     Elem_002210E0 *unk_4;
     s32 unk_8;
     s32 unk_C;
@@ -114,11 +114,24 @@ void func_00221190(Obj00221190 *o)
     o->unk_8 = 0;
 }
 
-void func_002211A0(void)
+void func_002211A0(s32 arg0)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220FE0", func_002211B0);
+/* Sets up the table header, then clears the first word of each of its arg3 elements. */
+void func_002211B0(Obj_002210E0 *o, s32 arg1, Elem_002210E0 *arg2, s32 arg3)
+{
+    s32 i;
+
+    o->unk_0 = arg1;
+    o->unk_4 = arg2;
+    o->unk_10 = arg3;
+    o->unk_C = 0;
+    o->unk_8 = 0;
+    for (i = 0; i < arg3; i++) {
+        o->unk_4[i].unk_0 = 0;
+    }
+}
 
 s32 func_00221360(void *arg0, s32 arg1)
 {
@@ -143,7 +156,7 @@ void *func_00221D60(void *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220FE0", func_00221DB0);
 
-void func_002222E0(void)
+void func_002222E0(s32 arg0)
 {
 }
 

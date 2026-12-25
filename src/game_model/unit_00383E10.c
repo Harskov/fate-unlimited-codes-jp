@@ -160,7 +160,7 @@ void func_00384130(Obj_0036EBE0_A *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383E10", func_00384190);
 
-void func_00384420(void)
+void func_00384420(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 

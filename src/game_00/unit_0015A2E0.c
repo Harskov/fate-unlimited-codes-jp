@@ -259,11 +259,11 @@ s32 main(s32 arg0, s32 arg1)
     return 0;
 }
 
-void func_0015AA30(void)
+void func_0015AA30(s32 arg0)
 {
 }
 
-s32 func_0015AA40(void)
+s32 func_0015AA40(s32 arg0)
 {
     Obj_0015AA40 *obj;
     s32 handle;

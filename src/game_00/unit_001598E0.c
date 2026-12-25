@@ -9,7 +9,7 @@ extern void func_0020E040(void *, s32, s32);
 
 extern s32 func_0020DF80(void *, s32, s32);
 
-extern s32 dpcmp();
+extern s32 dpcmp(double, double);
 
 typedef struct Obj_00159B60 {
     /* 0x00 */ s32 unk_0;
@@ -114,19 +114,19 @@ void func_002190F0();
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", _dpfge);
 
-s32 _dpfgt(void)
+s32 _dpfgt(double arg0, double arg1)
 {
-    return dpcmp() > 0;
+    return dpcmp(arg0, arg1) > 0;
 }
 
-s32 _dpflt(void)
+s32 _dpflt(double arg0, double arg1)
 {
-    return dpcmp() < 0;
+    return dpcmp(arg0, arg1) < 0;
 }
 
-s32 _dpfne(void)
+s32 _dpfne(double arg0, double arg1)
 {
-    return dpcmp() != 0;
+    return dpcmp(arg0, arg1) != 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", _f_ulltof);
@@ -270,7 +270,7 @@ void func_00159E30(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", func_00159E40);
 
-s32 func_0015A220(void)
+s32 func_0015A220(s32 arg0)
 {
     D_00524790[0] &= 0xFFFDFFFF;
     func_0020FAC0(0);

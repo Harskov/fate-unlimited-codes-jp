@@ -115,7 +115,7 @@ typedef struct Obj_001C1A40 {
 
 f32 func_001BBCB0(s32);
 
-s32 func_001C12C0(Obj_001C12C0 *arg0)
+s32 func_001C12C0(Obj_001C12C0 *arg0, s32 arg1)
 {
     Elem_001C12C0 *c;
     Sub_001C12C0 *p;

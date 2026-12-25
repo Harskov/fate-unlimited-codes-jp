@@ -52,7 +52,7 @@ void func_002240C0(void)
     D_00527A08[0] = 0;
 }
 
-void func_002240F0(void)
+void func_002240F0(s32 arg0)
 {
     D_00527A00[0] = 0;
     D_00527A04[0] = 0;

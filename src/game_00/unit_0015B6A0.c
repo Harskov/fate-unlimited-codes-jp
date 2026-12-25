@@ -245,7 +245,7 @@ f32 func_0015BC00(s32 arg0)
     return D_003D63F0[arg0];
 }
 
-void func_0015BC20(s32 arg0)
+void func_0015BC20(s32 arg0, s32 arg1)
 {
     if (arg0 == 0) {
         return;
@@ -255,7 +255,7 @@ void func_0015BC20(s32 arg0)
     func_00211130(0x8000);
 }
 
-void func_0015BC60(void)
+void func_0015BC60(s32 arg0)
 {
     D_00523DAC[0] = 1001;
     func_00211130(0x8000);

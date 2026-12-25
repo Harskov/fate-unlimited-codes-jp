@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game_00/unit_0020C4F0.h"
+#include "game_00/vec.h"
 
 void func_002DC8B8(f32 (*arg0)[4]);
 
@@ -59,11 +60,100 @@ typedef struct Obj_0020D070 {
     /* 0x38 */ f32 unk_38;
 } Obj_0020D070;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C4F0);
+typedef struct Obj_0020C4F0 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+} Obj_0020C4F0;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C5C0);
+typedef struct Sub_0020C4F0 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+} Sub_0020C4F0;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020C4F0", func_0020C680);
+void func_0020CFD0(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
+
+void func_0020CFD0(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
+
+void func_0020D070(Obj_0020D070 *arg0);
+
+typedef struct Obj_0020C5C0 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ u8 unk_4[4];
+    /* 0x08 */ f32 unk_8;
+} Obj_0020C5C0;
+
+void func_0020CFD0(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
+
+typedef struct Obj_0020C680 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+} Obj_0020C680;
+
+void func_0020CFD0(Obj64 *arg0, f32 (*arg1)[4], f32 (*arg2)[4]);
+
+void func_0020C4F0(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
+{
+    Obj_0020D070 local;
+    f32 f;
+    f32 g;
+    Obj_0020C4F0 *obj;
+    Sub_0020C4F0 *o;
+
+    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    func_0020D070(&local);
+    o = func_0020CEB0(&local);
+    obj = func_0020CEA0((Obj_0020CE80 *)&local);
+    func_0020CE90((Obj_0020CE80 *)&local);
+    obj->unk_4 = g;
+    o->unk_0 = g;
+    o->unk_4 = f;
+    obj->unk_0 = -f;
+    func_0020CFD0((Obj64 *)arg0, arg1, (f32 (*)[4])&local);
+}
+
+void func_0020C5C0(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
+{
+    Obj_0020D070 local;
+    Vec4 *obj;
+    f32 f;
+    f32 g;
+    Obj_0020C5C0 *o;
+
+    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    func_0020D070(&local);
+    o = func_0020CEB0(&local);
+    func_0020CEA0((Obj_0020CE80 *)&local);
+    obj = func_0020CE90((Obj_0020CE80 *)&local);
+    o->unk_0 = g;
+    o->unk_8 = -f;
+    obj->x = f;
+    obj->z = g;
+    func_0020CFD0((Obj64 *)arg0, arg1, (f32 (*)[4])&local);
+}
+
+void func_0020C680(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
+{
+    Obj_0020D070 local;
+    Vec4 *obj;
+    f32 f;
+    f32 g;
+    Obj_0020C680 *o;
+
+    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    func_0020D070(&local);
+    func_0020CEB0(&local);
+    o = func_0020CEA0((Obj_0020CE80 *)&local);
+    obj = func_0020CE90((Obj_0020CE80 *)&local);
+    obj->z = g;
+    o->unk_4 = g;
+    o->unk_8 = f;
+    obj->y = -f;
+    func_0020CFD0((Obj64 *)arg0, arg1, (f32 (*)[4])&local);
+}
 
 void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4)
 {

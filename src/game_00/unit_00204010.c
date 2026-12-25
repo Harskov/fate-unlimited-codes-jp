@@ -271,7 +271,7 @@ void func_00204A10(void)
     D_00522B14[0] = 0;
 }
 
-void func_00204A70(void)
+void func_00204A70(s32 arg0)
 {
 }
 

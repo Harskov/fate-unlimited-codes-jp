@@ -72,7 +72,7 @@ s32 func_001B95C0(s32, s32, s32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A27D0);
 
-int func_001A2930(void)
+int func_001A2930(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     return 0;
 }
@@ -128,7 +128,7 @@ int func_001A2E20(Src *s, Vec3 *dst, float *out, Obj_001A27D0 *o, int i, float w
     return i + 1;
 }
 
-void func_001A2E60(Src *arg0)
+void func_001A2E60(Src *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     Vec4 a;
     Vec3 b;

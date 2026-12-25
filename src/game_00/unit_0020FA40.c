@@ -114,7 +114,7 @@ void func_0020FAC0(u32 v)
     D_00522E18[0] = v;
 }
 
-void func_0020FAD0(void)
+void func_0020FAD0(s32 arg0)
 {
 }
 

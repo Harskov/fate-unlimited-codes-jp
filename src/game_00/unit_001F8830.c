@@ -92,7 +92,7 @@ extern s32 func_002DA330(s32 arg0, void *arg1, s32 arg2);
 
 /* resets the object: clears the first two words, sets bits 0xE00 of the first,
    prepares the two 4x4 blocks and fills the four vectors from the constant tables */
-void func_001F8830(Obj_001F8830 *arg0)
+void func_001F8830(Obj_001F8830 *arg0, s32 arg1)
 {
     arg0->unk_0 = 0;
     arg0->unk_4 = 0;

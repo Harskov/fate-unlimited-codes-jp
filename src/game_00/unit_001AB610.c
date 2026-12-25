@@ -341,7 +341,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AB610", func_001ABC50);
 
 /* Does nothing while bit 0x80 of flags is set; otherwise refreshes the vectors at
    +0x500..+0x518 from the one at +0x460 with its y dropped and from (0, 1, 0). */
-void func_001ABFD0(Obj *p)
+void func_001ABFD0(Obj *p, s32 arg1)
 {
     f32 *v;
     f32 *m;
@@ -409,7 +409,7 @@ void func_001AC280(Obj *p)
     p->flags |= 0x100;
 }
 
-void func_001AC2C0(Obj *p)
+void func_001AC2C0(Obj *p, s32 arg1)
 {
     if (p->flags & 0x80)
         return;
@@ -418,7 +418,7 @@ void func_001AC2C0(Obj *p)
     func_001B2FA0(p);
 }
 
-void func_001AC300(Obj *arg0)
+void func_001AC300(Obj *arg0, s32 arg1)
 {
     s32 v;
     s32 result;

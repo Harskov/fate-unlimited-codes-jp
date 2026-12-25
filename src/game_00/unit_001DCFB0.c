@@ -123,7 +123,7 @@ void func_0020CDB0(void *, s32, void *);
 
 void func_0015D130(void *, void *);
 
-void func_001DCFB0(Obj_001DCFB0 *arg0, Sub_001DCFB0 *arg1, s32 arg2, Elem_001DCFB0 *arg3)
+void func_001DCFB0(Obj_001DCFB0 *arg0, Sub_001DCFB0 *arg1, s32 arg2, Elem_001DCFB0 *arg3, s32 arg4)
 {
     f32 vec[4];
 
@@ -212,7 +212,7 @@ int func_001DEC60(void *arg0)
     return 0;
 }
 
-int func_001DEC70(void)
+int func_001DEC70(s32 arg0)
 {
     return 0;
 }

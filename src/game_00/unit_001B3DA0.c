@@ -27,7 +27,7 @@ typedef struct Elem_001B42A0 {
     /* 0x08 */ struct Elem_001B42A0 *next;
 } Elem_001B42A0;
 
-extern Elem_001B42A0 *D_0051D748[];
+extern Elem_001B42A0 D_0051D740;
 
 s32 func_001B3F70(s32 arg0);
 
@@ -153,7 +153,7 @@ void func_001B4260(Obj_001B4240 *o)
     }
 }
 
-/* The smallest value above zero that no object of the list at D_0051D748 holds in unk_14
+/* The smallest value above zero that no object of the list behind D_0051D740 holds in unk_14
    (the list ends at an entry whose object is 1); D_0051D728 counts one more holder. */
 s32 func_001B42A0(void)
 {
@@ -165,7 +165,7 @@ s32 func_001B42A0(void)
     s32 id;
 
     id = 0;
-    list = D_0051D748[0];
+    list = D_0051D740.next;
     head = list->unk_0;
     do {
         id += 1;

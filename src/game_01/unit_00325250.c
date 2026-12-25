@@ -102,11 +102,11 @@ float func_00325320(float angle)
     return angle;
 }
 
-void func_003253B0(void)
+void func_003253B0(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
-void func_003253C0(void)
+void func_003253C0(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 

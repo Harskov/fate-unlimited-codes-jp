@@ -207,7 +207,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BBCB0", func_001BC480);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BBCB0", func_001BC530);
 
-void func_001BC630(Obj_001BC630 *arg0)
+void func_001BC630(Obj_001BC630 *arg0, s32 arg1)
 {
     Sub_001BC630 *obj;
     s32 i;

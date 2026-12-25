@@ -256,7 +256,7 @@ int func_001E53C0(char *arg0, int arg1, int arg2)
 }
 
 // formats a string into a 256-byte buffer with a fixed format, then passes it on with 8, 0x04000000 and -1 (probably a debug text draw)
-void func_001E5430(char *arg0)
+void func_001E5430(char *arg0, s32 arg1)
 {
     char buf[256];
 

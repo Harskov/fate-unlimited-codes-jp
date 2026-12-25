@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
-| Types | 4 of 1646 (1642 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 559 of 5072 (4513 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 25 of 1428 (1403 placeholders, 0 awaiting evidence) |
+| Types | 4 of 1648 (1644 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 559 of 5099 (4540 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 25 of 1368 (1339 placeholders, 4 awaiting evidence) |
 
 ## Functions
 
@@ -1568,3 +1568,14 @@ Classes of evidence:
 | `gMode` | 0x00522BD0 | anchored | prototype — checked: func_00206870 passes it as argument 3 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `gSemaId` | 0x003DF8F0 | anchored | prototype — checked: func_00252B80 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252B80 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252B80 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
 | `gSemaId_3DF8F8` | 0x003DF8F8 | anchored | prototype — checked: func_00252A60 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252A60 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252A60 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
+
+## Names awaiting their evidence
+
+Names given before the writer checked evidence, or whose facts it has not yet verified. The next name pass confirms each with a checked fact or returns it to its placeholder.
+
+| Kind | Name | Recorded |
+|---|---|---|
+| global | `f32` | no checked fact recorded |
+| global | `s32` | no checked fact recorded |
+| global | `s8` | no checked fact recorded |
+| global | `u32` | no checked fact recorded |

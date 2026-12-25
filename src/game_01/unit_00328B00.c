@@ -431,7 +431,7 @@ s32 func_00329720(int i, void *v)
     return 1;
 }
 
-void func_003297B0(void)
+void func_003297B0(s32 arg0)
 {
     int i;
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u32 D_00509010;
+extern SDATA u32 D_00509010;
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00301FB0", func_00301FB0);
 

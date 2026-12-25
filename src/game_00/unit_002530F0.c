@@ -70,11 +70,6 @@ extern s32 D_00529550[];
 
 extern s32 D_00529658[];
 
-typedef struct Sub_00253870 {
-    /* 0x00 */ u8 unk_0[1];
-    /* 0x01 */ u8 unk_1[4];
-} Sub_00253870;
-
 typedef struct Obj_00253870 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;

@@ -376,7 +376,7 @@ void func_0021E020(void)
     func_0021D030(D_00527820);
 }
 
-void func_0021E030(void)
+void func_0021E030(char *arg0)
 {
 }
 
@@ -443,7 +443,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E7B0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E8E0);
 
-void func_0021EB20(s32 arg0)
+void func_0021EB20(s32 arg0, s32 arg1, s32 arg2)
 {
     func_00209A30(D_00524798[0], 1);
     func_00209910();

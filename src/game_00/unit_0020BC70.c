@@ -66,7 +66,7 @@ void func_0020BC70(Obj_0020CE80 *arg0)
     func_002052F0(D_00501A60, ((Vec4 *)func_0020CE80(arg0))->x, ((Vec4 *)func_0020CE80(arg0))->y, ((Vec4 *)func_0020CE80(arg0))->z);
 }
 
-void func_0020BDE0(void)
+void func_0020BDE0(s32 arg0)
 {
 }
 
@@ -75,7 +75,7 @@ void func_0020BDF0(f32 *arg0)
     func_002052F0(D_00501A80, arg0[0], arg0[1], arg0[2]);
 }
 
-void func_0020BE50(void)
+void func_0020BE50(s32 arg0)
 {
 }
 

@@ -214,7 +214,7 @@ void func_00223860(Obj_00225720 *arg0, char *str)
     }
 }
 
-void func_002238B0(Obj_002238B0 *arg0)
+void func_002238B0(Obj_002238B0 *arg0, s32 arg1)
 {
     Elem_002238B0 *elem;
     s32 *obj;

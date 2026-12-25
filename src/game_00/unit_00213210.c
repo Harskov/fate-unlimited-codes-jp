@@ -199,7 +199,7 @@ int func_00213910(float *p)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_002139A0);
 
-void func_00213C50(void)
+void func_00213C50(s32 arg0)
 {
 }
 

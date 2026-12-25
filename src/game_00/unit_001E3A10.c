@@ -187,35 +187,35 @@ s32 func_001E3AA0(f32 *arg0, f32 *arg1, f32 *arg2)
     return 0;
 }
 
-s32 func_001E3B30(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
+s32 func_001E3B30(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
     f32 lo;
     f32 hi;
     f32 shifted;
     s32 result;
 
-    arg0 = arg0 + 180.0f;
     arg1 = arg1 + 180.0f;
-    if (arg0 > 360.0f) {
-        arg0 = arg0 - 360.0f;
-    }
+    arg2 = arg2 + 180.0f;
     if (arg1 > 360.0f) {
         arg1 = arg1 - 360.0f;
     }
-    lo = arg1 + arg2;
-    hi = arg1 + arg3;
+    if (arg2 > 360.0f) {
+        arg2 = arg2 - 360.0f;
+    }
+    lo = arg2 + arg3;
+    hi = arg2 + arg4;
     result = 0;
-    if (arg0 > lo && arg0 < hi) {
+    if (arg1 > lo && arg1 < hi) {
         result = 1;
     }
     if (lo < 0.0f) {
-        shifted = arg0 - 360.0f;
+        shifted = arg1 - 360.0f;
         if (shifted > lo && shifted < hi) {
             result = 1;
         }
     }
     if (hi > 360.0f) {
-        shifted = 360.0f + arg0;
+        shifted = 360.0f + arg1;
         if (shifted > lo && shifted < hi) {
             result = 1;
         }
@@ -325,13 +325,13 @@ void func_001E43B0(Obj_001E4470 *arg0, s32 arg1)
     }
 }
 
-void func_001E4400(Obj_001E4470 *arg0)
+void func_001E4400(Obj_001E4470 *arg0, s32 arg1)
 {
     func_001E4E60(arg0->unk_BC);
     arg0->unk_BC = 0;
 }
 
-void func_001E4430(Obj_001E4470 *arg0, Obj_001E50E0 *arg1)
+void func_001E4430(Obj_001E4470 *arg0, Obj_001E50E0 *arg1, s32 arg2)
 {
     Obj_001E50E0 *saved = arg1->link;
 
@@ -346,12 +346,12 @@ Obj_001E50E0 *func_001E4470(Obj_001E4470 *arg0, f32 *arg1, f32 *arg2, s32 arg3, 
     return arg0->unk_BC = func_001E4FE0(arg0->unk_BC, arg1, arg2, arg3);
 }
 
-Obj_001E50E0 *func_001E44A0(Obj_001E4470 *arg0, void *arg1, s16 arg2, f32 arg3)
+Obj_001E50E0 *func_001E44A0(Obj_001E4470 *arg0, void *arg1, s16 arg2, f32 arg3, s32 arg4)
 {
     return arg0->unk_BC = func_001E50E0(arg0->unk_BC, arg1, arg2, arg3);
 }
 
-s32 func_001E44D0(s32 arg0)
+s32 func_001E44D0(s32 arg0, s32 arg1)
 {
     f32 vec[4];
     f32 vec2[4];
@@ -446,7 +446,7 @@ Obj_001E50E0 *func_001E4CD0(Obj_001E50E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, 
     return arg0->link_10 = func_001E4FE0(arg0->link_10, arg1, arg2, arg3);
 }
 
-Obj_001E50E0 *func_001E4D00(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3)
+Obj_001E50E0 *func_001E4D00(Obj_001E50E0 *arg0, void *arg1, s16 arg2, f32 arg3, s32 arg4)
 {
     return arg0->link_10 = func_001E50E0(arg0->link_10, arg1, arg2, arg3);
 }

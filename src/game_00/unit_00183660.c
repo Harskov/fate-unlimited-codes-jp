@@ -379,7 +379,7 @@ void func_00184030(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00183660", func_001840B0);
 
-void func_00184180(void)
+void func_00184180(s32 arg0)
 {
 }
 

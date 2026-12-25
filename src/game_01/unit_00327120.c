@@ -29,7 +29,7 @@ void func_00327170(Obj_00326DB0 *a0, s32 a1, s32 a2, f32 a3)
     a0->unk_138[a1].unk_0 |= 0x80000000;
 }
 
-void func_003271C0(void)
+void func_003271C0(s32 arg0, s32 arg1, f32 arg2)
 {
 }
 

@@ -30,23 +30,12 @@ typedef struct Obj_003DD090 {
     s32 unk_0;
     u32 unk_4;
     f32 unk_8;
-    s32 unk_C;
-    s32 unk_10;
-    s32 unk_14;
+    f32 unk_C;
+    f32 unk_10;
+    f32 unk_14;
 } Obj_003DD090;
 
-typedef struct Obj_003DD098 {
-    f32 unk_0;
-    s32 unk_4;
-    s32 unk_8;
-    s32 unk_C;
-    s32 unk_10;
-    s32 unk_14;
-} Obj_003DD098;
-
-extern Obj_003DD090 D_003DD090[];
-
-extern Obj_003DD098 D_003DD098[];
+extern Obj_003DD090 D_003DD090[5];
 
 int func_002130B0(unsigned int id);
 
@@ -128,7 +117,7 @@ void func_00212740(unsigned int id, f32 *out)
     v = 0.046875f * (f32)((id / 21) % 21);
 
     if (found) {
-        margin = (24.0f - D_003DD098[idx].unk_0) / 2.0f;
+        margin = (24.0f - D_003DD090[idx].unk_8) / 2.0f;
         switch (kind) {
         case 1:
             out[0] = u + margin / 512.0f;
@@ -173,7 +162,48 @@ void func_00212740(unsigned int id, f32 *out)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002129B0);
+// Writes the screen rectangle of character id at (x, y), scaled, and returns its width. A character
+// without a row in D_003DD090 takes 24 by 24, or 18.24 by 24 when func_002130B0 says kind 1.
+float func_002129B0(unsigned int id, float *out, float x, float y, float scale)
+{
+    int found;
+    unsigned int index;
+    unsigned int i;
+    int kind;
+    float w;
+
+    found = 0;
+    kind = func_002130B0(id);
+    for (i = 0; i < 5; i++) {
+        if (id == D_003DD090[i].unk_4) {
+            index = i;
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        if (kind == 1) {
+            w = 18.24f * scale;
+            out[0] = x;
+            out[2] = x + w;
+            out[1] = y;
+            out[3] = y + 24.0f * scale;
+        } else {
+            w = 24.0f * scale;
+            out[0] = x;
+            out[2] = x + w;
+            out[1] = y;
+            out[3] = y + w;
+        }
+    } else {
+        out[0] = x + scale * D_003DD090[index].unk_10;
+        out[2] = x + scale * D_003DD090[index].unk_8 + scale * D_003DD090[index].unk_10;
+        out[1] = y + scale * D_003DD090[index].unk_14;
+        out[3] = y + scale * D_003DD090[index].unk_C + scale * D_003DD090[index].unk_14;
+        w = scale * D_003DD090[index].unk_8;
+    }
+    return w;
+}
 
 int func_00212B60(int *ids)
 {

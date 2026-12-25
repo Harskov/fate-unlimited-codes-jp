@@ -229,7 +229,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F36E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F37D0);
 
-void func_001F3830(Obj_001F3830 *arg0)
+void func_001F3830(Obj_001F3830 *arg0, s32 arg1)
 {
     func_002B1E28((void *)arg0->unk_38, func_001F3850, 0);
 }
@@ -373,7 +373,7 @@ s32 func_001F4900(void *arg0, s32 arg1, Obj_001F4900 *arg2, s32 arg3)
     return result;
 }
 
-s32 func_001F49E0(Obj_001F49E0 *arg0, s32 arg1, Sub_001F49E0 *arg2)
+s32 func_001F49E0(Obj_001F49E0 *arg0, s32 arg1, Sub_001F49E0 *arg2, s32 arg3)
 {
     s32 v;
     s32 result;

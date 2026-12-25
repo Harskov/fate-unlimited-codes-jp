@@ -6,16 +6,15 @@ extern char D_003DEED0[][20];
 int func_002130B0(unsigned int);
 
 typedef struct Obj_003DD110 {
-    u8 pad_0[4];
+    s32 unk_0;
     /* 0x04 */ u32 unk_4;
     /* 0x08 */ f32 unk_8;
-    u8 pad_C[0xC];
+    /* 0x0C */ f32 unk_C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
 } Obj_003DD110;
 
-extern Obj_003DD110 D_003DD110[];
-
-/* the float at +0x8 of each 24-byte row of D_003DD110, read through its own symbol at 0x003DD118 */
-extern f32 D_003DD118[][6];
+extern Obj_003DD110 D_003DD110[35];
 
 extern s32 D_00523850[];
 
@@ -115,7 +114,7 @@ void func_00211BB0(unsigned int arg0, f32 *out)
     col = 0.039062f * (f32)(arg0 % 25);
     row = 0.039062f * (f32)(arg0 / 25 % 25);
     if (found) {
-        inset = (20.0f - D_003DD118[idx][0]) / 2.0f;
+        inset = (20.0f - D_003DD110[idx].unk_8) / 2.0f;
         switch (ret) {
         case 1:
             out[0] = col + inset / 512.0f;
@@ -160,7 +159,36 @@ void func_00211BB0(unsigned int arg0, f32 *out)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211E00);
+// Writes the screen rectangle of character arg0 at (arg2, arg3), scaled by arg4, and returns its
+// width. A character without a row in D_003DD110 takes 20 by 20.
+f32 func_00211E00(u32 arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    s32 found;
+    u32 index;
+    u32 i;
+
+    found = 0;
+    func_002130B0(arg0);
+    for (i = 0; i < 35; i++) {
+        if (arg0 == D_003DD110[i].unk_4) {
+            index = i;
+            found = 1;
+            break;
+        }
+    }
+    if (found) {
+        arg1[0] = arg2 + arg4 * D_003DD110[index].unk_10;
+        arg1[2] = arg2 + arg4 * D_003DD110[index].unk_8 + arg4 * D_003DD110[index].unk_10;
+        arg1[1] = arg3 + arg4 * D_003DD110[index].unk_14;
+        arg1[3] = arg3 + arg4 * D_003DD110[index].unk_C + arg4 * D_003DD110[index].unk_14;
+        return arg4 * D_003DD110[index].unk_8;
+    }
+    arg1[0] = arg2;
+    arg1[2] = arg2 + 20.0f * arg4;
+    arg1[1] = arg3;
+    arg1[3] = arg3 + 20.0f * arg4;
+    return 20.0f * arg4;
+}
 
 int func_00211F60(int *ids)
 {

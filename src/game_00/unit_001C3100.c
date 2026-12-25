@@ -284,7 +284,7 @@ void func_001C42B0(Obj_001C42B0 *arg0)
 /* averages the second halfword of the entries whose first halfword is a bit set in arg0;
    arg2 == 1 selects the six-entry table at 0x20, anything else the seven-entry one at 0x4;
    100 when nothing is found */
-u16 func_001C42D0(u16 arg0, Obj_001C42D0 *arg1, s32 arg2)
+u16 func_001C42D0(u16 arg0, Obj_001C42D0 *arg1, s32 arg2, s32 arg3)
 {
     s32 count;
     s32 sum;
@@ -327,7 +327,7 @@ u16 func_001C42D0(u16 arg0, Obj_001C42D0 *arg1, s32 arg2)
     return 100;
 }
 
-void func_001C43F0(Obj56 *arg0, Obj56 *arg1)
+void func_001C43F0(Obj56 *arg0, Obj56 *arg1, s32 arg2)
 {
     *arg0 = *arg1;
 }

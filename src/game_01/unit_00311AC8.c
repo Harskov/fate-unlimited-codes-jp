@@ -1,5 +1,5 @@
 #include "common.h"
 
-void func_00311AC8(void)
+void func_00311AC8(s32 arg0)
 {
 }

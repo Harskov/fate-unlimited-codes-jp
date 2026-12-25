@@ -78,6 +78,10 @@ s32 func_00220440(Obj_00220440 *arg0);
 
 void func_00220640(u64 *arg0, u32 arg1, u32 arg2, u32 arg3);
 
+extern char D_00501F10[];
+
+void func_0021E030(char *);
+
 void func_0021FC00(Obj0021FC00 *obj)
 {
     WaitSema(obj->semaId);
@@ -202,7 +206,53 @@ int func_00220020(Obj0021FC00 *obj)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_002200E0);
+// Queues the complete 0x800-byte blocks that unk_14 counts on the toIPU channel's DMA chain (D4, its
+// control word at 0x1000B400) and starts the channel again: the tag that was last, and so ended the chain
+// (id 0), now continues it (id 3).
+s32 func_002200E0(Obj0021FC00 *o)
+{
+    s32 blocks;
+    s32 i;
+    u32 chcr;
+    s32 wrote_tail;
+    s32 slot;
+    s32 hi;
+
+    wrote_tail = 0;
+    WaitSema(o->semaId);
+    if (o->unk_44 == 0) {
+        func_0021E030(D_00501F10);
+        SignalSema(o->semaId);
+        return 0;
+    }
+    func_00220670(5);
+    chcr = *(volatile u32 *)0x1000B400;
+    hi = func_00220730(o, *(volatile u32 *)0x1000B410);
+    hi = (hi + o->unk_8 - o->unk_C) % o->unk_8;
+    o->unk_C = (o->unk_C + hi) % o->unk_8;
+    o->counter -= hi;
+    slot = (o->unk_C + o->counter) % o->unk_8;
+    blocks = o->unk_14 / 2048;
+    o->unk_14 = o->unk_14 % 2048;
+    if (blocks > 0) {
+        hi = (o->unk_8 + (o->unk_C + o->counter - 1)) % o->unk_8;
+        func_00220640((u64 *)(o->unk_4 + hi * 0x10), o->unk_0 + (hi << 11), 3, 0x80);
+        wrote_tail = 1;
+    }
+    for (i = 0; i < blocks; i++) {
+        func_00220640((u64 *)(o->unk_4 + slot * 0x10), o->unk_0 + (slot << 11), i == blocks - 1 ? 0 : 3, 0x80);
+        slot = (slot + 1) % o->unk_8;
+    }
+    o->counter += blocks;
+    if (o->counter != 0) {
+        if (wrote_tail != 0) {
+            chcr = (chcr & 0x0FFFFFFF) | 0x30000000;
+        }
+        func_00220670(chcr | 0x100);
+    }
+    SignalSema(o->semaId);
+    return 1;
+}
 
 // adds a byte count to the object's running total and its 64-bit accumulator,
 // both under the object's semaphore

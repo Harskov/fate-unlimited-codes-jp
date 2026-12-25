@@ -109,11 +109,6 @@ extern s8 D_003DF930[];
 
 s32 func_00255590(void);
 
-typedef struct Obj_00254F20 {
-    /* 0x00 */ s32 unk_0;
-    /* 0x04 */ u8 unk_4[4];
-} Obj_00254F20;
-
 void func_00200690(void *arg0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254D30);
@@ -270,7 +265,7 @@ void func_002555A0(void)
     func_00254B30(2, 4);
 }
 
-void func_002556C0(void)
+void func_002556C0(s32 arg0)
 {
     s32 i;
 

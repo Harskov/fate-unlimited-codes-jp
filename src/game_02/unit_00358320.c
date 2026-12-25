@@ -214,7 +214,7 @@ f32 func_0016E8F0(void *, void *);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00358320", func_00358320);
 
-void func_00358450(Obj_00358450 *arg0, Sub_00358450 *arg1, Sub_00358450 *arg2)
+void func_00358450(Obj_00358450 *arg0, Sub_00358450 *arg1, Sub_00358450 *arg2, s32 arg3)
 {
     if (arg0 == 0 || arg0->unk_C != 0x11 || arg1 == 0 || arg2 == 0 || arg2->unk_150 != 0x1C || (arg2->flags & 0x80000000)) {
         return;

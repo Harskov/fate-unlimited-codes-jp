@@ -55,22 +55,12 @@ typedef struct Obj_002185F0 {
     /* 0x334 */ void *unk_334;
 } Obj_002185F0;
 
-typedef struct Sub_002185F0 {
-    /* 0x00 */ u8 unk_0[0x80];
-    /* 0x80 */ f32 unk_80;
-} Sub_002185F0;
-
 extern s32 D_005247C8[];
 
 typedef struct Obj_00218790 {
     /* 0x000 */ u8 unk_0[0x334];
     /* 0x334 */ void *unk_334;
 } Obj_00218790;
-
-typedef struct Sub_00218790 {
-    /* 0x00 */ u8 unk_0[0x80];
-    /* 0x80 */ f32 unk_80;
-} Sub_00218790;
 
 void func_00213170(void);
 
@@ -80,11 +70,6 @@ typedef struct Obj_00218550 {
     /* 0x000 */ u8 unk_0[0x334];
     /* 0x334 */ void *unk_334;
 } Obj_00218550;
-
-typedef struct Sub_00218550 {
-    /* 0x00 */ u8 unk_0[0x80];
-    /* 0x80 */ f32 unk_80;
-} Sub_00218550;
 
 void func_00218220(void)
 {

@@ -78,11 +78,11 @@ void func_001E2C90(s32 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E1270", func_001E2CF0);
 
-void func_001E2EA0(void)
+void func_001E2EA0(s32 arg0, s32 arg1)
 {
 }
 
-void func_001E2EB0(void)
+void func_001E2EB0(s32 arg0)
 {
 }
 

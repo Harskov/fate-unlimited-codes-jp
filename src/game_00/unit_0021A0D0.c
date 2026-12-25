@@ -109,11 +109,7 @@ void func_0021A890();
 
 s32 func_002B2760(s32 arg0);
 
-extern Unk_0021A870 D_00525960[];
-
-extern s32 D_00525964[];
-
-extern s32 D_00525968[];
+extern Unk_0021A870 D_00525960[256];
 
 void func_00200BB0();
 
@@ -124,7 +120,7 @@ typedef struct Obj_0021C4F0 {
     s32 unk_169C[0x40];
 } Obj_0021C4F0;
 
-void func_0021A640(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+s32 func_0021A640(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 
 typedef struct Obj_0021A4B0 {
     /* 0x00 */ u8 pad_0[0xC];
@@ -148,8 +144,6 @@ typedef struct Elem_0021A4B0 {
     /* 0x18 */ u8 pad_18[8];
     /* 0x20 */ s32 *unk_20;
 } Elem_0021A4B0;
-
-extern u16 D_00525962[];
 
 s32 func_002ED838(s32, s32);
 
@@ -417,12 +411,12 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
 void func_0021A140(s32 arg0)
 {
-    if (D_00525964[arg0 * 3] == 0) {
+    if (D_00525960[arg0].unk_4 == 0) {
         return;
     }
-    func_0020F230(D_00522DB0, D_00525964[arg0 * 3]);
-    D_00525964[arg0 * 3] = 0;
-    D_00525962[arg0 * 6] = 0;
+    func_0020F230(D_00522DB0, D_00525960[arg0].unk_4);
+    D_00525960[arg0].unk_4 = 0;
+    D_00525960[arg0].unk_2 = 0;
 }
 
 void func_0021A1B0(s32 arg0)
@@ -442,13 +436,10 @@ void func_0021A870(Unk_0021A870 *arg0);
 
 void func_0021A210(s32 arg0)
 {
-    s32 *entry;
-
-    entry = &D_00525964[arg0 * 3];
-    if (*entry == 0)
+    if (D_00525960[arg0].unk_4 == 0)
         return;
-    func_0020F230(D_00522DB0, *entry);
-    func_00200BB0(D_00525968[arg0 * 3], 4, -1);
+    func_0020F230(D_00522DB0, D_00525960[arg0].unk_4);
+    func_00200BB0(D_00525960[arg0].unk_8, 4, -1);
     func_0021A870(&D_00525960[arg0]);
 }
 
@@ -467,7 +458,30 @@ void func_0021A290(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A2F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A3F0);
+// arg0 holds a slot's key in its high half and an index in its low half. Returns the 0x24-byte
+// element at that index of the slot's array, or 0.
+Obj_0021A3F0 *func_0021A3F0(s32 arg0)
+{
+    s32 index;
+    s32 i;
+
+    if (arg0 == -1 || arg0 == -2) {
+        return 0;
+    }
+    index = arg0 & 0xFFFF;
+    for (i = 0; i < 0x100; i++) {
+        if (((arg0 >> 16) & 0xFFFF) == D_00525960[i].unk_0 && D_00525960[i].unk_4 != 0) {
+            break;
+        }
+    }
+    if (i == 0x100) {
+        return 0;
+    }
+    if (index >= D_00525960[i].unk_2) {
+        return 0;
+    }
+    return &((Obj_0021A3F0 *)D_00525960[i].unk_4)[index];
+}
 
 void func_0021A4B0(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -484,14 +498,14 @@ void func_0021A4B0(s32 arg0, s32 arg1, s32 arg2)
     if (i == 0x100) {
         return;
     }
-    r = (Sub_0021A4B0 *)func_002ED838(D_00525968[i * 3], arg2);
+    r = (Sub_0021A4B0 *)func_002ED838(D_00525960[i].unk_8, arg2);
     if (r == 0) {
         *(long long *)1 = 0;
     }
-    if (D_00525962[i * 6] <= arg1) {
+    if (D_00525960[i].unk_2 <= arg1) {
         *(long long *)1 = 0;
     }
-    elem = &((Elem_0021A4B0 *)D_00525964[i * 3])[arg1];
+    elem = &((Elem_0021A4B0 *)D_00525960[i].unk_4)[arg1];
     elem->unk_0 = 0;
     elem->unk_8 = r;
     elem->unk_4 = r->unk_0;
@@ -505,7 +519,34 @@ void func_0021A5D0(s32 arg0, s32 arg1, s32 arg2)
     func_0021A640(arg0, arg2, func_0020F180(D_00522DB0, arg1 * 0x24), arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A640);
+// Fills the first free slot of D_00525960. Returns its index, -1 when arg2 is null or arg0 has a
+// slot already, and 0 when all 256 are taken.
+s32 func_0021A640(s32 arg0, s32 arg1, void *arg2, s32 arg3)
+{
+    s32 i;
+
+    if (arg2 == 0) {
+        return -1;
+    }
+    for (i = 0; i < 0x100; i++) {
+        if (D_00525960[i].unk_4 != 0 && arg0 == D_00525960[i].unk_0) {
+            return -1;
+        }
+    }
+    for (i = 0; i < 0x100; i++) {
+        if (D_00525960[i].unk_4 == 0) {
+            break;
+        }
+    }
+    if (i == 0x100) {
+        return 0;
+    }
+    D_00525960[i].unk_4 = (int)arg2;
+    D_00525960[i].unk_0 = arg0;
+    D_00525960[i].unk_2 = arg3;
+    D_00525960[i].unk_8 = arg1;
+    return i;
+}
 
 // Finds an object, then calls func_002ED960 twice on it. The first pass adds one to count
 // for each call of func_0021A840, and the function takes count * 0x24 bytes from D_00522DB0.

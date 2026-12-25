@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_00508D38;
+extern SDATA s32 D_00508D38;
 
-extern s32 D_00508D3C;
+extern SDATA s32 D_00508D3C;
 
-extern s32 D_00508D40;
+extern SDATA s32 D_00508D40;
 
-extern s32 D_00508D44;
+extern SDATA s32 D_00508D44;
 
 INCLUDE_ASM("asm/nonmatchings/game_render/unit_002B1D48", func_002B1D48);
 

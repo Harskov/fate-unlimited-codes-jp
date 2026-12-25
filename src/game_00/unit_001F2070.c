@@ -189,7 +189,7 @@ Obj_001F27F0 *func_001F27F0(Obj_001F27F0 *arg0, Obj4 *arg1)
     return arg0;
 }
 
-void func_001F2860(Obj_001F2860 *arg0, s32 arg1)
+void func_001F2860(Obj_001F2860 *arg0, s32 arg1, s32 arg2)
 {
     if (arg0->unk_190 != 0) {
         func_002A7CF8(arg0->unk_190, func_00204A80(arg1));

@@ -86,6 +86,10 @@ typedef struct Obj_0021F160 {
     s32 unk_460008;
 } Obj_0021F160;
 
+extern s32 D_005275B0[];
+
+s32 sceCdStRead(s32, s32, s32, s32 *);
+
 void func_0021F160(Obj_0021F160 *obj)
 {
     obj->unk_460004 = 0;
@@ -124,7 +128,24 @@ int func_0021F190(Obj38 *obj, s32 arg1, s32 arg2)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021F280);
+int func_0021F280(Obj38 *obj, s32 arg1, s32 arg2)
+{
+    s32 result;
+    s32 err;
+
+    for (;;) {
+        result = sceCdStRead(arg2 >> 11, arg1, 1, &err);
+        if (err) {
+            if (err == 0x13) {
+                DelayThread(0x1046);
+                continue;
+            }
+            D_005275B0[0] = 1;
+        }
+        break;
+    }
+    return result << 11;
+}
 
 int func_0021F310(Obj0021F310 *p, void *buf, int nbyte)
 {

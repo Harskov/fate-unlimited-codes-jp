@@ -3,7 +3,13 @@
 
 s32 func_001B5800();
 
-extern s32 D_0051D740[];
+typedef struct Obj_0051D740 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+} Obj_0051D740;
+
+extern Obj_0051D740 D_0051D740;
 
 void func_001B5DC0();
 
@@ -93,7 +99,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B4430", func_001B5870);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B4430", func_001B5CE0);
 
-void func_001B5DC0(s32 arg0, s32 *arg1)
+void func_001B5DC0(s32 arg0, Obj_0051D740 *arg1)
 {
     func_001795F0(arg0, arg0 + 4, arg1);
 }
@@ -110,11 +116,14 @@ s32 func_001B5DD0(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B4430", func_001B5E00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B4430", func_001B5F00);
+void func_001B5F00(Obj_0051D740 *arg0)
+{
+    *arg0 = D_0051D740;
+}
 
 void func_001B5F30(s32 arg0)
 {
-    func_001B5DC0(arg0, D_0051D740);
+    func_001B5DC0(arg0, &D_0051D740);
 }
 
 void func_001B5F40(Obj_001B5F40 *arg0)

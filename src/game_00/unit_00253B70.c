@@ -7,7 +7,8 @@ typedef struct Obj22 {
     u8 pad_0[2];
     u16 unk_2;
     s16 unk_4;
-    u8 pad_6[16];
+    u8 unk_6;
+    u8 pad_7[15];
 } Obj22;
 
 extern Obj22 D_00529DB0[];
@@ -219,6 +220,62 @@ int func_00254290(s32 arg0)
     return func_0015BB20(arg0)->unk_C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00253B70", func_002542F0);
+int func_002542F0(s32 arg0)
+{
+    s32 result;
+    Obj22 *p;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00253B70", func_002543F0);
+    result = 0;
+    if (func_00255590() == 0) {
+        return 0;
+    }
+    switch (func_0015B030(arg0)) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        result = 1;
+        break;
+    }
+    if (result == 0) {
+        p = D_00529DB0;
+        for (i = 0; i < 0x40; i++, p++) {
+            if (arg0 == p->unk_6) {
+                switch (D_00529DB0[i].unk_2) {
+                case 2:
+                case 1:
+                    result = 1;
+                    break;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+int func_002543F0(s32 arg0)
+{
+    s32 result;
+    s32 i;
+
+    if (func_00255590() == 0) {
+        return 0;
+    }
+    result = func_0015B030(arg0);
+    if (result == 5 || result == 0) {
+        for (i = 0; i < 0x40; i++) {
+            if (arg0 == D_00529DB0[i].unk_6) {
+                switch (D_00529DB0[i].unk_2) {
+                case 2:
+                case 1:
+                    result = 1;
+                    break;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}
