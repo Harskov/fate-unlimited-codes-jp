@@ -23,7 +23,7 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 2. Copy the executable the table names from your disc (it sits beside `SYSTEM.CNF`) to `orig/<SERIAL>/<SERIAL>`, for example `orig/SLPM_551.08/SLPM_551.08`; its SHA-1 must be the one in the table.
 3. `python3 -m pip install -r requirements.txt` installs splat and ninja.
 4. `python3 configure.py` checks each copy it finds against `config/<SERIAL>/checksum.sha1`, downloads the pinned tools into `tools/` (each checked against the sha256 in `config/<SERIAL>/build.json`), splits each executable with splat, and writes `build.ninja` and `objdiff.json`.
-5. `ninja` compiles every matched C file with the pinned compiler (`mwcps2-3.0.1b151-050317` with `-O4,p`), assembles the rest, links, and checks that each rebuilt executable's loaded image equals the original's byte for byte (`check: OK`).
+5. `ninja` compiles every matched C file with the pinned compiler (`mwcps2-3.0.1b151-050317` with `-O4,p -sdatathreshold 0`), assembles the rest, links, and checks that each rebuilt executable's loaded image equals the original's byte for byte (`check: OK`).
 
 ## Progress
 
@@ -63,7 +63,7 @@ be checked again. Where the only source that matches is one a programmer would n
 ## Platform: PlayStation 2 (Metrowerks CodeWarrior)
 
 The game is a PS2 executable for the Emotion Engine (a MIPS R5900). The source under `src/` is C (C++ where the original
-was) that the game's own compiler, Metrowerks CodeWarrior for PS2 (`mwcps2-3.0.1b151-050317` with `-O4,p`), compiles back to the same machine
+was) that the game's own compiler, Metrowerks CodeWarrior for PS2 (`mwcps2-3.0.1b151-050317` with `-O4,p -sdatathreshold 0`), compiles back to the same machine
 code; a function not yet written stays an `INCLUDE_ASM` line that pulls in splat's disassembly of it, split from your own
 copy at build time. A function is accepted when its compiled `.text` is byte for byte the original's, and the whole
 executable is rebuilt and its loaded image compared after every change.

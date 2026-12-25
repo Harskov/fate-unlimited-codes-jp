@@ -9,7 +9,7 @@
   "build_root": "build",
   "compiler": {
     "id": "mwcps2-3.0.1b151-050317",
-    "flags": "-O4,p",
+    "flags": "-O4,p -sdatathreshold 0",
     "url": "https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b151-050317.tar.gz",
     "sha256": "5050a211954f0828cf1c0f56333943407d20f7e85bc68b23e3c539bb5d8ee947"
   },
