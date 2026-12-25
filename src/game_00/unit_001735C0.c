@@ -31,6 +31,17 @@ extern void (*D_0052C158[])(int, int);
 
 void func_00202010(s32);
 
+extern int D_0051AA00[];
+
+extern int D_0051AB00[];
+
+typedef struct Obj_00175F60 {
+    /* 0x00 */ u8 unk_0[0x6C];
+    /* 0x6C */ int *unk_6C;
+} Obj_00175F60;
+
+void func_00176140(int kind, void **out);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_001735C0);
 
 void *func_001736B0(int *arg0)
@@ -100,7 +111,52 @@ int *func_00175B80(int *base, int i)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_00175BA0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001735C0", func_00175F60);
+u32 *func_00175F60(Obj_00175F60 *arg0, int *arg1, void **arg2, u32 *p)
+{
+    u32 *q;
+    int kind;
+    s32 ofs;
+
+    kind = (p[0] >> 24) & 0xFF;
+    if (kind < 33) {
+        *arg2 = &arg1[kind];
+        p++;
+    } else if (kind < 43) {
+        func_00176140(kind, arg2);
+        p++;
+    } else if (kind == 44) {
+        *arg2 = p + 1;
+        p += 2;
+    } else if (kind == 45) {
+        kind = (p[2] >> 24) & 0xFF;
+        if (kind < 33) {
+            *arg2 = (void *)(p[1] + arg1[kind]);
+            p += 3;
+        } else if (kind < 43) {
+            func_00176140(kind, arg2);
+            *arg2 = (void *)(p[1] + (u32)*arg2);
+            p += 3;
+        } else {
+            q = p;
+            p = func_00175F60(arg0, arg1, arg2, p + 2);
+            ofs = q[1];
+            *arg2 = (void *)(ofs + *(int *)*arg2);
+        }
+    } else if (kind == 46) {
+        *arg2 = &D_0051AB00[p[1] * 3];
+        p += 2;
+    } else if (kind == 47) {
+        *arg2 = &D_0051AA00[p[1] * 16];
+        p += 2;
+    } else if (kind == 48) {
+        *arg2 = &arg0->unk_6C[p[1]];
+        p += 2;
+    } else if (kind == 49) {
+        p = func_00175F60(arg0, arg1, arg2, p + 1);
+        *arg2 = &arg0->unk_6C[*(int *)*arg2];
+    }
+    return p;
+}
 
 void func_00176140(int kind, void **out)
 {

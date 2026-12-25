@@ -36,6 +36,15 @@ typedef struct Obj_0020EB60 {
     /* 0x10 */ void *unk_10;
 } Obj_0020EB60;
 
+extern s32 D_00522DA0[];
+
+typedef struct Obj_0020EFF0 {
+    /* 0x00 */ struct Obj_0020EFF0 *unk_0;
+    /* 0x04 */ struct Obj_0020EFF0 *unk_4;
+    /* 0x08 */ u32 unk_8;
+    /* 0x0C */ int unk_C;
+} Obj_0020EFF0;
+
 /* Links count blocks after the header into a list. Each block holds size bytes plus
    the 4-byte link, rounded up to 16. The last block's link is cleared. */
 void func_0020EB60(Obj_0020EB60 *p, u32 count, s32 size)
@@ -123,7 +132,42 @@ void *func_0020EF40(s32 arg0, s32 arg1, u32 arg2)
     return dst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020EFF0);
+void *func_0020EFF0(s32 arg0, s32 arg1)
+{
+    Obj_0020EFF0 *node;
+    u32 best_size;
+    s32 end;
+    Obj_0020EFF0 *best;
+
+    node = (Obj_0020EFF0 *)(arg0 + 4);
+    best_size = 0;
+    best = 0;
+    arg1 = (arg1 + 0x3F) & ~0x3F;
+    do {
+        if (node->unk_C == 0 && best_size < node->unk_8) {
+            best_size = node->unk_8;
+            best = node;
+        }
+        node = node->unk_0;
+    } while (node != (Obj_0020EFF0 *)(arg0 + 4));
+    end = (s32)best + best_size;
+    if (((end + 0x3F) & ~0x3F) - end != 0) {
+        arg1 += 0x40 - (((end + 0x3F) & ~0x3F) - end);
+    }
+    arg1 += D_00522DA0[0];
+    if (best != 0 && best_size >= arg1 + 0x20) {
+        node = (Obj_0020EFF0 *)(end - arg1 - 0x10);
+        node->unk_C = 5;
+        node->unk_4 = best;
+        node->unk_0 = best->unk_0;
+        node->unk_8 = arg1 + 0x10;
+        best->unk_0->unk_4 = node;
+        best->unk_8 = best_size - arg1 - 0x10;
+        best->unk_0 = node;
+        return node + 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020F0E0);
 
@@ -132,7 +176,22 @@ void func_0020F120(s32 arg0, s32 *arg1)
     func_0020F230(arg0, arg1[-1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020F130);
+void *func_0020F130(s32 arg0, s32 arg1)
+{
+    s32 *p;
+    s32 *block;
+
+    block = func_0020F180(arg0, arg1 + 0x40);
+    if (block == 0) {
+        p = 0;
+    } else {
+        block[-1] = 3;
+        p = (s32 *)((s32)&block[16] & ~0x3F);
+        p[-1] = (s32)block;
+        p[-2] = arg1;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020F180);
 

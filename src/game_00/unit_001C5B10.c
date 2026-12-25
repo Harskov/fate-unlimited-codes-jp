@@ -40,6 +40,7 @@ extern Obj_00531B60 D_00531B60[];
 #include "game_00/func_0019D540.h"
 
 #include "game_00/tbl_0051D890.h"
+#include "game_00/obj_0019D1E0.h"
 
 extern s32 D_0051D894[];
 
@@ -56,6 +57,59 @@ typedef struct Obj_001C6440 {
 
 void func_001C62A0(Obj_001C6440 *arg0);
 
+typedef struct Obj_001C5CD0 {
+    /* 0x000 */ u8 unk_0[0x460];
+    /* 0x460 */ u8 unk_460[4];
+} Obj_001C5CD0;
+
+typedef struct Elem_001C5CD0 {
+    /* 0x000 */ u8 unk_0[0x460];
+    /* 0x460 */ u8 unk_460[4];
+} Elem_001C5CD0;
+
+typedef struct Sub_001C5CD0 {
+    /* 0x00 */ struct Elem_001C5CD0 *unk_0;
+    /* 0x04 */ u8 unk_4[4];
+    /* 0x08 */ u8 unk_8[0xc];
+    /* 0x14 */ f32 unk_14;
+} Sub_001C5CD0;
+
+void func_00165EE0(float *, float *);
+
+f32 func_00166F20(f32 *);
+
+void func_0015D130(void *, void *);
+
+void func_00165EA0(f32 *, f32 *, f32 *);
+
+typedef struct Sub_001C5B30 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ void *unk_4;
+    /* 0x08 */ void *unk_8;
+    /* 0x0C */ void *unk_C;
+    /* 0x10 */ void *unk_10;
+    /* 0x14 */ void *unk_14;
+    /* 0x18 */ void *unk_18;
+    /* 0x1C */ void *unk_1C;
+    /* 0x20 */ void *unk_20;
+    /* 0x24 */ void *unk_24;
+    /* 0x28 */ void *unk_28;
+    /* 0x2C */ void *unk_2C;
+    /* 0x30 */ void *unk_30;
+    /* 0x34 */ void *unk_34;
+} Sub_001C5B30;
+
+typedef struct Obj_001C5B30 {
+    /* 0x0000 */ u8 unk_0[0x244C];
+    /* 0x244C */ struct Sub_001C5B30 *unk_244C;
+} Obj_001C5B30;
+
+void func_0015A2E0(void *);
+
+void func_001C5D60(Obj_0019D1E0 *);
+
+extern s32 D_0051D8A0[];
+
 s32 func_001C5B10(Obj_001C5B10 *arg0, s32 arg1)
 {
     if (arg0 == 0)
@@ -64,9 +118,90 @@ s32 func_001C5B10(Obj_001C5B10 *arg0, s32 arg1)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C5B30);
+void func_001C5B30(Obj_001C5B30 *arg0)
+{
+    Sub_001C5B30 *sub;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C5CD0);
+    sub = arg0->unk_244C;
+    if (sub == 0) {
+        return;
+    }
+    if (sub->unk_4 != 0) {
+        func_0015A2E0(sub->unk_4);
+        sub->unk_4 = 0;
+    }
+    if (sub->unk_0 != 0) {
+        func_0015A2E0(sub->unk_0);
+        sub->unk_0 = 0;
+    }
+    if (sub->unk_8 != 0) {
+        func_0015A2E0(sub->unk_8);
+        sub->unk_8 = 0;
+    }
+    if (sub->unk_C != 0) {
+        func_0015A2E0(sub->unk_C);
+        sub->unk_C = 0;
+    }
+    if (sub->unk_10 != 0) {
+        func_0015A2E0(sub->unk_10);
+        sub->unk_10 = 0;
+    }
+    if (sub->unk_14 != 0) {
+        func_0015A2E0(sub->unk_14);
+        sub->unk_14 = 0;
+    }
+    if (sub->unk_18 != 0) {
+        func_0015A2E0(sub->unk_18);
+        sub->unk_18 = 0;
+    }
+    if (sub->unk_1C != 0) {
+        func_0015A2E0(sub->unk_1C);
+        sub->unk_1C = 0;
+    }
+    if (sub->unk_20 != 0) {
+        func_0015A2E0(sub->unk_20);
+        sub->unk_20 = 0;
+    }
+    if (sub->unk_24 != 0) {
+        func_0015A2E0(sub->unk_24);
+        sub->unk_24 = 0;
+    }
+    if (sub->unk_28 != 0) {
+        func_0015A2E0(sub->unk_28);
+        sub->unk_28 = 0;
+    }
+    if (sub->unk_2C != 0) {
+        func_0015A2E0(sub->unk_2C);
+        sub->unk_2C = 0;
+    }
+    if (sub->unk_30 != 0) {
+        func_0015A2E0(sub->unk_30);
+        sub->unk_30 = 0;
+    }
+    if (sub->unk_34 != 0) {
+        func_0015A2E0(sub->unk_34);
+        sub->unk_34 = 0;
+    }
+    func_0020F230((s32)D_00522DB0, (s32)arg0->unk_244C);
+    arg0->unk_244C = 0;
+}
+
+void func_001C5CD0(Obj_001C5CD0 *arg0, s32 arg1, Sub_001C5CD0 *arg2)
+{
+    f32 vec[4];
+    f32 vec2[4];
+    f32 vec3[4];
+
+    if (arg0 != 0 && arg2 != 0 && arg2->unk_0 != 0) {
+        func_0015D130(vec2, arg2->unk_0->unk_460);
+        vec2[1] = 0;
+        func_0015D130(vec3, arg0->unk_460);
+        vec3[1] = 0;
+        func_00165EA0(vec, vec2, vec3);
+        arg2->unk_14 = func_00166F20(vec);
+        func_00165EE0((float *)arg2->unk_8, vec);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C5D60);
 
@@ -84,7 +219,19 @@ void *func_001C6440(Obj_001C6440 *arg0)
     return o;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C5B10", func_001C64A0);
+void func_001C64A0(void)
+{
+    Node0051C858 *p;
+    s32 i;
+
+    if (D_0051D8A0[0] & 2) {
+        for (i = 0; i < 2; i++) {
+            for (p = D_0051C858[i]->next; p != 0; p = p->next) {
+                func_001C5D60(p->unk_0);
+            }
+        }
+    }
+}
 
 s32 *func_001C6530(Obj_001C66C0 *arg0)
 {

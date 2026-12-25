@@ -43,6 +43,26 @@ typedef struct Obj_00326CD0 {
 
 void func_00326B40(s32 arg0, Obj_003269A0 *arg1, s32 arg2);
 
+typedef struct Obj_00326370 {
+    /* 0x00 */ u8 pad_0[0x14];
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ u8 pad_1C[0x4];
+    /* 0x20 */ f32 unk_20;
+} Obj_00326370;
+
+typedef struct Obj_003262A0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C[1];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ u8 unk_1C[8];
+    /* 0x24 */ f32 unk_24;
+} Obj_003262A0;
+
 // a ratio of two integers chosen by mode: 2 plain, 4 squared, 8 one minus the squared ratio of
 // their difference; both squares are halved together until the denominator is at most 512 squared
 f32 func_00325D40(s32 arg0, s32 arg1, s32 arg2)
@@ -152,9 +172,37 @@ void func_00326170(s32 arg0, Obj_00325EC0 *arg1, u32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_003262A0);
+void func_003262A0(s32 arg0, Obj_003262A0 *arg1, s32 arg2)
+{
+    f32 f;
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_00326370);
+    if (arg1->unk_4 >= arg1->unk_8) {
+        arg1->unk_0 &= ~0x40;
+    } else {
+        func_00328990(arg1->unk_C, &arg1->unk_4, arg2);
+        if (arg1->unk_8 < arg1->unk_4) {
+            arg1->unk_4 = arg1->unk_8;
+        }
+        f = 1.0f / arg1->unk_8 * arg1->unk_4;
+        arg1->unk_18 = arg1->unk_10 * ((1.0f - f) * (1.0f - f)) + arg1->unk_24 * ((1.0f - f) * 2.0f * f) + arg1->unk_14 * (f * f);
+    }
+}
+
+void func_00326370(s32 arg0, Obj_00326370 *arg1)
+{
+    f32 delta;
+    f32 f;
+
+    arg1->unk_18 = (arg1->unk_18 - arg1->unk_14) * (f = arg1->unk_20) + (arg1->unk_14 + 0.0f);
+    delta = arg1->unk_14 - arg1->unk_18;
+    if (!(delta <= 0.25f)) {
+        delta = 0.25f;
+    }
+    if (delta < -0.25f) {
+        delta = -0.25f;
+    }
+    arg1->unk_18 += delta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_003263F0);
 
@@ -292,7 +340,41 @@ void func_003269A0(s32 arg0, Obj_003269A0 *arg1, s32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325D40", func_00326B40);
+void func_00326B40(s32 arg0, Obj_003269A0 *arg1, s32 arg2)
+{
+    Sub_003269A0 from;
+    Sub_003269A0 to;
+    s32 pos;
+    s32 len;
+    s32 t;
+
+    if (arg1->unk_4 < arg1->unk_8) {
+        func_00328990(&arg1->unk_10, &arg1->unk_4, arg2);
+        if (arg1->unk_4 > arg1->unk_8) {
+            arg1->unk_4 = arg1->unk_8;
+            arg1->flags &= ~2;
+        }
+        pos = arg1->unk_4 - arg1->unk_C;
+        len = arg1->unk_8 - arg1->unk_C;
+        if (pos < 0) {
+            pos = 0;
+        }
+        t = arg1->unk_14 + pos * (arg1->unk_18 - arg1->unk_14) / len;
+        from.w0 = arg1->unk_1C.w0;
+        to.w0 = arg1->unk_20.w0;
+        if (pos >= len) {
+            arg1->unk_24.b0[0] = to.b0[0];
+            arg1->unk_24.b0[1] = to.b0[1];
+            arg1->unk_24.b0[2] = to.b0[2];
+            arg1->unk_24.b0[3] = to.b0[3];
+        } else {
+            arg1->unk_24.b0[0] = from.b0[0] + t * (to.b0[0] - from.b0[0]) / 256;
+            arg1->unk_24.b0[1] = from.b0[1] + t * (to.b0[1] - from.b0[1]) / 256;
+            arg1->unk_24.b0[2] = from.b0[2] + t * (to.b0[2] - from.b0[2]) / 256;
+            arg1->unk_24.b0[3] = from.b0[3] + t * (to.b0[3] - from.b0[3]) / 256;
+        }
+    }
+}
 
 /* Walks the four 0x28-byte entries at +0x1EC and, for each entry whose word at +0x0 is
    set, calls func_00326B40 when bit 0x2 is set and then func_003269A0 when bit 0x4 is set. */

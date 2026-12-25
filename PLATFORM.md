@@ -649,13 +649,13 @@ Every function whose code carries COP2 instructions, matched or not. The matched
 
 | File | Line | Kind |
 |---|---|---|
-| `src/game_00/unit_0015B6A0.c` | 130 | inline asm |
+| `src/game_00/unit_0015B6A0.c` | 135 | inline asm |
 | `src/game_00/unit_0015EE30.c` | 40 | u128 |
-| `src/game_00/unit_001DCFB0.c` | 47 | u128 |
-| `src/game_00/unit_001E6380.c` | 90 | u128 |
-| `src/game_00/unit_001E6380.c` | 91 | u128 |
-| `src/game_00/unit_00209F20.c` | 145 | inline asm |
-| `src/game_00/unit_0020F380.c` | 289 | inline asm |
+| `src/game_00/unit_001DCFB0.c` | 175 | u128 |
+| `src/game_00/unit_001E6380.c` | 107 | u128 |
+| `src/game_00/unit_001E6380.c` | 108 | u128 |
+| `src/game_00/unit_00209F20.c` | 230 | inline asm |
+| `src/game_00/unit_0020F380.c` | 313 | inline asm |
 | `src/game_00/unit_0021CD10.c` | 257 | inline asm |
 | `src/game_00/unit_0021D690.c` | 161 | u128 |
 | `src/game_00/unit_0021D690.c` | 173 | u128 |
@@ -664,7 +664,7 @@ Every function whose code carries COP2 instructions, matched or not. The matched
 | `src/game_00/unit_0021D690.c` | 291 | inline asm |
 | `src/game_00/unit_0021D690.c` | 325 | inline asm |
 | `src/game_00/unit_00220FE0.c` | 154 | u128 |
-| `src/game_00/unit_002530F0.c` | 169 | inline asm |
+| `src/game_00/unit_002530F0.c` | 210 | inline asm |
 | `src/game_01/unit_00302810.c` | 6 | inline asm |
 | `src/game_01/unit_00302810.c` | 8 | COP2 |
 | `src/game_01/unit_00302810.c` | 9 | COP2 |

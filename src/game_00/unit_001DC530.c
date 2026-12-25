@@ -44,6 +44,31 @@ typedef struct Node_001DC530 {
 
 extern s32 *D_0051EF90[];
 
+typedef struct Obj_001DCE30 {
+    /* 0x000 */ u8 unk_0[4];
+    /* 0x004 */ u8 unk_4[0xC];
+    /* 0x010 */ s32 unk_10;
+    /* 0x014 */ u8 unk_14[0x18];
+    /* 0x02C */ s32 unk_2C;
+    /* 0x030 */ u8 unk_30[0x14];
+    /* 0x044 */ void *unk_44;
+    /* 0x048 */ u8 unk_48[0x1C];
+    /* 0x064 */ u8 unk_64[0x308];
+    /* 0x36C */ s32 unk_36C;
+} Obj_001DCE30;
+
+void func_001D6DA0(s32);
+
+int func_001DEC60(Obj_001DCE30 *arg0);
+
+void func_001B5F40(void *);
+
+void func_001CBC70(void *);
+
+void func_00179380(void *);
+
+void func_0015D710(s32, void *);
+
 void *func_001DC530(Obj_001DC530 *arg0, s32 arg1, s32 arg2)
 {
     s32 *node;
@@ -87,7 +112,21 @@ void *func_001DCE20(Obj_001DCE20 *arg0, int arg1)
     return memset(arg0->unk_4, 0, arg1 - 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DC530", func_001DCE30);
+void func_001DCE30(Obj_001DCE30 *arg0)
+{
+    arg0->unk_10 = 0;
+    func_001D6DA0(arg0->unk_2C);
+    func_001DEC60(arg0);
+    if (arg0->unk_44 != 0) {
+        func_001B5F40(arg0->unk_44);
+        arg0->unk_44 = 0;
+    }
+    if (arg0->unk_36C != 0) {
+        func_001CBC70(arg0->unk_64);
+    }
+    func_00179380(arg0->unk_4);
+    func_0015D710(D_0051EE78[0], arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DC530", func_001DCEB0);
 

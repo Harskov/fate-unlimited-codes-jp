@@ -20,11 +20,35 @@ typedef struct Obj_00257050 {
     /* 0x30 */ f32 unk_30;
 } Obj_00257050;
 
+typedef struct Obj_00256A90 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 unk_8[0x18];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ u8 unk_24[0xc];
+    /* 0x30 */ u8 unk_30[0x34];
+    /* 0x64 */ f32 unk_64;
+    /* 0x68 */ u8 unk_68[8];
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ u8 unk_74[4];
+    /* 0x78 */ f32 unk_78;
+    /* 0x7C */ f32 unk_7C;
+} Obj_00256A90;
+
+void func_0015F060(void *, s32, void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00255740);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_002568B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00256A90);
+void func_00256A90(Obj_00256A90 *arg0, f32 fparg0)
+{
+    if (!(arg0->unk_4 & 0x100000) && arg0->unk_20 != 0) {
+        func_0015F060(arg0->unk_30, arg0->unk_20, arg0->unk_24);
+    }
+    arg0->unk_64 = arg0->unk_64 + 0.0f + arg0->unk_70 * fparg0;
+    arg0->unk_78 = arg0->unk_78 + 0.0f - arg0->unk_7C * fparg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00255740", func_00256B20);
 

@@ -76,6 +76,13 @@ extern Elem_001E3150 *D_0051C858[];
 
 void func_001AB330(Obj_001E3150 *obj, s32 *arg1);
 
+typedef struct Obj_001E3500 {
+    /* 0x00 */ u8 unk_0[2];
+    /* 0x02 */ u8 unk_2;
+} Obj_001E3500;
+
+s32 func_001E3560(Obj_001E3560 *arg0, s32 arg1);
+
 s32 func_001E2F20(void)
 {
     return D_0051F138[0];
@@ -138,7 +145,19 @@ void func_001E3150(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E3290);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E3500);
+void func_001E3500(s32 arg0, Obj_001E3560 *arg1, s32 arg2, s32 arg3)
+{
+    Obj_001E3500 *obj;
+
+    obj = (Obj_001E3500 *) func_001E3560(arg1, arg2);
+    if (obj != 0) {
+        if (arg3 == 0) {
+            obj->unk_2 = obj->unk_2 & (~4);
+        } else if (arg3 != 0) {
+            obj->unk_2 |= 4;
+        }
+    }
+}
 
 s32 func_001E3560(Obj_001E3560 *arg0, s32 arg1)
 {

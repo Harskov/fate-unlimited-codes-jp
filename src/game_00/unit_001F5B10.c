@@ -162,6 +162,53 @@ void func_001F6E70(Obj_001F8430 *arg0, s32 arg1);
 
 s32 func_001F71A0(Obj_001F8430 *arg0);
 
+void func_00165EE0(float *, float *);
+
+void *func_0020CEB0(void *);
+
+void func_0020D0C0(f32 (*)[4]);
+
+void *func_0020CEA0(void *);
+
+void func_0015EE20(void *, f32, f32, f32);
+
+void *func_0020CE90(void *);
+
+void func_0016E920(void *, void *, void *);
+
+typedef struct Obj_001F5F40_C {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s16 unk_4;
+    /* 0x06 */ s16 unk_6;
+    /* 0x08 */ u8 unk_8[8];
+    /* 0x10 */ f32 *unk_10;
+} Obj_001F5F40_C;
+
+typedef struct Obj_001F5F40_B {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ Obj_001F5F40_C *unk_4;
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ f32 unk_C;
+} Obj_001F5F40_B;
+
+typedef struct Obj_001F5F40_A {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[4];
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ f32 unk_C;
+    /* 0x10 */ u8 unk_10[8];
+    /* 0x18 */ Obj_001F5F40_B *unk_18;
+    /* 0x1C */ s32 unk_1C;
+} Obj_001F5F40_A;
+
+extern s32 D_005017C0[];
+
+extern s32 D_005017F0[];
+
+extern s32 D_00501810[];
+
+s32 func_00175B10(f32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5B10);
 
 void func_001F5E00(u8 *arg0, s32 arg1)
@@ -208,7 +255,28 @@ void func_001F5EE0(Obj_001F5EE0 *arg0)
     func_0020BC70(arg0->unk_34 + 0x130);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5F40);
+void func_001F5F40(Obj_001F5F40_A *arg0)
+{
+    int i;
+    f32 *p;
+    Obj_001F5F40_C *c;
+
+    if (arg0->unk_18 == 0) {
+        return;
+    }
+    func_001F5E40((u32 *)arg0);
+    func_002052F0(D_005017C0, arg0->unk_0, arg0->unk_1C, arg0->unk_8, arg0->unk_C);
+    func_002052F0(D_005017F0, func_00175B10(arg0->unk_8), func_00175B10(arg0->unk_18->unk_8), arg0->unk_18->unk_8, func_00175B10(arg0->unk_18->unk_C - 0.016666668f), arg0->unk_18->unk_C - 0.016666668f);
+    c = arg0->unk_18->unk_4;
+    p = c->unk_10;
+    if (c->unk_4 < 0) {
+        for (i = 0; i < c->unk_6; i++) {
+            func_002052F0(D_00501810, func_00175B10(*p));
+            p++;
+        }
+        func_002052F0(D_00501790);
+    }
+}
 
 /* Blends the table's row arg1 into unk_28 with the weight (arg2 - arg4) / (arg3 - arg4) while arg2 is below arg3;
    otherwise passes the row to func_0016F640 for unk_28 and unk_10 and clears bit 0x2 of unk_0. */
@@ -311,7 +379,15 @@ void func_001F6D60(Obj_001F6D60 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F6E70);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F70F0);
+void func_001F70F0(f32 (*arg0)[4])
+{
+    void *obj;
+
+    func_0015EE20(func_0020CEA0(arg0), 0.0f, 1.0f, 0.0f);
+    func_00165EE0(func_0020CE90(arg0), func_0020CE90(arg0));
+    func_0016E920(func_0020CEB0(arg0), obj = func_0020CEA0(arg0), func_0020CE90(arg0));
+    func_0020D0C0(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F71A0);
 

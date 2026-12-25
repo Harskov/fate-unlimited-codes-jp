@@ -11,11 +11,37 @@ void func_001DCE30(void *);
 
 void func_00210D60(s32 *);
 
+typedef struct Sub_001E05B0 {
+    /* 0x000 */ u8 unk_0[0xABC];
+    /* 0xABC */ s32 *unk_ABC;
+} Sub_001E05B0;
+
+typedef struct Obj_001E05B0 {
+    /* 0x000 */ u8 unk_0[0x158];
+    /* 0x158 */ struct Sub_001E05B0 *unk_158;
+} Obj_001E05B0;
+
+void *func_0018A100(s32 *);
+
+void func_001DEAB0(void *, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DFC70", func_001DFC70);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DFC70", func_001DFE70);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DFC70", func_001E05B0);
+void func_001E05B0(s32 *arg0)
+{
+    Obj_001E05B0 *obj;
+
+    obj = func_0018A100(arg0);
+    if (obj->unk_158 != 0 && (obj->unk_158->unk_ABC != 0 && (*obj->unk_158->unk_ABC) & 0x400000)) {
+        func_001DEAB0(obj, 9);
+    }
+    if (obj->unk_158 != 0) {
+        func_001DCE30(obj->unk_158);
+    }
+    func_00210D60(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DFC70", func_001E0640);
 

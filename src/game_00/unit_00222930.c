@@ -74,6 +74,30 @@ void func_0020F230(s32 *arg0, void *arg1);
 
 void func_00223EF0(s32 arg0);
 
+void func_00179380(void *);
+
+typedef struct Obj_00223760 {
+    /* 0x00 */ void *unk_0;
+} Obj_00223760;
+
+extern s32 D_0051D890[];
+
+extern s32 D_00522E20[];
+
+extern s32 D_00522E90[];
+
+extern s32 D_00522EF4[];
+
+extern s16 D_005231C0[];
+
+extern s32 D_00523900[];
+
+extern s32 D_00523AF0[];
+
+extern s32 D_00523D50[];
+
+extern s32 D_00531B60[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00222930);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_002229D0);
@@ -132,7 +156,46 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00223250);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_002235A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00223760);
+s32 *func_00223760(s32 arg0, Obj_00223760 *arg1, s32 *arg2)
+{
+    switch (arg0) {
+    case 0x30:
+        arg1->unk_0 = D_00523D50;
+        break;
+    case 0x31:
+        arg1->unk_0 = D_00522E90;
+        break;
+    case 0x32:
+        arg1->unk_0 = D_00522E90;
+        break;
+    case 0x33:
+        arg1->unk_0 = D_00522EF4;
+        break;
+    case 0x34:
+        arg1->unk_0 = D_00522E20;
+        break;
+    case 0x35:
+        arg1->unk_0 = D_00523900;
+        break;
+    case 0x36:
+        arg1->unk_0 = D_00523AF0;
+        break;
+    case 0x37:
+        arg1->unk_0 = D_005231C0;
+        break;
+    case 0x38:
+        arg1->unk_0 = D_0051D890;
+        break;
+    case 0x39:
+        arg1->unk_0 = D_00531B60;
+        break;
+    case 0x3F:
+        arg2++;
+        arg1->unk_0 = arg2;
+        break;
+    }
+    return arg2;
+}
 
 void func_00223840(void *arg0, s32 arg1)
 {
@@ -209,7 +272,22 @@ s32 func_00223EA0(s32 arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00223EF0);
+void func_00223EF0(s32 arg0)
+{
+    Node *p;
+    Obj_00222930 *q;
+
+    p = D_00527A14[0];
+    for (q = p->unk_0; q != (Obj_00222930 *)1; q = p->unk_0) {
+        if (q->unk_0 == arg0) {
+            func_00179380(p);
+            func_0020F230(D_00522DB0, q);
+            D_00527A08[0]--;
+            break;
+        }
+        p = p->next;
+    }
+}
 
 void func_00223F70(Obj_00222930 *arg0)
 {

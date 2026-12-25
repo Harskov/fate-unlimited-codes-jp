@@ -135,6 +135,20 @@ float sinf(float x);
 
 f32 func_0020D9E0(f32, f32);
 
+void func_0020CF00(s32, s32, s32);
+
+void func_0020D0C0(f32 (*)[4]);
+
+void func_0020CDB0(void *, s32, void *);
+
+void func_0020D040(void *, void *);
+
+void func_0020B5C0(void *, f32 *);
+
+void func_0020B8E0(f32 *, void *);
+
+void func_0020BC10(f32 *arg0, f32 *arg1);
+
 // fills the four handler slots with the timer-0 callbacks and returns the first slot's address
 s32 *func_0020A540(void)
 {
@@ -583,7 +597,24 @@ void func_0020B6F0(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020B8E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020BB40);
+void func_0020BB40(void *arg0, void *arg1, void *arg2, f32 fparg0)
+{
+    f32 vec[4];
+    f32 vec2[4];
+    f32 vec3[4];
+
+    func_0020CF00((s32)vec, 3, (s32)arg1);
+    func_0020B8E0(vec2, arg1);
+    func_0020B8E0(vec3, arg2);
+    func_0020B6F0(vec2, vec2, vec3, fparg0);
+    func_0020BC10(vec2, vec2);
+    func_0020B5C0(arg1, vec2);
+    func_0020CDB0(arg1, 3, vec);
+    func_0020D0C0(arg1);
+    if (arg0 != arg1) {
+        func_0020D040(arg0, arg1);
+    }
+}
 
 // scales the four floats at arg1 by the inverse of their length into arg0 (a quaternion normalise, probably: w at +0xC is written first)
 void func_0020BC10(f32 *arg0, f32 *arg1)

@@ -72,7 +72,7 @@ u32 func_0020EEE0(s32 *);
 
 u32 func_0020EEF0(s32 *);
 
-void func_00223240();
+void func_00223240(void *arg0, Obj_00225730 *arg1, u32 *arg2);
 
 u32 *func_00223250(void *arg0, Obj_00225730 *arg1, Sub_00225730 **dst, Sub_00225730 **src, u32 *pc);
 
@@ -137,7 +137,45 @@ s32 func_0026A1E8(void *arg0);
 
 void func_0026A918(void *arg0, Obj_0026A918 **out, s32 arg2);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002468D0);
+int func_0019AE60(void);
+
+s32 func_001E6C20(void);
+
+void func_001E6960(void *, void *, void *);
+
+extern s32 D_0051E444[];
+
+u32 *func_002468D0(void *arg0, Obj_00225730 *arg1, u32 *arg2)
+{
+    Sub_00225730 *p;
+    Sub_00225730 *q;
+    s32 result;
+    u32 *cur;
+
+    cur = arg2;
+    switch ((*arg2 >> 8) & 0xFF) {
+    case 0:
+        result = func_001E6C20();
+        arg1->unk_4C = result;
+        cur++;
+        arg1->unk_54 = result;
+        break;
+    case 1:
+        cur++;
+        arg1->unk_4C = D_0051E444[0] + 0x10;
+        arg1->unk_54 = D_0051E444[0] + 0x10;
+        break;
+    case 2:
+        cur = func_00223250(arg0, arg1, &p, &q, cur);
+        func_001E6960(&p->f0, q, (void *)func_0019AE60());
+        break;
+    default:
+        func_00223240(arg0, arg1, arg2);
+        *(s64 *)1 = 0;
+        break;
+    }
+    return cur;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_002469B0);
 

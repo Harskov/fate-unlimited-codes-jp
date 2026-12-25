@@ -122,7 +122,34 @@ void *func_002112D0();
 
 void func_001795F0(void *arg0, void *arg1, Node *arg2);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_00179310);
+typedef struct Elem_00179310 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ u8 unk_10[4];
+} Elem_00179310;
+
+typedef struct Sub_00179310 {
+    /* 0x00 */ struct Elem_00179310 *unk_0;
+    /* 0x04 */ u8 unk_4[4];
+    /* 0x08 */ void *unk_8;
+} Sub_00179310;
+
+typedef struct Obj_00179310 {
+    /* 0x00 */ u8 unk_0[8];
+    /* 0x08 */ struct Sub_00179310 *unk_8;
+} Obj_00179310;
+
+void func_00179310(Obj_00179310 *arg0)
+{
+    Sub_00179310 *p;
+    Elem_00179310 *q;
+
+    p = arg0->unk_8;
+    for (q = p->unk_0; q != (void *)1; q = p->unk_0) {
+        func_00179380((Link *)q->unk_10);
+        func_0015D710((void *)D_0051AC60[0], q);
+        p = p->unk_8;
+    }
+}
 
 void func_00179380(Link *n)
 {

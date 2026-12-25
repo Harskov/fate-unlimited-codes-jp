@@ -18,6 +18,19 @@ s32 func_001C8750(void);
 
 void func_00211130(s32);
 
+typedef struct Elem_001CE060 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+} Elem_001CE060;
+
+typedef struct Obj_001CE060 {
+    /* 0x000 */ Elem_001CE060 unk_0[20][3];
+    /* 0x2D0 */ Elem_001CE060 unk_2D0[10];
+} Obj_001CE060;
+
+extern Obj_001CE060 D_0051E930[];
+
 s32 func_001CDE30(void)
 {
     D_00523EB4[0] = 5;
@@ -61,7 +74,20 @@ s32 func_001CDF70(s32 arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CDE30", func_001CDFB0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CDE30", func_001CE060);
+Elem_001CE060 *func_001CE060(s32 arg0, s32 arg1, s32 arg2)
+{
+    switch (arg0) {
+    case 2:
+        return arg2 >= 3 ? 0 : &D_0051E930->unk_0[arg1][arg2];
+    case 7:
+        if (arg2 >= 10) {
+            return 0;
+        }
+        return &D_0051E930->unk_2D0[arg2];
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CDE30", func_001CE0F0);
 

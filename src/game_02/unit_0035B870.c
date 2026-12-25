@@ -1,4 +1,5 @@
 #include "common.h"
+#include "libc.h"
 
 typedef struct Obj_0035F5D0 {
     u8 pad_0[0xF30];
@@ -80,7 +81,35 @@ typedef struct Obj_0035FAD0 {
     /* 0xBE88 */ f32 unk_BE88;
 } Obj_0035FAD0;
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035B870", func_0035B870);
+typedef struct Obj_00531F80 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Obj_00531F80;
+
+extern s32 D_00531F68[];
+
+extern s32 D_00531F70[];
+
+extern Obj_00531F80 D_00531F80[];
+
+void func_0035B870(void)
+{
+    s32 i;
+
+    D_00531F68[0] = 0;
+    memset(D_00531F70, 0, 8);
+    memset(D_00531F80, 0, 0xC8);
+    for (i = 0; i < 10; i++) {
+        D_00531F80[i].unk_8 = 0;
+        D_00531F80[i].unk_C = 0;
+        D_00531F80[i].unk_10 = 0;
+        D_00531F80[i].unk_4 = 0;
+        D_00531F80[i].unk_0 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035B870", func_0035B940);
 

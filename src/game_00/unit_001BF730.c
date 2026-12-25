@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game_00/obj_0019D1E0.h"
+#include "libc.h"
 
 typedef struct Obj_001BFA60 {
     unsigned char unk_0[0x460];
@@ -19,6 +20,30 @@ float func_00167D10(Sub_001BFA60 *a, Sub_001BFA60 *b);
 int func_001C4720(void *a);
 
 int func_001C45B0(void *a, int b, int c);
+
+typedef struct Obj_001BF920 {
+    /* 0x000 */ unsigned char unk_0[0x460];
+    /* 0x460 */ float unk_460;
+    /* 0x464 */ float unk_464;
+    /* 0x468 */ float unk_468;
+} Obj_001BF920;
+
+int func_001A6300(void *);
+
+void func_001A6290(void *, void *);
+
+void func_00165EA0(void *, void *, void *);
+
+float func_00166F20(void *);
+
+typedef struct Rec_001BF920 {
+    /* 0x00 */ u8 unk_0[0x1C];
+} Rec_001BF920;
+
+typedef struct Sub_001BF920 {
+    /* 0x0000 */ u8 pad_0[0x10EC];
+    /* 0x10EC */ Rec_001BF920 unk_10EC[16];
+} Sub_001BF920;
 
 int func_001BF730(void *arg0, int arg1)
 {
@@ -87,7 +112,50 @@ float func_001BF8B0(Obj_0019D1E0 *arg0)
     return o->link_2508 != 0 ? o->unk_460[1] - o->link_2508->unk_460[1] : 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BF730", func_001BF920);
+float func_001BF920(Obj_001BF920 *arg0, Sub_001BF920 *arg1, void *arg2)
+{
+    float buf[4];
+    s32 buf2[4];
+    int i;
+    Rec_001BF920 *found;
+        Rec_001BF920 *e;
+    float last;
+    float best;
+    float buf3[4];
+
+    found = 0;
+    last = 0.0f;
+    if (!arg0) {
+        return last;
+    }
+    if (!arg1) {
+        return last;
+    }
+    best = 100.0f;
+        buf[0] = arg0->unk_460;
+    buf[1] = 0.0f;
+    buf[2] = arg0->unk_468;
+    for (i = 0; i < 16; i++) {
+        e = &arg1->unk_10EC[i];
+        if (e && func_001A6300(e)) {
+            func_001A6290(buf2, e);
+            buf2[1] = 0;
+            func_00165EA0(buf3, buf, buf2);
+            last = func_00166F20(buf3);
+            if (last < best) {
+                best = last;
+                found = e;
+            }
+        }
+    }
+    if (found && arg2) {
+        memcpy(arg2, found, sizeof(Rec_001BF920));
+    }
+    if (last) {
+        return best;
+    }
+    return 0.0f;
+}
 
 float func_001BFA60(Obj_001BFA60 *arg0, Obj_001BFA60 *arg1)
 {

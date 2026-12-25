@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types.h"
+#include "libc.h"
 
 int sceMpegAddStrCallback(void *mp, u8 strType, int ch, void *cb, void *data);
 
@@ -11,8 +12,9 @@ typedef struct Obj00220EA0 {
 } Obj00220EA0;
 
 typedef struct Obj00220E90 {
-    u8 pad[0xA8];
-    s32 unk_A8;
+    /* 0x00 */ u8 pad_0[0x48];
+    /* 0x48 */ u8 unk_48[0x60];
+    /* 0xA8 */ s32 unk_A8;
 } Obj00220E90;
 
 extern void func_00220350();
@@ -78,7 +80,33 @@ int sceMpegIsRefBuffEmpty(void *mp);
 
 int func_00220DD0(Obj00220DD0 *o);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220790);
+void func_002205B0(void *, s32, s32, s32, s32, s32);
+
+void sceMpegAddCallback(Obj00220E90 *, s32, s32 (*)(void *, Obj002209C0 *), s32);
+
+s32 sceMpegCreate(Obj00220E90 *, s32, s32);
+
+s32 func_00220790(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, u8 *arg4, s32 arg5, u8 *arg6, s32 arg7)
+{
+    if (arg1 + arg3 < arg5 + arg7) {
+        return 0;
+    }
+    if (arg5 < arg1) {
+        if (arg7 >= arg1 - arg5) {
+            memcpy(arg0, arg4, arg5);
+            memcpy(arg0 + arg5, arg6, arg1 - arg5);
+            memcpy(arg2, arg6 + arg1 - arg5, arg7 - (arg1 - arg5));
+        } else {
+            memcpy(arg0, arg4, arg5);
+            memcpy(arg0 + arg5, arg6, arg7);
+        }
+    } else {
+        memcpy(arg0, arg4, arg1);
+        memcpy(arg2, arg4 + arg1, arg5 - arg1);
+        memcpy(arg2 + arg5 - arg1, arg6, arg7);
+    }
+    return arg5 + arg7;
+}
 
 int func_002208D0(void *arg0, Obj002208D0 *arg1)
 {
@@ -195,4 +223,15 @@ int mpegAddStrCallback(void *mp, int strType, int ch, void *cb, void *data)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220EE0);
+s32 func_00220EE0(Obj00220E90 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+{
+    sceMpegCreate(arg0, arg1, arg2);
+    sceMpegAddCallback(arg0, 0, func_002209C0, 0);
+    sceMpegAddCallback(arg0, 1, (s32 (*)(void *, Obj002209C0 *))func_00220980, 0);
+    sceMpegAddCallback(arg0, 2, (s32 (*)(void *, Obj002209C0 *))func_00220950, 0);
+    sceMpegAddCallback(arg0, 3, (s32 (*)(void *, Obj002209C0 *))func_00220920, 0);
+    sceMpegAddCallback(arg0, 5, (s32 (*)(void *, Obj002209C0 *))func_002208D0, 0);
+    func_00220E90(arg0);
+    func_002205B0(arg0->unk_48, arg3, arg4, arg5, arg6, arg7);
+    return 1;
+}

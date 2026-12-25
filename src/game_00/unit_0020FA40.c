@@ -15,13 +15,20 @@ extern s32 D_005231F0[];
 s32 func_00210C10(s32 a, s32 b);
 
 typedef struct Obj_0020FC50 {
-    u8 pad_0[0xA];
+    /* 0x00 */ u8 pad_0[2];
+    /* 0x02 */ s16 unk_2;
+    /* 0x04 */ u8 unk_4[6];
     /* 0x0A */ s16 counter;
-    s32 unk_C;
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ u8 unk_28[0x3C];
 } Obj_0020FC50;
 
 extern s16 D_005231C0[];
@@ -66,6 +73,28 @@ int func_0020DBB0(float, float);
 
 f32 sqrtf(f32);
 
+typedef struct Obj_0020FAE0 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ u8 unk_28[0x1A];
+    /* 0x42 */ s16 unk_42;
+} Obj_0020FAE0;
+
+void func_0020FFD0(s32, s32, void *);
+
+extern s32 D_00522DE8[];
+
+extern s32 D_00522DF8[];
+
+void func_0020FC50(Obj_0020FC50 *o, s32 a, s32 b);
+
 s32 func_0020FA40(void)
 {
     return D_00522E10[0];
@@ -89,7 +118,42 @@ void func_0020FAD0(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020FA40", func_0020FAE0);
+void func_0020FAE0(Obj_0020FC50 *arg0, Obj_0020FAE0 *arg1)
+{
+    s32 i;
+
+    arg1->unk_42 = 0;
+    arg1->unk_1C = 0;
+    arg1->unk_18 = 0;
+    arg1->unk_14 = 0;
+    arg1->unk_10 = 0;
+    arg1->unk_26 = 0;
+    arg1->unk_24 = 0;
+    arg1->unk_22 = 0;
+    arg1->unk_20 = 0;
+    i = 0;
+    while (i < D_00522DF8[0]) {
+        if (arg0->unk_2 >= 0) {
+            arg0->unk_C = arg0->unk_10;
+            if (D_00522DE8[0] != 1) {
+                func_0020FFD0(i, 0, arg0);
+            } else {
+                func_0020FFD0(0, i, arg0);
+            }
+            func_0020FC50(arg0, arg0->unk_C, arg0->unk_10);
+            arg1->unk_10 |= arg0->unk_10;
+            arg1->unk_14 |= arg0->unk_14;
+            arg1->unk_18 |= arg0->unk_18;
+            arg1->unk_1C |= arg0->unk_1C;
+            arg1->unk_20 += arg0->unk_20;
+            arg1->unk_22 += arg0->unk_22;
+            arg1->unk_24 += arg0->unk_24;
+            arg1->unk_26 += arg0->unk_26;
+        }
+        i++;
+        arg0++;
+    }
+}
 
 void func_0020FC50(Obj_0020FC50 *o, s32 a, s32 b)
 {

@@ -17,7 +17,7 @@ void func_0020F230();
 
 extern s32 D_0051AD48[];
 
-void func_0017EA40();
+void func_0017EA40(s32 *arg0);
 
 extern s32 D_0051AD28[];
 
@@ -74,6 +74,89 @@ f32 func_00166F20(f32 *);
 
 void func_0016CFD0(f32 *arg0, f32 *arg1, f32 arg2);
 
+typedef struct Obj_00182B00 {
+    /* 0x00 */ u8 pad_0[0x70];
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ u8 pad_74[0x58];
+    /* 0xCC */ s32 unk_CC;
+} Obj_00182B00;
+
+typedef struct Elem_0017F7A0 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ void (*unk_4)(void);
+} Elem_0017F7A0;
+
+typedef struct Sub_0017F7A0 {
+    /* 0x00 */ u8 unk_0[0x1C];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ u8 unk_20[0xA8];
+    /* 0xC8 */ struct Elem_0017F7A0 *unk_C8;
+} Sub_0017F7A0;
+
+typedef struct Obj_0017F7A0 {
+    /* 0x00 */ u8 unk_0[8];
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ u8 unk_C[0xC0];
+    /* 0xCC */ struct Sub_0017F7A0 *unk_CC;
+    /* 0xD0 */ s32 unk_D0;
+} Obj_0017F7A0;
+
+s32 func_0017A4E0(void *);
+
+void func_001840B0(void *);
+
+void func_00183660(void *);
+
+s32 *func_0017E7E0(s32 *arg0, s64 arg1);
+
+typedef struct Obj_00182D60 {
+    /* 0x00 */ u8 unk_0[0x50];
+    /* 0x50 */ u8 unk_50[0x10];
+    /* 0x60 */ f32 unk_60[4];
+} Obj_00182D60;
+
+typedef struct Sub_00182D60 {
+    /* 0x00 */ u8 unk_0[0x30];
+    /* 0x30 */ f32 unk_30[4];
+} Sub_00182D60;
+
+f32 func_0016E8F0(void *, void *);
+
+void func_0016E9E0(void *, void *, void *);
+
+typedef struct Obj_0017E940 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ u16 unk_18;
+    /* 0x1A */ u8 unk_1A[0x83];
+    /* 0x9D */ u8 unk_9D;
+} Obj_0017E940;
+
+typedef struct Rec_0017E940 {
+    /* 0x00 */ u8 unk_0[0x3A];
+    /* 0x3A */ u16 unk_3A;
+    /* 0x3C */ u8 unk_3C[0x90];
+    /* 0xCC */ void *unk_CC;
+    /* 0xD0 */ s32 unk_D0;
+} Rec_0017E940;
+
+typedef struct Sub_0017E940 {
+    /* 0x00 */ struct Rec_0017E940 *unk_0;
+    /* 0x04 */ u8 unk_4[4];
+    /* 0x08 */ void *unk_8;
+} Sub_0017E940;
+
+typedef struct Elem_0017E940 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ void *unk_4;
+} Elem_0017E940;
+
+typedef struct Node_0017E940 {
+    /* 0x00 */ u8 unk_0[0x1C];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ u8 unk_20[0xA8];
+    /* 0xC8 */ struct Elem_0017E940 *unk_C8;
+} Node_0017E940;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CC60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017CD10);
@@ -107,9 +190,69 @@ void func_0017E920(void)
     D_0051AE60[0]--;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017E940);
+void func_0017E940(Obj_0017E940 *arg0)
+{
+    Rec_0017E940 *p;
+    u16 flags;
+    Sub_0017E940 *q;
+    Node_0017E940 *sub;
+    Node_0017E940 *sub2;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017EA40);
+    flags = arg0->unk_18;
+    q = (void *)func_001837C0(arg0->unk_9D);
+    for (p = q->unk_0; p != (void *)1; p = q->unk_0) {
+        q = q->unk_8;
+        if (p->unk_3A == (flags & 0xFFFF)) {
+            sub = p->unk_CC;
+            if (sub != 0 && sub == (void *)arg0) {
+                if (sub != 0 && sub->unk_C8 != 0 && sub->unk_C8->unk_4 != 0) {
+                    ((void (*)(void *))sub->unk_C8->unk_4)(p);
+                }
+                sub2 = p->unk_CC;
+                if (sub2 != 0) {
+                    sub2->unk_1C--;
+                }
+                if (p->unk_D0 != 0) {
+                    func_0017A4E0(p);
+                }
+                func_001840B0(p);
+                func_00183660(p);
+            }
+        }
+    }
+}
+
+void func_0017EA40(s32 *arg0)
+{
+    s32 *node;
+    s32 *found;
+    s32 prev;
+
+    prev = 0;
+    D_0051AD40[0] = 0;
+    for (node = (s32 *)D_0051AD48[0]; node != 0; node = (s32 *)node[0]) {
+        if (node == arg0) {
+            found = func_0017E7E0(arg0, prev);
+            D_0051AD40[0] = (s32)found;
+            if (found != 0) {
+                for (node = (s32 *)found[0]; node != 0; node = (s32 *)node[0]) {
+                    D_0051AD40[0] = (s32)node;
+                }
+            } else {
+                node = (s32 *)D_0051AD48[0];
+                if (node != 0) {
+                    D_0051AD40[0] = (s32)node;
+                    for (node = (s32 *)node[0]; node != 0; node = (s32 *)node[0]) {
+                        D_0051AD40[0] = (s32)node;
+                    }
+                }
+            }
+            return;
+        }
+        D_0051AD40[0] = (s32)node;
+        prev = (s32)node;
+    }
+}
 
 void func_0017EB30(void)
 {
@@ -185,13 +328,36 @@ void func_0017F500(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017F5F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017F7A0);
+s32 func_0017F7A0(Obj_0017F7A0 *arg0)
+{
+    s32 result;
+
+    result = arg0->unk_8;
+    if (arg0->unk_CC != 0 && arg0->unk_CC->unk_C8 != 0 && arg0->unk_CC->unk_C8->unk_4 != 0) {
+        arg0->unk_CC->unk_C8->unk_4();
+    }
+    if (arg0->unk_CC != 0) {
+        arg0->unk_CC->unk_1C--;
+    }
+    if (arg0->unk_D0 != 0) {
+        func_0017A4E0(arg0);
+    }
+    func_001840B0(arg0);
+    func_00183660(arg0);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_0017F840);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182A50);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182B00);
+f32 func_00182B00(Obj_00182B00 *arg0)
+{
+    if (arg0->unk_CC != 0) {
+        return arg0->unk_70 * ((Obj_0017E770 *) arg0->unk_CC)->unk_B8 * func_0015DED0();
+    }
+    return arg0->unk_70 * func_0015DED0();
+}
 
 // For each of the 16 bits clear in arg0, reads the word that func_001837C0 returns for that index,
 // then passes the word to func_0017F840 and reads its result again until the word is 1.
@@ -212,7 +378,26 @@ void func_00182B60(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182C00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017CC60", func_00182D60);
+s32 func_00182D60(Obj_00182D60 *arg0, Sub_00182D60 *arg1, f32 fparg0, f32 fparg1)
+{
+    f32 vec[4];
+    f32 f;
+
+    if (!arg1 || fparg1 < 0.0f) {
+        return 0;
+    }
+    func_00165EA0(vec, arg1->unk_30, arg0->unk_60);
+    f = func_0016E8F0(vec, vec);
+    if (f <= fparg1 * fparg1) {
+        return 1;
+    }
+    if (f == 0.0f) {
+        return 0;
+    }
+    func_0016CFD0(vec, vec, fparg0 / f);
+    func_0016E9E0(arg0->unk_50, arg0->unk_50, vec);
+    return 0;
+}
 
 // Fills a local vector from arg1's member at 0x30 and arg0's member at 0x60, then passes it to
 // func_0016CFD0 with the quotient of two func_00166F20 reads of arg0's member at 0x50.

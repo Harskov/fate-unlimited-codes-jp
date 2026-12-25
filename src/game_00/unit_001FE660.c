@@ -43,6 +43,43 @@ typedef struct Obj_001FEFC0 {
 
 extern Obj_001FEFC0 *D_0051FDF8[];
 
+typedef struct Obj_00200A90 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0xC];
+    /* 0x10 */ u8 unk_10[0x20];
+    /* 0x30 */ s32 unk_30;
+} Obj_00200A90;
+
+extern s32 D_0051FDEC[];
+
+int func_00200E30(int arg0);
+
+typedef struct Obj_00200580 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0xc];
+    /* 0x10 */ u8 unk_10[0x20];
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ u8 unk_3C[4];
+} Obj_00200580;
+
+void *func_00177B00(void **);
+
+void func_001795F0(void *, void *, void *);
+
+extern s32 D_0051FDE4[];
+
+extern s32 D_0051FDF0[];
+
+typedef struct Obj_00200BB0 {
+    /* 0x00 */ u8 unk_0[0x30];
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+} Obj_00200BB0;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE7F0);
@@ -143,7 +180,24 @@ s32 func_00200550(s32 arg0, s32 arg1)
     return D_0051FDD8[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200580);
+void *func_00200580(char *arg0)
+{
+    Obj_00200580 *obj;
+
+    D_0051FDE8[0]++;
+    obj = func_00177B00((void **)D_0051FDEC[0]);
+    if (obj == 0) {
+        *(s64 *)1 = 0;
+    }
+    func_001795F0(obj, obj->unk_4, D_0051FDF0);
+    func_002003C0((char *)obj->unk_10, arg0);
+    obj->unk_0 = 0;
+    obj->unk_30 = D_0051FDE4[0];
+    obj->unk_38 = 0;
+    obj->unk_34 = 1;
+    memset(obj->unk_3C, 0, 0xCU);
+    return obj;
+}
 
 s32 func_00200630(s32 arg0)
 {
@@ -163,9 +217,84 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200690);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_002009A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200A90);
+s32 func_00200A90(char *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    Obj_00200A90 *sub;
+    Obj_001FEFC0 *p;
+    s32 kind;
+    Obj_001FEFC0 *next;
+    s32 n;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200BB0);
+    n = 0;
+    if (D_0051FDEC[0] == 0) {
+        return 0;
+    }
+    kind = func_00200E30(arg1);
+    for (p = D_0051FDF8[0]; p->unk_0 != 1; p = next) {
+        next = p->next;
+        sub = (void *)p->unk_0;
+        if (arg3 >= 0 && sub->unk_30 != arg3) {
+            continue;
+        }
+        if (func_00200360((char *)sub->unk_10, arg0) == 0 && (kind == 0 || (sub->unk_0 & kind)) && !(sub->unk_0 & arg2)) {
+            func_00200690(sub);
+            n++;
+        }
+    }
+    return n;
+}
+
+s32 func_00200BB0(s32 arg0, s32 arg1, s32 arg2)
+{
+    Obj_001FEFC0 *node;
+    Obj_001FEFC0 *next;
+    Obj_00200BB0 *obj;
+    s32 count;
+    s32 key;
+
+    count = 0;
+    if (!D_0051FDEC[0]) {
+        return 0;
+    }
+    for (node = D_0051FDF8[0]; node->unk_0 != 1; node = next) {
+        next = node->next;
+        obj = (Obj_00200BB0 *)node->unk_0;
+        if (arg2 >= 0 && obj->unk_30 != arg2) {
+            continue;
+        }
+        key = 0;
+        if (arg1 & 0x1) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x2) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x8) {
+            key = obj->unk_3C;
+        } else if (arg1 & 0x4) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x10) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x20) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x40) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x80) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x100) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x200) {
+            key = obj->unk_38;
+        } else if (arg1 & 0x400) {
+            key = obj->unk_38;
+        } else if (arg1 & 0xF7800) {
+            key = obj->unk_38;
+        }
+        if (key == arg0) {
+            func_00200690(obj);
+            count++;
+        }
+    }
+    return count;
+}
 
 void func_00200DF0(Obj_00200DF0 *arg0)
 {

@@ -54,6 +54,26 @@ typedef struct Obj_003253D0 {
     /* 0x18 */ s32 unk_18;
 } Obj_003253D0;
 
+typedef struct Obj_00325B60 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C[1];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+} Obj_00325B60;
+
+typedef struct Obj_003258A0 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C[1];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+} Obj_003258A0;
+
 // Calls func_00328990 when unk_10 is below unk_14, then adds unk_8 * arg2 / 256
 // to the angle at +0x4 and wraps the angle into (-180, 180].
 void func_00325250(s32 arg0, Obj_00325250 *arg1, u32 arg2)
@@ -161,7 +181,24 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325250", func_00325650);
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325250", func_003256E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325250", func_003258A0);
+void func_003258A0(s32 arg0, Obj_003258A0 *arg1, s32 arg2)
+{
+    f32 f;
+
+    if (arg1->unk_4 < arg1->unk_8) {
+        func_00328990(arg1->unk_C, &arg1->unk_4, arg2);
+        if (arg1->unk_8 < arg1->unk_4) {
+            arg1->unk_4 = arg1->unk_8;
+        }
+    }
+    arg1->unk_18 = arg1->unk_10 + 0.0f + (arg1->unk_14 - arg1->unk_10) * (arg1->unk_4 / (f32)arg1->unk_8);
+    if (arg1->unk_4 >= arg1->unk_8) {
+        arg1->unk_4 = 0;
+        f = arg1->unk_14;
+        arg1->unk_14 = arg1->unk_10;
+        arg1->unk_10 = f;
+    }
+}
 
 // clears bit 0x8 of unk_0 once unk_4 reaches unk_8; otherwise steps unk_4 with func_00328990, clamps it
 // to unk_8, and sets unk_18 between unk_14 and unk_10 by the cube of (unk_8 - unk_4) / unk_8,
@@ -215,6 +252,18 @@ void func_00325A60(s32 arg0, Obj_00325A60 *arg1, s32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325250", func_00325B60);
+void func_00325B60(s32 arg0, Obj_00325B60 *arg1, s32 arg2)
+{
+    if (arg1->unk_4 < arg1->unk_8) {
+        func_00328990(arg1->unk_C, &arg1->unk_4, arg2);
+        if (arg1->unk_8 < arg1->unk_4) {
+            arg1->unk_4 = arg1->unk_8;
+        }
+    }
+    arg1->unk_18 = arg1->unk_10 + 0.0f + (arg1->unk_14 - arg1->unk_10) * (arg1->unk_4 / (f32)arg1->unk_8);
+    if (arg1->unk_4 >= arg1->unk_8) {
+        arg1->unk_0 &= ~2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00325250", func_00325C10);

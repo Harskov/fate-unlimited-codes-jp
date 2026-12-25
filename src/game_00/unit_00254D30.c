@@ -16,11 +16,23 @@ extern s32 D_003DFB90[];
 
 extern s32 D_00529950[];
 
-void func_00254FD0();
+typedef struct Obj_00254FD0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ void *unk_4;
+    /* 0x08 */ void *unk_8;
+    /* 0x0C */ void *unk_C;
+} Obj_00254FD0;
+
+void func_00254FD0(Obj_00254FD0 *arg0);
 
 extern s32 D_00529910[];
 
-extern s32 D_005299D0[];
+typedef struct Obj_00254E80 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[4];
+} Obj_00254E80;
+
+extern Obj_00254E80 D_005299D0[];
 
 extern s32 D_00529D90[];
 
@@ -91,6 +103,19 @@ int func_002533B0(void);
 
 s32 func_00252AD0(s32 arg0, s32 arg1);
 
+s32 func_00252D10(s32);
+
+extern s8 D_003DF930[];
+
+s32 func_00255590(void);
+
+typedef struct Obj_00254F20 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[4];
+} Obj_00254F20;
+
+void func_00200690(void *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254D30);
 
 void func_00254DE0(void)
@@ -112,11 +137,55 @@ s32 func_00254E30(void)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254E80);
+void func_00254E80(void)
+{
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254F20);
+    if (func_00255590() == 0) {
+        return;
+    }
+    for (i = 0; i < 0x77; i++) {
+        if ((D_005299D0[i].unk_0 & 1) && !(D_005299D0[i].unk_0 & 2)) {
+            func_00252D10((u8)D_003DF930[i]);
+            memset(&D_005299D0[i], 0, 8U);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00254D30", func_00254FD0);
+s32 func_00254F20(s32 arg0)
+{
+    s32 result;
+
+    result = 0;
+    if (func_00255590() == 0) {
+        return 0;
+    }
+    if (D_005299D0[arg0].unk_0 & 1) {
+        if (D_005299D0[arg0].unk_0 & 2) {
+            return 0;
+        }
+        if (arg0 >= 0 && arg0 < 0x77) {
+            result = func_00252D10((u8)D_003DF930[arg0]);
+            memset(&D_005299D0[arg0], 0, 8U);
+        }
+        return result;
+    }
+    return 0;
+}
+
+void func_00254FD0(Obj_00254FD0 *arg0)
+{
+    if (arg0->unk_4 != 0) {
+        func_00200690(arg0->unk_4);
+    }
+    if (arg0->unk_8 != 0) {
+        func_00200690(arg0->unk_8);
+    }
+    if (arg0->unk_C != 0) {
+        func_00200690(arg0->unk_C);
+    }
+    memset(arg0, 0, 0x10);
+}
 
 void func_00255040(void)
 {
@@ -125,7 +194,7 @@ void func_00255040(void)
 
     p = D_00529950;
     for (i = 0; i < 8; i++) {
-        func_00254FD0(p);
+        func_00254FD0((Obj_00254FD0 *)p);
         p += 4;
     }
 }

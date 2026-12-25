@@ -63,6 +63,21 @@ typedef struct Obj_00357290 {
     /* 0x60 */ int unk_60;
 } Obj_00357290;
 
+typedef struct Obj_003565B0 {
+    /* 0x00 */ unsigned char unk_0[8];
+    /* 0x08 */ int unk_8;
+    /* 0x0C */ int unk_C;
+    /* 0x10 */ unsigned char unk_10[0x70];
+} Obj_003565B0;
+
+extern int D_0051A938[];
+
+extern void func_003562B0();
+
+void *func_002112D0(void *, void *, int);
+
+void func_00178060(void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_003556B0", sceCdStream);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_003556B0", func_00355820);
@@ -106,7 +121,19 @@ void func_003565A0(void *arg0)
     func_00210D60(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_003556B0", func_003565B0);
+Obj_003565B0 *func_003565B0(void *arg0, int arg1)
+{
+    Obj_003565B0 *obj;
+
+    if (obj = func_002112D0(arg0, func_003562B0, D_0051A938[0])) {
+        memset(obj, 0, 0x80);
+        func_00178060(&obj->unk_10);
+        obj->unk_8 = arg1;
+        obj->unk_C = 0x40;
+        return obj;
+    }
+    return 0;
+}
 
 void func_00356630(Obj_00356630 *arg0)
 {

@@ -5,9 +5,21 @@ int func_00333630(void *arg0, int arg1);
 
 int func_00333720(Obj_0019D1E0 *arg0, int arg1);
 
+int func_001DC4D0(Obj_0019D1E0 *arg0, int arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BAF60);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB0F0);
+int func_001BB0F0(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0) {
+        return 0;
+    }
+    switch (arg0->unk_C) {
+    case 0x11:
+        return func_001DC4D0(arg0, 0x1C) >= 2;
+    }
+    return 0;
+}
 
 int func_001BB140(Obj_0019D1E0 *arg0)
 {

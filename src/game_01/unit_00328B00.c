@@ -54,8 +54,6 @@ void func_00210D60();
 
 void func_00329050();
 
-void func_00329720();
-
 void func_00329960(void);
 
 extern s32 D_005244C4[];
@@ -130,6 +128,59 @@ void func_00328BE0(s32 arg0, s32 arg1);
 
 void func_00328D10(s32 arg0, s32 arg1);
 
+s32 func_00223CA0(void *arg0, s32 arg1, s32 arg2);
+
+s32 func_00329720(int i, void *v);
+
+typedef struct Obj_00328DD0 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+} Obj_00328DD0;
+
+typedef struct Sub_00328DD0 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+} Sub_00328DD0;
+
+typedef struct Elem_00328DD0 {
+    /* 0x00 */ u8 unk_0[0x38];
+    /* 0x38 */ void *unk_38;
+} Elem_00328DD0;
+
+typedef struct Node_00328DD0 {
+    /* 0x000 */ s32 unk_0;
+    /* 0x004 */ u8 unk_4[0x68];
+    /* 0x06C */ f32 unk_6C;
+    /* 0x070 */ f32 unk_70;
+    /* 0x074 */ u8 unk_74[0x24];
+    /* 0x098 */ f32 unk_98;
+    /* 0x09C */ f32 unk_9C;
+    /* 0x0A0 */ u8 unk_A0[0x24];
+    /* 0x0C4 */ f32 unk_C4;
+    /* 0x0C8 */ f32 unk_C8;
+    /* 0x0CC */ u8 unk_CC[0x24];
+    /* 0x0F0 */ f32 unk_F0;
+    /* 0x0F4 */ f32 unk_F4;
+    /* 0x0F8 */ u8 unk_F8[0x18];
+    /* 0x110 */ f32 unk_110;
+    /* 0x114 */ f32 unk_114;
+    /* 0x118 */ u8 unk_118[0x18];
+    /* 0x130 */ f32 unk_130;
+    /* 0x134 */ f32 unk_134;
+    /* 0x138 */ s32 unk_138;
+    /* 0x13C */ s32 unk_13C;
+    /* 0x140 */ u8 unk_140[0x14];
+    /* 0x154 */ s32 unk_154;
+    /* 0x158 */ s32 unk_158;
+    /* 0x15C */ u8 unk_15C[0x14];
+    /* 0x170 */ s32 unk_170;
+    /* 0x174 */ s32 unk_174;
+} Node_00328DD0;
+
+void *func_00328EA0(s32, s32, s32);
+
 /* With arg1 set, calls func_00328BE0(0, arg1) and keeps D_00531998[0] across the call (bit 0 also sets *arg0 to 0xF0;
    bits 0x1F8 skip the call). With arg1 clear, moves *arg0 from 0xF0 or 0 to 1, or from 1 calls func_00328D10
    and clears D_00531998[0]; any other value of *arg0 returns at once. */
@@ -203,7 +254,48 @@ void func_00328D10(s32 arg0, s32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328DD0);
+void *func_00328DD0(s32 arg0, s32 arg1, s32 arg2, Obj_00328DD0 *arg3, s32 arg4, Sub_00328DD0 *arg5)
+{
+    f32 f;
+    f32 g;
+    f32 h;
+    f32 f2;
+    f32 f3;
+    f32 f4;
+    Elem_00328DD0 *obj;
+    Node_00328DD0 *p;
+
+    obj = func_00328EA0(arg0, arg1, arg2);
+    if (obj != 0) {
+        f = arg3->unk_0;
+        p = *(void **)obj->unk_38;
+        p->unk_70 = f;
+        p->unk_6C = f;
+        g = arg3->unk_4;
+        p->unk_9C = g;
+        p->unk_98 = g;
+        h = arg3->unk_8;
+        p->unk_C8 = h;
+        p->unk_C4 = h;
+        f2 = arg5->unk_0;
+        p->unk_F4 = f2;
+        p->unk_F0 = f2;
+        f3 = arg5->unk_4;
+        p->unk_114 = f3;
+        p->unk_110 = f3;
+        f4 = arg5->unk_8;
+        p->unk_134 = f4;
+        p->unk_130 = f4;
+        p->unk_13C = 0;
+        p->unk_158 = 0;
+        p->unk_174 = 0;
+        p->unk_0 |= 0x402;
+        p->unk_138 |= 0x80000000;
+        p->unk_154 |= 0x80000000;
+        p->unk_170 |= 0x80000000;
+    }
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00328EA0);
 
@@ -328,7 +420,16 @@ s32 func_003296C0(int i, int v)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329720);
+s32 func_00329720(int i, void *v)
+{
+    if (v == 0) {
+        D_005319A0[i * 3] = 0;
+        D_005319A4[i * 3] = 0;
+    } else {
+        D_005319A0[i * 3] = func_00223CA0(v, 5, 0);
+    }
+    return 1;
+}
 
 void func_003297B0(void)
 {

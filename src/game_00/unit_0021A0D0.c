@@ -9,8 +9,15 @@ typedef struct Unk_0021A870 {
     /* 0x08 */ int unk_8;
 } Unk_0021A870;
 
+typedef struct Elem_0021CA90 {
+    /* 0x00 */ u8 pad_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Elem_0021CA90;
+
 typedef struct Elem_0021BFD0 {
-    u8 pad_0[0x10];
+    /* 0x00 */ Elem_0021CA90 *unk_0;
+    u8 pad_4[0xC];
     char unk_10[1];
 } Elem_0021BFD0;
 
@@ -40,7 +47,7 @@ typedef struct Obj96 {
     /* 0x44 */ f32 unk_44;
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ s32 flags;
-    u8 pad_50[4];
+    /* 0x50 */ s32 unk_50;
     /* 0x54 */ Obj_0021B140 *unk_54;
     u8 pad_58[8];
 } Obj96;
@@ -200,15 +207,223 @@ typedef struct Obj_0021A720 {
     /* 0x04 */ s32 unk_4;
 } Obj_0021A720;
 
-s32 func_0021A7B0(s32 arg0, Obj_0021A720 *arg1);
+typedef struct Node_0021A7B0 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Node_0021A7B0;
+
+typedef struct Obj_0021A7B0 {
+    /* 0x00 */ struct Node_0021A7B0 *unk_0;
+    /* 0x04 */ u8 unk_4[0xC];
+    /* 0x10 */ u8 unk_10[4];
+} Obj_0021A7B0;
+
+typedef struct Elem_0021A7B0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ struct Node_0021A7B0 *unk_4;
+    /* 0x08 */ struct Obj_0021A7B0 *unk_8;
+    /* 0x0C */ u8 unk_C[4];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+} Elem_0021A7B0;
+
+typedef struct Sub_0021A7B0 {
+    /* 0x00 */ struct Elem_0021A7B0 *unk_0;
+    /* 0x04 */ s32 unk_4;
+} Sub_0021A7B0;
+
+s32 func_0021A7B0(Obj_0021A7B0 *arg0, Sub_0021A7B0 *arg1);
 
 void func_002ED960(void *arg0, s32 (*arg1)(), void *arg2);
 
 s32 func_0021A840(s32 arg0, s32 *arg1);
 
+typedef struct Elem_0021BC90 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ u8 unk_10[4];
+} Elem_0021BC90;
+
+typedef struct Obj_0021BC90 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ struct Elem_0021BC90 *unk_4;
+} Obj_0021BC90;
+
+typedef struct Sub_0021BC90 {
+    /* 0x000 */ u8 unk_0[0x334];
+    /* 0x334 */ struct Obj_0021BC90 *unk_334;
+} Sub_0021BC90;
+
+void *func_0020CEB0(void *);
+
+void func_0020D070(void *);
+
+void func_001F9060(void *, void *);
+
+void *func_0020CEA0(void *);
+
+void func_0015D130(void *, void *);
+
+void *func_0020CE90(void *);
+
+extern Sub_0021BC90 *D_0051E444[];
+
+typedef struct Elem_0021C190 {
+    /* 0x00 */ u8 unk_0[0x40];
+    /* 0x40 */ void *unk_40;
+    /* 0x44 */ u8 unk_44[0x10];
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ u8 unk_58[8];
+} Elem_0021C190;
+
+typedef struct Obj_0021C190 {
+    /* 0x0000 */ u8 unk_0[0x1690];
+    /* 0x1690 */ struct Elem_0021C190 *unk_1690;
+    /* 0x1694 */ s32 unk_1694;
+} Obj_0021C190;
+
+typedef struct Node_0021C190 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ u8 unk_10[4];
+} Node_0021C190;
+
+typedef struct Sub_0021C190 {
+    /* 0x00 */ struct Node_0021C190 *unk_0;
+} Sub_0021C190;
+
+typedef struct Elem_0021C0E0 {
+    /* 0x00 */ u8 unk_0[0x40];
+    /* 0x40 */ void *unk_40;
+    /* 0x44 */ u8 unk_44[0xC];
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ u8 unk_54[0xC];
+} Elem_0021C0E0;
+
+typedef struct Obj_0021C0E0 {
+    /* 0x0000 */ u8 unk_0[0x1690];
+    /* 0x1690 */ struct Elem_0021C0E0 *unk_1690;
+    /* 0x1694 */ s32 unk_1694;
+} Obj_0021C0E0;
+
+typedef struct Node_0021C0E0 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ u8 unk_10[4];
+} Node_0021C0E0;
+
+typedef struct Sub_0021C0E0 {
+    /* 0x00 */ struct Node_0021C0E0 *unk_0;
+} Sub_0021C0E0;
+
+typedef struct Node_0021C920 {
+    /* 0x00 */ u8 unk_0[0x40];
+    /* 0x40 */ void *unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ u8 unk_58[8];
+} Node_0021C920;
+
+typedef struct Obj_0021C920 {
+    /* 0x00 */ struct Node_0021C920 *unk_0;
+    /* 0x04 */ s32 unk_4;
+} Obj_0021C920;
+
+typedef struct Elem_0021C920 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Elem_0021C920;
+
+typedef struct Sub_0021C920 {
+    /* 0x00 */ struct Elem_0021C920 *unk_0;
+} Sub_0021C920;
+
+void func_0026A8C0(void *, f32 *, f32 *);
+
+typedef struct Elem_0021C240
+{
+  u8 unk_0[0x40];
+  void *unk_40;
+  u8 unk_44[0x10];
+  s32 unk_54;
+  u8 unk_58[8];
+} Elem_0021C240;
+
+typedef struct Obj_0021C240
+{
+  u8 unk_0[0x10];
+  void *unk_10;
+  u8 unk_14[0x167C];
+  Elem_0021C240 *unk_1690;
+  s32 unk_1694;
+} Obj_0021C240;
+
+typedef struct Item_0021C240
+{
+  u8 unk_0[0x10];
+  u8 unk_10[4];
+} Item_0021C240;
+
+typedef struct Sub_0021C240
+{
+  struct Item_0021C240 *unk_0;
+} Sub_0021C240;
+
+typedef struct Node_0021C240
+{
+  u8 unk_0[0x20];
+  Sub_0021C240 **unk_20;
+  s32 unk_24;
+} Node_0021C240;
+
+typedef struct Entry_0021C240
+{
+  u8 unk_0[0x18];
+  struct Node_0021C240 *unk_18;
+} Entry_0021C240;
+
+typedef struct Rec_0021C240
+{
+  u8 unk_0[0xE0];
+  struct Entry_0021C240 *unk_E0;
+} Rec_0021C240;
+
+void *func_0016D020(void *, s32);
+
+typedef struct Sub_0021CA90 {
+    /* 0x00 */ u8 pad_0[0x20];
+    /* 0x20 */ Sub_0021BFD0 **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_0021CA90;
+
+typedef struct Obj_0021CA90 {
+    /* 0x00 */ u8 pad_0[0x18];
+    /* 0x18 */ Sub_0021CA90 *unk_18;
+} Obj_0021CA90;
+
+typedef struct Unk_0021CA90 {
+    /* 0x00 */ Obj96 *unk_0;
+    /* 0x04 */ s32 unk_4;
+} Unk_0021CA90;
+
+extern char D_00501E40[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A140);
+void func_0021A140(s32 arg0)
+{
+    if (D_00525964[arg0 * 3] == 0) {
+        return;
+    }
+    func_0020F230(D_00522DB0, D_00525964[arg0 * 3]);
+    D_00525964[arg0 * 3] = 0;
+    D_00525962[arg0 * 6] = 0;
+}
 
 void func_0021A1B0(s32 arg0)
 {
@@ -311,7 +526,22 @@ void *func_0021A720(void *arg0, s32 arg1, Obj_0021A720 *arg2)
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A7B0);
+s32 func_0021A7B0(Obj_0021A7B0 *arg0, Sub_0021A7B0 *arg1)
+{
+    Elem_0021A7B0 *p;
+
+    p = &arg1->unk_0[arg1->unk_4];
+    p->unk_0 = 0;
+    p->unk_8 = arg0;
+    p->unk_4 = arg0->unk_0;
+    p->unk_10 = p->unk_4->unk_C;
+    p->unk_14 = p->unk_4->unk_10;
+    p->unk_18 = p->unk_10 / 2.0f;
+    p->unk_1C = p->unk_14 / 2.0f;
+    p->unk_20 = (s32)arg0->unk_10;
+    arg1->unk_4++;
+    return (s32)arg0;
+}
 
 s32 func_0021A840(s32 arg0, s32 *arg1)
 {
@@ -451,7 +681,20 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021B440);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BA90);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BC90);
+void func_0021BC90(void *arg0)
+{
+    void *sub;
+
+    if (D_0051E444[0] != 0) {
+        sub = D_0051E444[0]->unk_334->unk_4->unk_10;
+        func_0020D070(arg0);
+        func_001F9060(func_0020CEB0(arg0), func_0020CEB0(sub));
+        func_0015D130(func_0020CEA0(arg0), func_0020CEA0(sub));
+        func_001F9060(func_0020CE90(arg0), func_0020CE90(sub));
+        return;
+    }
+    func_0020D070(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BD50);
 
@@ -505,11 +748,58 @@ void func_0021BFD0(Obj_0021BFD0 *arg0, s32 arg1, s32 arg2, char *arg3)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C0E0);
+void func_0021C0E0(Obj_0021C0E0 *arg0, s32 arg1, char *arg2)
+{
+    Sub_0021C0E0 *sub;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C190);
+    for (i = 0; i < arg0->unk_1694; i++) {
+        sub = arg0->unk_1690[i].unk_40;
+        if (sub != 0 && strcmp(arg2, (char *)sub->unk_0->unk_10) == 0) {
+            arg0->unk_1690[i].unk_50 = arg1;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C240);
+void func_0021C190(Obj_0021C190 *arg0, char *arg1)
+{
+    Sub_0021C190 *sub;
+    s32 i;
+
+    for (i = 0; i < arg0->unk_1694; i++) {
+        sub = arg0->unk_1690[i].unk_40;
+        if (sub != 0 && strcmp(arg1, (char *)sub->unk_0->unk_10) == 0) {
+            arg0->unk_1690[i].unk_54 = 0;
+        }
+    }
+}
+
+void func_0021C240(Obj_0021C240 *arg0, s32 arg1, s32 arg2, char *arg3)
+{
+    Rec_0021C240 *rec;
+    Node_0021C240 *node;
+    Sub_0021C240 *sub;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    rec = func_0016D020(arg0->unk_10, arg2);
+    if (rec != 0 && rec->unk_E0 != 0) {
+        node = rec->unk_E0->unk_18;
+        n = node->unk_24;
+        for (i = 0; i < n; i++) {
+            sub = node->unk_20[i];
+            if (sub != 0 && strcmp(arg3, (char *)sub->unk_0->unk_10) == 0) {
+                for (j = 0; j < arg0->unk_1694; j++) {
+                    if (arg0->unk_1690[j].unk_40 == sub) {
+                        arg0->unk_1690[j].unk_54 = arg1;
+                    }
+                }
+                return;
+            }
+        }
+    }
+}
 
 /* stores arg1 at +0x54 of each entry whose string equals arg2; failing that, the value
    func_0026A1E8 returns (6 or 2) picks another string to search for a fixed substring */
@@ -552,6 +842,77 @@ void func_0021C4F0(Obj_0021C4F0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C530);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C920);
+Sub_0021BFD0 *func_0021C920(Sub_0021BFD0 *arg0, Obj_0021C920 *arg1)
+{
+    s32 result;
+    Sub_0021C920 *sub;
+    Elem_0021C920 *sub2;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021CA90);
+    sub = (void *)arg0->unk_0;
+    if (sub != 0) {
+        sub2 = sub->unk_0;
+        arg1->unk_0[arg1->unk_4].unk_54 = 0;
+        arg1->unk_0[arg1->unk_4].unk_40 = arg0;
+        arg1->unk_0[arg1->unk_4].unk_44 = sub2->unk_C;
+        arg1->unk_0[arg1->unk_4].unk_48 = sub2->unk_10;
+        arg1->unk_0[arg1->unk_4].unk_4C = 0;
+        arg1->unk_0[arg1->unk_4].unk_50 = 0;
+        func_0020D070(&arg1->unk_0[arg1->unk_4]);
+        if ((result = func_0026A1E8(arg0)) == 6 || result == 5) {
+            func_0026A8C0(arg0, (f32 *)&arg1->unk_0[arg1->unk_4], 0);
+        }
+        arg1->unk_4++;
+    }
+    return arg0;
+}
+
+Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1)
+{
+    Sub_0021CA90 *sub;
+    s32 count;
+    s32 i;
+    Sub_0021BFD0 *ent;
+    Elem_0021BFD0 *elem;
+    Elem_0021CA90 *sub2;
+
+    sub = arg0->unk_18;
+    count = sub->unk_24;
+    for (i = 0; i < count; i++) {
+        ent = sub->unk_20[i];
+        if (ent) {
+            elem = ent->unk_0;
+            if (elem) {
+                sub2 = elem->unk_0;
+                arg1->unk_0[arg1->unk_4].unk_54 = 0;
+                arg1->unk_0[arg1->unk_4].unk_40 = ent;
+                arg1->unk_0[arg1->unk_4].unk_44 = sub2->unk_C;
+                arg1->unk_0[arg1->unk_4].unk_48 = sub2->unk_10;
+                arg1->unk_0[arg1->unk_4].flags = 0;
+                arg1->unk_0[arg1->unk_4].unk_50 = 0;
+                func_0020D070(arg1->unk_0[arg1->unk_4].unk_0);
+                switch (func_0026A1E8(ent)) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                case 5:
+                    func_0026A8C0(ent, arg1->unk_0[arg1->unk_4].unk_0[0], 0);
+                    break;
+                case 6:
+                    if (strstr(elem->unk_10, D_00501E38)) {
+                        func_0026A8C0(ent, arg1->unk_0[arg1->unk_4].unk_0[0], 0);
+                        break;
+                    }
+                    strstr(elem->unk_10, D_00501E40);
+                    func_0026A8C0(ent, 0, arg1->unk_0[arg1->unk_4].unk_0[0]);
+                    func_0026A810(ent);
+                    break;
+                }
+                arg1->unk_4++;
+            }
+        }
+    }
+    return arg0;
+}

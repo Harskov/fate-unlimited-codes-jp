@@ -60,6 +60,16 @@ Obj_00332E10 *func_00333720(s32 arg0, s32 arg1);
 
 void func_00333770(Obj_00332E10 *arg0);
 
+typedef struct Obj_00332EA0 {
+    /* 0x0000 */ u8 unk_0[0x2478];
+    /* 0x2478 */ s32 unk_2478;
+} Obj_00332EA0;
+
+typedef struct Sub_00332EA0 {
+    /* 0x00 */ u8 unk_0[0x34];
+    /* 0x34 */ s32 unk_34;
+} Sub_00332EA0;
+
 s32 func_003303B0(Obj_00332AD0 *arg0, s32 arg1)
 {
     Sub_00332AD0 *node;
@@ -191,4 +201,17 @@ void func_00332E10(s32 arg0, s32 arg1)
         func_00333770(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003303B0", func_00332EA0);
+void func_00332EA0(Obj_00332EA0 *arg0, s32 arg1)
+{
+    Sub_00332EA0 *obj;
+
+    obj = (void *)func_00333720((s32)arg0, 7);
+    if (obj == 0) {
+        return;
+    }
+    arg0->unk_2478 = 0;
+    obj->unk_34 += arg1;
+    if (obj->unk_34 >= 0xC) {
+        func_00333770((Obj_00332E10 *)obj);
+    }
+}

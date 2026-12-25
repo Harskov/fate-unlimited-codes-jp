@@ -32,11 +32,35 @@ void func_0016E9E0(Vec4 *out, Vec4 *a, Vec4 *b);
 
 void func_0016CFD0(Vec4 *out, Vec4 *in, f32 scale);
 
+typedef struct Obj_001B6190 {
+    /* 0x00 */ u8 pad_0[0x20];
+    /* 0x20 */ s32 unk_20;
+} Obj_001B6190;
+
+void func_0015F060(s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6090);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6110);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6190);
+s32 func_001B6190(Obj_001B6190 *arg0, s32 arg1, s32 arg2)
+{
+    s32 count;
+    s32 i;
+    s32 p;
+
+    count = arg0->unk_20 & 2 ? 4 : 3;
+    i = 0;
+    if (0 < count) {
+        p = arg2;
+        do {
+            func_0015F060(p, arg1, p);
+            i++;
+            p += 12;
+        } while (i < count);
+    }
+    return count;
+}
 
 s32 func_001B6220(void)
 {

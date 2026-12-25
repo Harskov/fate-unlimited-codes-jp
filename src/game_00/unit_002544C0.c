@@ -45,6 +45,16 @@ extern volatile s32 D_00529D98[];
 
 void func_00252FD0(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4);
 
+s32 func_00254AC0(s32 arg0);
+
+f32 func_00254B90(u32 arg0);
+
+f32 fabsf(f32);
+
+f32 func_0020E570(f32, f32, f32, f32);
+
+s32 func_0020E430(f32, s32, s32);
+
 void func_002544C0(s32 arg0, s32 arg1, f32 arg2)
 {
     if (func_00255590() == 0) {
@@ -112,13 +122,38 @@ void func_002548D0(void)
     func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254940);
+void func_00254940(f32 arg0)
+{
+    s32 amount;
+
+    func_002548D0();
+    arg0 = func_0020E570(arg0, 0.0f, -1.0f, 1.0f);
+    D_00529D94[0] = 5;
+    D_00529D98[0] = (amount = func_0020E430(fabsf(arg0), 0, 0x7FFF));
+    if (arg0 < 0.0f) {
+        amount *= -1.0f;
+        D_00529D98[0] = amount;
+    }
+    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
+}
 
 void func_00254A10(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254A20);
+f32 func_00254A20(s32 arg0, f32 fparg0)
+{
+    f32 f;
+
+    if (func_00255590() == 0) {
+        return fparg0;
+    }
+    if (arg0 != 4) {
+        f = func_00254AC0(arg0) * 0.25f;
+        return f * (fparg0 * func_00254B90(arg0) * func_00254B90(5U));
+    }
+    return 1.0f;
+}
 
 s32 func_00254AC0(s32 arg0)
 {

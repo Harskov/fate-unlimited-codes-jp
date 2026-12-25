@@ -24,6 +24,14 @@ extern s32 D_0051E4E0[][25];
 
 extern s32 D_0051E670[];
 
+extern s32 D_0052479C[];
+
+void func_001F1DB0();
+
+void func_001F1FA0();
+
+extern void *memset(void *s, int c, int n);
+
 /* Searches the 25-word entries 4 to 10 that start at D_0051E670 for the first whose word 6 holds 3.
    Returns the address of that entry's word 1, or 0 when no entry holds 3. */
 s32 *func_001CC430(void)
@@ -53,7 +61,40 @@ void func_001CC4A0(void)
     D_0051E4D0[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CC430", func_001CC4D0);
+void func_001CC4D0(void)
+{
+    s32 i;
+    s32 *p;
+    s32 size;
+
+    if (D_0051E4D0[0] != 0) {
+        return;
+    }
+    memset(D_0051E4E0, 0, 0x450);
+    func_001F1BE0();
+    for (i = 0; i < 11; i++) {
+        func_001F1FA0(p = &D_0051E4E0[i][1]);
+        switch (i) {
+        case 0:
+            size = 0x2C;
+            break;
+        case 1:
+            size = 0xB4;
+            break;
+        case 2:
+            size = 0x34;
+            break;
+        case 3:
+            size = 0x30;
+            break;
+        default:
+            size = 0x50;
+            break;
+        }
+        func_001F1DB0(p, D_0052479C[0], size);
+    }
+    D_0051E4D0[0] = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CC430", func_001CC5D0);
 

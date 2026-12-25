@@ -1,10 +1,11 @@
 #include "common.h"
+#include "libc.h"
 
 extern s32 D_0051FA10[];
 
 extern s16 D_0051FA2C[];
 
-void func_001F1CA0();
+void func_001F1CA0(s32 arg0);
 
 typedef struct Obj_001F1F50 {
     /* 0x00 */ s32 flags;
@@ -69,6 +70,16 @@ void func_002B5EE0(s32, f32 *);
 
 void func_002C4200();
 
+void func_001F18F0();
+
+s32 func_002B5D58(s32);
+
+s32 func_002E6CC0(void);
+
+void func_001F1730(void *, s32);
+
+s32 func_001F1520(void);
+
 // unpacks the three 8-bit channels of unk_38, scales each by unk_54 and unk_58 into the range 0 to 1,
 // and passes them with a fourth value of 1 to func_002B5EE0
 void func_001F0DD0(Obj_001F1F50 *arg0)
@@ -82,7 +93,17 @@ void func_001F0DD0(Obj_001F1F50 *arg0)
     func_002B5EE0(arg0->unk_10, color);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0F00);
+void func_001F0F00(Obj_001F1F50 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (arg0 == 0) {
+        return;
+    }
+    if (arg0->unk_10 == 0) {
+        return;
+    }
+    arg0->unk_38 = arg1 | arg2 << 8 | arg3 << 16;
+    func_001F0DD0(arg0);
+}
 
 void func_001F0F50(s32 arg0, Obj_001F1C20 *arg1)
 {
@@ -117,9 +138,70 @@ void func_001F0FA0(void *arg0, Obj_001F1C20 *p)
     func_002C4200(arg0, p->unk_10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F0FF0);
+static void func_001F0FF0(Obj_001F1F50 **arg0)
+{
+    Obj_001F14B0 *p;
+    Obj_001F1F50 *o;
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F1300);
+    for (p = D_0051FA28[0]; p->unk_0 != 1; p = p->next) {
+        o = (Obj_001F1F50 *)p->unk_0;
+        if ((o->flags & 0x4) && o->unk_14 != 3 && (o->flags & 0x40) && !(o->unk_54 < 0.001f) && !(o->unk_58 < 0.001f)) {
+            for (i = 0; i < 16; i++) {
+                if (!arg0[i]) {
+                    arg0[i] = o;
+                    break;
+                }
+                if (o->unk_60 <= arg0[i]->unk_60) {
+                    for (j = 15; j > i; j--) {
+                        arg0[j] = arg0[j - 1];
+                    }
+                    arg0[i] = o;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void func_001F1300(s32 *arg0, s32 *arg1)
+{
+    Obj_001F14B0 *p;
+    Obj_001F1F50 *o;
+    Obj_001F1F50 *buf[16];
+    s32 m;
+    s32 n;
+    s32 i;
+
+    m = 0;
+    n = 0;
+    for (p = D_0051FA28[0]; p->unk_0 != 1; p = p->next) {
+        o = (Obj_001F1F50 *)p->unk_0;
+        if ((o->flags & 0x4) && o->unk_14 != 3 && (o->flags & 0x20) && o->unk_54 >= 0.001f && o->unk_58 >= 0.001f) {
+            if (m < 1 && (o->flags & 0x8)) {
+                arg0[m++] = o->unk_10;
+            }
+            if (n < 4 && (o->flags & 0x10)) {
+                arg1[n++] = o->unk_10;
+            }
+        }
+    }
+    memset(buf, 0, sizeof(buf));
+    func_001F0FF0(buf);
+    for (i = 0; i < 4; i++) {
+        if (n >= 4) {
+            return;
+        }
+        if (!buf[i]) {
+            break;
+        }
+        arg1[n++] = buf[i]->unk_10;
+    }
+    for (; n < 4; n++) {
+        arg1[n] = func_001F1520();
+    }
+}
 
 s32 func_001F14B0(s32 arg0)
 {
@@ -170,11 +252,39 @@ void func_001F1530(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F1590);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F16A0);
+void func_001F16A0(s32 arg0)
+{
+    Obj_001F14B0 *node;
+    s32 *item;
+
+    node = D_0051FA28[0];
+    for (item = (s32 *)node->unk_0; item != (s32 *)1; item = (s32 *)node->unk_0) {
+        if (*item & 0x200) {
+            func_001F1730(item, arg0);
+        }
+        node = node->next;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F1730);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F18A0);
+void func_001F18A0(void)
+{
+    Obj_001F14B0 *p;
+    s32 v;
+
+    p = D_0051FA28[0];
+    v = p->unk_0;
+    switch (v) {
+    case 1:
+        return;
+    }
+    do {
+        func_001F18F0(v, 1);
+        p = p->next;
+        v = p->unk_0;
+    } while (v != 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F18F0);
 
@@ -245,7 +355,34 @@ Obj_001F1C20 *func_001F1D40(void)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F0DD0", func_001F1DB0);
+void func_001F1DB0(Obj_001F1F50 *arg0, s32 arg1, s32 arg2)
+{
+    if (arg0 == 0) {
+        return;
+    }
+    if (!(arg0->flags & 1)) {
+        return;
+    }
+    arg0->flags &= ~0x118;
+    func_001F1CA0(arg0->unk_10);
+    func_001F1F50(arg0);
+    arg0->flags |= arg2;
+    if (!(arg0->flags & 0x40)) {
+        arg0->unk_14 = 0;
+    }
+    if (arg2 & 8) {
+        arg0->unk_10 = func_002B5D58(2);
+    }
+    if (arg2 & 0x10) {
+        arg0->unk_10 = func_002B5D58(1);
+        func_002EDCA8(arg0->unk_10, func_002E6CC0());
+    }
+    arg0->flags |= 0x100;
+    func_002C4200(arg1, arg0->unk_10);
+    if (arg0->flags & 0x80) {
+        func_00203630(arg0->unk_10);
+    }
+}
 
 void func_001F1ED0(void)
 {

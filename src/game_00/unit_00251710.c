@@ -33,11 +33,11 @@ Obj_00251F00 *func_00211490();
 
 Obj_00251710 *func_0020F180(s32 *arg0, s32 arg1);
 
-Obj_00251F00 *func_00251FA0(int arg0, int arg1, int arg2);
+Obj_00251F00 *func_00251FA0(s32 arg0, s32 arg1, s32 arg2);
 
 void func_00252330(void *arg0);
 
-Obj_00251F00 *func_00252040(int arg0, int arg1, int arg2);
+Obj_00251F00 *func_00252040(s32 arg0, s32 arg1, s32 arg2);
 
 typedef struct Sub_00251CE0 {
     /* 0x00 */ s32 unk_0;
@@ -64,6 +64,20 @@ extern s16 D_005231C0[];
 void func_003280F0(s32 arg0, Obj_00251CE0 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 s32 func_002522E0(void);
+
+typedef struct Obj_00251FA0 {
+    /* 0x00 */ u8 unk_0[0x38];
+    /* 0x38 */ s32 unk_38;
+} Obj_00251FA0;
+
+void *func_001FF000(void *, s32);
+
+void func_00210D60(void *);
+
+typedef struct Obj_00252040 {
+    /* 0x00 */ u8 unk_0[0x38];
+    /* 0x38 */ s32 unk_38;
+} Obj_00252040;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00251710", func_00251710);
 
@@ -101,9 +115,45 @@ void func_00251F00(Obj_00251F00 *arg0, int arg1, int arg2, int arg3)
     memset(arg0->unk_28, 0, sizeof(arg0->unk_28));
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00251710", func_00251FA0);
+Obj_00251F00 *func_00251FA0(s32 arg0, s32 arg1, s32 arg2)
+{
+    Obj_00251F00 *obj;
+    Obj_00251FA0 *o;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00251710", func_00252040);
+    obj = func_00211510(arg1, func_00251D80, 0x38);
+    if (obj == 0) {
+        return 0;
+    }
+    obj->unk_0 = 0;
+    obj->unk_4 = arg2;
+    o = func_001FF000((void *)arg0, 0x40);
+    if (o == 0) {
+        func_00210D60(obj);
+        return 0;
+    }
+    func_00251F00(obj, o->unk_38, (s32)o, 0);
+    return obj;
+}
+
+Obj_00251F00 *func_00252040(s32 arg0, s32 arg1, s32 arg2)
+{
+    Obj_00251F00 *obj;
+    Obj_00252040 *o;
+
+    obj = func_00211490(arg1, func_00251D80, 0x38);
+    if (obj == 0) {
+        return 0;
+    }
+    obj->unk_0 = 0;
+    obj->unk_4 = arg2;
+    o = func_001FF000((void *)arg0, 0x40);
+    if (o == 0) {
+        func_00210D60(obj);
+        return 0;
+    }
+    func_00251F00(obj, o->unk_38, (s32)o, 0);
+    return obj;
+}
 
 Obj_00251F00 *func_002520E0(int arg0, int arg1, int arg2, int arg3)
 {

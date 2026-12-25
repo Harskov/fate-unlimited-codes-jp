@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game_00/unit_0020D0D0.h"
 #include "game_00/unit_0020C4F0.h"
+#include "game_00/vec.h"
 
 void *func_002DC248(f32 (*arg0)[4], f32 *arg1, s32 arg2);
 
@@ -49,6 +50,12 @@ void func_0020C340(f32 (*arg0)[4], s32 arg1, f32 *arg2, s32 arg3);
 f32 sqrtf(f32 x);
 
 void func_0020D040(f32 (*arg0)[4], f32 (*arg1)[4]);
+
+typedef struct Obj_0020C1B0 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ f32 unk_10[4];
+    /* 0x20 */ f32 unk_20[4];
+} Obj_0020C1B0;
 
 // prints the first three floats of each row of a 4x4 matrix, one "[%4.2f,%4.2f,%4.2f]" line a row
 void func_0020BC70(Obj_0020CE80 *arg0)
@@ -211,7 +218,45 @@ void func_0020C060(f32 (*arg0)[4], s32 arg1, s32 arg2)
     func_0020D040(arg0, m);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020BC70", func_0020C1B0);
+void func_0020C1B0(Obj_0020C1B0 *arg0, s32 arg1, s32 arg2, f32 *arg3)
+{
+    f32 vec[4];
+    f32 vec2[4];
+
+    switch (arg2) {
+    case 0:
+        func_0015EE20(vec, 1.0f, 0.0f, 0.0f);
+        break;
+    case 1:
+        func_0015EE20(vec, 0.0f, 1.0f, 0.0f);
+        break;
+    case 2:
+        func_0015EE20(vec, 0.0f, 0.0f, 1.0f);
+        break;
+    }
+    func_0016E920(vec2, arg3, vec);
+    func_00165EE0(vec2, vec2);
+    func_0016E920(vec, vec2, arg3);
+    func_00165EE0(vec, vec);
+    switch (arg1) {
+    case 0:
+        func_0015D130((f32 *)arg0, arg3);
+        func_0015D130(arg0->unk_10, vec);
+        func_0015D130(arg0->unk_20, vec2);
+        break;
+    case 1:
+        func_0015D130((f32 *)arg0, vec2);
+        func_0015D130(arg0->unk_10, arg3);
+        func_0015D130(arg0->unk_20, vec);
+        break;
+    case 2:
+        func_0015D130((f32 *)arg0, vec);
+        func_0015D130(arg0->unk_10, vec2);
+        func_0015D130(arg0->unk_20, arg3);
+        break;
+    }
+    func_0020D0C0((f32 (*)[4])arg0);
+}
 
 /* Probably builds three rows from arg2 and a reference axis (x when arg2's y is near
    vertical, else y), each derived row passed through func_00165EE0; arg1 picks which

@@ -112,7 +112,73 @@ typedef struct Obj_001CBB60 {
     /* 0x1E4 */ s32 flags;
 } Obj_001CBB60;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB1F0);
+typedef struct Obj_001CB1F0 {
+    /* 0x000 */ s32 unk_0;
+    /* 0x004 */ u8 pad_4[0x1C];
+    /* 0x020 */ f32 unk_20;
+    /* 0x024 */ u8 pad_24[0x204];
+    /* 0x228 */ s32 unk_228[16];
+    /* 0x268 */ s32 unk_268[16];
+    /* 0x2A8 */ f32 unk_2A8[16];
+} Obj_001CB1F0;
+
+typedef struct Sub_001CB1F0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0x28];
+    /* 0x2C */ s32 unk_2C;
+} Sub_001CB1F0;
+
+typedef struct Obj_001CBBB0 {
+    /* 0x000 */ s32 unk_0;
+    /* 0x004 */ f32 unk_4;
+    /* 0x008 */ f32 unk_8;
+    /* 0x00C */ u8 unk_C[0x114];
+    /* 0x120 */ f32 unk_120;
+    /* 0x124 */ s32 unk_124;
+    /* 0x128 */ u8 unk_128[0x1DC];
+    /* 0x304 */ f32 *unk_304;
+} Obj_001CBBB0;
+
+void func_001CBC70(Obj_001CC220 *arg0);
+
+s32 func_001CB1F0(Obj_001CB1F0 *arg0, Sub_001CB1F0 *arg1, s32 arg2)
+{
+    s32 b;
+    s32 a;
+    s32 i;
+
+    switch (arg2) {
+    case 0:
+        b = arg1->unk_0;
+        a = 0;
+        break;
+    case 1:
+    case 2:
+        b = arg1->unk_2C;
+        a = 1;
+        break;
+    case 5:
+        b = 0;
+        a = 4;
+        break;
+    default:
+        return 0;
+    }
+    if (arg0->unk_0 & 8) {
+        return 0;
+    }
+    for (i = 0; i < 16; i++) {
+        if (arg0->unk_228[i] == a && arg0->unk_268[i] == b) {
+            if (arg0->unk_20 < 0.0f) {
+                return 0;
+            }
+            if (arg0->unk_2A8[i] < arg0->unk_20) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CB2C0);
 
@@ -131,7 +197,18 @@ void func_001CBB60(Obj_001CC220 *arg0, Obj_001CBB60 *arg1)
         arg0->unk_28 |= 0x80000;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CBBB0);
+void func_001CBBB0(Obj_001CBBB0 *arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    func_001CBC70((Obj_001CC220 *)arg0);
+    arg0->unk_0 |= 2;
+    arg0->unk_4 = fparg1 - fparg0;
+    arg0->unk_8 = fparg2 - fparg1 + 2.0f;
+    arg0->unk_120 = arg0->unk_4 + arg0->unk_8;
+    arg0->unk_124 = arg1;
+    if (arg2 != 0 && arg0->unk_4 < *arg0->unk_304 * 2.0f) {
+        arg0->unk_4 = *arg0->unk_304 * 2.0f;
+    }
+}
 
 // Keeps four of the current values at +0x2E8, then puts the object back to its defaults.
 // Some constants are one float step below the round decimal (0.099999994f for 0.1f), as in the original.

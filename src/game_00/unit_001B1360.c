@@ -166,6 +166,40 @@ typedef struct Obj_001B2FA0 {
     /* 0x5D0 */ Sub_001B2FA0 unk_5D0[8];
 } Obj_001B2FA0;
 
+typedef struct Obj_001B2D60 {
+    /* 0x000 */ u8 unk_0[0x1EC];
+    /* 0x1EC */ s32 unk_1EC;
+} Obj_001B2D60;
+
+typedef struct Sub_001B2D60 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 *unk_4;
+} Sub_001B2D60;
+
+void func_00201E40(s32);
+
+void func_00202010(s32);
+
+extern s32 D_0052C158[];
+
+void func_001E7BB0(s32 *, s32);
+
+typedef struct Sub_001B2EF0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ void *unk_4;
+    /* 0x08 */ u8 unk_8[0xBC];
+    /* 0xC4 */ s32 unk_C4;
+} Sub_001B2EF0;
+
+typedef struct Obj_001B2EF0 {
+    /* 0x000 */ u8 unk_0[0x5D0];
+    /* 0x5D0 */ struct Sub_001B2EF0 unk_5D0[1];
+} Obj_001B2EF0;
+
+void func_001F27D0(void *, s32);
+
+extern s32 D_003D6E18[];
+
 void func_001B1360(Obj *o)
 {
     memset(o->unk_1528, 0, 0x20);
@@ -352,7 +386,29 @@ void func_001B2C30(Obj *o)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2D60);
+void func_001B2D60(Obj_001B2D60 *arg0, Sub_001B2D60 *arg1)
+{
+    if (arg0->unk_1EC & 0x2000) {
+        *arg1->unk_4 |= 0x10;
+    } else {
+        *arg1->unk_4 &= ~0x10;
+    }
+    if (arg1->unk_0 & 2) {
+        *arg1->unk_4 |= 0x1000;
+    } else {
+        *arg1->unk_4 &= ~0x1000;
+    }
+    ((s32 (*)(s32, s32))D_0052C158[0])(0x14, 1);
+    func_00202010(1);
+    func_00201E40(1);
+    func_001E7BB0(arg1->unk_4, 2);
+    func_00201E40(3);
+    func_001E7BB0(arg1->unk_4, 0);
+    func_001E7BB0(arg1->unk_4, 1);
+    func_00202010(2);
+    func_00201E40(3);
+    func_001E7BB0(arg1->unk_4, 3);
+}
 
 void func_001B2E60(Obj *o, Obj_001B1360 *m)
 {
@@ -369,7 +425,21 @@ void func_001B2E60(Obj *o, Obj_001B1360 *m)
     func_001E7D20(m->unk_4, *o->unk_3C, D_00523B38[o->unk_0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B1360", func_001B2EF0);
+void func_001B2EF0(Obj_001B2EF0 *arg0, s32 arg1)
+{
+    Sub_001B2EF0 *p;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        p = &arg0->unk_5D0[i];
+        if (arg0->unk_5D0[i].unk_0 & 1) {
+            if (arg1 != 0) {
+                func_001F27D0(p->unk_4, arg1);
+            }
+            ((s32 (*)(void *, void *))D_003D6E18[p->unk_C4])(arg0, p);
+        }
+    }
+}
 
 /* Steps the active entries of each block whose bit 0x1 is set: calls func_0020D1C0, or
    func_0020D420 with the word at +0x30 negated when that word is not positive, then adds 1

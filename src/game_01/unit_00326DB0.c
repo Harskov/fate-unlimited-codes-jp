@@ -107,7 +107,17 @@ void func_00327030(Obj_00326DB0 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f
     arg0->unk_18C[arg1].unk_0 = 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_00326DB0", func_00327070);
+void func_00327070(Obj_00326DB0 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    f32 f;
+
+    f = fparg0;
+    if (arg0->unk_0 & 4) {
+        f = (f32)f * 0.01f;
+    }
+    func_003270E0(arg0, arg1, f, fparg1, fparg2, fparg3);
+    arg0->unk_18C[arg1].unk_0 = 2;
+}
 
 void func_003270E0(Obj_00326DB0 *a0, s32 a1, f32 f0, f32 f1, f32 f2, f32 f3)
 {

@@ -6,19 +6,28 @@
 void func_00218E20(void);
 
 typedef struct Obj_00215AF0 {
-    u8 unk_0;
-    u8 pad_1[7];
-    f32 unk_8;
-    f32 unk_C;
-    u8 unk_10[0x40];
-    u8 unk_50[4];
-    s32 unk_54;
-    s32 unk_58;
-    s32 unk_5C;
-    s32 unk_60;
-    u8 pad_64[8];
-    s32 unk_6C;
-    s32 unk_70;
+    /* 0x00 */ u8 unk_0;
+    /* 0x01 */ u8 pad_1[7];
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ f32 unk_C;
+    /* 0x10 */ u8 unk_10[0x34];
+    /* 0x44 */ s32 unk_44;
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ u8 unk_50[4];
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
+    /* 0x5C */ s32 unk_5C;
+    /* 0x60 */ s32 unk_60;
+    /* 0x64 */ s32 unk_64;
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s32 unk_6C;
+    /* 0x70 */ s32 unk_70;
+    /* 0x74 */ s32 unk_74;
+    /* 0x78 */ s32 unk_78;
+    /* 0x7C */ s32 unk_7C;
+    /* 0x80 */ s32 unk_80;
+    /* 0x84 */ s32 unk_84;
 } Obj_00215AF0;
 
 Obj_00215AF0 *func_002190A0(int size);
@@ -118,6 +127,8 @@ void func_0021A2F0(int arg);
 
 void func_00218870(int arg);
 
+extern f32 *D_00522D98[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213210);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213420);
@@ -134,7 +145,20 @@ void func_002134F0(f32 *v)
     v[7] += -0.5f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213560);
+void func_00213560(f32 *arg0, f32 *arg1, s16 arg2)
+{
+    f32 c;
+    f32 s;
+    f32 y;
+    f32 x;
+
+    c = D_00522D98[0][(arg2 + 2 >> 2) + 0x1000 & 0x3FFF];
+    s = D_00522D98[0][arg2 + 2 >> 2 & 0x3FFF];
+    y = *arg1;
+    x = *arg0;
+    *arg0 = x * c - y * s;
+    *arg1 = x * s + y * c;
+}
 
 void func_002135C0(void *dst, unsigned int n)
 {
@@ -341,7 +365,41 @@ void func_002171C0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217240);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217560);
+void func_00217560(void *arg0, void *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    Obj_00215AF0 *p;
+
+    p = func_002190A0(0x88);
+    if (p != 0) {
+        func_00218090(arg5, p);
+        p->unk_0 = 3;
+        p->unk_8 = 0.0f;
+        p->unk_C = 0.0f;
+        *(s32 *)p->unk_10 = 0;
+        p->unk_64 = 0x3F800000;
+        p->unk_68 = 0x3F800000;
+        p->unk_6C = 0x3F800000;
+        p->unk_84 = arg3;
+        p->unk_80 = arg4;
+        p->unk_70 = arg2[0];
+        p->unk_74 = arg2[1];
+        p->unk_78 = arg2[2];
+        p->unk_7C = arg2[3];
+        memcpy(p->unk_10 + 4, arg0, 0x30);
+        if (arg1 != 0) {
+            memcpy(&p->unk_44, arg1, 0x20);
+        } else {
+            p->unk_44 = 0;
+            p->unk_48 = 0;
+            p->unk_4C = 0;
+            *(s32 *)p->unk_50 = 0;
+            p->unk_54 = 0;
+            p->unk_58 = 0;
+            p->unk_5C = 0;
+            p->unk_60 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00217680);
 

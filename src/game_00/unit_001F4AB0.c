@@ -130,6 +130,28 @@ typedef struct Sub_001F4FD0 {
 
 s32 func_001619C0(Obj_001F4FD0 *arg0, s32 arg1);
 
+typedef struct Obj_001F5150 {
+    /* 0x00 */ u8 unk_0[0x60];
+    /* 0x60 */ s16 *unk_60;
+    /* 0x64 */ u8 unk_64[8];
+    /* 0x6C */ s32 unk_6C;
+} Obj_001F5150;
+
+typedef struct Obj_001F4B50 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0x1C];
+    /* 0x20 */ u8 unk_20[0xc];
+    /* 0x2C */ s32 unk_2C;
+} Obj_001F4B50;
+
+typedef struct Sub_001F4B50 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0x1C];
+    /* 0x20 */ u8 unk_20[0xc];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ struct Obj_001F4B50 *unk_30;
+} Sub_001F4B50;
+
 // Returns the arg1-th entry, counting from 1, of the list at +0x28; an entry of 1 ends the list.
 // With arg1 0 it returns the object itself.
 void *func_001F4AB0(Obj_001F4AB0 *arg0, s32 arg1)
@@ -171,7 +193,19 @@ void *func_001F4B00(Obj_001F4B00 *arg0, s32 arg1)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4B50);
+void *func_001F4B50(Obj_001F4B50 *arg0, Sub_001F4B50 *arg1, s32 arg2)
+{
+    arg0->unk_0 |= 0x40000;
+    arg1->unk_0 |= 0x80000;
+    arg1->unk_30 = arg0;
+    arg0->unk_2C++;
+    func_001795F0(arg1, arg1->unk_20, arg0->unk_20);
+    arg1->unk_2C = arg0->unk_2C;
+    if (arg2 >= 0) {
+        arg1->unk_2C = arg2;
+    }
+    return arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F4BE0);
 
@@ -217,7 +251,25 @@ s32 func_001F4FD0(Obj_001F4FD0 *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F50B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F5150);
+s32 func_001F5150(Obj_001F5150 *arg0, s32 arg1)
+{
+    s16 *t;
+
+    t = arg0->unk_60;
+    if (t == 0) {
+        return -1;
+    }
+    if (t[0] <= 0) {
+        return -1;
+    }
+    if (arg1 >= t[0]) {
+        return -1;
+    }
+    if (arg0->unk_6C == 0) {
+        return -1;
+    }
+    return (t[arg1 + 1] < 0) ? (-1) : (arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F4AB0", func_001F51B0);
 

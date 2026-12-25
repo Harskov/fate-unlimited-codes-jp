@@ -33,9 +33,11 @@ typedef struct Obj_001C0B08 {
 } Obj_001C0B08;
 
 typedef struct Sub_001C0A60 {
-    unsigned char pad_0[4];
+    /* 0x000 */ int unk_0;
     /* 0x004 */ float unk_4;
-    unsigned char pad_8[0x314];
+    unsigned char pad_8[0x1C];
+    /* 0x024 */ int unk_24;
+    unsigned char pad_28[0x2F4];
 } Sub_001C0A60;
 
 typedef struct Obj_0019D1E0 {
@@ -62,7 +64,9 @@ typedef struct Obj_0019D1E0 {
     /* 0x0238 */ int unk_238;
     /* 0x023C */ int unk_23C;
     /* 0x0240 */ int unk_240;
-    unsigned char pad_244[0x21C];
+    unsigned char pad_244[8];
+    /* 0x024C */ float unk_24C;
+    unsigned char pad_250[0x210];
     /* 0x0460 */ float unk_460[3];
     unsigned char pad_46C[0x90];
     /* 0x04FC */ struct Sub_0019CBB0 *unk_4FC;
@@ -88,7 +92,13 @@ typedef struct Obj_0019D1E0 {
     /* 0x2440 */ int unk_2440;
     unsigned char pad_2444[4];
     /* 0x2448 */ struct Obj_001C6580 *unk_2448;
-    unsigned char pad_244C[0x70];
+    unsigned char pad_244C[8];
+    /* 0x2454 */ s32 unk_2454;
+    unsigned char pad_2458[4];
+    /* 0x245C */ s32 unk_245C;
+    unsigned char pad_2460[4];
+    /* 0x2464 */ s32 unk_2464;
+    unsigned char pad_2468[0x54];
     /* 0x24BC */ int unk_24BC;
     /* 0x24C0 */ int unk_24C0;
     unsigned char pad_24C4[0x2C];

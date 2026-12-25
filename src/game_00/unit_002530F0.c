@@ -64,6 +64,34 @@ typedef struct Obj_00253740 {
     /* 0x0C */ s16 unk_C;
 } Obj_00253740;
 
+extern s32 D_00529540[];
+
+extern s32 D_00529550[];
+
+extern s32 D_00529658[];
+
+typedef struct Sub_00253870 {
+    /* 0x00 */ u8 unk_0[1];
+    /* 0x01 */ u8 unk_1[4];
+} Sub_00253870;
+
+typedef struct Obj_00253870 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+} Obj_00253870;
+
+extern s32 D_00529910[];
+
+void func_0015AB90();
+
+void func_00253900();
+
+int func_0019AE60(void);
+
+void func_001E6960(f32 *, s32, void *);
+
+Obj_00253740 *func_00253740(Obj_00253740 *arg0, f32 arg1);
+
 int func_002530F0(int arg0)
 {
     s32 i;
@@ -134,7 +162,20 @@ int func_002533B0(void)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_002534A0);
+void func_002534A0(void)
+{
+    int i;
+    s32 *p;
+
+    D_00529540[0] = 0;
+    D_00529550[0] = 0;
+    D_00529548[0] = 0;
+    i = 0x1F;
+    for (p = D_00529658; i >= 0; i--) {
+        *p = -1;
+        p -= 2;
+    }
+}
 
 int func_00253500(Obj_00253500 *arg0, int arg1)
 {
@@ -184,7 +225,26 @@ Obj_00253610 *func_00253610(Obj_00253610 *arg0, f32 arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_00253690);
+Obj_00253740 *func_00253690(Obj_00253740 *arg0, s32 arg1, f32 fparg0)
+{
+    f32 vec[4];
+    f32 f;
+    f32 g;
+
+    if (func_00255590() == 0) {
+        return 0;
+    }
+    if (arg0 == 0) {
+        return 0;
+    }
+    func_001E6960(vec, arg1, (void *)func_0019AE60());
+    g = (vec[0] - 320.0f) / 320.0f;
+    vec[0] = g;
+    f = func_0020E570(g, 0.0f, -fparg0, fparg0);
+    vec[0] = f;
+    func_00253740(arg0, f);
+    return arg0;
+}
 
 Obj_00253740 *func_00253740(Obj_00253740 *arg0, f32 arg1)
 {
@@ -213,6 +273,24 @@ Obj_002537F0 *func_002537F0(Obj_002537F0 *arg0, f32 arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_00253870);
+void func_00253870(void)
+{
+    s32 i;
+
+    if (func_00255590() == 0) {
+        return;
+    }
+    func_0015AB90();
+    func_00253900();
+    func_00252B80(0);
+    for (i = 0; i < 8; i++) {
+        if (((Obj_00253870 *)D_00529910)[i].unk_0 > 0) {
+            ((Obj_00253870 *)D_00529910)[i].unk_4++;
+            if (((Obj_00253870 *)D_00529910)[i].unk_4 > 3) {
+                ((Obj_00253870 *)D_00529910)[i].unk_0 = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002530F0", func_00253900);

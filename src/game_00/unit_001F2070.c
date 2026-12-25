@@ -66,13 +66,104 @@ typedef struct Obj_001F27F0 {
     Sub_001F27F0 *unk_18;
 } Obj_001F27F0;
 
+typedef struct Obj_001F24B0 {
+    /* 0x00 */ u8 unk_0[0x6C];
+    /* 0x6C */ s32 unk_6C;
+    /* 0x70 */ s32 unk_70;
+} Obj_001F24B0;
+
+typedef struct Elem_001F2630 {
+    /* 0x00 */ f32 unk_0[4];
+    /* 0x10 */ f32 unk_10[4];
+    /* 0x20 */ f32 unk_20[4];
+    /* 0x30 */ f32 unk_30[4];
+    /* 0x40 */ f32 unk_40[4];
+    /* 0x50 */ f32 unk_50[4];
+    /* 0x60 */ s32 unk_60;
+    /* 0x64 */ u8 pad_64[4];
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s32 unk_6C;
+    /* 0x70 */ s32 unk_70;
+    /* 0x74 */ u8 pad_74[0xC];
+} Elem_001F2630;
+
+typedef struct Obj_001F2630 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 pad_8[4];
+    /* 0x0C */ Elem_001F2630 *unk_C;
+    /* 0x10 */ Elem_001F2630 unk_10[1];
+} Obj_001F2630;
+
+void func_0016D000(f32 *, f32, f32, f32, f32);
+
+void *func_0020F180(void *, s32);
+
+extern s32 D_00522DB0[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2070);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2120);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F24B0);
+f32 func_001F24B0(Obj_001F24B0 *arg0, s32 arg1)
+{
+    f32 r;
+    f32 x;
+    f32 y;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2630);
+    r = 0.0f;
+    if (arg0 == 0) {
+        return 0.0f;
+    }
+    switch (arg1) {
+    case 0:
+        r = arg0->unk_6C / (f32)arg0->unk_70;
+        break;
+    case 1:
+        x = arg0->unk_6C;
+        y = arg0->unk_70;
+        x *= x;
+        for (y *= y; y > 262144.0f; y /= 2.0f) {
+            x /= 2.0f;
+        }
+        r = x / y;
+        break;
+    case 2:
+        y = arg0->unk_70 - arg0->unk_6C;
+        x = arg0->unk_70;
+        x *= x;
+        for (y *= y; x > 262144.0f; x /= 2.0f) {
+            y /= 2.0f;
+        }
+        r = 1.0f - y / x;
+        break;
+    }
+    return r;
+}
+
+void *func_001F2630(s32 arg0)
+{
+    Obj_001F2630 *obj;
+    s32 i;
+
+    obj = func_0020F180(D_00522DB0, arg0 * sizeof(Elem_001F2630) + 0x10);
+    obj->unk_C = obj->unk_10;
+    obj->unk_4 = 0;
+    obj->unk_0 = arg0;
+    for (i = 0; i < arg0; i++) {
+        obj->unk_C[i].unk_60 = 0;
+        obj->unk_C[i].unk_68 = -1;
+        obj->unk_C[i].unk_6C = 0;
+        obj->unk_C[i].unk_70 = 0;
+        func_0016D000(obj->unk_C[i].unk_20, 0.0f, 0.0f, 0.0f, 1.0f);
+        func_0016D000(obj->unk_C[i].unk_50, 0.0f, 0.0f, 0.0f, 1.0f);
+        func_0016D000(obj->unk_C[i].unk_30, 0.0f, 0.0f, 0.0f, 1.0f);
+        func_0016D000(obj->unk_C[i].unk_40, 0.0f, 0.0f, 0.0f, 1.0f);
+        func_0016D000(obj->unk_C[i].unk_0, 0.0f, 0.0f, 0.0f, 1.0f);
+        func_0016D000(obj->unk_C[i].unk_10, 0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    return obj;
+}
 
 void func_001F27D0(Obj_001F27D0 *arg0, s32 arg1)
 {

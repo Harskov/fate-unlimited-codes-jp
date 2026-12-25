@@ -1,4 +1,5 @@
 #include "common.h"
+#include "libc.h"
 
 extern char D_003DEED0[][20];
 
@@ -16,7 +17,42 @@ extern Obj_003DD110 D_003DD110[];
 /* the float at +0x8 of each 24-byte row of D_003DD110, read through its own symbol at 0x003DD118 */
 extern f32 D_003DD118[][6];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_002116B0);
+extern s32 D_00523850[];
+
+extern s32 D_00523900[];
+
+extern s32 D_00523AF0[];
+
+extern s32 D_00523B00[];
+
+extern s32 D_00523B0C[];
+
+extern s32 D_00523D50[];
+
+extern s32 D_00524780[];
+
+extern s32 D_00524784[];
+
+extern s32 D_00524788[];
+
+extern s32 D_0052478C[];
+
+extern s32 D_00524790[];
+
+void func_002116B0(void)
+{
+    memset(D_00523D50, 0, 0xA50U);
+    memset(D_00523AF0, 0, 0x260U);
+    memset(D_00523900, 0, 0x1F0U);
+    memset(D_00523850, 0, 0xB0U);
+    D_00524780[0] = 0;
+    D_00524784[0] = 0;
+    D_00524788[0] = 0;
+    D_0052478C[0] = 0;
+    D_00524790[0] = 0;
+    D_00523B0C[0] = 0x10;
+    D_00523B00[0] = 3;
+}
 
 int func_00211760(const char *arg0)
 {

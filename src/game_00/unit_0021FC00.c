@@ -33,6 +33,51 @@ u32 func_0021DC70(u32 arg0);
 
 u32 func_00220730(Obj0021FC00 *arg0, s32 arg1);
 
+typedef struct Obj_002205B0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ u8 unk_C[0xC];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ u8 unk_1C[0x24];
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ u8 unk_44[4];
+    /* 0x48 */ s64 unk_48;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+} Obj_002205B0;
+
+s32 func_0021D870(s32);
+
+s32 CreateSema(s32 *param);
+
+typedef struct Elem_00220440 {
+    /* 0x00 */ s64 unk_0;
+    /* 0x08 */ s64 unk_8;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+} Elem_00220440;
+
+typedef struct Obj_00220440 {
+    /* 0x00 */ u32 unk_0;
+    /* 0x04 */ u32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 unk_18[0x2C];
+    /* 0x44 */ s32 unk_44;
+    /* 0x48 */ u8 unk_48[8];
+    /* 0x50 */ Elem_00220440 *unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
+    /* 0x5C */ s32 unk_5C;
+} Obj_00220440;
+
+s32 func_00220440(Obj_00220440 *arg0);
+
+void func_00220640(u64 *arg0, u32 arg1, u32 arg2, u32 arg3);
+
 void func_0021FC00(Obj0021FC00 *obj)
 {
     WaitSema(obj->semaId);
@@ -171,9 +216,50 @@ void func_002202F0(Obj0021FC00 *obj, s32 size)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_00220350);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_00220440);
+s32 func_00220440(Obj_00220440 *arg0)
+{
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021FC00", func_002205B0);
+    arg0->unk_C = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_44 = 1;
+    arg0->unk_58 = 0;
+    arg0->unk_5C = 0;
+    for (i = 0; i < arg0->unk_54; i++) {
+        arg0->unk_50[i].unk_0 = -1;
+        arg0->unk_50[i].unk_8 = -1;
+        arg0->unk_50[i].unk_10 = 0;
+        arg0->unk_50[i].unk_14 = 0;
+    }
+    for (i = 0; i < arg0->unk_8; i++) {
+        func_00220640((u64 *)(arg0->unk_4 + i * 0x10), func_0021DC70(arg0->unk_0 + i * 0x800), 3, 0x80);
+    }
+    func_00220640((u64 *)(arg0->unk_4 + i * 0x10), func_0021DC70(arg0->unk_4), 2, 0);
+    *(s32 *)0x1000B420 = 0;
+    *(u32 *)0x1000B410 = func_0021DC70(arg0->unk_0);
+    *(u32 *)0x1000B430 = func_0021DC70(arg0->unk_4);
+    func_00220670(5);
+    return 1;
+}
+
+s32 func_002205B0(Obj_002205B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 param[6];
+
+    arg0->unk_0 = arg1;
+    arg0->unk_4 = func_0021D870(arg2);
+    arg0->unk_8 = arg3;
+    arg0->unk_18 = arg3 << 0xB;
+    arg0->unk_50 = arg4;
+    arg0->unk_54 = arg5;
+    param[2] = 1;
+    param[1] = 1;
+    arg0->unk_40 = CreateSema(param);
+    func_00220440((Obj_00220440 *)arg0);
+    arg0->unk_48 = 0;
+    return 1;
+}
 
 void func_00220640(u64 *arg0, u32 arg1, u32 arg2, u32 arg3)
 {

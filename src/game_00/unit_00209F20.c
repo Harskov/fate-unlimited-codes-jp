@@ -50,6 +50,46 @@ s32 func_002E4C58();
 
 s32 func_002E4C78();
 
+void func_00209910(void);
+
+void func_00209A30(s32, s32);
+
+s32 *func_00209AA0(void);
+
+void func_0020FA50(void);
+
+s32 func_00301E50();
+
+extern s32 D_00524798[];
+
+void func_0013E828();
+
+void func_002E4C98(s32, s32 *, s32);
+
+void func_002E4CD0(s32, s32, s32);
+
+void func_00300F38();
+
+void func_003109D0();
+
+void FlushCache(s32);
+
+void sceDmaReset(s32);
+
+void sceGsPutDrawEnv(void *);
+
+void sceGsResetGraph(s32, s32, s32, s32);
+
+void sceGsResetPath();
+
+void sceGsSetDefDBuff(void *, s32, s32, s32, s32, s32, s32);
+
+void sceGsSyncPath(s32, s32);
+
+void sceGsSyncV(s32);
+
+void scePadInit(s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00209F20", func_00209F20);
 
 // reboots the IOP from the disc's IOPRP310.IMG, then loads the IRX modules, retrying each until it loads
@@ -83,7 +123,25 @@ void func_0020A100(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00209F20", func_0020A110);
+void func_0020A110(void)
+{
+    u8 draw1[0xF0];
+    u8 draw0[0xF0];
+    u8 disp[0x50];
+
+    func_00209FD0();
+    sceDmaReset(1);
+    sceGsResetPath();
+    sceGsResetGraph(0, 1, 2, 1);
+    sceGsSetDefDBuff(disp, 0, 0x280, 0xE0, 2, 0x31, 1);
+    FlushCache(0);
+    sceGsSyncV(0);
+    sceGsPutDrawEnv(draw0);
+    sceGsSyncPath(0, 0);
+    sceGsPutDrawEnv(draw1);
+    sceGsSyncPath(0, 0);
+    scePadInit(0);
+}
 
 s32 func_0020A1B0(s32 arg0)
 {
@@ -103,7 +161,34 @@ s32 func_0020A210(s32 arg0)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00209F20", func_0020A260);
+void func_0020A260(s32 arg0)
+{
+    s32 i;
+
+    if (arg0 != 0) {
+        func_00300F38();
+        func_003109D0();
+        for (i = 0; i < 0xA; i++) {
+            if (arg0 == 1) {
+                func_0013E828();
+            }
+            if (func_0020A210(D_00524798[0]) != 0) {
+                func_0020A1B0(D_00524798[0]);
+            }
+            func_002E4CD0(D_00524798[0], 0, 1);
+            func_002E4C98(D_00524798[0], func_00209AA0(), 3);
+            func_0020FA50();
+        }
+    } else {
+        func_00209A30(D_00524798[0], 1);
+        func_00209910();
+        func_003109D0();
+        while (func_00301E50() == 0) {
+            func_00209A30(D_00524798[0], 1);
+            func_00209910();
+        }
+    }
+}
 
 void func_0020A380(s32 arg0)
 {

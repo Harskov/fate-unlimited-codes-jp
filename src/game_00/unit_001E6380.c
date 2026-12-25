@@ -47,6 +47,11 @@ typedef struct Obj_001E6960 {
 
 extern s32 D_00524798[];
 
+typedef struct Obj_001E6530 {
+    /* 0x00 */ u8 unk_0[0x50];
+    /* 0x50 */ f32 unk_50;
+} Obj_001E6530;
+
 void func_001E6380(Obj_001E6380 *arg0, f32 arg1)
 {
     if (arg1 != 0.0f)
@@ -55,7 +60,19 @@ void func_001E6380(Obj_001E6380 *arg0, f32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E6380", func_001E63C0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E6380", func_001E6530);
+void func_001E6530(Obj_001E6530 *arg0, f32 arg1, f32 arg2)
+{
+    if (arg2 == 0.0f) {
+        return;
+    }
+    arg0->unk_50 += arg2 * 0.5f;
+    if (arg0->unk_50 < 3.0f) {
+        arg0->unk_50 = 3.0f;
+    }
+    if (!(arg0->unk_50 <= 160.0f)) {
+        arg0->unk_50 = 160.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E6380", func_001E65B0);
 

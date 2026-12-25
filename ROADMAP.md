@@ -6,13 +6,13 @@ The project serves four purposes — preservation, recompilation, porting and le
 |---|---|---|---|
 | M1 | Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
 | M2 | Identified | current | name pass closed: True; unlabelled game functions: 0; review pending: 2 |
-| M3 | Platform boundary | later | 211/468 platform functions matched; PLATFORM.md present |
-| M4 | Core | later | 67/86 core functions matched; FORMATS.md missing |
-| M5 | Gameplay | later | 1782/3191 gameplay functions matched |
-| M6 | Complete | later | 2060/3745 game functions matched; check ok=True |
-| M7 | Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2060 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
+| M3 | Platform boundary | later | 252/468 platform functions matched; PLATFORM.md present |
+| M4 | Core | later | 71/86 core functions matched; FORMATS.md missing |
+| M5 | Gameplay | later | 2156/3191 gameplay functions matched |
+| M6 | Complete | later | 2479/3745 game functions matched; check ok=True |
+| M7 | Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2479 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
 | M8 | Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 | Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 26; named types with two layouts: 0 |
+| M9 | Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 445; named types with two layouts: 0 |
 | M10 | Designed | later | no design document yet |
 
 Readability debt: 15 function(s) carry a `// !FAKE:` body and 0 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.

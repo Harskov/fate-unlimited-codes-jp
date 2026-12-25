@@ -10,9 +10,7 @@ typedef struct Obj_003833C0 {
     /* 0x054 */ f32 unk_54[3];
     /* 0x060 */ s32 unk_60;
     /* 0x064 */ f32 unk_64[3];
-    /* 0x070 */ f32 unk_70[3];
-    /* 0x07C */ f32 unk_7C[3];
-    u8 pad_88[0xA8];
+    /* 0x070 */ f32 unk_70[16][3];
     /* 0x130 */ s32 unk_130;
     /* 0x134 */ s32 unk_134;
     /* 0x138 */ s32 unk_138;
@@ -104,7 +102,18 @@ void func_00383100(Obj_003833C0 *arg0, void *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383000", func_00383110);
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383000", func_00383220);
+void func_00383220(Obj_003833C0 *arg0, void *arg1)
+{
+    if (arg0->unk_134 >= 16) {
+        return;
+    }
+    if (arg1 != 0) {
+        func_0015D130(arg0->unk_70[arg0->unk_134], arg1);
+    } else {
+        func_0015D130(arg0->unk_70[arg0->unk_134], arg0->unk_48);
+    }
+    arg0->unk_134++;
+}
 
 void func_003832A0(Obj_003833C0 *arg0, f32 arg1)
 {
@@ -116,7 +125,7 @@ void func_003832A0(Obj_003833C0 *arg0, f32 arg1)
 }
 
 /* Sets mode word unk_60 to 3, stores arg1 and arg2 (replaced by func_0020E5F0's result when arg2 is not negative),
-   then copies arg3 (or the entry's own unk_48 when arg3 is null) into unk_70 and arg4 into unk_7C. */
+   then copies arg3 (or the entry's own unk_48 when arg3 is null) into unk_70[0] and arg4 into unk_70[1]. */
 void func_003832C0(Obj_003833C0 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
 {
     arg0->unk_60 = 3;
@@ -127,11 +136,11 @@ void func_003832C0(Obj_003833C0 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg
         arg0->unk_138 = func_0020E5F0(arg2, 0, 0, arg1 / 2);
     }
     if (arg3 != 0) {
-        func_0015D130(arg0->unk_70, arg3);
+        func_0015D130(arg0->unk_70[0], arg3);
     } else {
-        func_0015D130(arg0->unk_70, arg0->unk_48);
+        func_0015D130(arg0->unk_70[0], arg0->unk_48);
     }
-    func_0015D130(arg0->unk_7C, arg4);
+    func_0015D130(arg0->unk_70[1], arg4);
 }
 
 void func_00383370(Obj_003833C0 *arg0, s32 arg1, f32 arg2)

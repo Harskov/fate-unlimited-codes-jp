@@ -10,6 +10,51 @@ void func_0015A2E0();
 
 void func_0020F230();
 
+f32 func_0020E740(f32, f32);
+
+void func_0016CFD0(f32 *, f32 *, f32);
+
+typedef struct Elem_00532058 {
+    /* 0x00 */ u8 pad_0[0x18];
+    /* 0x18 */ f32 unk_18[3];
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+} Elem_00532058;
+
+typedef struct Sub_00532058 {
+    /* 0x00 */ Elem_00532058 *unk_0;
+    /* 0x04 */ f32 unk_4[3];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ s32 unk_14;
+} Sub_00532058;
+
+typedef struct Obj_00532058 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ struct Obj_00532058 *unk_8;
+    /* 0x0C */ Sub_00532058 *unk_C;
+} Obj_00532058;
+
+typedef struct Elem_00532050 {
+    /* 0x00 */ u8 pad_0[0xC];
+    /* 0x0C */ f32 unk_C;
+} Elem_00532050;
+
+typedef struct Sub_00532050 {
+    /* 0x00 */ u8 pad_0[0x6C];
+    /* 0x6C */ Elem_00532050 **unk_6C;
+    /* 0x70 */ f32 unk_70;
+} Sub_00532050;
+
+typedef struct Obj_00532050 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ struct Obj_00532050 *unk_8;
+    /* 0x0C */ Sub_00532050 *unk_C;
+} Obj_00532050;
+
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00366280);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00366D30);
@@ -36,7 +81,32 @@ void func_00369A40(void)
     D_00532050[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00369AB0);
+void func_00369AB0(void)
+{
+    Obj_00532058 *node;
+    Sub_00532058 *obj;
+    Elem_00532058 *src;
+    Obj_00532050 *link;
+    Sub_00532050 *sub;
+    f32 f;
+
+    for (node = (Obj_00532058 *)D_00532058[0]; node != 0; node = node->unk_8) {
+        obj = node->unk_C;
+        src = obj->unk_0;
+        obj->unk_10 += (src->unk_24 - obj->unk_10) * src->unk_30;
+        func_0016CFD0(obj->unk_4, src->unk_18, obj->unk_10);
+        if (func_0020E740(0.0f, 100.0f) < src->unk_28) {
+            obj->unk_10 += src->unk_2C;
+        }
+        for (link = (Obj_00532050 *)D_00532050[0]; link != 0; link = link->unk_8) {
+            sub = link->unk_C;
+            if (sub->unk_6C != 0 && *sub->unk_6C != 0) {
+                f = obj->unk_10 * 4.0f;
+                sub->unk_70 = f < 0.0f ? 0.0f : (!(f > (*sub->unk_6C)->unk_C * 0.99f) ? f : (*sub->unk_6C)->unk_C * 0.99f);
+            }
+        }
+    }
+}
 
 int func_00369C00(void)
 {

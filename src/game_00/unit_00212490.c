@@ -50,6 +50,8 @@ extern Obj_003DD098 D_003DD098[];
 
 int func_002130B0(unsigned int id);
 
+extern s32 D_003DAE90[];
+
 int func_00212490(unsigned int id)
 {
     if (id == 0xFFFF)
@@ -63,7 +65,41 @@ int func_00212490(unsigned int id)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002124C0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00212490", func_002126A0);
+void *func_002126A0(s32 *arg0)
+{
+    u32 i;
+    s32 j;
+    s32 *p;
+    s32 *q;
+    s32 *cur;
+
+    i = 0;
+    p = D_003DAE90;
+    while (1) {
+        j = 0;
+        if (*p != 0xFFFF) {
+            q = arg0;
+            cur = p;
+            do {
+                if (*q == 0xFFFF || *q != *cur) {
+                    break;
+                }
+                cur++;
+                q++;
+                j++;
+            } while (*cur != 0xFFFF);
+        }
+        if (p[j] == 0xFFFF) {
+            break;
+        }
+        i++;
+        p += 0x40;
+        if (i >= 0x22U) {
+            return 0;
+        }
+    }
+    return D_003DAE90 + (i << 6);
+}
 
 // Writes four coordinates for id into out: the cell (id % 21, id / 21 % 21) of a grid
 // with steps of 0.046875 (24 / 512). An id found in the five-entry table is probably

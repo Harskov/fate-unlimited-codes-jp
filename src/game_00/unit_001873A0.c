@@ -1,4 +1,5 @@
 #include "common.h"
+#include "libc.h"
 
 extern s32 D_0051A894[];
 
@@ -41,6 +42,36 @@ extern s32 D_0051A920[];
 void func_00179380();
 
 void func_0015D710();
+
+extern s32 D_0051A9A0[];
+
+typedef struct Obj_0018A110 {
+    /* 0x00 */ u8 pad_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 pad_8[4];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ u8 pad_10[0x10];
+    /* 0x20 */ u8 unk_20[0x10];
+    /* 0x30 */ u8 unk_30[0x10];
+    /* 0x40 */ u8 pad_40[0x10];
+    /* 0x50 */ u8 unk_50[0x54];
+    /* 0xA4 */ f32 unk_A4;
+    /* 0xA8 */ u8 pad_A8[8];
+    /* 0xB0 */ s32 unk_B0;
+    /* 0xB4 */ s32 unk_B4;
+    /* 0xB8 */ f32 unk_B8;
+    /* 0xBC */ s32 unk_BC;
+    /* 0xC0 */ s32 unk_C0;
+    /* 0xC4 */ u8 pad_C4[0xC];
+    /* 0xD0 */ s32 unk_D0;
+    /* 0xD4 */ u8 pad_D4[0xC];
+} Obj_0018A110;
+
+void func_00189BF0();
+
+void func_0020D070();
+
+s32 *func_002112D0();
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001873A0", func_001873A0);
 
@@ -114,7 +145,30 @@ s32 *func_0018A100(s32 *p)
     return p - 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001873A0", func_0018A110);
+Obj_0018A110 *func_0018A110(s32 arg0, void *arg1, void *arg2)
+{
+    s32 *raw;
+    Obj_0018A110 *obj;
+
+    if (raw = func_002112D0(arg0, func_00189BF0, D_0051A9A0[0])) {
+        memset(raw, 0, 0xE0);
+        obj = (Obj_0018A110 *)func_0018A100(raw);
+        obj->unk_4 = 0;
+        obj->unk_C = 0;
+        memcpy(obj->unk_20, arg1, 0x10);
+        memcpy(obj->unk_30, arg2, 0x10);
+        obj->unk_A4 = 1.0f;
+        obj->unk_B0 = 1;
+        obj->unk_B4 = 0x14;
+        obj->unk_B8 = 1.0f;
+        obj->unk_BC = -1;
+        obj->unk_C0 = -1;
+        func_0020D070(obj->unk_50);
+        obj->unk_D0 = -1;
+        return obj;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001873A0", func_0018A1F0);
 

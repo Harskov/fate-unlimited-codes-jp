@@ -51,6 +51,7 @@ typedef struct Obj_0051D8B0 {
 extern Obj_0051D8B0 D_0051D8B0;
 
 #include "game_00/func_0019D540.h"
+#include "game_00/obj_0019D1E0.h"
 
 int func_00200630(int);
 
@@ -67,6 +68,32 @@ void func_0019D4E0(Obj_0019D1E0 *c, int clear);
 void func_0019D6E0(int *p);
 
 void func_0019D880(Obj_0019D1E0 *arg0, int arg1);
+
+typedef struct Sub_0019D0F0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0xC4];
+} Sub_0019D0F0;
+
+typedef struct Obj_0019D0F0 {
+    /* 0x0000 */ u8 unk_0[0x18];
+    /* 0x0018 */ s32 unk_18;
+    /* 0x001C */ s32 unk_1C[366];
+    /* 0x05D4 */ struct Sub_0019D0F0 unk_5D4[39];
+    /* 0x244C */ u8 unk_244C[0xA4];
+    /* 0x24F0 */ void *unk_24F0;
+} Obj_0019D0F0;
+
+void func_0020F230(void *, void *);
+
+extern s32 D_00522DB0[];
+
+void func_001AE3A0();
+
+void func_001C5B30(void *);
+
+void func_001F5340(s32);
+
+void func_00203B00(s32);
 
 int func_0019CB40(void)
 {
@@ -206,7 +233,30 @@ int *func_0019D0B0(int i)
     return D_0051C874[i].unk_0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019CB40", func_0019D0F0);
+void func_0019D0F0(Obj_0019D0F0 *arg0)
+{
+    s32 i;
+
+    func_001AE3A0(arg0);
+    func_0019D850(arg0->unk_24F0);
+    if (arg0->unk_24F0 != 0) {
+        func_0020F230(D_00522DB0, arg0->unk_24F0);
+    }
+    func_0019D6A0(arg0);
+    for (i = 0; i < arg0->unk_18; i++) {
+        func_00203B00(arg0->unk_1C[i]);
+        func_001F5340(arg0->unk_1C[i]);
+    }
+    for (i = 0; i < 8; i++) {
+        if (arg0->unk_5D4[i].unk_0 == 0) {
+            break;
+        }
+        func_00203B00(arg0->unk_5D4[i].unk_0);
+        func_001F5340(arg0->unk_5D4[i].unk_0);
+    }
+    func_001C5B30(arg0);
+    func_0019D4E0((Obj_0019D1E0 *)arg0, 0);
+}
 
 /* Builds the 0x2550-byte object held by the result of func_00252220 from the 0x74-byte
    descriptor; an object left with bit 0x4 and without 0x10 whose descriptor kind is 5 or 6

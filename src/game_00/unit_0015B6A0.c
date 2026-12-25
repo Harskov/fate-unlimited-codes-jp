@@ -93,7 +93,7 @@ extern f32 D_003D63F0[];
 
 extern s32 D_00523DA8[];
 
-s32 func_0015BCA0();
+s32 func_0015BCA0(s32 arg0, s32 arg1, s32 arg2);
 
 extern s32 D_0051A5C0[];
 
@@ -118,6 +118,11 @@ extern void func_00139070();
 extern void func_00139298();
 
 extern s32 func_00139A58();
+
+typedef struct Obj_0015BCA0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ void *unk_4;
+} Obj_0015BCA0;
 
 void func_0015B6A0(void)
 {
@@ -263,7 +268,28 @@ s32 func_0015BC80(s32 arg0)
     return func_0015BCA0(arg0, 0x8000, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015B6A0", func_0015BCA0);
+s32 func_0015BCA0(s32 arg0, s32 arg1, s32 arg2)
+{
+    Obj_00210CB0 *obj;
+    s32 i;
+    s32 result;
+    Obj_0015BCA0 *p;
+
+    result = -1;
+    func_00211160(0);
+    for (i = 0, p = (void *)D_0051A5C0; i < 0xA; i += 1, p += 1) {
+        if (arg0 == p->unk_0 && p->unk_4 != 0) {
+            obj = func_00210CB0((s32)p->unk_4);
+            if (obj->callback != 0) {
+                result = obj->callback(func_00210CA0(obj), arg1);
+                if (arg2 != 0 && func_00211150() >= arg2) {
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
 
 /* Walks the ten (key, handle) pairs at D_0051A5C0, calling each live entry's
    handler with arg0; with arg1 non-zero it stops once func_00211150 reaches arg1. */

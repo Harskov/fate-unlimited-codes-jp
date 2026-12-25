@@ -40,11 +40,56 @@ typedef struct Obj_0022FFB0 {
 
 s32 func_001F5AA0(s32 arg0, s32 arg1, s32 arg2);
 
+typedef struct Elem_00230150 {
+    /* 0x00 */ u8 unk_0[0x3C];
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ void *unk_40;
+} Elem_00230150;
+
+typedef struct Obj_00230150 {
+    /* 0x00 */ struct Elem_00230150 *unk_0;
+} Obj_00230150;
+
+typedef struct Sub_00230150 {
+    /* 0x00 */ u32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 unk_8[4];
+} Sub_00230150;
+
+void func_0015EFF0(void *, void *, void *);
+
+void func_0020BE60(void *, s32, s32);
+
+void func_0015EE20(void *, f32, f32, f32);
+
+typedef struct Obj_0022FE80 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ u8 unk_10[8];
+    /* 0x18 */ s32 unk_18;
+} Obj_0022FE80;
+
+extern Obj_0022FE80 *D_0051D8B4[];
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FD00);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FDC0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FE80);
+s32 func_0022FE80(s32 arg0)
+{
+    s32 result;
+
+    result = arg0;
+    if (result > 0x32 && result < 0x34 && D_0051D8B4[0] != 0 && D_0051D8B4[0]->unk_C > 0) {
+        if (D_0051D8B4[0]->unk_18 == 2) {
+            result = 0x34;
+        }
+        if (D_0051D8B4[0]->unk_18 == 9) {
+            result = 0x35;
+        }
+    }
+    return result;
+}
 
 // calls func_0022FF80 three times, each call taking the previous result, and collects one
 // output pointer from each call; then stores func_00161970 of the second and third outputs
@@ -92,7 +137,22 @@ u32 *func_0022FFB0(s32 arg0, s32 arg1, u32 *arg2, s32 arg3)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230060);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230150);
+u32 *func_00230150(s32 arg0, s32 arg1, u32 *arg2, s32 arg3)
+{
+    void *p;
+    Obj_00230150 *q;
+    s32 *p2;
+    f32 vec[3];
+    s32 result;
+    Sub_00230150 *obj;
+
+    obj = (void *)func_0022FF80(arg0, arg1, &p2, func_0022FF80(arg0, arg1, &q, func_0022FF80(arg0, arg1, &p, arg2, arg3), arg3), arg3);
+    result = func_001F5AA0((s32)q->unk_0->unk_40, q->unk_0->unk_3C, *p2);
+    func_0020BE60(vec, -(obj->unk_4 - 0x8000 - 0x4000), -(obj->unk_0 + 0x4000));
+    func_0015EFF0(vec, (void *)result, vec);
+    func_0015EE20(p, vec[0], vec[1], vec[2]);
+    return (void *)obj->unk_8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_00230240);
 

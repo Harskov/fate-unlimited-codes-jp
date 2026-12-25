@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 939 of 8234 (7295 placeholders, 0 awaiting evidence) |
-| Types | 4 of 872 (868 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 304 of 2977 (2673 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 21 of 1274 (1253 placeholders, 0 awaiting evidence) |
+| Types | 4 of 1646 (1642 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 303 of 5072 (4769 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 21 of 1428 (1407 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -1228,7 +1228,6 @@ Classes of evidence:
 | `Obj_0051C858.next` | 0xC | behavioural | self-link — checked: func_001B2C30 steps from one Obj_0051C858 to another through it |
 | `Obj_0051D8B0@unit_0019CB40.counter_30` | 0x30 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
 | `Obj_0051D8B0@unit_0019CB40.counter_34` | 0x34 | behavioural | func_0019D1E0 adds a constant to it — checked: func_0019D1E0 steps it by a constant |
-| `Obj_0051D9A8.flags` | 0x0 | behavioural | mask-test — checked: func_0037AAF0 tests it against 0x20 |
 | `Obj_00522E90.flags` | 0x14 | behavioural | mask-test — checked: func_001C8750 tests it against 0x800 |
 | `Rec0051A424.flags` | 0x0 | behavioural | mask-test — checked: func_0015B240 tests it against 0x4 |
 | `Rec0051D890.counter` | 0x4 | behavioural | counter — checked: func_001A37D0 steps it by a constant |

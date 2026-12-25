@@ -96,6 +96,12 @@ void func_00223240(void *, void *, void *);
 
 void func_002F6B08(u8);
 
+void func_0035A1C0(void);
+
+void func_0035A1F0(void);
+
+void func_0035A080();
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00242C60);
 
 u32 *func_002430F0(void *arg0, void *arg1, u32 *arg2)
@@ -124,7 +130,31 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_002434D0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00243890);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_002439E0);
+u32 *func_002439E0(void *arg0, void *arg1, u32 *arg2)
+{
+    u32 *p;
+
+    p = arg2;
+    switch ((*arg2 >> 8) & 0xFF) {
+    case 0:
+        func_0035A1F0();
+        p++;
+        break;
+    case 1:
+        func_0035A080();
+        p++;
+        break;
+    case 2:
+        func_0035A1C0();
+        p++;
+        break;
+    default:
+        func_00223240(arg0, arg1, arg2);
+        *(s64 *)1 = 0;
+        break;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00243A80);
 

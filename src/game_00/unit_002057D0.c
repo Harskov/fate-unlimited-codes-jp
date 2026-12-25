@@ -45,6 +45,22 @@ extern s32 D_00522BB4[];
 
 s32 func_0020FA40(void);
 
+void *func_0020F180(s32 *, s32);
+
+void func_002D22C8(void);
+
+s32 func_002D2040();
+
+extern s32 D_003D7B28[];
+
+extern s32 D_003D7B70[];
+
+extern s32 D_00522BB8[];
+
+extern s32 D_00522BBC[];
+
+void func_002D2538(s32, s32 *);
+
 // Keeps the old values of D_00522B98..D_00522BA4 in D_00522BA8..D_00522BB4, then copies arg0
 // into D_00522B98 and D_00522BA0 and arg1 into D_00522B9C. Mode 1 restores the kept values;
 // mode -2 keeps the current values and then, like mode -1, only raises the three words.
@@ -113,7 +129,34 @@ void func_00205FC0(void)
     func_002D2368();
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002057D0", func_00206040);
+s32 func_00206040(s32 arg0, s32 arg1)
+{
+    s32 buf[8];
+    void *obj;
+    s32 i;
+
+    if (D_00522B90[0] != 0) {
+        func_0020F230((s32)D_00522DB0, D_00522B90[0]);
+    }
+    D_00522B80[0] = 0;
+    D_00522B8C[0] = arg1;
+    obj = func_0020F180(D_00522DB0, arg1 * 0x88);
+    D_00522B90[0] = (s32)obj;
+    D_00522B94[0] = (s32)obj;
+    D_00522B88[0] = 0;
+    D_00522B98[0] = 0;
+    D_00522B9C[0] = 0;
+    func_002D22C8();
+    for (i = 0; i < 8; i++) {
+        D_00522B60[i] = func_002D2040(D_003D7B70[i], D_003D7B28);
+    }
+    func_002D2538(D_00522B60[0], buf);
+    D_00522BB8[0] = buf[0];
+    D_00522BBC[0] = buf[1] - 3;
+    D_00522BA0[0] = 0;
+    D_00522BA4[0] = 0;
+    return 0;
+}
 
 // clears the five state words and copies the fifth into the sixth
 void func_00206160(void)

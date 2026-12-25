@@ -22,7 +22,9 @@ typedef struct Slot {
 } Slot;
 
 typedef struct Obj {
-    u8 pad_0[0x5D0];
+    u8 pad_0[0x3C];
+    /* 0x03C */ void *unk_3C;
+    u8 pad_40[0x590];
     /* 0x5D0 */ Slot unk_5D0[8];
 } Obj;
 
@@ -32,7 +34,57 @@ void func_0015EE20(void *, f32, f32, f32);
 
 void func_001F27D0(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B3230", func_001B3230);
+typedef struct Obj_001F51B0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0x1C];
+    /* 0x20 */ u8 unk_20[0x40];
+    /* 0x60 */ u8 unk_60[0x40];
+} Obj_001F51B0;
+
+f32 fabsf(f32);
+
+void func_0015D130();
+
+void func_0015F060();
+
+f32 func_00166F20();
+
+s32 func_001F4FA0();
+
+Obj_001F51B0 *func_001F51B0();
+
+void func_0020BF40();
+
+s32 func_0020CE80();
+
+void func_0020D040();
+
+void func_0020D0C0();
+
+void func_001B3230(Obj *o, Slot *s, s32 i)
+{
+    Obj_001F51B0 *p;
+
+    p = func_001F51B0(s->unk_4, s->unk_8[i]);
+    p->unk_0 |= 0x700;
+    func_0020D040(p->unk_60, func_001F4FA0(o->unk_3C, s->unk_18[i]));
+    if (func_00166F20(s->unk_5C.unk_4) >= 0.001f) {
+        if (fabsf(s->unk_5C.unk_4[0]) >= 0.001f) {
+            func_0020BF40(p->unk_60, 0, (s32)((f32)s->unk_5C.unk_4[0] * 182.04445f));
+        }
+        if (fabsf(s->unk_5C.unk_4[1]) >= 0.001f) {
+            func_0020BF40(p->unk_60, 1, (s32)((f32)s->unk_5C.unk_4[1] * 182.04445f));
+        }
+        if (fabsf(s->unk_5C.unk_4[2]) >= 0.001f) {
+            func_0020BF40(p->unk_60, 2, (s32)((f32)s->unk_5C.unk_4[2] * 182.04445f));
+        }
+    }
+    if (func_00166F20(s->unk_28.unk_4) >= 0.001f) {
+        func_0015F060(func_0020CE80(p->unk_60), p->unk_60, s->unk_28.unk_4);
+    }
+    func_0015D130(p->unk_20, s->unk_90.unk_4);
+    func_0020D0C0(p->unk_60);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B3230", func_001B3410);
 

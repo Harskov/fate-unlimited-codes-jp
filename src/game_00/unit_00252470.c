@@ -45,7 +45,49 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252750);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_002527E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252940);
+int func_00252940(u32 arg0, s8 arg1, s8 arg2, s32 arg3)
+{
+    int len;
+    u32 hdr;
+    u8 *p;
+
+    hdr = arg0 >> 24;
+    len = 4;
+    if (hdr & 1) {
+        len++;
+    }
+    if (hdr & 2) {
+        len++;
+    }
+    if (hdr & 4) {
+        len += 2;
+    }
+    if (D_00529540[0] + len >= 0x200) {
+        return -1;
+    }
+    p = &((u8 *)D_00529700)[D_00529540[0]];
+    p[0] = hdr;
+    p[1] = arg0 >> 16;
+    p[2] = arg0 >> 8;
+    p[3] = arg0;
+    p += 4;
+    if (hdr & 1) {
+        *p = arg1;
+        p++;
+    }
+    if (hdr & 2) {
+        *p = arg2;
+        p++;
+    }
+    if (hdr & 4) {
+        p[0] = (arg3 & 0xFFFF) >> 8;
+        p[1] = arg3 & 0xFFFF;
+        p += 2;
+    }
+    D_00529540[0] += len;
+    *p = 0xFF;
+    return 0;
+}
 
 int func_00252A20(s32 arg0, s32 arg1)
 {

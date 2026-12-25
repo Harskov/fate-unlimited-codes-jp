@@ -60,9 +60,98 @@ typedef struct Obj_001A67F0 {
 
 int func_00333670(void *arg0, int arg1);
 
+typedef struct Obj_001A7470 {
+    /* 0x000 */ u8 unk_0[0x1DC];
+    /* 0x1DC */ s32 unk_1DC;
+    /* 0x1E0 */ u8 unk_1E0[0xC];
+    /* 0x1EC */ s32 unk_1EC;
+    /* 0x1F0 */ u8 unk_1F0[0xA20];
+    /* 0xC10 */ s32 unk_C10;
+} Obj_001A7470;
+
+typedef struct Entry_001A7470 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ u8 unk_4[8];
+    /* 0x0C */ void *unk_C;
+} Entry_001A7470;
+
+typedef struct Slot_001A7470 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ struct Entry_001A7470 *unk_C;
+} Slot_001A7470;
+
+typedef struct Sub_001A7470 {
+    /* 0x00 */ struct Slot_001A7470 *unk_0;
+} Sub_001A7470;
+
+typedef struct Item_001A7470 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ u8 unk_4[8];
+    /* 0x0C */ void *unk_C;
+} Item_001A7470;
+
+typedef struct Obj_001A7474 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ struct Item_001A7470 *unk_C;
+} Obj_001A7474;
+
+typedef struct Elem_001A7470 {
+    /* 0x00 */ struct Obj_001A7474 *unk_0;
+} Elem_001A7470;
+
+typedef struct Node_001A7470 {
+    /* 0x000 */ u8 unk_0[0x1DC];
+    /* 0x1DC */ s32 unk_1DC;
+} Node_001A7470;
+
+typedef struct Rec_001A7470 {
+    /* 0x000 */ u8 unk_0[0x1DC];
+    /* 0x1DC */ s32 unk_1DC;
+} Rec_001A7470;
+
+void func_001A66B0(void *);
+
+s32 func_001AD2A0(void *, s32);
+
+void func_001A7040(void *, void *);
+
+extern s32 D_0051C858[];
+
+void func_0015D130(void *, void *);
+
+typedef struct Obj_001A6190 {
+    /* 0x00 */ Obj28 unk_0;
+    /* 0x1C */ f32 unk_1C[3];
+} Obj_001A6190;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A5D70);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6190);
+void func_001A6190(void *arg0, void *arg1, Obj_001A6190 *arg2)
+{
+    if (func_001A6300(&arg2->unk_0) == 0) {
+        return;
+    }
+    if (arg0 != 0) {
+        if (arg2->unk_0.unk_8 == 0) {
+            func_0015D130(arg0, arg2->unk_0.unk_10);
+        } else if (arg2->unk_0.flags & 4) {
+            func_0020CF00(arg0, 3, arg2->unk_0.unk_8);
+        } else {
+            func_0015F060(arg0, arg2->unk_0.unk_8, arg2->unk_0.unk_10);
+        }
+    }
+    if (arg1 != 0) {
+        if (arg2->unk_0.unk_C == 0) {
+            func_0015D130(arg1, arg2->unk_1C);
+        } else {
+            if (!(arg2->unk_0.flags & 8)) {
+                func_0015F060(arg1, arg2->unk_0.unk_C, arg2->unk_1C);
+                return;
+            }
+            func_0020CF00(arg1, 3, arg2->unk_0.unk_C);
+        }
+    }
+}
 
 void func_001A6290(int arg0, Obj28 *arg1)
 {
@@ -204,7 +293,49 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A6AA0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A7040);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A7470);
+void func_001A7470(Obj_001A7470 *arg0)
+{
+    Rec_001A7470 *sub;
+    Elem_001A7470 *p;
+    s32 i;
+    s32 j;
+    Node_001A7470 *sub2;
+    Sub_001A7470 *q;
+    Entry_001A7470 *cur;
+    Item_001A7470 *p2;
+
+    func_001A66B0(arg0);
+    if (!(arg0->unk_C10 & 1)) {
+        return;
+    }
+    if (func_001AD2A0(arg0, 1) == 0 || (arg0->unk_1EC & 1) || (arg0->unk_1DC & 0x80)) {
+        return;
+    }
+    j = 0;
+    q = (void *)D_0051C858;
+    while (j < 2) {
+        for (cur = q->unk_0->unk_C; cur != 0; cur = cur->unk_C) {
+            sub2 = cur->unk_0;
+            if (sub2->unk_1DC & 8) {
+                func_001A7040(arg0, sub2);
+            }
+        }
+        j++;
+        q++;
+    }
+    i = 0;
+    p = (void *)D_0051C858;
+    while (i < 2) {
+        for (p2 = p->unk_0->unk_C; p2 != 0; p2 = p2->unk_C) {
+            sub = p2->unk_0;
+            if (!(sub->unk_1DC & 8)) {
+                func_001A7040(arg0, sub);
+            }
+        }
+        i++;
+        p++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A5D70", func_001A75D0);
 

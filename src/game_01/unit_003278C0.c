@@ -19,9 +19,31 @@ f32 func_003278C0(Obj_00326DB0 *arg0, s32 arg1)
     return arg0->unk_54[arg1].unk_1C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003278C0", func_003278E0);
+void func_003278E0(Obj_00326DB0 *p, s32 i, f32 f)
+{
+    if (p->unk_0 & 4) {
+        f32 scale = 0.01f;
 
-INCLUDE_ASM("asm/nonmatchings/game_01/unit_003278C0", func_00327940);
+        f = scale * (f32)f;
+    }
+    p->unk_54[i].unk_18 += f;
+    p->unk_54[i].unk_C = 0;
+    p->unk_0 |= 0x402;
+}
+
+void func_00327940(Obj_00326DB0 *p, s32 arg1, f32 arg2)
+{
+    if (p->unk_0 & 4) {
+        f32 scale = 0.01f;
+
+        arg2 = scale * (f32)arg2;
+    }
+    p->unk_54[arg1].unk_18 = arg2;
+    p->unk_54[arg1].unk_1C = arg2;
+    p->unk_54[arg1].unk_0 = 0;
+    p->unk_54[arg1].unk_C = 0;
+    p->unk_0 |= 0x402;
+}
 
 void func_003279A0(Obj_00327A00 *arg0, s32 arg1, s32 arg2)
 {

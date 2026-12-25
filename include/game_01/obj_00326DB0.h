@@ -9,12 +9,16 @@
 
 typedef struct Elem_003273C0 {
     /* 0x00 */ s32 unk_0;
-    u8 pad_4[0x8];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
-    u8 pad_10[0x8];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
-    u8 pad_20[0xC];
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
 } Elem_003273C0;
 
 typedef struct Elem_00327390 {
@@ -32,7 +36,7 @@ typedef struct Elem_00327250 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ f32 unk_4;
     /* 0x08 */ f32 unk_8;
-    u8 pad_C[0x4];
+    /* 0x0C */ f32 unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ s32 unk_18;

@@ -93,6 +93,34 @@ void func_0015D130(f32 *arg0, f32 *arg1);
 
 s32 func_001AB5D0(void *arg0, f32 *arg1, s32 arg2, s32 arg3);
 
+typedef struct Obj_001C48D0 {
+    /* 0x000 */ u8 unk_0[0x460];
+    /* 0x460 */ f32 unk_460[4];
+} Obj_001C48D0;
+
+typedef struct Sub_001C48D0 {
+    /* 0x000 */ u8 unk_0[0x460];
+    /* 0x460 */ f32 unk_460[4];
+} Sub_001C48D0;
+
+void func_00165EE0(float *, float *);
+
+void func_00165EA0(f32 *, f32 *, f32 *);
+
+void func_0016CFD0(void *, void *, f32);
+
+void func_0016E9E0(void *, void *, void *);
+
+typedef struct Obj_001C4660 {
+    /* 0x00 */ u8 unk_0[0x98];
+    /* 0x98 */ s32 unk_98;
+} Obj_001C4660;
+
+typedef struct Obj_001C4720 {
+    /* 0x000 */ u8 unk_0[0x100];
+    /* 0x100 */ s32 unk_100;
+} Obj_001C4720;
+
 s32 func_001C4430(Obj *arg0, s32 arg1)
 {
     arg0->unk_14C &= arg1;
@@ -167,7 +195,14 @@ void func_001C4590(s32 *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C45B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C4660);
+s32 func_001C4660(Obj_001C4660 *arg0)
+{
+    if (arg0 != 0) {
+        arg0->unk_98 = arg0->unk_98 * 1103515245LL + 12345;
+        return (s32)((s64)arg0->unk_98 / 0x10000) & 0x7FFF;
+    }
+    return 0;
+}
 
 void func_001C46F0(Obj_001C46F0 *arg0)
 {
@@ -181,7 +216,21 @@ void func_001C46F0(Obj_001C46F0 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C4720);
+s32 func_001C4720(Obj_001C4720 *arg0)
+{
+    s32 v;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    v = arg0->unk_100;
+    if (v < 0) {
+        v = 0;
+    } else if (v > 0xFF) {
+        v = 0xFF;
+    }
+    return v;
+}
 
 // Copies the vector at +0x460, moves its first and third components by arg3 along a direction
 // given in degrees (arg1) plus the angle at +0x484, then hands the result to func_001AB5D0.
@@ -219,7 +268,22 @@ s32 func_001C48A0(Obj_001C48A0 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C4430", func_001C48D0);
+s32 func_001C48D0(Obj_001C48D0 *arg0, Sub_001C48D0 *arg1, void *arg2, f32 fparg0)
+{
+    f32 vec[4];
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
+        func_00165EA0(vec, arg1->unk_460, arg0->unk_460);
+        func_00165EE0(vec, vec);
+        func_0016CFD0(vec, vec, fparg0);
+        func_0016E9E0(arg2, vec, arg0->unk_460);
+        return 1;
+    }
+    return 0;
+}
 
 int func_001C4980(void)
 {

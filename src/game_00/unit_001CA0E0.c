@@ -73,7 +73,63 @@ typedef struct Sub_001CB090 {
 
 Sub_001CB090 *func_0019CFF0(Sub_001CB090 *arg0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA0E0);
+typedef struct Obj_001CA0E0 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ u8 unk_C[0xc];
+    /* 0x18 */ u8 unk_18[4];
+} Obj_001CA0E0;
+
+void func_0015F060(s32, s32, s32);
+
+void func_0017A230(f32 *, f32 *, f32 *, f32);
+
+s32 func_001A6300(void *);
+
+void func_0015D130(void *, void *);
+
+typedef struct Obj_001CA860 {
+    /* 0x000 */ s32 unk_0;
+    /* 0x004 */ u8 unk_4[8];
+    /* 0x00C */ f32 unk_C;
+    /* 0x010 */ f32 unk_10;
+    /* 0x014 */ u8 unk_14[0x2F0];
+    /* 0x304 */ f32 *unk_304;
+} Obj_001CA860;
+
+void func_001CA0E0(f32 *arg0, void *arg1, void *arg2, Obj_001CA0E0 *arg3)
+{
+    f32 vec[4];
+    f32 vec2[4];
+
+    if (func_001A6300(arg3) == 0) {
+        return;
+    }
+    if (arg3->unk_4 & 4) {
+        if (arg1 != 0) {
+            func_0015D130(arg1, arg3->unk_C);
+        }
+        if (arg2 != 0) {
+            func_0015D130(arg2, arg3->unk_18);
+        }
+        if (arg0 != 0) {
+            func_0017A230(arg0, (f32 *)arg3->unk_C, (f32 *)arg3->unk_18, 0.5f);
+        }
+    } else {
+        func_0015F060((s32)vec, arg3->unk_8, (s32)arg3->unk_C);
+        func_0015F060((s32)vec2, arg3->unk_8, (s32)arg3->unk_18);
+        if (arg0 != 0) {
+            func_0017A230(arg0, vec, vec2, 0.5f);
+        }
+        if (arg1 != 0) {
+            func_0015D130(arg1, vec);
+        }
+        if (arg2 != 0) {
+            func_0015D130(arg2, vec2);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA210);
 
@@ -198,7 +254,26 @@ void func_001CA7F0(Obj_001CA7F0 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA860);
+void func_001CA860(Obj_001CA860 *arg0)
+{
+    if (arg0->unk_10 <= -1.0f) {
+        return;
+    }
+    if (!(arg0->unk_C < 0.0f)) {
+        arg0->unk_C -= *arg0->unk_304;
+        if (arg0->unk_C > 0.0f) {
+            return;
+        }
+    }
+    if (!(arg0->unk_10 < 0.0f)) {
+        arg0->unk_0 |= 0x20;
+        arg0->unk_10 -= *arg0->unk_304;
+        if (arg0->unk_10 <= 0.0f) {
+            arg0->unk_0 &= ~0x20;
+            arg0->unk_10 = -0.1f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CA0E0", func_001CA920);
 

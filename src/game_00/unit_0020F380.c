@@ -126,6 +126,14 @@ typedef struct Obj_0020F6C0 {
     /* 0x60 */ s32 unk_60;
 } Obj_0020F6C0;
 
+void DisableIntc(s32);
+
+void RemoveIntcHandler(s32, s32);
+
+s32 scePadPortClose(s32, s32);
+
+void scePadEnd(void);
+
 void func_0020F380(Obj_0020F380 *arg0, Sub_0020F380 *arg1, s32 arg2)
 {
     if (arg2 != 0) {
@@ -246,7 +254,23 @@ s32 func_0020F860(void)
     return D_00522DE8[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020F380", func_0020F870);
+void func_0020F870(void)
+{
+    s32 i;
+
+    DisableIntc(3);
+    RemoveIntcHandler(3, gAddIntcHandlerResult[0]);
+    D_00522DF8[0] = 2;
+    i = 0;
+    do {
+        while (scePadPortClose(i, 0) != 1) {
+        }
+        i++;
+    } while (i < D_00522DF8[0]);
+    D_00522DE8[0] = 0;
+    scePadEnd();
+    D_00522E00[0] = 0;
+}
 
 void func_0020F900(void)
 {

@@ -100,7 +100,35 @@ void func_0019C820(void (*arg0)(Obj_0019D1E0 *, Obj_0019D1E0 *))
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019C590", func_0019C930);
+void func_0019C930(void (*callback)(Obj_0019D1E0 *, Obj_0019D1E0 *))
+{
+    Node0051C858 *a;
+    Node0051C858 *b;
+    int i;
+    int j;
+    Node0051C858 **p;
+    Node0051C858 **q;
+
+    p = D_0051C858;
+    i = 0;
+    while (i < 2) {
+        for (a = (*p)->next; a != 0; a = a->next) {
+            j = 0;
+            q = D_0051C858;
+            while (j < 2) {
+                if (a->unk_0->unk_8 != j) {
+                    for (b = (*q)->next; b != 0; b = b->next) {
+                        if (a != b && !(b->unk_0->flags_1DC & 8)) {
+                            callback(a->unk_0, b->unk_0);
+                        }
+                    }
+                }
+                j++, q++;
+            }
+        }
+        i++, p++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019C590", func_0019CA40);
 

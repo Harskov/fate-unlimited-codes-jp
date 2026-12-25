@@ -46,7 +46,29 @@ void func_001B7BF0(Vec4 *v, float *p);
 
 int func_001A2C70();
 
-int func_001A2940();
+typedef struct Obj_001A2940 {
+    /* 0x000 */ s32 unk_0;
+    /* 0x004 */ u8 unk_4[0x45C];
+    /* 0x460 */ f32 unk_460;
+    /* 0x464 */ f32 unk_464;
+    /* 0x468 */ f32 unk_468;
+} Obj_001A2940;
+
+s32 func_001A2940(Obj_001A2940 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec4 *arg5, f32 *arg6, s32 arg7);
+
+void func_0015F050(void *);
+
+s32 func_001B76B0(s32);
+
+s32 func_001B76F0();
+
+s32 func_001B9830();
+
+void func_001A2A50(void *, s32, s32, Vec4 *, f32 *, s32, Vec3 *, void *);
+
+void func_001B7560(s32);
+
+s32 func_001B95C0(s32, s32, s32, f32);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A27D0);
 
@@ -55,7 +77,25 @@ int func_001A2930(void)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2940);
+s32 func_001A2940(Obj_001A2940 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec4 *arg5, f32 *arg6, s32 arg7)
+{
+    Vec3 local;
+    f32 vec[4];
+    s32 result;
+    s32 r;
+
+    r = func_001B76F0(arg0->unk_0);
+    func_001B7560(r);
+    result = func_001B76B0(r);
+    func_0015EE20(&local, arg0->unk_460, arg0->unk_464, arg0->unk_468);
+    func_0015F050(vec);
+    func_001A2A50(arg0, arg1, arg4, arg5, arg6, arg7, &local, vec);
+    switch (func_001B9830(result, vec, &local)) {
+    case 0:
+        return 0;
+    }
+    return func_001B95C0(result, arg2, arg3, 10.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2A50);
 
@@ -66,7 +106,7 @@ int func_001A2BF0(int arg0, int arg1, int arg2, int arg3)
     int n;
 
     n = func_001A2C70(arg0, arg1, a, b);
-    return func_001A2940(arg0, arg1, arg2, arg3, n, a, b, 0);
+    return func_001A2940((Obj_001A2940 *)arg0, arg1, arg2, arg3, n, (Vec4 *)a, (f32 *)b, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A27D0", func_001A2C70);

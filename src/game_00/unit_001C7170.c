@@ -33,9 +33,12 @@ extern s32 func_0020DE10(void *, s32, s32, s32);
 extern void func_0020DEC0(void *, s32, s32, s32, s32);
 
 typedef struct Obj_00522E90 {
-    u8 unk_0[0x14];
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 flags;
-    u8 unk_18[0x4C];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ u8 unk_20[0x44];
 } Obj_00522E90;
 
 extern Obj_00522E90 D_00522E90[];
@@ -53,6 +56,27 @@ extern Obj_0051D8B0 D_0051D8B0;
 
 
 s32 func_001CF280(s32, s32);
+
+typedef struct Obj_0019D040 {
+    /* 0x0000 */ u8 unk_0[0x2448];
+    /* 0x2448 */ s32 unk_2448;
+} Obj_0019D040;
+
+extern Obj_0019D040 *func_0019D040(s32 arg0);
+
+extern void func_001C7B30(void *arg0);
+
+extern s32 D_00522E20[];
+
+extern s32 D_00522E30[];
+
+extern s32 D_00522E34[];
+
+extern s32 D_00522E38[];
+
+extern s32 D_00522E3C[];
+
+extern s16 D_00522E62[];
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7170);
 
@@ -113,7 +137,37 @@ s32 func_001C7880(s32 arg0)
     return r != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7A00);
+void func_001C7A00(void)
+{
+    s32 found;
+    s32 i;
+    Obj_00522E90 *entry;
+    Obj_0019D040 *obj;
+
+    found = 0;
+    if (D_0051D8A0[0] & 2) {
+        entry = D_00522E90;
+        for (i = 0; i < 2; i++) {
+            obj = func_0019D040(i);
+            if (obj != 0 && obj->unk_2448 == 0) {
+                if (found == 0) {
+                    D_00522E38[0] = 0;
+                    D_00522E3C[0] = 0;
+                    D_00522E34[0] = 0;
+                    D_00522E30[0] = 0;
+                    D_00522E62[0] = 0;
+                }
+                D_00522E30[0] |= entry->unk_10;
+                D_00522E34[0] |= entry->flags;
+                D_00522E3C[0] |= entry->unk_1C;
+                D_00522E38[0] |= entry->unk_18;
+                found = 1;
+            }
+            entry++;
+        }
+    }
+    func_001C7B30(D_00522E20);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7B30);
 

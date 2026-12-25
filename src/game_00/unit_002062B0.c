@@ -51,7 +51,7 @@ s32 func_00206430();
 
 s32 func_00206B90();
 
-s32 func_00207010();
+s32 func_00207010(char *arg0);
 
 extern char D_00501958[];
 
@@ -282,7 +282,7 @@ s32 func_00206C20(char *name)
 {
     switch (D_00522C40[0]) {
     case 3:
-        return func_00207010(name);
+        return func_00207010((char *)name);
     case 0:
         return func_00206B90(name);
     case 1:
@@ -347,7 +347,21 @@ s32 func_00206F70(char *arg0, void *arg1, s32 arg2, s32 arg3)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00207010);
+s32 func_00207010(char *arg0)
+{
+    s32 v;
+    void *h;
+    s32 n;
+
+    v = func_0015AE00(2, arg0);
+    h = v == -1 ? (void *)func_0013A188(arg0, 0) : (void *)func_0013A7D0(2, v);
+    if (h == 0) {
+        return 0;
+    }
+    n = func_0013B6C0(h);
+    func_0013AA00(h);
+    return n << 11;
+}
 
 s32 func_00207090(s32 arg0, void *arg1, s32 arg2)
 {

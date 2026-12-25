@@ -29,6 +29,8 @@ s32 func_0020E850(s32 arg0, s32 arg1);
 
 s32 func_001D4E60(s32 arg0, s32 arg1, s32 arg2);
 
+s32 func_001C86F0(s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CE990", func_001CE990);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CE990", func_001CEA80);
@@ -153,7 +155,44 @@ void func_001CF2E0(void)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CE990", func_001CF410);
+s32 func_001CF410(void)
+{
+    s32 idx;
+    s32 result;
+
+    idx = D_0051ECC8[0] + 1;
+    D_0051ECC8[0] = idx;
+    result = idx < 0x14 ? D_0051ECD0[idx] : 0;
+    if (result == 0xC && func_001C86F0(0x20B) == 0) {
+        result = 0;
+    }
+    if (result == 0xB && func_001C86F0(0x20A) == 0) {
+        result = 0;
+    }
+    if (result == 0xD && func_001C86F0(0x20C) == 0) {
+        result = 0;
+    }
+    if (result == 0x10 && func_001C86F0(0x20F) == 0) {
+        result = 0;
+    }
+    if (result == 0x11 && func_001C86F0(0x210) == 0) {
+        result = 0;
+    }
+    if (result == 0x12 && func_001C86F0(0x211) == 0) {
+        result = 0;
+    }
+    if (result == 0x13 && func_001C86F0(0x212) == 0) {
+        result = 0;
+    }
+    if (result < 0 || result >= 0x14) {
+        result = 0;
+    }
+    if (result == 0) {
+        func_001CF2E0();
+        result = D_0051ECD0[0];
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CE990", func_001CF5A0);
 

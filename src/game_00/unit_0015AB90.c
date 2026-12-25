@@ -21,6 +21,18 @@ double log10(double);
 
 void func_00143DB8();
 
+f32 func_0020E570(f32, f32, f32, f32);
+
+s32 func_002542F0(s32);
+
+void func_001E6960(f32 *, s32, void *);
+
+void func_0015B0F0(s32 arg0, f32 fparg0);
+
+float func_0020E410(float, float, float);
+
+void func_001448A0(s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015AB90", func_0015AB90);
 
 s32 func_0015ACE0(s32 arg0, s32 arg1)
@@ -97,9 +109,32 @@ int func_0015B030(s32 i)
     return func_00143EA8(D_0051A420[i].unk_4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015AB90", func_0015B050);
+void func_0015B050(s32 arg0, void *arg1, s32 arg2, f32 fparg0)
+{
+    f32 vec[4];
+    f32 f;
+    f32 g;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015AB90", func_0015B0F0);
+    if (func_002542F0(arg0) == 0) {
+        return;
+    }
+    func_001E6960(vec, arg2, arg1);
+    g = (vec[0] - 320.0f) / 320.0f;
+    vec[0] = g;
+    f = func_0020E570(g, 0.0f, -fparg0, fparg0);
+    vec[0] = f;
+    func_0015B0F0(arg0, f);
+}
+
+void func_0015B0F0(s32 arg0, f32 fparg0)
+{
+    f32 f;
+
+    if (func_002542F0(arg0) != 0) {
+        f = func_0020E570(fparg0, 0.0f, -1.0f, 1.0f);
+        func_001448A0(D_0051A420[arg0].unk_4, 0, f > 0.0f ? func_0020E410(0.0f, 15.0f, f) : func_0020E410(0.0f, -15.0f, -f));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015AB90", func_0015B1B0);
 

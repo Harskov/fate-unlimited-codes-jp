@@ -27,6 +27,16 @@ s32 func_0020E850(s32, s32);
 
 s32 func_0020E4A0(s32, s32, s32, s32);
 
+typedef struct Elem_0022F930 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+} Elem_0022F930;
+
+typedef struct Sub_0022F930 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ Obj_0022E250 *unk_4;
+} Sub_0022F930;
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022D3C0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022E120);
@@ -78,7 +88,27 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022E400);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022EE30);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022F930);
+Obj_0022E250 *func_0022F930(Obj_0022E250 *arg0, Sub_0022F930 *arg1)
+{
+    s32 count;
+    s32 i;
+    void **p;
+
+    count = arg0->unk_18->count;
+    i = 0;
+    if (i < count) {
+        p = arg0->unk_18->unk_20;
+        do {
+            if (((Elem_0022F930 *)*p)->unk_4 == arg1->unk_0) {
+                arg1->unk_4 = arg0;
+                return 0;
+            }
+            i++;
+            p++;
+        } while (i < count);
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022F990);
 

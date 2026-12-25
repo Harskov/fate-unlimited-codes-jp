@@ -104,6 +104,14 @@ extern s32 D_00524790[];
 
 void func_0020FAC0(u32);
 
+extern s16 D_005231C2[];
+
+s32 func_0020FA40(void);
+
+void func_00211260();
+
+void func_002190F0();
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", _dpfge);
 
 s32 _dpfgt(void)
@@ -269,4 +277,15 @@ s32 func_0015A220(void)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", func_0015A260);
+void func_0015A260(void)
+{
+    s32 n;
+
+    if (!(D_00524790[0] & 0x20000)) {
+        n = func_0020FA40();
+        if (D_005231C2[0] != 15 && n > 1) {
+            func_00211260();
+            func_002190F0();
+        }
+    }
+}

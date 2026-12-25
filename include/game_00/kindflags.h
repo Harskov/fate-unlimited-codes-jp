@@ -13,6 +13,6 @@ typedef struct Obj28 {
     /* 0x04 */ unsigned int flags;
     /* 0x08 */ int unk_8;
     /* 0x0C */ int unk_C;
-    unsigned char pad_10[0xC];
+    /* 0x10 */ float unk_10[3];
 } Obj28;
 #endif

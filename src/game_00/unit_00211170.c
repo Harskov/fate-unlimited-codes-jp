@@ -55,7 +55,15 @@ void *func_00211360(Obj_00211370 *p, Obj_00211370 *arg1, s32 (*arg2)());
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00211170", func_00211170);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00211170", func_00211190);
+void func_00211190(s32 arg0)
+{
+    Obj_00211370 *obj;
+
+    obj = func_00210CB0(arg0);
+    if (obj->unk_8) {
+        obj->unk_8(func_00210CA0(obj), 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00211170", func_002111E0);
 
