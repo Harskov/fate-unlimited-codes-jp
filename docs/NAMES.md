@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
-| Types | 4 of 1663 (1659 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 562 of 5129 (4567 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 25 of 1441 (1416 placeholders, 0 awaiting evidence) |
+| Types | 4 of 1674 (1670 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 556 of 5237 (4681 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 25 of 1332 (1307 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -1027,7 +1027,6 @@ Classes of evidence:
 | `Node23E8.next` | 0x8 | behavioural | self-link — checked: it points to another Node23E8 |
 | `Node@unit_001768D0.count` | 0xC | behavioural | func_001777F0 compares the index k with it before each pass of the loop — checked: func_001777F0 bounds the index k with it |
 | `Node@unit_001768D0.flags` | 0x0 | behavioural | func_001777F0 tests it against 0x8 — checked: func_001777F0 tests it against 0x8 |
-| `Node@unit_00222930.next` | 0x8 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node@unit_00222930 |
 | `Node_00177B00.next` | 0x0 | behavioural | the member's name already given, with the facts that support it — checked: it points to another Node_00177B00 |
 | `Node_0017B990.link` | 0x8 | behavioural | self-link — checked: func_0017B990 steps from one Node_0017B990 to another through it |
 | `Node_001A7470.flags` | 0x1DC | behavioural | mask-test — checked: func_001A7470 tests it against 0x8 |
@@ -1052,7 +1051,7 @@ Classes of evidence:
 | `Obj16@unit_001F2070.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj16@unit_001F2070, a vector of 4 floats |
 | `Obj16@unit_001F2070.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj16@unit_001F2070, a vector of 4 floats |
 | `Obj16@unit_001F2070.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj16@unit_001F2070, a vector of 4 floats |
-| `Obj24.lbn` | 0x0 | anchored | prototype — checked: func_00206600 passes it as argument 0 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
+| `Obj24@unit_002062B0.lbn` | 0x0 | anchored | prototype — checked: func_00206600 passes it as argument 0 of sceCdRead (int sceCdRead(u32 lbn, u32 sectors, … |
 | `Obj28.flags` | 0x4 | behavioural | func_001A6370 tests bit 0x1 of the word — checked: func_001A6370 tests it against 0x1 |
 | `Obj36@unit_00183660.counter` | 0x0 | behavioural | counter — checked: func_00185210 steps it by a constant |
 | `Obj40.flags` | 0x10 | behavioural | mask-test — checked: func_001C7880 tests it against 0x10 |
@@ -1242,7 +1241,6 @@ Classes of evidence:
 | `Obj_001FDF60.count` | 0x1618 | behavioural | bound — checked: func_001FDF60 bounds the index i with it |
 | `Obj_001FE570.count` | 0x0 | behavioural | bound — checked: func_001FE570 bounds the index i with it |
 | `Obj_001FE570.counter` | 0xA | behavioural | counter — checked: func_001FE570 steps it by a constant |
-| `Obj_001FEFC0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_001FEFC0 |
 | `Obj_00200650.counter` | 0x34 | behavioural | counter — checked: func_00200650 steps it by a constant |
 | `Obj_00202470.flags` | 0x2 | behavioural | mask-test — checked: func_00202470 tests it against 0x4 |
 | `Obj_00203230.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_00203230 |
@@ -1253,9 +1251,6 @@ Classes of evidence:
 | `Obj_00207CE0.count` | 0x4 | behavioural | bound — checked: func_00207CE0 bounds the index i with it |
 | `Obj_002084F0.flags` | 0x0 | behavioural | mask-test — checked: func_00208570 tests it against 0x10000 |
 | `Obj_00208A00.flags` | 0x0 | behavioural | mask-test — checked: func_00209600 tests it against 0x10, 0x20 |
-| `Obj_00208CB0.flags` | 0x0 | behavioural | mask-test — checked: func_00208CB0 tests it against 0x100 |
-| `Obj_00208CB0.next` | 0x8 | behavioural | self-link — checked: it points to another Obj_00208CB0 |
-| `Obj_00209750.flags` | 0x0 | behavioural | mask-test — checked: func_00209750 tests it against 0x10, 0x20 |
 | `Obj_0020D0D0.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Obj_0020D0D0, a vector of 3 floats |
 | `Obj_0020D0D0.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Obj_0020D0D0, a vector of 3 floats |
 | `Obj_0020D0D0.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Obj_0020D0D0, a vector of 3 floats |
@@ -1430,7 +1425,6 @@ Classes of evidence:
 | `Sub_001FE220.flags` | 0x0 | behavioural | mask-test — checked: func_001FE220 tests it against 0x100000 |
 | `Sub_00203AB0.flags` | 0xC | behavioural | mask-test — checked: func_00203AB0 tests it against 0x1 |
 | `Sub_00207830.count` | 0x4 | behavioural | bound — checked: func_00207830 bounds the index j with it |
-| `Sub_00208200.next` | 0x8 | behavioural | self-link — checked: func_00208200 steps from one Sub_00208200 to another through it |
 | `Sub_0020D610.x` | 0x0 | behavioural | member 0 of a vector of floats — checked: member 0 of Sub_0020D610, a vector of 3 floats |
 | `Sub_0020D610.y` | 0x4 | behavioural | member 1 of a vector of floats — checked: member 1 of Sub_0020D610, a vector of 3 floats |
 | `Sub_0020D610.z` | 0x8 | behavioural | member 2 of a vector of floats — checked: member 2 of Sub_0020D610, a vector of 3 floats |

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "types.h"
 
-extern u32 D_0051AE68[];
+extern u32 D_0051AE68;
 
-extern u32 D_0051AE50[];
+extern u32 D_0051AE50;
 
 extern s32 D_0051C0D0[];
 
@@ -47,7 +47,7 @@ void func_001795F0();
 
 void func_00185030();
 
-extern s32 D_0051C0DC[];
+extern s32 D_0051C0DC;
 
 void func_00178060();
 
@@ -91,11 +91,11 @@ Obj36 *func_001855E0(s32 arg0);
 
 extern Obj12 D_0051AD80[];
 
-extern s32 D_0051AD60[];
+extern void *D_0051AD60;
 
 extern s32 D_00522DB0[];
 
-void func_0020F230(s32 *arg0, s32 arg1);
+void func_0020F230(s32 *arg0, void *arg1);
 
 struct Obj_00183660;
 
@@ -115,55 +115,7 @@ void func_0017A4E0(Obj_00183660 *arg0);
 
 void func_001840B0(Obj_00183660 *arg0);
 
-void func_00183870(s32 arg0);
-
-extern s32 D_0051AE70[];
-
-extern s32 D_0051AE74[];
-
-extern s32 D_0051AE78[];
-
-extern s32 D_0051AE7C[];
-
-extern s32 D_0051AE80[];
-
-extern s32 D_0051AE84[];
-
-extern s32 D_0051AE88[];
-
-extern s32 D_0051AE8C[];
-
-extern s32 D_0051AE90[];
-
-extern s32 D_0051AE94[];
-
-extern s32 D_0051AE98[];
-
-extern s32 D_0051AE9C[];
-
-extern s32 D_0051AEA0[];
-
-extern s32 D_0051AEA4[];
-
-extern s32 D_0051AEA8[];
-
-extern s32 D_0051AEAC[];
-
-extern s32 D_0051AEB0[];
-
-extern s32 D_0051AEB4[];
-
-extern s32 D_0051AEB8[];
-
-extern s32 D_0051AEBC[];
-
-extern s32 D_0051AEC0[];
-
-extern s32 D_0051AEC4[];
-
-extern s32 D_0051AEC8[];
-
-extern s32 D_0051AECC[];
+s32 func_00183870(s32 arg0);
 
 void func_00185570(void);
 
@@ -182,7 +134,7 @@ typedef struct Obj_00184940 {
     /* 0x08 */ struct Obj_00184940 *next;
 } Obj_00184940;
 
-extern Obj_00184940 *D_0051C0D8[];
+extern Obj_00184940 *D_0051C0D8;
 
 void func_00183630(s32, s32 *);
 
@@ -201,12 +153,34 @@ void *func_0020F180(void *, s32);
 typedef struct Obj_00183990 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
-    /* 0x08 */ s32 unk_8;
+    /* 0x08 */ void *unk_8;
 } Obj_00183990;
 
-extern s32 D_0051AD70[];
+extern Obj_00183990 D_0051AE70[];
+
+extern s32 D_0051AD70;
 
 void func_00183780(void);
+
+extern s32 D_00508C20;
+
+typedef struct Sub_00185030 {
+    u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    u8 unk_8[0x38];
+    /* 0x40 */ s32 unk_40;
+} Sub_00185030;
+
+typedef struct Obj_00185030 {
+    u8 unk_0[0x34];
+    /* 0x34 */ s32 unk_34;
+    u8 unk_38[0x38];
+    /* 0x70 */ u8 *unk_70;
+} Obj_00185030;
+
+void *func_0017A820();
+
+void *func_0020F180();
 
 void func_00183660(Obj_00183660 *arg0)
 {
@@ -218,14 +192,14 @@ void func_00183660(Obj_00183660 *arg0)
 
 void func_001836B0(void)
 {
-    D_0051AE68[0]--;
+    D_0051AE68--;
 }
 
 void *func_001836D0(void *arg0, s32 arg1)
 {
     void *p;
 
-    p = (void *)*(s32 *)D_0051AD70[0];
+    p = (void *)*(s32 *)D_0051AD70;
     if (p == (void *)1) {
         return 0;
     }
@@ -243,10 +217,10 @@ void func_00183780(void)
 {
     u32 n;
 
-    n = D_0051AE68[0] + 1;
-    D_0051AE68[0] = n;
-    if (n > D_0051AE50[0])
-        D_0051AE50[0] = n;
+    n = D_0051AE68 + 1;
+    D_0051AE68 = n;
+    if (n > D_0051AE50)
+        D_0051AE50 = n;
 }
 
 s32 func_001837C0(s32 arg0)
@@ -261,34 +235,64 @@ void func_001837E0(void)
     s32 i;
     Obj12 *p;
 
-    D_0051AE68[0] = 0;
-    D_0051AE50[0] = 0;
+    D_0051AE68 = 0;
+    D_0051AE50 = 0;
     func_00178060(D_0051AD68);
     p = D_0051AD80;
     for (i = 0; i < 16; i++) {
         func_00178060(p);
         p++;
     }
-    if (D_0051AD60[0] == 0)
+    if (D_0051AD60 == 0)
         return;
-    func_0020F230(D_00522DB0, D_0051AD60[0]);
-    D_0051AD60[0] = 0;
+    func_0020F230(D_00522DB0, D_0051AD60);
+    D_0051AD60 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00183660", func_00183870);
+/* empties the sixteen lists at D_0051AD80 and the one at D_0051AD68, then allocates arg0 objects of 0xE0 bytes, clears
+   them and links them into D_0051AD68; returns how many, or -1 */
+s32 func_00183870(s32 arg0)
+{
+    s32 i;
+    s32 size;
+    Obj12 *p;
+    void *cur;
+    void *obj;
+
+    p = D_0051AD80;
+    for (i = 0; i < 16; i++) {
+        func_00178060(p);
+        p++;
+    }
+    func_00178060(D_0051AD68);
+    D_0051AE68 = 0;
+    D_0051AE50 = arg0;
+    size = arg0 * 0xE0;
+    D_0051AD60 = func_0020F180(D_00522DB0, size);
+    memset(D_0051AD60, 0, size);
+    cur = D_0051AD60;
+    for (i = 0; i < arg0; i++) {
+        obj = func_0017A820(&cur, 0xE0);
+        if (obj == 0)
+            return -1;
+        memset(obj, 0, 0xE0);
+        func_001795F0(obj, obj, D_0051AD68);
+    }
+    return i;
+}
 
 void func_00183990(void)
 {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (((Obj_00183990 *)D_0051AE70)[i].unk_8 != 0) {
-            if (((Obj_00183990 *)D_0051AE70)[i].unk_0 & 1) {
-                func_0020F230(D_00522DB0, ((Obj_00183990 *)D_0051AE70)[i].unk_8);
+        if (D_0051AE70[i].unk_8 != 0) {
+            if (D_0051AE70[i].unk_0 & 1) {
+                func_0020F230(D_00522DB0, D_0051AE70[i].unk_8);
             }
-            ((Obj_00183990 *)D_0051AE70)[i].unk_0 = 0;
-            ((Obj_00183990 *)D_0051AE70)[i].unk_4 = 0;
-            ((Obj_00183990 *)D_0051AE70)[i].unk_8 = 0;
+            D_0051AE70[i].unk_0 = 0;
+            D_0051AE70[i].unk_4 = 0;
+            D_0051AE70[i].unk_8 = 0;
         }
     }
 }
@@ -427,35 +431,18 @@ void func_00184800(Obj_001847B0 *arg0, s32 arg1)
     func_00183B50(arg1, arg0);
 }
 
-// passes its argument on to func_00183870, calls func_00185570, then clears the 24 words from D_0051AE70 to D_0051AECC
+// passes its argument on to func_00183870, calls func_00185570, then clears the eight entries at D_0051AE70
 void func_00184850(s32 arg0)
 {
+    s32 i;
+
     func_00183870(arg0);
     func_00185570();
-    D_0051AE70[0] = 0;
-    D_0051AE74[0] = 0;
-    D_0051AE78[0] = 0;
-    D_0051AE7C[0] = 0;
-    D_0051AE80[0] = 0;
-    D_0051AE84[0] = 0;
-    D_0051AE88[0] = 0;
-    D_0051AE8C[0] = 0;
-    D_0051AE90[0] = 0;
-    D_0051AE94[0] = 0;
-    D_0051AE98[0] = 0;
-    D_0051AE9C[0] = 0;
-    D_0051AEA0[0] = 0;
-    D_0051AEA4[0] = 0;
-    D_0051AEA8[0] = 0;
-    D_0051AEAC[0] = 0;
-    D_0051AEB0[0] = 0;
-    D_0051AEB4[0] = 0;
-    D_0051AEB8[0] = 0;
-    D_0051AEBC[0] = 0;
-    D_0051AEC0[0] = 0;
-    D_0051AEC4[0] = 0;
-    D_0051AEC8[0] = 0;
-    D_0051AECC[0] = 0;
+    for (i = 0; i < 8; i++) {
+        D_0051AE70[i].unk_0 = 0;
+        D_0051AE70[i].unk_4 = 0;
+        D_0051AE70[i].unk_8 = 0;
+    }
 }
 
 // counts the nodes of the list at D_0051C0D8 (a node whose first word is 1 ends it); for each node, finds the
@@ -473,7 +460,7 @@ void func_00184940(void)
     u32 value;
 
     i = 0;
-    node = D_0051C0D8[0];
+    node = D_0051C0D8;
     count = 0;
     while (node->unk_0 != (Sub_00184940 *)1) {
         node = node->next;
@@ -483,7 +470,7 @@ void func_00184940(void)
     min = 0;
     found = 0;
     for (; i < count; i++) {
-        node = D_0051C0D8[0];
+        node = D_0051C0D8;
         j = 0;
         while (node->unk_0 != (Sub_00184940 *)1) {
             if (j == i) {
@@ -513,7 +500,17 @@ void func_00184940(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00183660", func_00184A90);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00183660", func_00185030);
+void func_00185030(Obj_00185030 *arg0)
+{
+    Sub_00185030 *entry;
+
+    arg0->unk_34 -= 1;
+    if (arg0->unk_34 == 0) {
+        entry = *(Sub_00185030 **)(arg0->unk_70 + D_00508C20);
+        entry->unk_40 |= 0x800000;
+        (*(Sub_00185030 **)(arg0->unk_70 + D_00508C20))->unk_4 = 0;
+    }
+}
 
 Obj_001850A0 *func_001850A0(s32 arg0, s32 arg1)
 {
@@ -582,7 +579,7 @@ void func_001852C0(s32 arg0)
     Sub_00184940 *sub2;
     s32 v;
 
-    p = D_0051C0D8[0];
+    p = D_0051C0D8;
     v = 0;
     if (p->unk_0 != (Sub_00184940 *)1) {
         do {
@@ -595,7 +592,7 @@ void func_001852C0(s32 arg0)
                 if (v == 1) {
                     func_0027D7E8(sub2->unk_70);
                     func_00179380(p);
-                    func_0020F230(D_00522DB0, (s32)sub2);
+                    func_0020F230(D_00522DB0, sub2);
                 }
             }
             p = sub;
@@ -610,7 +607,7 @@ void func_001853A0(s32 arg0)
     Sub_00184940 *sub2;
     s32 v;
 
-    p = D_0051C0D8[0];
+    p = D_0051C0D8;
     v = 0;
     if (p->unk_0 != (Sub_00184940 *)1) {
         do {
@@ -623,7 +620,7 @@ void func_001853A0(s32 arg0)
                 if (v == 1) {
                     func_0027D7E8(sub2->unk_70);
                     func_00179380(p);
-                    func_0020F230(D_00522DB0, (s32)sub2);
+                    func_0020F230(D_00522DB0, sub2);
                 }
             }
             p = sub;
@@ -645,7 +642,7 @@ void func_00185570(void)
 
     func_00178060(D_0051C0D0);
     v = func_002E6CC0();
-    D_0051C0DC[0] = v;
+    D_0051C0DC = v;
     func_0020D070(v + 0x10);
     for (i = 0; i < 0x80; i++) {
         func_00185190(&D_0051AED0[i]);

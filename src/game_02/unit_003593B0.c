@@ -69,9 +69,9 @@ extern s32 D_0051C858[];
 
 extern s32 D_0051D898[];
 
-extern s32 D_0051D8A8[];
+extern s32 D_0051D8A8;
 
-extern Node_0035A080 *D_0051E444[];
+extern Node_0035A080 *D_0051E444;
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_003593B0", func_003593B0);
 
@@ -155,11 +155,11 @@ void func_0035A080(void)
     Sub_0035A080 *sub;
     Elem_0035A080 *q;
 
-    if (D_0051D8A8[0] & 1) {
+    if (D_0051D8A8 & 1) {
         if (func_0020FA40() <= 1) {
             func_0035B820();
         }
-        if ((D_0051E444[0]->unk_8 == 2 || func_0019A9A0(D_0051E444[0]) == 0) && D_0051D898[0] != 5) {
+        if ((D_0051E444->unk_8 == 2 || func_0019A9A0(D_0051E444) == 0) && D_0051D898[0] != 5) {
             func_00379640();
         } else {
             func_003797B0();

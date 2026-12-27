@@ -6,17 +6,13 @@
 
 #include "game_00/unit_002240B0.h"
 
-extern s32 D_00527A08[];
-
-extern s32 D_00527A00[];
-
-extern s32 D_00527A04[];
+#include "game_00/obj_00527A00.h"
 
 void func_002240C0(void);
 
 extern char gFormat_502280[];
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 extern int sprintf(char *, const char *, ...);
 
@@ -37,25 +33,23 @@ typedef struct Obj_002256E0 {
     s32 *unk_5C;
 } Obj_002256E0;
 
-extern s32 D_00527A0C[];
-
 void func_00178060();
 
 s32 func_002240B0(void)
 {
-    return D_00527A08[0];
+    return D_00527A00.unk_8;
 }
 
 void func_002240C0(void)
 {
-    func_00178060(D_00527A0C);
-    D_00527A08[0] = 0;
+    func_00178060(&D_00527A00.unk_C);
+    D_00527A00.unk_8 = 0;
 }
 
 void func_002240F0(s32 arg0)
 {
-    D_00527A00[0] = 0;
-    D_00527A04[0] = 0;
+    D_00527A00.unk_0 = 0;
+    D_00527A00.unk_4 = 0;
     func_002240C0();
 }
 
@@ -214,12 +208,12 @@ u32 *func_00225730(void *arg0, Obj_00225730 *arg1, u32 *pc)
     case 14:
         pc = func_00223250(arg0, arg1, &dst, &src, pc);
         f = src->f0;
-        dst->f0 = D_00522D98[0][(((s32)(182.04445f * f) + 2) >> 2) & 0x3FFF];
+        dst->f0 = D_00522D98[(((s32)(182.04445f * f) + 2) >> 2) & 0x3FFF];
         break;
     case 15:
         pc = func_00223250(arg0, arg1, &dst, &src, pc);
         f = src->f0;
-        dst->f0 = D_00522D98[0][((((s32)(182.04445f * f) + 2) >> 2) + 0x1000) & 0x3FFF];
+        dst->f0 = D_00522D98[((((s32)(182.04445f * f) + 2) >> 2) + 0x1000) & 0x3FFF];
         break;
     case 16:
         pc = func_00223250(arg0, arg1, &dst, &src, pc);

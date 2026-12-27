@@ -26,7 +26,7 @@ void *func_0020CEB0(void *arg0);
 
 void func_0020D0C0(f32 (*arg0)[4]);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4);
 
@@ -100,8 +100,8 @@ void func_0020C4F0(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
     Obj_0020C4F0 *obj;
     Sub_0020C4F0 *o;
 
-    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
-    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    g = D_00522D98[(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[((arg2 + 2) >> 2) & 0x3FFF];
     func_0020D070(&local);
     o = func_0020CEB0(&local);
     obj = func_0020CEA0((Obj_0020CE80 *)&local);
@@ -121,8 +121,8 @@ void func_0020C5C0(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
     f32 g;
     Obj_0020C5C0 *o;
 
-    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
-    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    g = D_00522D98[(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[((arg2 + 2) >> 2) & 0x3FFF];
     func_0020D070(&local);
     o = func_0020CEB0(&local);
     func_0020CEA0((Obj_0020CE80 *)&local);
@@ -142,8 +142,8 @@ void func_0020C680(f32 (*arg0)[4], f32 (*arg1)[4], s32 arg2)
     f32 g;
     Obj_0020C680 *o;
 
-    g = D_00522D98[0][(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
-    f = D_00522D98[0][((arg2 + 2) >> 2) & 0x3FFF];
+    g = D_00522D98[(((arg2 + 2) >> 2) + 0x1000) & 0x3FFF];
+    f = D_00522D98[((arg2 + 2) >> 2) & 0x3FFF];
     func_0020D070(&local);
     func_0020CEB0(&local);
     o = func_0020CEA0((Obj_0020CE80 *)&local);
@@ -164,7 +164,7 @@ void *func_0020C740(f32 (*arg0)[4], f32 *arg1, f32 arg2, f32 arg3, s32 arg4)
    14 bits for a 0x4000-entry table, and +0x1000 is a quarter turn of it. */
 void *func_0020C750(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 angle)
 {
-    f32 *table = D_00522D98[0];
+    f32 *table = D_00522D98;
     s32 idx = ((s32)(182.04445f * angle) + 2) >> 2;
 
     return func_0020C740(arg0, arg1, 1.0f - table[(idx + 0x1000) & 0x3FFF], table[idx & 0x3FFF], arg2);

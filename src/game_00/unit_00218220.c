@@ -7,14 +7,9 @@ typedef struct Obj {
 
 extern void func_0019ADE0(Obj *, f32, s32);
 
-typedef struct Obj_00218220 {
-    u8 unk_0[0x334];
-    void *unk_334;
-} Obj_00218220;
+extern s32 D_00524798;
 
-extern s32 D_00524798[];
-
-extern s32 D_005247A0[];
+#include "game_00/obj_005247A0.h"
 
 void func_00218550(s32 arg0);
 
@@ -26,23 +21,7 @@ typedef struct Obj_00218EC0 {
 
 extern void (*D_003DF4E0[])(Obj_00218EC0 *);
 
-typedef struct Obj_002186C0 {
-    /* 0x000 */ u8 unk_0[0x334];
-    /* 0x334 */ void *unk_334;
-} Obj_002186C0;
-
-typedef struct Sub_002186C0 {
-    /* 0x00 */ u8 unk_0[0x80];
-    /* 0x80 */ f32 unk_80;
-} Sub_002186C0;
-
-extern s32 D_005247BC[];
-
-extern s32 D_005247C4[];
-
-extern Sub_002186C0 *D_005247CC[];
-
-extern f32 D_00525120[];
+extern f32 D_00525120;
 
 void func_00218CA0();
 
@@ -50,36 +29,27 @@ void func_00218D20(void *);
 
 void func_00218EC0(Obj_00218EC0 **arg0);
 
-typedef struct Obj_002185F0 {
-    /* 0x000 */ u8 unk_0[0x334];
-    /* 0x334 */ void *unk_334;
-} Obj_002185F0;
-
-extern s32 D_005247C8[];
-
-typedef struct Obj_00218790 {
-    /* 0x000 */ u8 unk_0[0x334];
-    /* 0x334 */ void *unk_334;
-} Obj_00218790;
-
 void func_00213170(void);
 
-extern s32 D_005247C0[];
+extern s32 (*D_0052C158)(s32, s32);
 
-typedef struct Obj_00218550 {
-    /* 0x000 */ u8 unk_0[0x334];
-    /* 0x334 */ void *unk_334;
-} Obj_00218550;
+extern s32 D_00525140;
+
+extern s32 D_00525138;
+
+extern s32 D_00525130;
+
+extern s32 D_00525128;
 
 void func_00218220(void)
 {
-    Obj_00218220 *o;
+    Sub_005247A0 *o;
 
-    o = (Obj_00218220 *)D_005247A0[0];
+    o = D_005247A0.unk_0;
     if (o != 0) {
         if (o->unk_334 != 0) {
-            if (D_00524798[0] != 0) {
-                func_00218550(D_00524798[0]);
+            if (D_00524798 != 0) {
+                func_00218550(D_00524798);
             }
         }
     }
@@ -92,13 +62,13 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_002183D0);
 void func_00218550(s32 arg0)
 {
     if (arg0 != 0) {
-        D_005247CC[0] = (void *)arg0;
+        D_005247A0.unk_2C = (void *)arg0;
     } else {
-        D_005247CC[0] = ((Obj_00218550 *)D_005247A0[0])->unk_334;
+        D_005247A0.unk_2C = D_005247A0.unk_0->unk_334;
     }
-    D_00525120[0] = 1.0f / D_005247CC[0]->unk_80;
-    func_00218D20(D_005247CC[0]);
-    func_00218EC0((void *)(D_005247C8[0] + D_005247BC[0] * 0xC));
+    D_00525120 = 1.0f / D_005247A0.unk_2C->unk_80;
+    func_00218D20(D_005247A0.unk_2C);
+    func_00218EC0((void *)(D_005247A0.unk_28 + D_005247A0.unk_1C * 0xC));
     func_00218CA0();
 }
 
@@ -107,14 +77,14 @@ void func_002185F0(void *arg0)
     s32 i;
 
     if (arg0 != 0) {
-        D_005247CC[0] = arg0;
+        D_005247A0.unk_2C = arg0;
     } else {
-        D_005247CC[0] = ((Obj_002185F0 *)D_005247A0[0])->unk_334;
+        D_005247A0.unk_2C = D_005247A0.unk_0->unk_334;
     }
-    D_00525120[0] = 1.0f / D_005247CC[0]->unk_80;
-    func_00218D20(D_005247CC[0]);
-    for (i = 0; i < D_005247BC[0]; i++) {
-        func_00218EC0((void *)(D_005247C8[0] + i * 0xC));
+    D_00525120 = 1.0f / D_005247A0.unk_2C->unk_80;
+    func_00218D20(D_005247A0.unk_2C);
+    for (i = 0; i < D_005247A0.unk_1C; i++) {
+        func_00218EC0((void *)(D_005247A0.unk_28 + i * 0xC));
     }
     func_00218CA0();
 }
@@ -124,14 +94,14 @@ void func_002186C0(void *arg0)
     s32 i;
 
     if (arg0 != 0) {
-        D_005247CC[0] = arg0;
+        D_005247A0.unk_2C = arg0;
     } else {
-        D_005247CC[0] = ((Obj_002186C0 *)D_005247A0[0])->unk_334;
+        D_005247A0.unk_2C = D_005247A0.unk_0->unk_334;
     }
-    D_00525120[0] = 1.0f / D_005247CC[0]->unk_80;
-    func_00218D20(D_005247CC[0]);
-    for (i = 0; i < D_005247BC[0]; i++) {
-        func_00218EC0((void *)(D_005247C4[0] + i * 0xC));
+    D_00525120 = 1.0f / D_005247A0.unk_2C->unk_80;
+    func_00218D20(D_005247A0.unk_2C);
+    for (i = 0; i < D_005247A0.unk_1C; i++) {
+        func_00218EC0((void *)(D_005247A0.unk_24 + i * 0xC));
     }
     func_00218CA0();
 }
@@ -141,14 +111,14 @@ void func_00218790(void *arg0)
     s32 i;
 
     if (arg0 != 0) {
-        D_005247CC[0] = arg0;
+        D_005247A0.unk_2C = arg0;
     } else {
-        D_005247CC[0] = ((Obj_00218790 *)D_005247A0[0])->unk_334;
+        D_005247A0.unk_2C = D_005247A0.unk_0->unk_334;
     }
-    D_00525120[0] = 1.0f / D_005247CC[0]->unk_80;
-    func_00218D20(D_005247CC[0]);
-    for (i = 0; i < D_005247BC[0]; i++) {
-        func_00218EC0((void *)(D_005247C0[0] + i * 0xC));
+    D_00525120 = 1.0f / D_005247A0.unk_2C->unk_80;
+    func_00218D20(D_005247A0.unk_2C);
+    for (i = 0; i < D_005247A0.unk_1C; i++) {
+        func_00218EC0((void *)(D_005247A0.unk_20 + i * 0xC));
     }
     func_00213170();
     func_00218CA0();
@@ -161,7 +131,19 @@ void func_00218860(Obj *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_00218870);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_00218CA0);
+// calls the function held at D_0052C158 three times, then sets two words to -1 and two words to 0
+void func_00218CA0(void)
+{
+    s32 (**const set)(s32, s32) = &D_0052C158;
+
+    (*set)(1, 0);
+    (*set)(7, 2);
+    (*set)(0x14, 2);
+    D_00525140 = -1;
+    D_00525138 = -1;
+    D_00525130 = 0;
+    D_00525128 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_00218D20);
 

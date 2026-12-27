@@ -65,7 +65,7 @@ typedef struct Elem_00531B60 {
 
 extern Elem_00531B60 D_00531B60[];
 
-extern s32 D_0051D894[];
+extern s32 D_0051D894;
 
 u32 func_00333630(Obj_00333310 *arg0, u32 arg1);
 
@@ -301,7 +301,7 @@ void func_003337D0(Obj_00333310 *arg0, s32 arg1)
     }
     slot = func_003336B0(arg0, 0, 0, 0);
     slot->unk_10 |= entry->unk_4;
-    if (D_0051D894[0] == 1) {
+    if (D_0051D894 == 1) {
         slot->unk_10 |= 1;
         slot->unk_24 += 5.0f;
     }

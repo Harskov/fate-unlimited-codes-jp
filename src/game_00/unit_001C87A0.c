@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern int D_00523970[];
+extern int D_00523970;
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
-extern s32 D_0052396C[];
+extern s32 D_0052396C;
 
 typedef struct Sub_0051D970 {
     u8 pad_0[0x53C];
@@ -71,9 +71,9 @@ typedef struct Obj_0051D890 {
 
 extern Obj_0051D890 D_0051D890;
 
-extern s32 D_0051D894[];
+extern s32 D_0051D894;
 
-extern s32 D_0051D8C4[];
+extern s32 D_0051D8C4;
 
 void func_001C87A0(s32 arg0)
 {
@@ -101,7 +101,7 @@ void func_001C8830(Obj_001C8830 *arg0, s32 arg1)
     e = &D_0051D890.unk_E8[arg0->unk_8];
     switch (arg1) {
     case 2:
-        switch (D_0051D894[0]) {
+        switch (D_0051D894) {
         case 7:
         case 8:
             if (!(arg0->flags & 8)) {
@@ -112,12 +112,12 @@ void func_001C8830(Obj_001C8830 *arg0, s32 arg1)
         }
         break;
     case 0:
-        switch (D_0051D894[0]) {
+        switch (D_0051D894) {
         case 7:
             if (!(arg0->flags & 8)) {
                 s = &arg0->unk_220;
                 v = s->unk_1C;
-                v -= D_0051D8C4[0] / 60.0f * 100.0f * 0.75f;
+                v -= D_0051D8C4 / 60.0f * 100.0f * 0.75f;
                 if (v < 0.0f) {
                     v = 0.0f;
                 }
@@ -156,8 +156,8 @@ void func_001C8DF0(void)
 {
     Obj_0051D8B0 *o = &D_0051D8B0;
 
-    if (func_0019A9A0(D_0051E444[0]) == 0)
-        D_0051D8A0[0] &= ~0x400;
+    if (func_0019A9A0(D_0051E444) == 0)
+        D_0051D8A0 &= ~0x400;
 
     if (o->unk_C0 != 0 && o->unk_C0->unk_53C != o->unk_C4) {
         func_001EC6A0(0x14);
@@ -172,8 +172,8 @@ int func_001C8E80(void)
 
 void func_001C8E90(void)
 {
-    if (D_0051D8A0[0] & 2)
-        D_0052396C[0] += 1;
+    if (D_0051D8A0 & 2)
+        D_0052396C += 1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C87A0", func_001C8ED0);
@@ -186,7 +186,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C87A0", func_001C9550);
 
 void func_001C9C00(void)
 {
-    D_00523970[0]++;
+    D_00523970++;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C87A0", func_001C9C20);

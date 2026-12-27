@@ -42,7 +42,7 @@ void func_0021FCF0();
 
 void func_00220020();
 
-extern s32 D_00527934[];
+extern s32 D_00527934;
 
 void func_0021E330();
 
@@ -89,6 +89,14 @@ s32 sceMpegCreate(Obj00220E90 *, s32, s32);
 extern void func_002209F0();
 
 s32 func_00220E20(Obj00220E20 *o, s32 value);
+
+extern s32 D_00527800;
+
+extern volatile s32 D_0052780C;
+
+extern void func_00220440();
+
+extern void func_00221190();
 
 s32 func_00220790(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, u8 *arg4, s32 arg5, u8 *arg6, s32 arg7)
 {
@@ -138,7 +146,7 @@ int func_00220980(void)
 {
     func_0021E330();
     func_002200E0(D_005278C8);
-    D_00527934[0] += 1;
+    D_00527934 += 1;
     return 1;
 }
 
@@ -150,7 +158,16 @@ int func_002209C0(void *arg0, Obj002209C0 *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_002209F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220790", func_00220C20);
+void func_00220C20(Obj00220E90 *o)
+{
+    func_00220440(o->unk_48);
+    func_00221190(&D_00527800);
+    func_002209F0(o);
+    // D_0052780C is probably cleared by an interrupt or another thread
+    while (D_0052780C != 0) {
+    }
+    func_00220E20((Obj00220E20 *)o, 3);
+}
 
 // returns 1 once no stream data is left (probably what func_00220DD0 counts) and the decoder's reference buffers are empty
 int func_00220C90(Obj00220DD0 *o)

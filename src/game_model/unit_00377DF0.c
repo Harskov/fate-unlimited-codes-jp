@@ -7,7 +7,7 @@ typedef struct Obj_003795A0 {
     s32 unk_23A8;
 } Obj_003795A0;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 s32 func_003795A0(Obj_003795A0 *arg0);
 
@@ -139,7 +139,7 @@ void func_0015A2E0(void *);
 
 extern s32 D_00522DB0[];
 
-extern Obj_003798B0 *D_00536160[];
+extern Obj_003798B0 *D_00536160;
 
 void func_00379310(void *);
 
@@ -530,7 +530,7 @@ s32 func_003795A0(Obj_003795A0 *arg0)
 {
     if (arg0 == 0)
         return 0;
-    if (D_005231C0[0] == 0 && arg0->unk_238C == 0 && arg0->unk_23A8 == 0)
+    if (D_005231C0.unk_0 == 0 && arg0->unk_238C == 0 && arg0->unk_23A8 == 0)
         return 0;
     return 1;
 }
@@ -589,14 +589,14 @@ void func_00379810(Obj_00379810 *arg0)
     if (arg0 == 0) {
         return;
     }
-    p = (void *)D_00536160[0];
+    p = (void *)D_00536160;
     if (p != 0) {
         while (p != 0) {
             if (arg0 == p->unk_C) {
                 arg0->unk_8 = 0xF0;
                 func_00379310(arg0);
                 func_0020F230(D_00522DB0, arg0);
-                D_00536160[0] = func_0015A410(func_0015A360(p));
+                D_00536160 = func_0015A410(func_0015A360(p));
                 return;
             } else {
                 p = p->unk_8;
@@ -610,7 +610,7 @@ void func_003798B0(void)
     Obj_003798B0 *p;
     Sub_003798B0 *sub;
 
-    p = D_00536160[0];
+    p = D_00536160;
     if (p != 0) {
         while (p != 0) {
             sub = p->unk_C;
@@ -621,7 +621,7 @@ void func_003798B0(void)
             }
             p = p->unk_8;
         }
-        func_0015A2E0(D_00536160[0]);
-        D_00536160[0] = 0;
+        func_0015A2E0(D_00536160);
+        D_00536160 = 0;
     }
 }

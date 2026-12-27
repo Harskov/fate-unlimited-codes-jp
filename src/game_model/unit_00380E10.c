@@ -17,7 +17,7 @@ typedef struct Obj_003812B0 {
     /* 0x08C */ u8 unk_8C[0xB0];
 } Obj_003812B0;
 
-extern Obj_003812B0 *D_005361B8[];
+extern Obj_003812B0 *D_005361B8;
 
 typedef struct Obj_00381F90 {
     /* 0x000 */ u8 pad_0[0x1B0];
@@ -25,11 +25,11 @@ typedef struct Obj_00381F90 {
     /* 0x1B4 */ u8 pad_1B4[0xF0];
 } Obj_00381F90;
 
-extern Obj_00381F90 *D_005361C8[];
+extern Obj_00381F90 *D_005361C8;
 
 extern s32 D_00522DB0[];
 
-extern s32 D_005361C0[];
+extern s32 D_005361C0;
 
 void func_0020F230(s32 *arg0, void *arg1);
 
@@ -99,7 +99,7 @@ s32 func_00380E10(void *arg0, Obj_00380E10 *arg1)
 
 Obj_003812B0 *func_00380E60(s32 arg0)
 {
-    return D_005361B8[0] + arg0;
+    return D_005361B8 + arg0;
 }
 
 void func_00380E90(Obj_003812B0 *arg0, f32 *arg1)
@@ -180,19 +180,19 @@ Obj_003812B0 *func_00381E90(s32 arg0)
 {
     Obj_003812B0 *p;
 
-    p = &D_005361B8[0][D_005361C0[0]];
+    p = &D_005361B8[D_005361C0];
     p->unk_C = arg0;
     func_00381E50(p);
-    D_005361C0[0]++;
+    D_005361C0++;
     return p;
 }
 
 void func_00381F00(void)
 {
-    if (D_005361B8[0] != 0) {
-        func_0020F230(D_00522DB0, D_005361B8[0]);
-        D_005361B8[0] = 0;
-        D_005361C0[0] = 0;
+    if (D_005361B8 != 0) {
+        func_0020F230(D_00522DB0, D_005361B8);
+        D_005361B8 = 0;
+        D_005361C0 = 0;
     }
 }
 
@@ -200,11 +200,11 @@ void func_00381F40(void)
 {
     Obj_003812B0 *p;
 
-    if (D_005361B8[0] != 0) {
+    if (D_005361B8 != 0) {
         return;
     }
     p = func_0020F180(D_00522DB0, 0x62C0);
-    D_005361B8[0] = p;
+    D_005361B8 = p;
     memset(p, 0, 0x62C0);
 }
 
@@ -216,7 +216,7 @@ s32 func_00381F90(void)
     Obj_00381F90 *p;
 
     count = 0;
-    p = D_005361C8[0];
+    p = D_005361C8;
     for (i = 0; i < 0x20; i++) {
         if (p->unk_1B0 != 0) {
             count++;

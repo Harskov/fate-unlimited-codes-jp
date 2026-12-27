@@ -29,7 +29,7 @@ typedef struct Obj_001B6030 {
     /* 0x64 */ s32 unk_64[3];
 } Obj_001B6030;
 
-extern s32 D_0051D738[];
+extern s32 D_0051D738;
 
 void *func_00177B00(s32 arg0);
 
@@ -62,7 +62,7 @@ void func_00179380(void *);
 
 void func_001B4240(void *);
 
-extern s32 D_0051D730[];
+extern s32 D_0051D730;
 
 extern s32 D_00522DB0[];
 
@@ -137,7 +137,7 @@ void func_001B5F40(Obj_001B5F40 *arg0)
     if (arg0->flags & 6) {
         p = arg0->unk_6C;
         for (q = p->unk_0; q != (void **)1; q = p->unk_0) {
-            func_00177580((void **)D_0051D730[0], q);
+            func_00177580((void **)D_0051D730, q);
             p = p->unk_8;
         }
     } else {
@@ -151,14 +151,14 @@ void func_001B5F40(Obj_001B5F40 *arg0)
     if (arg0->unk_14 != -1) {
         func_001B4240(arg0);
     }
-    func_00177580((void **)D_0051D738[0], (void *)arg0);
+    func_00177580((void **)D_0051D738, (void *)arg0);
 }
 
 Obj_001B6030 *func_001B6030(s32 arg0)
 {
     Obj_001B6030 *obj;
 
-    obj = func_00177B00(D_0051D738[0]);
+    obj = func_00177B00(D_0051D738);
     if (obj == 0)
         return 0;
     memset(obj->unk_4, 0, sizeof(Obj_001B6030) - 4);

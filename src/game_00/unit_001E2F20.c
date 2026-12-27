@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_0051F138[];
+extern s32 D_0051F138;
 
 typedef struct Obj_001E3140 {
     unsigned char pad[0xB8];
@@ -15,7 +15,7 @@ typedef struct Obj_001E3120 {
     u8 unk_B7;
 } Obj_001E3120;
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 extern f32 D_0051F140[];
 
@@ -85,7 +85,7 @@ s32 func_001E3560(Obj_001E3560 *arg0, s32 arg1);
 
 s32 func_001E2F20(void)
 {
-    return D_0051F138[0];
+    return D_0051F138;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E2F20", func_001E2F30);
@@ -174,9 +174,9 @@ void func_001E35B0(s32 arg0, s32 arg1, s32 arg2)
 {
     if (arg0 != 0) {
         if (arg1 != 0) {
-            D_0051D8A0[0] &= 0xFEFFFFFF;
+            D_0051D8A0 &= 0xFEFFFFFF;
         } else {
-            D_0051D8A0[0] |= 0x01000000;
+            D_0051D8A0 |= 0x01000000;
         }
     }
 }

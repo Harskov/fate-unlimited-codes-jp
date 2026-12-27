@@ -11,11 +11,11 @@
 
 void func_002E01C8(float *arg0, float *arg1);
 
-extern s32 D_00523DA8[];
+extern s32 D_00523DA8;
 
-extern s32 D_00523DAC[];
+extern s32 D_00523DAC;
 
-extern s32 D_005240B4[];
+extern s32 D_005240B4;
 
 
 typedef struct Obj_00161E60 {
@@ -205,15 +205,15 @@ typedef struct Obj_001620E0 {
     /* 0x30 */ s32 unk_30;
 } Obj_001620E0;
 
-extern s32 D_00523EB4[];
+extern s32 D_00523EB4;
 
-extern s32 D_00523EB8[];
+extern s32 D_00523EB8;
 
-extern s32 D_00523EBC[];
+extern s32 D_00523EBC;
 
-extern s32 D_00523EC0[];
+extern s32 D_00523EC0;
 
-extern s32 D_005240BC[];
+extern s32 D_005240BC;
 
 void func_00162340(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -386,59 +386,59 @@ void func_001620E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Obj_001620E0 *arg4, s
     }
     switch (index) {
     case 0:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 0, 0x8000, 1);
         break;
     case 1:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 1, 0x8000, 1);
         break;
     case 2:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 2, 0x8000, 1);
         break;
     case 3:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 3, 0x8000, 1);
         break;
     case 4:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 6, 0x8000, 1);
         break;
     case 5:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 7, 0x8000, 1);
         break;
     case 6:
-        D_00523EB4[0] = 10;
-        D_00523EB8[0] = arg4->unk_30;
-        D_00523EBC[0] = 0;
-        D_00523EC0[0] = 0;
-        D_005240BC[0] = arg1;
+        D_00523EB4 = 10;
+        D_00523EB8 = arg4->unk_30;
+        D_00523EBC = 0;
+        D_00523EC0 = 0;
+        D_005240BC = arg1;
         func_00162340(arg0, 0x38C, 8, 0x8000, 1);
         break;
     }
@@ -446,9 +446,9 @@ void func_001620E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Obj_001620E0 *arg4, s
 
 void func_00162340(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-    D_005240B4[0] = arg0;
-    D_00523DA8[0] = arg1;
-    D_00523DAC[0] = arg2;
+    D_005240B4 = arg0;
+    D_00523DA8 = arg1;
+    D_00523DAC = arg2;
     func_0015BD90(arg3, arg4);
 }
 

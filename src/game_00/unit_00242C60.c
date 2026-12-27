@@ -4,21 +4,21 @@
 
 int sceMcInit(void);
 
-extern int D_00524514[];
+extern int D_00524514;
 
-extern int D_00524518[];
+extern int D_00524518;
 
-extern int D_0052450C[];
+extern int D_0052450C;
 
-extern int D_00528B28[];
+extern int D_00528B28;
 
-extern u8 D_00528B30[];
+extern u8 D_00528B30;
 
-extern u8 D_00528B38[];
+extern u8 D_00528B38;
 
-extern u8 D_00528B40[];
+extern u8 D_00528B40;
 
-extern int D_00528B48[];
+extern int D_00528B48;
 
 extern s32 D_00503340[];
 
@@ -32,9 +32,9 @@ extern char D_00503410[];
 
 extern char D_00528B80[];
 
-extern s16 D_00528B86[];
+extern s16 D_00528B86;
 
-extern s32 D_00528B8C[];
+extern s32 D_00528B8C;
 
 extern s32 D_00528B90[];
 
@@ -56,15 +56,15 @@ extern void *memset(void *, int, unsigned int);
 
 extern s32 D_0051C270[];
 
-extern s32 D_00528B58[];
+extern s32 D_00528B58;
 
-extern s32 D_00528B68[];
+extern s32 D_00528B68;
 
 extern s32 D_00528F80[];
 
 extern s32 D_00528F84[];
 
-extern s64 D_00529510[];
+extern s64 D_00529510;
 
 extern s64 GetTimerSystemTime(void);
 
@@ -78,17 +78,17 @@ extern int sceMcRead(int, void *, int);
 
 extern int sceMcSync(int, int *, int *);
 
-extern s32 D_0051C280[];
+extern s32 D_0051C280;
 
-extern s32 D_0051C2E0[];
+extern s32 D_0051C2E0;
 
-extern s32 D_0051C2E4[];
+extern s32 D_0051C2E4;
 
-extern s32 D_00524530[];
+extern s32 D_00524530;
 
-extern s32 D_00524534[];
+extern s32 D_00524534;
 
-extern s32 D_00524538[];
+extern s32 D_00524538;
 
 u32 *func_002235A0(void *, void *, u8 **, u32 *);
 
@@ -167,8 +167,8 @@ void func_00244A90(char *arg0, s16 arg1, char *arg2, char *arg3, char *arg4)
     memset(D_00528B80, 0, 0x3C4);
     strcpy(D_00528B80, D_00503410);
     strcpy(D_00528C40, arg0);
-    D_00528B86[0] = arg1;
-    D_00528B8C[0] = 0x68;
+    D_00528B86 = arg1;
+    D_00528B8C = 0x68;
     memcpy(D_00528B90, D_00503340, 0x40);
     memcpy(D_00528BD0, D_00503380, 0x30);
     memcpy(D_00528C00, D_005033B0, 0x30);
@@ -183,17 +183,17 @@ int func_00244BC0(int arg0, int arg1, int *arg2)
     int flags;
     int v;
 
-    if (D_00528B28[0] == 0) {
-        D_0052450C[0] = sceMcRead(arg0, D_00528F80, 0x598);
+    if (D_00528B28 == 0) {
+        D_0052450C = sceMcRead(arg0, D_00528F80, 0x598);
     }
-    D_00528B28[0] = 1;
+    D_00528B28 = 1;
     if (sceMcSync(1, 0, D_00523DB0) == 0) {
         return 0;
     }
     flags = arg1 & 0x100;
-    D_00528B28[0] = 0;
+    D_00528B28 = 0;
     if (flags != 0) {
-        v = D_00528B48[0];
+        v = D_00528B48;
     } else {
         v = func_00244E70();
     }
@@ -202,7 +202,7 @@ int func_00244BC0(int arg0, int arg1, int *arg2)
     } else {
         *arg2 = 0;
     }
-    if (flags != 0 && D_00528B48[0] == 0) {
+    if (flags != 0 && D_00528B48 == 0) {
         *arg2 = 2;
     }
     return 1;
@@ -212,19 +212,19 @@ int func_00244CA0(int arg0, int arg1)
 {
     switch (arg1) {
     case 0:
-        if (D_00528B28[0] == 0) {
-            D_0052450C[0] = sceMcRead(arg0, D_00528F80, 0x598);
+        if (D_00528B28 == 0) {
+            D_0052450C = sceMcRead(arg0, D_00528F80, 0x598);
         }
-        D_00528B28[0] = 1;
+        D_00528B28 = 1;
         if (sceMcSync(1, 0, D_00523DB0) == 0) {
             return 0;
         }
-        D_00528B28[0] = 0;
+        D_00528B28 = 0;
         if (D_00523DB0[0] >= 0 && arg1 == 0) {
             memcpy(D_0051C270, D_00528F84, 0x588);
-            D_00524538[0] = D_0051C280[0];
-            D_00524530[0] = D_0051C2E4[0];
-            D_00524534[0] = D_0051C2E0[0];
+            D_00524538 = D_0051C280;
+            D_00524530 = D_0051C2E4;
+            D_00524534 = D_0051C2E0;
         }
         break;
     }
@@ -237,15 +237,15 @@ void func_00244D90(int arg0, u8 arg1)
     case 0:
         memcpy(D_00528F84, D_0051C270, 0x588);
         D_00528F80[0] = 0;
-        D_00529510[0] = GetTimerSystemTime();
+        D_00529510 = GetTimerSystemTime();
         D_00528F80[0] = func_00244E70();
-        D_0052450C[0] = sceMcWrite(arg0, D_00528F80, 0x598);
+        D_0052450C = sceMcWrite(arg0, D_00528F80, 0x598);
         break;
     case 1:
-        D_0052450C[0] = sceMcWrite(arg0, D_00528B80, 0x3C4);
+        D_0052450C = sceMcWrite(arg0, D_00528B80, 0x3C4);
         break;
     case 2:
-        D_0052450C[0] = sceMcWrite(arg0, (void *)D_00528B68[0], D_00528B58[0]);
+        D_0052450C = sceMcWrite(arg0, (void *)D_00528B68, D_00528B58);
         break;
     }
 }
@@ -272,14 +272,14 @@ int func_00244E70(void)
 /* evidence: stores the result of sceMcInit() in D_0052450C */
 void memcardInit(void)
 {
-    D_00524514[0] = 0;
-    D_00524518[0] = 0;
-    D_0052450C[0] = sceMcInit();
-    D_00528B28[0] = 0;
-    D_00528B30[0] = 0;
-    D_00528B38[0] = 0;
-    D_00528B40[0] = 0;
-    D_00528B48[0] = 0;
+    D_00524514 = 0;
+    D_00524518 = 0;
+    D_0052450C = sceMcInit();
+    D_00528B28 = 0;
+    D_00528B30 = 0;
+    D_00528B38 = 0;
+    D_00528B40 = 0;
+    D_00528B48 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00242C60", func_00244F10);

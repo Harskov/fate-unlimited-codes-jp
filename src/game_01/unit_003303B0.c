@@ -8,7 +8,7 @@ typedef struct Obj_00330410 {
     /* 0x34 */ f32 unk_34;
 } Obj_00330410;
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 void func_00165EA0();
 
@@ -43,7 +43,7 @@ typedef struct Obj_00332AD0 {
     /* 0x10 */ Sub_00332AD0 *unk_10;
 } Obj_00332AD0;
 
-extern s32 D_0051A8A8[];
+extern s32 D_0051A8A8;
 
 void func_0015D710();
 
@@ -116,7 +116,7 @@ void func_00330410(Obj_00330410 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg
         func_00165EA0(v, arg2, arg1);
         func_00165EE0(v, v);
         x = 360.0f * v[0] + 360.0f * v[2];
-        ofs = (f32)((s32)(255.0f * fabsf(D_00522D98[0][(((s32)(182.04445f * x) + 2) >> 2) & 0x3FFF])) ^ 0xFF);
+        ofs = (f32)((s32)(255.0f * fabsf(D_00522D98[(((s32)(182.04445f * x) + 2) >> 2) & 0x3FFF])) ^ 0xFF);
         arg4[0] = arg3[0] + ofs;
         if (arg4[0] > 255.0f)
             arg4[0] = 255.0f;
@@ -149,7 +149,7 @@ void func_00332AD0(Obj_00332AD0 *arg0)
     Sub_00332AD0 *cur = arg0->unk_10;
 
     while (cur->unk_0 != 1) {
-        func_0015D710(D_0051A8A8[0], cur->unk_0);
+        func_0015D710(D_0051A8A8, cur->unk_0);
         cur = cur->next;
     }
     func_00210D60(arg0);

@@ -19,11 +19,11 @@ typedef struct Obj_001AA740 {
     int unk_B4;
 } Obj_001AA740;
 
-extern Obj_001AA740 *D_0051D8B4[];
+extern Obj_001AA740 *D_0051D8B4;
 
 void func_001F27D0();
 
-extern int D_0051D968[];
+extern int D_0051D968;
 
 typedef struct Obj_001AB040 {
     /* 0x0000 */ int unk_0;
@@ -93,9 +93,9 @@ typedef struct Sub_001AA740 {
 
 void func_001AA180();
 
-extern int D_0051D894[];
+extern int D_0051D894;
 
-extern int D_0051D8D8[];
+extern int D_0051D8D8;
 
 extern int D_00531B8C[];
 
@@ -208,7 +208,7 @@ int func_001AB230(int arg0)
     int total;
 
     total = 0;
-    total += func_001CF030(D_0051D894[0], D_0051D8D8[0]);
+    total += func_001CF030(D_0051D894, D_0051D8D8);
     total += D_00531B8C[arg0 * 29];
     return func_0020E5F0(total, 0, 0, 0xFF);
 }
@@ -220,7 +220,7 @@ void func_001AB2B0(Obj_0019D1E0 *obj)
     int v;
     int i;
 
-    cfg = D_0051D8B4[0];
+    cfg = D_0051D8B4;
     if (cfg == 0)
         return;
 
@@ -244,7 +244,7 @@ void func_001AB330(Obj_001AE2F0 *p, void *arg1)
 int func_001AB340(int skip)
 {
     if (skip == 0)
-        return D_0051D968[0];
+        return D_0051D968;
     return 0;
 }
 

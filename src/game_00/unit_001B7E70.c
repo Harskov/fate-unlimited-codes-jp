@@ -21,9 +21,9 @@ f32 func_00166F20(f32 *);
 
 void func_0015EE20(void *, f32, f32, f32);
 
-extern s32 D_0051D754[];
+extern s32 D_0051D754;
 
-extern s32 D_0051D75C[];
+extern s32 D_0051D75C;
 
 typedef struct Obj_001B8300 {
     /* 0x00 */ f32 unk_0;
@@ -233,11 +233,11 @@ s32 func_001B95C0(Obj_001B95C0 *arg0, void *arg1, f32 *arg2, f32 fparg0)
     vec[1] = 0;
     f = 0.0f;
     vec[0] = 0.0f;
-    if (0 < D_0051D754[0]) {
+    if (0 < D_0051D754) {
         p = arg0;
         do {
             if ((p->flags & 5) == 5 && !(p->flags & 8)) {
-                if (D_0051D75C[0] > 0) {
+                if (D_0051D75C > 0) {
                     if (p->flags & 0x40) {
                         func_0016CFD0(vec3, p->unk_10, p->unk_C);
                         if (j == 0) {
@@ -269,9 +269,9 @@ s32 func_001B95C0(Obj_001B95C0 *arg0, void *arg1, f32 *arg2, f32 fparg0)
             }
             i++;
             p++;
-        } while (i < D_0051D754[0]);
+        } while (i < D_0051D754);
     }
-    if (D_0051D75C[0] > 0) {
+    if (D_0051D75C > 0) {
         func_00165EE0(arg2, vec);
         f = func_00166F20(vec);
         if (fparg0 != 0.0f && !(f < fparg0)) {

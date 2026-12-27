@@ -22,7 +22,7 @@ void func_0020F230(void *, s32);
 
 void func_00210D60(void *);
 
-extern s32 D_0051A8C0[];
+extern s32 D_0051A8C0;
 
 extern s32 D_00522DB0[];
 
@@ -41,7 +41,7 @@ typedef struct Obj_00192330 {
 
 void func_0015D710(void *, void *);
 
-extern s32 D_0051A8E0[];
+extern s32 D_0051A8E0;
 
 typedef struct Obj_00190F40 {
     /* 0x00 */ s32 unk_0;
@@ -72,7 +72,7 @@ typedef struct Elem_00190F40 {
     /* 0x04 */ s32 unk_4;
 } Elem_00190F40;
 
-extern s32 D_0051A968[];
+extern s32 D_0051A968;
 
 s32 func_001600E0(s32 *);
 
@@ -120,7 +120,7 @@ void func_00190EB0(s32 *arg0)
     obj = func_0018A100(arg0);
     p = obj->unk_C;
     for (q = p->unk_0; q != (void **)1; q = p->unk_0) {
-        func_00177580((void **)D_0051A8C0[0], q);
+        func_00177580((void **)D_0051A8C0, q);
         p = p->unk_8;
     }
     if (obj->unk_2C != 0) {
@@ -139,7 +139,7 @@ Obj_00190F40 *func_00190F40(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     if (arg6 * 2 >= 0x200) {
         return 0;
     }
-    if (!(buf = func_002112D0(0x12, func_00190860, D_0051A968[0]))) {
+    if (!(buf = func_002112D0(0x12, func_00190860, D_0051A968))) {
         return 0;
     }
     memset(buf, 0, 0x90);
@@ -163,7 +163,7 @@ Obj_00190F40 *func_00190F40(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     obj->unk_80 = 16.0f;
     obj->unk_24 = arg1;
     for (i = 0; i < arg5; i++) {
-        if (!(elem = func_00177B00((void *)D_0051A8C0[0]))) {
+        if (!(elem = func_00177B00((void *)D_0051A8C0))) {
             break;
         }
         memset(elem, 0, 0x44);
@@ -200,7 +200,7 @@ void func_00192330(Obj_00192330 *arg0)
 
     p = arg0->unk_14;
     for (q = p->unk_0; q != (void *)1; q = p->unk_0) {
-        func_0015D710((void *)D_0051A8E0[0], q);
+        func_0015D710((void *)D_0051A8E0, q);
         p = p->unk_8;
     }
     if (arg0->unk_30 != 0) {

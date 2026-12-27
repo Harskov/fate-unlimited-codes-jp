@@ -14,7 +14,7 @@ typedef struct Obj_001A27D0 {
     float unk_4;
 } Obj_001A27D0;
 
-extern int D_005239C8[];
+extern int D_005239C8;
 
 typedef struct Sub_001A2DD0 {
     u8 pad_0[0xC];
@@ -176,7 +176,7 @@ int func_001A3600(int arg0)
     int diff;
     int n;
 
-    switch (D_005239C8[0]) {
+    switch (D_005239C8) {
     case 0:
         limit = 0x7080;
         step = 0x3C;

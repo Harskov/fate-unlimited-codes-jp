@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 gChangeThreadPriorityResult[];
+extern s32 gChangeThreadPriorityResult;
 
 s32 GetThreadId(void);
 
@@ -15,7 +15,7 @@ typedef struct Obj_0015A360 {
     /* 0x0C */ s32 unk_C;
 } Obj_0015A360;
 
-extern s32 D_00518410[];
+extern s32 D_00518410;
 
 extern Obj_0015A360 D_00518420[];
 
@@ -39,11 +39,11 @@ extern s32 D_004EA660[];
 
 #include "game_00/tbl_0051D890.h"
 
-extern s32 D_0051FA30[];
+extern s32 D_0051FA30;
 
-extern s32 D_0051FAD0[];
+extern s32 D_0051FAD0;
 
-extern s32 D_00524798[];
+extern s32 D_00524798;
 
 void func_0013E828();
 
@@ -211,18 +211,18 @@ Obj_0015A360 *func_0015A5B0(void)
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (D_00518420[D_00518410[0]].unk_0 == 0)
+        if (D_00518420[D_00518410].unk_0 == 0)
             break;
-        D_00518410[0] = (D_00518410[0] + 1) % 0x200;
+        D_00518410 = (D_00518410 + 1) % 0x200;
     }
     if (i != 0x200) {
-        index = D_00518410[0];
+        index = D_00518410;
         entry = &D_00518420[index];
         entry->unk_0 = 1;
         entry->link_4 = 0;
         entry->link_8 = 0;
         entry->unk_C = 0;
-        D_00518410[0] = (index + 1) % 0x200;
+        D_00518410 = (index + 1) % 0x200;
         return entry;
     }
     func_0015A580();
@@ -239,15 +239,15 @@ void func_0015A690(void)
         func_0015A590(p);
         p++;
     }
-    D_00518410[0] = 0;
+    D_00518410 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015A2E0", func_0015A6F0);
 
 void func_0015A7C0(void)
 {
-    gChangeThreadPriorityResult[0] = ChangeThreadPriority(GetThreadId(), 1);
-    ChangeThreadPriority(GetThreadId(), gChangeThreadPriorityResult[0]);
+    gChangeThreadPriorityResult = ChangeThreadPriority(GetThreadId(), 1);
+    ChangeThreadPriority(GetThreadId(), gChangeThreadPriorityResult);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015A2E0", func_0015A810);
@@ -268,8 +268,8 @@ s32 func_0015AA40(s32 arg0)
     Obj_0015AA40 *obj;
     s32 handle;
 
-    D_0051FA30[0] = 0;
-    D_0051FAD0[0] = 0;
+    D_0051FA30 = 0;
+    D_0051FAD0 = 0;
     func_00209B60();
     D_0051D890.unk_0[0].flags |= 0x20;
     obj = func_00223CA0(D_004EA660, 0, 0);
@@ -282,8 +282,8 @@ s32 func_0015AA40(s32 arg0)
             func_00209870(0);
             func_0013E828();
             func_00209A70();
-            func_00209A30(D_00524798[0], 0);
-            func_002098B0(D_00524798[0], 1);
+            func_00209A30(D_00524798, 0);
+            func_002098B0(D_00524798, 1);
             func_001E8B70(0);
         }
     }

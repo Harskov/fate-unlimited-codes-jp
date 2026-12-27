@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00523A28[];
+extern s32 D_00523A28;
 
 extern s32 D_00523A40[];
 
@@ -98,13 +98,13 @@ void func_001B04D0(s32, s32);
 
 void func_001CE2B0(void);
 
-extern s32 D_005239D0[];
+extern s32 D_005239D0;
 
-extern s32 D_00524790[];
+extern s32 D_00524790;
 
 void func_0020FAC0(u32);
 
-extern s16 D_005231C2[];
+#include "game_00/obj_005231C0.h"
 
 s32 func_0020FA40(void);
 
@@ -157,24 +157,24 @@ void func_001599B0(Obj_001599B0 *arg0)
 // stores the bit pattern of 1.0f; probably a float global, typed as s32 here
 void func_00159A90(void)
 {
-    D_00523A28[0] = 0x3F800000;
+    D_00523A28 = 0x3F800000;
 }
 
 // 0.8f, 1.0f, 1.25f and 1.5f, stored by their bit patterns
 void func_00159AA0(void)
 {
-    switch (D_005239D0[0]) {
+    switch (D_005239D0) {
     case 0:
-        D_00523A28[0] = 0x3F4CCCCD;
+        D_00523A28 = 0x3F4CCCCD;
         break;
     case 1:
-        D_00523A28[0] = 0x3F800000;
+        D_00523A28 = 0x3F800000;
         break;
     case 2:
-        D_00523A28[0] = 0x3FA00000;
+        D_00523A28 = 0x3FA00000;
         break;
     case 3:
-        D_00523A28[0] = 0x3FC00000;
+        D_00523A28 = 0x3FC00000;
         break;
     }
 }
@@ -272,7 +272,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001598E0", func_00159E40);
 
 s32 func_0015A220(s32 arg0)
 {
-    D_00524790[0] &= 0xFFFDFFFF;
+    D_00524790 &= 0xFFFDFFFF;
     func_0020FAC0(0);
     return 0;
 }
@@ -281,9 +281,9 @@ void func_0015A260(void)
 {
     s32 n;
 
-    if (!(D_00524790[0] & 0x20000)) {
+    if (!(D_00524790 & 0x20000)) {
         n = func_0020FA40();
-        if (D_005231C2[0] != 15 && n > 1) {
+        if (D_005231C0.unk_2 != 15 && n > 1) {
             func_00211260();
             func_002190F0();
         }

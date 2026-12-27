@@ -43,9 +43,9 @@ typedef struct Obj1504 {
     /* 0x04 */ u8 unk_4[0x5DC];
 } Obj1504;
 
-extern s32 D_0051A8D0[];
+extern s32 D_0051A8D0;
 
-extern s32 D_0051A980[];
+extern s32 D_0051A980;
 
 void *func_0015D810();
 
@@ -75,7 +75,7 @@ Obj84 *func_00194B10(s32 arg0, Sub_00194B10 *arg1, s32 arg2, s32 arg3, s32 arg4,
     Obj1504 *q;
     s32 i;
 
-    if (!(p = func_002112D0(arg0, func_00194330, D_0051A980[0]))) {
+    if (!(p = func_002112D0(arg0, func_00194330, D_0051A980))) {
         return 0;
     }
     memset(p, 0, 0x54);
@@ -96,7 +96,7 @@ Obj84 *func_00194B10(s32 arg0, Sub_00194B10 *arg1, s32 arg2, s32 arg3, s32 arg4,
     p->unk_3C = 0;
     p->unk_4C = 0.01f;
     for (i = 0; i < arg2; i++) {
-        if (!(q = func_0015D810(D_0051A8D0[0]))) {
+        if (!(q = func_0015D810(D_0051A8D0))) {
             break;
         }
         memset(q->unk_4, 0, 0x5DC);

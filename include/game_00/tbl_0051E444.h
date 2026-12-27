@@ -2,8 +2,8 @@
 #define GAME_00_TBL_0051E444_H
 /* The object pointer table at D_0051E444 and the object its entry 0 points to.
    func_00166F60 and func_0019AE60 read that entry and, when it is set, return the word at
-   +0x334 of the object; when it is null they return D_00524798[0] instead. The functions
-   of unit_00199770 take the same object: callers pass them D_0051E444[0], and
+   +0x334 of the object; when it is null they return D_00524798 instead. The functions
+   of unit_00199770 take the same object: callers pass them D_0051E444, and
    func_0019BA00 and func_0019BDD0 pass their own parameter on to the others. */
 typedef struct Elem_0019A9A0 {
     /* 0x00 */ int unk_0;
@@ -64,8 +64,8 @@ typedef struct Obj0051E444 {
     unsigned char pad_378[0x8];
 } Obj0051E444;
 
-extern Obj0051E444 *D_0051E444[];
-extern int D_00524798[];
+extern Obj0051E444 *D_0051E444;
+extern int D_00524798;
 
 int func_0019A9A0(Obj0051E444 *o);
 void func_0019B390(Obj0051E444 *p, int arg1, int arg2, float arg3, float arg4);

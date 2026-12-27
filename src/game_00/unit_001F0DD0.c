@@ -1,9 +1,9 @@
 #include "common.h"
 #include "libc.h"
 
-extern s32 D_0051FA10[];
+extern s32 D_0051FA10;
 
-extern s16 D_0051FA2C[];
+extern s16 D_0051FA2C;
 
 void func_001F1CA0(s32 arg0);
 
@@ -31,7 +31,7 @@ typedef struct Obj_001F14B0 {
     /* 0x08 */ struct Obj_001F14B0 *next;
 } Obj_001F14B0;
 
-extern Obj_001F14B0 *D_0051FA28[];
+extern Obj_001F14B0 *D_0051FA28;
 
 extern s32 D_00522DB0[];
 
@@ -145,7 +145,7 @@ static void func_001F0FF0(Obj_001F1F50 **arg0)
     s32 i;
     s32 j;
 
-    for (p = D_0051FA28[0]; p->flags != 1; p = p->next) {
+    for (p = D_0051FA28; p->flags != 1; p = p->next) {
         o = (Obj_001F1F50 *)p->flags;
         if ((o->flags & 0x4) && o->unk_14 != 3 && (o->flags & 0x40) && !(o->unk_54 < 0.001f) && !(o->unk_58 < 0.001f)) {
             for (i = 0; i < 16; i++) {
@@ -176,7 +176,7 @@ void func_001F1300(s32 *arg0, s32 *arg1)
 
     m = 0;
     n = 0;
-    for (p = D_0051FA28[0]; p->flags != 1; p = p->next) {
+    for (p = D_0051FA28; p->flags != 1; p = p->next) {
         o = (Obj_001F1F50 *)p->flags;
         if ((o->flags & 0x4) && o->unk_14 != 3 && (o->flags & 0x20) && o->unk_54 >= 0.001f && o->unk_58 >= 0.001f) {
             if (m < 1 && (o->flags & 0x8)) {
@@ -210,9 +210,9 @@ s32 func_001F14B0(s32 arg0)
 
     if (arg0 < 0)
         return 0;
-    if (arg0 >= D_0051FA2C[0])
+    if (arg0 >= D_0051FA2C)
         return 0;
-    p = D_0051FA28[0];
+    p = D_0051FA28;
     i = 0;
     while (p->flags != 1) {
         if (i == arg0)
@@ -225,12 +225,12 @@ s32 func_001F14B0(s32 arg0)
 
 s16 func_001F1510(void)
 {
-    return D_0051FA2C[0];
+    return D_0051FA2C;
 }
 
 s32 func_001F1520(void)
 {
-    return D_0051FA10[0];
+    return D_0051FA10;
 }
 
 void func_001F1530(void)
@@ -239,7 +239,7 @@ void func_001F1530(void)
     s32 *q;
     s32 v;
 
-    p = D_0051FA28[0];
+    p = D_0051FA28;
     q = (s32 *)p->flags;
     while (q != (s32 *)1) {
         v = *q;
@@ -257,7 +257,7 @@ void func_001F16A0(s32 arg0)
     Obj_001F14B0 *node;
     s32 *item;
 
-    node = D_0051FA28[0];
+    node = D_0051FA28;
     for (item = (s32 *)node->flags; item != (s32 *)1; item = (s32 *)node->flags) {
         if (*item & 0x200) {
             func_001F1730(item, arg0);
@@ -273,7 +273,7 @@ void func_001F18A0(void)
     Obj_001F14B0 *p;
     s32 v;
 
-    p = D_0051FA28[0];
+    p = D_0051FA28;
     v = p->flags;
     switch (v) {
     case 1:
@@ -308,7 +308,7 @@ void func_001F1C20(Obj_001F1C20 *arg0)
     if (arg0->flags & 2) {
         func_0020F230(D_00522DB0, arg0);
     }
-    D_0051FA2C[0] -= 1;
+    D_0051FA2C -= 1;
 }
 
 void func_001F1CA0(s32 arg0)
@@ -334,8 +334,8 @@ void func_001F1CA0(s32 arg0)
 
 void func_001F1D10(void)
 {
-    func_001F1CA0(D_0051FA10[0]);
-    D_0051FA10[0] = 0;
+    func_001F1CA0(D_0051FA10);
+    D_0051FA10 = 0;
 }
 
 Obj_001F1C20 *func_001F1D40(void)
@@ -389,7 +389,7 @@ void func_001F1ED0(void)
     Obj_001F14B0 *node;
     Obj_001F1F50 *obj;
 
-    node = D_0051FA28[0];
+    node = D_0051FA28;
     while (node->flags != 1) {
         obj = (Obj_001F1F50 *)node->flags;
         if (obj->flags & 0x40) {

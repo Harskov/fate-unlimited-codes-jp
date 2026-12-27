@@ -59,7 +59,7 @@ typedef struct Obj_0051D9A8 {
 
 extern Obj_0051D9A8 D_0051D9A8[];
 
-extern s32 D_00531C50[];
+extern s32 D_00531C50;
 
 typedef struct Elem_0037CBC0 {
     /* 0x00 */ u8 unk_0[0x3C];
@@ -158,7 +158,7 @@ void func_0037CB60(void)
     Obj_0051D9A8 *obj;
 
     memset(obj = D_0051D9A8, 0, 0xA90);
-    obj->unk_4 = D_00531C50[0];
+    obj->unk_4 = D_00531C50;
     obj->unk_14 = -1;
 }
 

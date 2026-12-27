@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00529530[];
+extern s32 D_00529530;
 
 #include "libc.h"
 
@@ -59,7 +59,7 @@ typedef struct Obj_002522E0 {
     /* 0x0C */ s32 counter;
 } Obj_002522E0;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 void func_003280F0(s32 arg0, Obj_00251CE0 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
@@ -90,7 +90,7 @@ void func_00251CE0(Obj_00251CE0 *arg0, s32 arg1)
     obj = (Obj_002522E0 *)func_002522E0();
     if (obj != 0) {
         flags = arg0->unk_C->flags;
-        if ((flags & 0x1) && D_005231C0[0] != 0)
+        if ((flags & 0x1) && D_005231C0.unk_0 != 0)
             arg1 |= 1;
         bit = 0;
         if (flags & 0x20)
@@ -227,12 +227,12 @@ Obj_00251F00 *func_002522A0(int arg0, int arg1, int arg2, int arg3)
 
 s32 func_002522E0(void)
 {
-    return D_00529530[0];
+    return D_00529530;
 }
 
 void func_002522F0(int v)
 {
-    D_00529530[0] = v;
+    D_00529530 = v;
 }
 
 void func_00252300(Obj_00251710 *arg0)
@@ -258,7 +258,7 @@ int func_00252370(int *arg0)
 {
     int v = *arg0;
     if (v >= 0x7FFFFF00)
-        v = (**(int ***)D_00529530[0])[v + 0x100];
+        v = (**(int ***)D_00529530)[v + 0x100];
     return v;
 }
 

@@ -63,13 +63,13 @@ void func_001A53F0(Arr220 *a);
 
 void func_00211130(s32);
 
-extern s32 D_00523EB4[];
+extern s32 D_00523EB4;
 
-extern s32 D_00523EB8[];
+extern s32 D_00523EB8;
 
-extern s32 D_00523EBC[];
+extern s32 D_00523EBC;
 
-extern s32 D_00523EC0[];
+extern s32 D_00523EC0;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001A3AD0", func_001A3AD0);
 
@@ -313,10 +313,10 @@ void func_001A55D0(Obj_0019D1E0 *arg0, s32 arg1, s32 arg2)
     p->unk_245C = func_0020E5F0(p->unk_245C, arg1, 0, 0x3E7);
     p->unk_2464 = func_0020E5F0(p->unk_2464, arg2, 0, 0x1869F);
     if (arg1 > 0) {
-        D_00523EB4[0] = 0x16;
-        D_00523EB8[0] = p->unk_4;
-        D_00523EBC[0] = p->unk_2454;
-        D_00523EC0[0] = p->unk_2464;
+        D_00523EB4 = 0x16;
+        D_00523EB8 = p->unk_4;
+        D_00523EBC = p->unk_2454;
+        D_00523EC0 = p->unk_2464;
         func_00211130(0x20000);
     }
 }

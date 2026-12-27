@@ -4,27 +4,27 @@
 
 #include "game_00/obj_0017E940.h"
 
-extern int D_0051AE60[];
+extern int D_0051AE60;
 
-extern u32 D_0051AE48[];
+extern u32 D_0051AE48;
 
 void func_00183640(s32 arg0, s32 arg1);
 
-extern s32 D_0051AD38[];
+extern s32 D_0051AD38;
 
-extern s32 D_0051AD50[];
+extern s32 D_0051AD50;
 
 extern s32 D_00522DB0[];
 
 void func_0020F230();
 
-extern s32 D_0051AD48[];
+extern s32 D_0051AD48;
 
-extern s32 D_0051AD28[];
+extern s32 D_0051AD28;
 
-extern s32 D_0051AD30[];
+extern s32 D_0051AD30;
 
-extern s32 D_0051AD40[];
+extern s32 D_0051AD40;
 
 s32 func_0020F180();
 
@@ -43,11 +43,21 @@ typedef struct Obj_00183640 {
     /* 0x08 */ struct Obj_00183640 *link_8;
 } Obj_00183640;
 
+struct Obj_0017F430;
+
 typedef struct Obj_0017F3F0 {
-    u8 pad_0[0x10];
-    s32 unk_10;
-    u8 pad_14[2];
-    u16 unk_16;
+    /* 0x00 */ u8 pad_0[0x10];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ u8 pad_14[2];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u8 pad_18[8];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ u8 pad_24[0xC];
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ u8 pad_34[0x60];
+    /* 0x94 */ s32 unk_94;
+    /* 0x98 */ u8 pad_98[0x28];
+    /* 0xC0 */ struct Obj_0017F430 *unk_C0;
 } Obj_0017F3F0;
 
 void *func_0017ECC0();
@@ -129,7 +139,16 @@ typedef union Obj_0051AD58 {
     f32 f_0;
 } Obj_0051AD58;
 
-extern Obj_0051AD58 D_0051AD58[];
+extern Obj_0051AD58 D_0051AD58;
+
+typedef struct Obj_0017F430 {
+    /* 0x00 */ u8 pad_0[4];
+    /* 0x04 */ Obj_0017F3F0 *unk_4;
+    /* 0x08 */ u8 pad_8[8];
+    /* 0x10 */ s32 unk_10;
+} Obj_0017F430;
+
+void func_0015F060(void *, s32, void *);
 
 void func_0017EA40(Obj_0017E940 *arg0)
 {
@@ -138,27 +157,27 @@ void func_0017EA40(Obj_0017E940 *arg0)
     Obj_0017E940 *prev;
 
     prev = 0;
-    D_0051AD40[0] = 0;
-    for (node = (Obj_0017E940 *)D_0051AD48[0]; node != 0; node = node->next) {
+    D_0051AD40 = 0;
+    for (node = (Obj_0017E940 *)D_0051AD48; node != 0; node = node->next) {
         if (node == arg0) {
             found = func_0017E7E0(arg0, (s32)prev);
-            D_0051AD40[0] = (s32)found;
+            D_0051AD40 = (s32)found;
             if (found != 0) {
                 for (node = found->next; node != 0; node = node->next) {
-                    D_0051AD40[0] = (s32)node;
+                    D_0051AD40 = (s32)node;
                 }
             } else {
-                node = (Obj_0017E940 *)D_0051AD48[0];
+                node = (Obj_0017E940 *)D_0051AD48;
                 if (node != 0) {
-                    D_0051AD40[0] = (s32)node;
+                    D_0051AD40 = (s32)node;
                     for (node = node->next; node != 0; node = node->next) {
-                        D_0051AD40[0] = (s32)node;
+                        D_0051AD40 = (s32)node;
                     }
                 }
             }
             return;
         }
-        D_0051AD40[0] = (s32)node;
+        D_0051AD40 = (s32)node;
         prev = node;
     }
 }
@@ -168,7 +187,7 @@ void func_0017EB30(void)
     Obj_0017E940 *node;
     Obj_0017E940 *next;
 
-    node = (Obj_0017E940 *)D_0051AD48[0];
+    node = (Obj_0017E940 *)D_0051AD48;
     while (node != 0) {
         next = node->next;
         func_0017EA40(node);
@@ -178,8 +197,8 @@ void func_0017EB30(void)
 
 void func_0017EB80(void)
 {
-    func_0020F230(D_00522DB0, D_0051AD38[0]);
-    D_0051AD50[0] = 0;
+    func_0020F230(D_00522DB0, D_0051AD38);
+    D_0051AD50 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017EA40", func_0017EBB0);
@@ -188,10 +207,10 @@ void func_0017EC80(void)
 {
     u32 n;
 
-    n = D_0051AE60[0] + 1;
-    D_0051AE60[0] = n;
-    if (n > D_0051AE48[0])
-        D_0051AE48[0] = n;
+    n = D_0051AE60 + 1;
+    D_0051AE60 = n;
+    if (n > D_0051AE48)
+        D_0051AE48 = n;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017EA40", func_0017ECC0);
@@ -208,7 +227,30 @@ Obj_0017F3F0 *func_0017F3F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return o;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017EA40", func_0017F430);
+void func_0017F430(Obj_0017F3F0 *o)
+{
+    s32 v;
+    Obj_0017F430 *sub;
+
+    if (o == 0 || (!(o->unk_94 & 0x8000) && (o->unk_94 & 0x20000))) {
+        return;
+    }
+    if (o->unk_16 & 0x200) {
+        v = o->unk_10;
+        if (v == 0) {
+            return;
+        }
+        if ((o->unk_16 & 0x100) && (sub = o->unk_C0) != 0) {
+            if (sub->unk_4 == o) {
+                func_0015F060(&sub->unk_10, v, &o->unk_30);
+            }
+        } else if ((o->unk_94 & 0x2000) && (sub = o->unk_C0) != 0) {
+            func_0015F060(&sub->unk_10, v, &o->unk_30);
+        } else {
+            func_0015F060(&o->unk_20, v, &o->unk_30);
+        }
+    }
+}
 
 void func_0017F500(s32 arg0)
 {
@@ -216,23 +258,23 @@ void func_0017F500(s32 arg0)
     s32 *node;
     s32 i;
 
-    D_0051AD48[0] = 0;
-    D_0051AD50[0] = 0;
+    D_0051AD48 = 0;
+    D_0051AD50 = 0;
     pool = func_0020F180(D_00522DB0, arg0 * 0x120);
-    D_0051AD38[0] = pool;
+    D_0051AD38 = pool;
     for (i = 0; i < arg0; i++) {
         node = func_0017A820(&pool, 0x120);
         if (node == 0)
             return;
         memset(node, 0, 0x120);
-        node[0] = D_0051AD50[0];
-        D_0051AD50[0] = (s32)node;
+        node[0] = D_0051AD50;
+        D_0051AD50 = (s32)node;
     }
-    D_0051AE60[0] = 0;
-    D_0051AE48[0] = 0;
-    D_0051AD30[0] = 0;
-    D_0051AD28[0] = 0;
-    D_0051AD40[0] = 0;
+    D_0051AE60 = 0;
+    D_0051AE48 = 0;
+    D_0051AD30 = 0;
+    D_0051AD28 = 0;
+    D_0051AD40 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0017EA40", func_0017F5F0);
@@ -346,11 +388,11 @@ u8 *func_001833C0(u8 *arg0, f32 *arg1)
 // Returns the address behind them.
 u8 *func_00183420(u8 *arg0, f32 *arg1)
 {
-    D_0051AD58[0].b_0[0] = arg0[0];
-    D_0051AD58[0].b_0[1] = arg0[1];
-    D_0051AD58[0].b_0[2] = arg0[2];
-    D_0051AD58[0].b_0[3] = arg0[3];
-    *arg1 = D_0051AD58[0].f_0;
+    D_0051AD58.b_0[0] = arg0[0];
+    D_0051AD58.b_0[1] = arg0[1];
+    D_0051AD58.b_0[2] = arg0[2];
+    D_0051AD58.b_0[3] = arg0[3];
+    *arg1 = D_0051AD58.f_0;
     return arg0 + 4;
 }
 

@@ -1,11 +1,11 @@
 #include "common.h"
 #include "game_00/tbl_00523900.h"
 
-extern s32 D_0051C908[];
+extern s32 D_0051C908;
 
-extern s32 D_0051C90C[];
+extern s32 D_0051C90C;
 
-extern s32 D_0051C904[];
+extern s32 D_0051C904;
 
 extern s32 D_0051C900[];
 
@@ -36,17 +36,17 @@ int func_001B0380(void)
 
 s32 func_001B0390(void)
 {
-    return D_0051C908[0];
+    return D_0051C908;
 }
 
 s32 func_001B03A0(void)
 {
-    return D_0051C90C[0];
+    return D_0051C90C;
 }
 
 s32 func_001B03B0(void)
 {
-    return D_0051C904[0];
+    return D_0051C904;
 }
 
 s32 func_001B03C0(void)

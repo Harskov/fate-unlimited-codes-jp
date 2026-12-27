@@ -61,7 +61,7 @@ void func_0020CFD0(void *, f32 (*)[4], f32 (*)[4]);
 
 void func_00165EA0(f32 *, f32 *, void *);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 typedef struct Obj_001EB2D0 {
     /* 0x00 */ u8 unk_0[0x30];
@@ -236,8 +236,8 @@ void func_001E9410(Obj_001E91D0 *arg0, s32 arg1)
         }
         func_0015D130((void *)vec, (void *)func_0020CE80((void *)func_001A2DD0(arg0, 0)));
         arg1 = (arg1 + 2) >> 2;
-        g = D_00522D98[0][arg1 & 0x3FFF];
-        f = D_00522D98[0][(arg1 + 0x1000) & 0x3FFF];
+        g = D_00522D98[arg1 & 0x3FFF];
+        f = D_00522D98[(arg1 + 0x1000) & 0x3FFF];
         func_0020D070(vec2);
         vec2[5] = 1.0f;
         vec2[2] = -g;
@@ -276,8 +276,8 @@ void func_001E9590(Obj_001E91D0 *arg0, s32 arg1)
         }
         func_0015D130(vec, func_0020CE80((void *)func_001A2DD0(arg0, 0)));
         arg1 = (arg1 - (s32)((f32)obj->unk_4C * 182.04445f) + 2) >> 2;
-        g = D_00522D98[0][arg1 & 0x3FFF];
-        f = D_00522D98[0][(arg1 + 0x1000) & 0x3FFF];
+        g = D_00522D98[arg1 & 0x3FFF];
+        f = D_00522D98[(arg1 + 0x1000) & 0x3FFF];
         arg0->unk_F0[0][0] = f;
         arg0->unk_F0[1][0] = 0;
         arg0->unk_F0[2][0] = g;

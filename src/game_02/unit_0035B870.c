@@ -89,7 +89,7 @@ typedef struct Obj_00531F80 {
     /* 0x10 */ s32 unk_10;
 } Obj_00531F80;
 
-extern s32 D_00531F68[];
+extern s32 D_00531F68;
 
 extern s32 D_00531F70[];
 
@@ -99,7 +99,7 @@ void func_0035B870(void)
 {
     s32 i;
 
-    D_00531F68[0] = 0;
+    D_00531F68 = 0;
     memset(D_00531F70, 0, 8);
     memset(D_00531F80, 0, 0xC8);
     for (i = 0; i < 10; i++) {

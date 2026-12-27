@@ -4,7 +4,7 @@ extern s32 D_0051A630[];
 
 #include "libc.h"
 
-extern s32 D_0051A580[];
+extern s32 D_0051A580;
 
 extern s32 D_0051A590[];
 
@@ -139,8 +139,8 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015CB70);
 
 void func_0015CF10(void)
 {
-    if (D_0051A580[0] == 1) {
-        D_0051A580[0] = 0;
+    if (D_0051A580 == 1) {
+        D_0051A580 = 0;
         func_0015E8A0();
         func_0015BFC0(D_0051A578);
         func_0015C610();
@@ -152,8 +152,8 @@ void func_0015CF10(void)
 // one-time setup: guard on the init flag, then clear the two state blocks
 void func_0015CF80(void)
 {
-    if (D_0051A580[0] == 0) {
-        D_0051A580[0] = 1;
+    if (D_0051A580 == 0) {
+        D_0051A580 = 1;
         func_0015CB70();
         memset(D_00528A00, 0, 0x120);
         func_0015E900(0x500, 0xC8, 0xC8);

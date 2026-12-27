@@ -75,11 +75,7 @@ typedef struct Obj_001768D0 {
 /* free-list node: func_00177B00 pops the head of a singly linked list */
 typedef struct Node_00177B00 { struct Node_00177B00 *next; } Node_00177B00;
 
-typedef struct Node_00178060 {
-    /* 0x00 */ int unk_0;
-    /* 0x04 */ struct Node_00178060 *unk_4;
-    /* 0x08 */ struct Node_00178060 *unk_8;
-} Node_00178060;
+#include "game_00/node_00178060.h"
 
 extern Handler jtbl_003D66B0[];
 
@@ -108,17 +104,17 @@ void func_002AD8A8(void *, f32);
 
 void func_002AD090(void *);
 
-extern int D_0051ABC0[];
+extern int D_0051ABC0;
 
-extern Node_00177B00 **D_0051A8F8[];
+extern Node_00177B00 **D_0051A8F8;
 
 void *func_00177B00(Node_00177B00 **head);
 
-extern void **D_0051A8E8[];
+extern void **D_0051A8E8;
 
-extern void **D_0051A900[];
+extern void **D_0051A900;
 
-extern void **D_0051A908[];
+extern void **D_0051A908;
 
 typedef struct Obj_00177080 {
     u8 pad_0[0x1E0];
@@ -127,7 +123,7 @@ typedef struct Obj_00177080 {
     /* 0x23A8 */ int unk_23A8;
 } Obj_00177080;
 
-extern int D_0051D8A0[];
+extern int D_0051D8A0;
 
 int func_0019C690(s32);
 
@@ -144,7 +140,7 @@ typedef struct Obj_001771D0 {
 
 int func_001AD1D0(void);
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 typedef struct Obj30_00178A00 {
     u8 unk_0[0x10];
@@ -246,23 +242,23 @@ int func_00177080(Obj_00177080 *obj, int flags)
     if ((flags & 0x80000) && obj != 0 && func_0019C6F0(obj, 3) == 0)
         return 1;
     if (!(flags & 0x8000)) {
-        if (D_0051D8A0[0] & 0x200000)
+        if (D_0051D8A0 & 0x200000)
             return 1;
         if (func_0019C690(0) != 0)
             return 1;
-    } else if (obj != 0 && (D_0051D8A0[0] & 0x200000) && obj->unk_23A8 != 0) {
+    } else if (obj != 0 && (D_0051D8A0 & 0x200000) && obj->unk_23A8 != 0) {
         return 1;
     }
-    if (!(flags & 0x10000) && (D_0051D8A0[0] & 0x400))
+    if (!(flags & 0x10000) && (D_0051D8A0 & 0x400))
         return 1;
-    if ((flags & 0x20000) && (D_0051D8A0[0] & 0x400) && obj != 0 && (obj->flags & 0x2000000))
+    if ((flags & 0x20000) && (D_0051D8A0 & 0x400) && obj != 0 && (obj->flags & 0x2000000))
         return 1;
     return 0;
 }
 
 s32 func_001771D0(Obj_001771D0 *arg0, s32 arg1)
 {
-    if (D_005231C0[0] != 0) {
+    if (D_005231C0.unk_0 != 0) {
         return 1;
     }
     if ((arg1 & 0x40000) && arg0 != 0) {
@@ -276,19 +272,19 @@ s32 func_001771D0(Obj_001771D0 *arg0, s32 arg1)
         return 1;
     }
     if (!(arg1 & 0x8000)) {
-        if (D_0051D8A0[0] & 0x200000) {
+        if (D_0051D8A0 & 0x200000) {
             return 1;
         }
         if (func_0019C690(0) != 0) {
             return 1;
         }
-    } else if (arg0 != 0 && (D_0051D8A0[0] & 0x200000) && arg0->unk_23A8 != 0) {
+    } else if (arg0 != 0 && (D_0051D8A0 & 0x200000) && arg0->unk_23A8 != 0) {
         return 1;
     }
-    if (!(arg1 & 0x10000) && (D_0051D8A0[0] & 0x400)) {
+    if (!(arg1 & 0x10000) && (D_0051D8A0 & 0x400)) {
         return 1;
     }
-    if ((arg1 & 0x20000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->flags & 0x02000000)) {
+    if ((arg1 & 0x20000) && (D_0051D8A0 & 0x400) && arg0 != 0 && (arg0->flags & 0x02000000)) {
         return 1;
     }
     return 0;
@@ -339,14 +335,14 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
         Node *n = m->unk_3C[i];
 
         n->flags = src->flags & ~3;
-        D_0051ABC0[0] = 0;
+        D_0051ABC0 = 0;
         if (src->flags & 8) {
             func_002B1E28((void *)n->unk_4->unk_38, func_001785D0, n);
         } else {
             n->count = src->count;
             func_002B1E28((void *)n->unk_4->unk_38, func_00178730, n);
         }
-        if (D_0051ABC0[0] == 1)
+        if (D_0051ABC0 == 1)
             goto fail;
 
         for (k = 0; k < src->count; k++) {
@@ -358,7 +354,7 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
             for (j = 0; j < s->count; j++) {
                 Elem_001777F0 *from;
 
-                if ((e = func_00177B00(D_0051A8F8[0])) == 0)
+                if ((e = func_00177B00(D_0051A8F8)) == 0)
                     goto fail;
                 from = s->unk_8[j];
                 memset(e, 0, sizeof(Elem_001777F0));
@@ -461,12 +457,12 @@ void func_001787E0(Node *n)
         for (j = 0; j < sub->count; j++) {
             e = sub->unk_8[j];
             if (e->unk_24 != 0)
-                func_00177580(D_0051A8E8[0], (void **)e->unk_24);
-            func_00177580((void **)D_0051A8F8[0], (void **)e);
+                func_00177580(D_0051A8E8, (void **)e->unk_24);
+            func_00177580((void **)D_0051A8F8, (void **)e);
         }
-        func_00177580(D_0051A900[0], (void **)sub);
+        func_00177580(D_0051A900, (void **)sub);
     }
-    func_00177580(D_0051A908[0], (void **)n);
+    func_00177580(D_0051A908, (void **)n);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001788E0);
@@ -498,7 +494,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
     s32 j;
     s32 k;
 
-    sub = func_00177B00((Node_00177B00 **)D_0051A900[0]);
+    sub = func_00177B00((Node_00177B00 **)D_0051A900);
     if (sub == 0) {
         goto fail;
     }
@@ -510,7 +506,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
     count = geo->unk_24;
     geo->unk_8 |= 0x40;
     for (i = 0; i < count; i++) {
-        elem = func_00177B00(D_0051A8F8[0]);
+        elem = func_00177B00(D_0051A8F8);
         if (elem == 0) {
             goto fail;
         }
@@ -536,7 +532,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
                 found = 1;
             }
             if (found) {
-                if ((elem->unk_24 = (int)func_00177B00((Node_00177B00 **)D_0051A8E8[0])) == 0) {
+                if ((elem->unk_24 = (int)func_00177B00((Node_00177B00 **)D_0051A8E8)) == 0) {
                     goto fail;
                 }
                 memset(base, 0, sizeof(base));
@@ -624,10 +620,10 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
 
 fail:
     if (sub != 0) {
-        func_00177580(D_0051A900[0], (void **)sub);
+        func_00177580(D_0051A900, (void **)sub);
     }
     for (i = 0; elems[i] != 0; i++) {
-        func_00177580((void **)D_0051A8F8[0], (void **)elems[i]);
+        func_00177580((void **)D_0051A8F8, (void **)elems[i]);
     }
     return 0;
 }

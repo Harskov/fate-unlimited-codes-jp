@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 D_00532050[];
+extern s32 D_00532050;
 
-extern s32 D_00532058[];
+extern s32 D_00532058;
 
 extern s32 D_00522DB0[];
 
@@ -55,6 +55,12 @@ typedef struct Obj_00532050 {
     /* 0x0C */ Sub_00532050 *unk_C;
 } Obj_00532050;
 
+void *func_0020F180(s32 *, s32);
+
+void *func_0015A450(void *);
+
+void *func_0015A410(void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00366280);
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00366D30);
@@ -73,12 +79,12 @@ void func_00369A40(void)
 {
     s32 *node;
 
-    for (node = (s32 *)D_00532058[0]; node != 0; node = (s32 *)node[2])
+    for (node = (s32 *)D_00532058; node != 0; node = (s32 *)node[2])
         func_0020F230(D_00522DB0, node[3]);
-    func_0015A2E0(D_00532058[0]);
-    D_00532058[0] = 0;
-    func_0015A2E0(D_00532050[0]);
-    D_00532050[0] = 0;
+    func_0015A2E0(D_00532058);
+    D_00532058 = 0;
+    func_0015A2E0(D_00532050);
+    D_00532050 = 0;
 }
 
 void func_00369AB0(void)
@@ -90,7 +96,7 @@ void func_00369AB0(void)
     Sub_00532050 *sub;
     f32 f;
 
-    for (node = (Obj_00532058 *)D_00532058[0]; node != 0; node = node->next) {
+    for (node = (Obj_00532058 *)D_00532058; node != 0; node = node->next) {
         obj = node->unk_C;
         src = obj->unk_0;
         obj->unk_10 += (src->unk_24 - obj->unk_10) * src->unk_30;
@@ -98,7 +104,7 @@ void func_00369AB0(void)
         if (func_0020E740(0.0f, 100.0f) < src->unk_28) {
             obj->unk_10 += src->unk_2C;
         }
-        for (link = (Obj_00532050 *)D_00532050[0]; link != 0; link = link->next) {
+        for (link = (Obj_00532050 *)D_00532050; link != 0; link = link->next) {
             sub = link->unk_C;
             if (sub->unk_6C != 0 && *sub->unk_6C != 0) {
                 f = obj->unk_10 * 4.0f;
@@ -118,10 +124,32 @@ int func_00369C10(s32 arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_00366280", func_00369C20);
+void func_00369C20(s32 arg0, Elem_00532058 *arg1)
+{
+    Obj_00532058 *p;
+    Sub_00532058 *obj;
+    s32 i;
+
+    p = (void *)D_00532058;
+    for (i = 0; i < arg0; i++) {
+        obj = func_0020F180(D_00522DB0, sizeof(Sub_00532058));
+        if (obj == 0) {
+            return;
+        }
+        p = func_0015A450(p);
+        if (p == 0) {
+            return;
+        }
+        p->unk_C = obj;
+        obj->unk_0 = arg1++;
+        obj->unk_10 = obj->unk_0->unk_24;
+        obj->unk_14 = 0;
+    }
+    D_00532058 = (s32)func_0015A410(p);
+}
 
 void func_00369CE0(void)
 {
-    D_00532050[0] = 0;
-    D_00532058[0] = 0;
+    D_00532050 = 0;
+    D_00532058 = 0;
 }

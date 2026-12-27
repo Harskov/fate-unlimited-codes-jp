@@ -12,7 +12,7 @@ void func_00165EA0(f32 *, f32 *, f32 *);
 
 void func_0015EE20(f32 *, f32, f32, f32);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 typedef struct Obj_00257050 {
     /* 0x00 */ u32 flags;
@@ -80,7 +80,7 @@ void func_00257050(Obj_00257050 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg
             func_00165EE0(vec, vec);
         }
 
-        f = (f32)((s32)(255.0f * fabsf(D_00522D98[0][((((s32)(182.04445f * (360.0f * vec[0] + 360.0f * vec[2]))) + 2) >> 2) & 0x3FFF])) ^ 0xFF);
+        f = (f32)((s32)(255.0f * fabsf(D_00522D98[((((s32)(182.04445f * (360.0f * vec[0] + 360.0f * vec[2]))) + 2) >> 2) & 0x3FFF])) ^ 0xFF);
 
         arg4[0] = arg3[0] + f;
         if (arg4[0] > 255.0f)

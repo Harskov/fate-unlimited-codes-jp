@@ -19,9 +19,9 @@ extern s32 D_00500BC0[];
 
 extern Obj_0051D8B0 D_0051D8B0;
 
-extern s32 D_005239E4[];
+extern s32 D_005239E4;
 
-extern s32 D_0051ECC8[];
+extern s32 D_0051ECC8;
 
 extern s32 D_0051ECD0[];
 
@@ -66,12 +66,12 @@ s32 func_001CF030(s32 arg0, s32 arg1)
         break;
     case 2:
     case 9:
-        result = D_00500AA0[D_005239E4[0]][arg1];
+        result = D_00500AA0[D_005239E4][arg1];
         break;
     case 3:
     case 4:
     case 5:
-        result = D_00500BA0[D_005239E4[0]];
+        result = D_00500BA0[D_005239E4];
         break;
     case 7:
         if (obj->unk_24 < 2) {
@@ -132,7 +132,7 @@ void func_001CF2E0(void)
     s32 j;
 
     memset(D_0051ECD0, 0, 0x50);
-    D_0051ECC8[0] = 0;
+    D_0051ECC8 = 0;
     total = func_0020E850(8, 9);
     for (count = 0; count < total; count++) {
         for (;;) {
@@ -160,8 +160,8 @@ s32 func_001CF410(void)
     s32 idx;
     s32 result;
 
-    idx = D_0051ECC8[0] + 1;
-    D_0051ECC8[0] = idx;
+    idx = D_0051ECC8 + 1;
+    D_0051ECC8 = idx;
     result = idx < 0x14 ? D_0051ECD0[idx] : 0;
     if (result == 0xC && func_001C86F0(0x20B) == 0) {
         result = 0;

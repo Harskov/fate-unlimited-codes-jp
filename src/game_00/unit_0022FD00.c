@@ -69,7 +69,7 @@ typedef struct Obj_0022FE80 {
     /* 0x18 */ s32 unk_18;
 } Obj_0022FE80;
 
-extern Obj_0022FE80 *D_0051D8B4[];
+extern Obj_0022FE80 *D_0051D8B4;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022FD00", func_0022FD00);
 
@@ -80,11 +80,11 @@ s32 func_0022FE80(s32 arg0)
     s32 result;
 
     result = arg0;
-    if (result > 0x32 && result < 0x34 && D_0051D8B4[0] != 0 && D_0051D8B4[0]->unk_C > 0) {
-        if (D_0051D8B4[0]->unk_18 == 2) {
+    if (result > 0x32 && result < 0x34 && D_0051D8B4 != 0 && D_0051D8B4->unk_C > 0) {
+        if (D_0051D8B4->unk_18 == 2) {
             result = 0x34;
         }
-        if (D_0051D8B4[0]->unk_18 == 9) {
+        if (D_0051D8B4->unk_18 == 9) {
             result = 0x35;
         }
     }

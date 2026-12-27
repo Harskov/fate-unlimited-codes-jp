@@ -2,9 +2,9 @@
 #include "game_01/unit_00302130.h"
 #include "game_01/unit_00302178.h"
 
-extern s32 D_00522D30[];
+extern s32 D_00522D30;
 
-extern s32 D_00522D34[];
+extern s32 D_00522D34;
 
 typedef struct Obj_002024C0 {
     u8 pad[0x10];
@@ -28,21 +28,21 @@ f32 func_00185FF0(f32);
 
 f32 func_00186000(f32);
 
-extern f32 D_0051FE50[];
+extern f32 D_0051FE50;
 
-extern f32 D_0051FE54[];
+extern f32 D_0051FE54;
 
-extern f32 D_0051FE90[];
+extern f32 D_0051FE90;
 
-extern f32 D_0051FE94[];
+extern f32 D_0051FE94;
 
-extern f32 D_0051FED0[];
+extern f32 D_0051FED0;
 
-extern f32 D_0051FED4[];
+extern f32 D_0051FED4;
 
-extern f32 D_0051FF10[];
+extern f32 D_0051FF10;
 
-extern f32 D_0051FF14[];
+extern f32 D_0051FF14;
 
 s32 func_00202120(void);
 
@@ -56,30 +56,30 @@ typedef struct Obj_00201620 {
 
 void *func_00209AA0(void);
 
-extern s32 D_0051FE10[];
+extern s32 D_0051FE10;
 
-extern s32 D_0051FE14[];
+extern s32 D_0051FE14;
 
-extern s32 D_0051FE18[];
+extern s32 D_0051FE18;
 
-extern s32 D_0051FE1C[];
+extern s32 D_0051FE1C;
 
-extern s32 D_0051FE20[];
+extern s32 D_0051FE20;
 
 void func_00201620(s32 arg0, s32 arg1)
 {
     Obj_00201620 *obj;
     s32 flags;
 
-    flags = (D_0051FE10[0] & ~0x2B) | 1;
-    D_0051FE10[0] = flags;
+    flags = (D_0051FE10 & ~0x2B) | 1;
+    D_0051FE10 = flags;
     if (flags & 0x10) {
         obj = func_00209AA0();
-        D_0051FE20[0] = (obj->unk_2 << 0x10) | (obj->unk_0 | (obj->unk_1 << 8));
+        D_0051FE20 = (obj->unk_2 << 0x10) | (obj->unk_0 | (obj->unk_1 << 8));
     }
-    D_0051FE14[0] = arg0;
-    D_0051FE18[0] = arg1;
-    D_0051FE1C[0] = 0;
+    D_0051FE14 = arg0;
+    D_0051FE18 = arg1;
+    D_0051FE1C = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00201620", func_002016C0);
@@ -149,24 +149,24 @@ int func_00202050(void)
 
 void func_00202060(void)
 {
-    D_0051FE50[0] = func_00186000(0.0f);
-    D_0051FE54[0] = func_00185FF0(0.0f);
-    D_0051FE90[0] = func_00186000(0.0f);
-    D_0051FE94[0] = func_00185FF0(func_00202130());
-    D_0051FED0[0] = func_00186000(func_00202120());
-    D_0051FED4[0] = func_00185FF0(0.0f);
-    D_0051FF10[0] = func_00186000(func_00202120());
-    D_0051FF14[0] = func_00185FF0(func_00202130());
+    D_0051FE50 = func_00186000(0.0f);
+    D_0051FE54 = func_00185FF0(0.0f);
+    D_0051FE90 = func_00186000(0.0f);
+    D_0051FE94 = func_00185FF0(func_00202130());
+    D_0051FED0 = func_00186000(func_00202120());
+    D_0051FED4 = func_00185FF0(0.0f);
+    D_0051FF10 = func_00186000(func_00202120());
+    D_0051FF14 = func_00185FF0(func_00202130());
 }
 
 s32 func_00202120(void)
 {
-    return D_00522D30[0];
+    return D_00522D30;
 }
 
 s32 func_00202130(void)
 {
-    return D_00522D34[0];
+    return D_00522D34;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00201620", func_00202140);

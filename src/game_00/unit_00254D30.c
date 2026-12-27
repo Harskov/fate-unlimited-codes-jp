@@ -4,7 +4,7 @@
 
 s32 sceSifLoadModule(const char *path, s32 argc, const char *argv);
 
-extern s32 D_00529900[];
+extern s32 D_00529900;
 
 void func_00255450();
 
@@ -34,9 +34,7 @@ typedef struct Obj_00254E80 {
 
 extern Obj_00254E80 D_005299D0[];
 
-extern s32 D_00529D90[];
-
-extern s32 D_00529D94[];
+#include "game_00/obj_00529D90.h"
 
 void func_0015B6E0();
 
@@ -63,17 +61,17 @@ typedef struct Obj_00523AF0 {
 
 extern Obj_00523AF0 D_00523AF0[];
 
-extern s32 D_00523BC0[];
+extern s32 D_00523BC0;
 
-extern s32 D_00523BC4[];
+extern s32 D_00523BC4;
 
-extern s32 D_00523BC8[];
+extern s32 D_00523BC8;
 
-extern s32 D_00523BCC[];
+extern s32 D_00523BCC;
 
-extern s32 D_00523BD0[];
+extern s32 D_00523BD0;
 
-extern s32 D_00523BD4[];
+extern s32 D_00523BD4;
 
 extern s32 D_003DF908[];
 
@@ -238,12 +236,12 @@ void func_00255550(s32 arg0)
 
 s32 func_00255590(void)
 {
-    return D_00529900[0];
+    return D_00529900;
 }
 
 void func_002555A0(void)
 {
-    D_00529900[0] = 1;
+    D_00529900 = 1;
     memset(D_005299D0, 0, 0x3B8);
     memset(D_00529950, 0, 0x80);
     func_002554A0();
@@ -251,9 +249,9 @@ void func_002555A0(void)
     func_0015B6E0();
     func_00255520();
     func_00253B70();
-    memset(D_00529D90, 0, 0x20);
-    D_00529D90[0] = 1;
-    D_00529D94[0] = 0;
+    memset(&D_00529D90, 0, sizeof(D_00529D90));
+    D_00529D90.unk_0 = 1;
+    D_00529D90.unk_4 = 0;
     memset(D_00529910, 0, 8);
     func_00254C20(5, 1.0f);
     func_00254C20(0, 1.0f);
@@ -269,12 +267,12 @@ void func_002556C0(s32 arg0)
 {
     s32 i;
 
-    D_00523BC0[0] = 1;
-    D_00523BC4[0] = 1;
-    D_00523BC8[0] = 0;
-    D_00523BCC[0] = 0;
-    D_00523BD0[0] = 0;
-    D_00523BD4[0] = 1;
+    D_00523BC0 = 1;
+    D_00523BC4 = 1;
+    D_00523BC8 = 0;
+    D_00523BCC = 0;
+    D_00523BD0 = 0;
+    D_00523BD4 = 1;
     for (i = 0; i < 16; i++) {
         D_00523AF0[0].unk_E8[i] = 0;
     }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u32 D_0051D8A0[];
+extern u32 D_0051D8A0;
 
 typedef struct Obj_0018A100 {
     /* 0x00 */ u8 unk_0[0x74];
@@ -23,7 +23,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_0031C7C0", func_0031CFB0);
 
 int func_0031DE80(void)
 {
-    u32 v = D_0051D8A0[0] & 0x9000000;
+    u32 v = D_0051D8A0 & 0x9000000;
     return (v != 0) ^ 1;
 }
 

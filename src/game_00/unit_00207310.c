@@ -1,19 +1,19 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00522C40[];
+extern s32 D_00522C40;
 
-extern s32 D_00522C50[];
+extern s32 D_00522C50;
 
-extern s32 D_00522C48[];
+extern s32 D_00522C48;
 
-extern s32 D_003D7B90[];
+extern s32 D_003D7B90;
 
-extern s32 D_003D7B98[];
+extern s32 D_003D7B98;
 
-extern s32 D_003D7BA0[];
+extern s32 D_003D7BA0;
 
-extern s32 D_003D7BA8[];
+extern s32 D_003D7BA8;
 
 extern char gFormat_501960[];
 
@@ -50,18 +50,18 @@ typedef struct Elem_00522C60 {
     u8 pad_8[0x80];
 } Elem_00522C60;
 
-extern Elem_00522C60 *D_00522C60[];
+extern Elem_00522C60 *D_00522C60;
 
 s32 func_00207640(void);
 
 s32 func_00207310(void)
 {
-    return D_00522C40[0];
+    return D_00522C40;
 }
 
 void func_00207320(s32 arg0)
 {
-    D_00522C40[0] = arg0;
+    D_00522C40 = arg0;
     switch (arg0) {
     case 0:
         break;
@@ -87,7 +87,7 @@ void func_00207380(s32 arg0)
 
 char *func_002073D0(void)
 {
-    sprintf(D_00522C20, gFormat_501960, D_003D7B90[0], D_003D7B98[0], D_003D7BA0[0], D_003D7BA8[0]);
+    sprintf(D_00522C20, gFormat_501960, D_003D7B90, D_003D7B98, D_003D7BA0, D_003D7BA8);
     sprintf(D_00522BE0, gFormat_501970, D_00522C20);
     return D_00522C20;
 }
@@ -107,8 +107,8 @@ s32 func_00207640(void)
     s32 i;
 
     total = 0;
-    for (i = 0; i < D_00522C48[0]; i++) {
-        sub = D_00522C60[0][i].unk_4;
+    for (i = 0; i < D_00522C48; i++) {
+        sub = D_00522C60[i].unk_4;
         if (sub != 0) {
             total += sub->unk_C;
         }
@@ -118,10 +118,10 @@ s32 func_00207640(void)
 
 s32 func_00207690(void)
 {
-    return D_00522C50[0];
+    return D_00522C50;
 }
 
 s32 func_002076A0(void)
 {
-    return D_00522C48[0];
+    return D_00522C48;
 }

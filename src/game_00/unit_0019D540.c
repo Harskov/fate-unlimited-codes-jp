@@ -11,7 +11,7 @@
 #include "libc.h"
 #include "game_00/func_0019D540.h"
 
-extern int D_0051C860[];
+extern int D_0051C860;
 
 Node0051C858 *func_0019D850(Node0051C858 *arg0);
 
@@ -142,7 +142,7 @@ void func_0019D6E0(int *p)
 
 int func_0019D750(void)
 {
-    return D_0051C860[0];
+    return D_0051C860;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019D540", func_0019D760);

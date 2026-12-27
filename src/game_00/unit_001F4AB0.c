@@ -3,7 +3,7 @@
 
 extern s32 D_00501678[];
 
-extern s32 D_0051FA30[];
+extern s32 D_0051FA30;
 
 extern s32 D_00522DB0[];
 
@@ -18,7 +18,7 @@ typedef struct Obj_001F5500 {
     void *unk_1A0;
 } Obj_001F5500;
 
-extern s16 D_0051FAC0[];
+extern s16 D_0051FAC0;
 
 void func_00179380();
 
@@ -55,7 +55,7 @@ typedef struct Obj_001F5980 {
     /* 0x08 */ struct Obj_001F5980 *next;
 } Obj_001F5980;
 
-extern Obj_001F5980 *D_0051FACC[];
+extern Obj_001F5980 *D_0051FACC;
 
 extern f32 D_0051FA80[][4];
 
@@ -336,9 +336,9 @@ s32 func_001F5980(s32 arg0)
 
     if (arg0 < 0)
         return 0;
-    if (arg0 >= D_0051FAC0[0])
+    if (arg0 >= D_0051FAC0)
         return 0;
-    p = D_0051FACC[0];
+    p = D_0051FACC;
     i = 0;
     while (p->unk_0 != 1) {
         if (i == arg0)
@@ -351,24 +351,24 @@ s32 func_001F5980(s32 arg0)
 
 void func_001F59E0(s32 arg0)
 {
-    D_0051FAC0[0]--;
+    D_0051FAC0--;
     func_00179380(arg0 + 4);
 }
 
 void func_001F5A00(s32 arg0)
 {
-    D_0051FAC0[0]++;
+    D_0051FAC0++;
     func_001795F0(arg0, arg0 + 4, D_0051FAC4);
 }
 
 void func_001F5A30(void)
 {
-    D_0051FA30[0] = (s32)func_001FF000(D_00501678, 0x04000040);
+    D_0051FA30 = (s32)func_001FF000(D_00501678, 0x04000040);
 }
 
 void func_001F5A60(void)
 {
-    D_0051FAC0[0] = 0;
+    D_0051FAC0 = 0;
     func_00178060(D_0051FAC4);
     func_0020D070(D_0051FA80);
     func_0020D070(D_0051FA40);

@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern s32 D_0051F9A8[];
+extern s32 D_0051F9A8;
 
-extern s32 D_0051F9B0[];
+extern s32 D_0051F9B0;
 
-extern s32 D_0051F9B8[];
+extern s32 D_0051F9B8;
 
-extern s32 D_0051F9C0[];
+extern s32 D_0051F9C0;
 
 #include "game_00/func_002B1E28.h"
 
@@ -32,7 +32,7 @@ typedef struct Obj_001EBC20 {
     s8 *unk_38;
 } Obj_001EBC20;
 
-extern Obj_001EBC20 *D_0051FA30[];
+extern Obj_001EBC20 *D_0051FA30;
 
 void func_001EB6C0(Obj_001EB6C0 *arg0, s32 arg1)
 {
@@ -93,7 +93,7 @@ s8 func_001EBC20(void *arg0, s32 arg1)
     s8 *data;
     s8 value;
 
-    obj = D_0051FA30[0];
+    obj = D_0051FA30;
     if (obj != 0 && arg1 < 0x40) {
         data = obj->unk_38;
         if (data == 0) {
@@ -109,18 +109,18 @@ s8 func_001EBC20(void *arg0, s32 arg1)
 // returns item number arg1 (from 0) of those func_002B1E28 passes to func_001EBCC0 for arg0, or 0 when there are fewer
 s32 func_001EBC70(void *arg0, s32 arg1)
 {
-    D_0051F9B8[0] = 0;
-    D_0051F9B0[0] = 0;
-    D_0051F9A8[0] = arg1;
+    D_0051F9B8 = 0;
+    D_0051F9B0 = 0;
+    D_0051F9A8 = arg1;
     func_002B1E28(arg0, (void (*)())func_001EBCC0, 0);
-    return D_0051F9B8[0];
+    return D_0051F9B8;
 }
 
 s32 func_001EBCC0(s32 arg0)
 {
-    if (D_0051F9B0[0] == D_0051F9A8[0])
-        D_0051F9B8[0] = arg0;
-    D_0051F9B0[0] += 1;
+    if (D_0051F9B0 == D_0051F9A8)
+        D_0051F9B8 = arg0;
+    D_0051F9B0 += 1;
     return arg0;
 }
 
@@ -129,30 +129,30 @@ s32 func_001EBCC0(s32 arg0)
 // the global func_002B1E28 fills in
 s32 func_001EBD10(u32 *arg0, s32 arg1, s32 arg2)
 {
-    D_0051F9C0[0] = arg2;
-    D_0051F9B8[0] = 0;
-    D_0051F9B0[0] = 0;
-    D_0051F9A8[0] = arg1;
+    D_0051F9C0 = arg2;
+    D_0051F9B8 = 0;
+    D_0051F9B0 = 0;
+    D_0051F9A8 = arg1;
     if (arg0[0] & 0x100000)
         func_002B1E28((void *)arg0[0xE], (void (*)())func_001EBDC0, 0);
     else
         func_002B1E28((void *)arg0[0xE], (void (*)())func_001EBD90, 0);
-    return D_0051F9B8[0];
+    return D_0051F9B8;
 }
 
 s32 *func_001EBD90(s32 *arg0)
 {
-    if (D_0051F9C0[0] == arg0[1])
-        D_0051F9B8[0] = (s32)arg0;
+    if (D_0051F9C0 == arg0[1])
+        D_0051F9B8 = (s32)arg0;
     return arg0;
 }
 
 s32 func_001EBDC0(s32 arg0)
 {
-    if (D_0051F9B0[0] == D_0051F9A8[0]) {
-        D_0051F9B8[0] = arg0;
+    if (D_0051F9B0 == D_0051F9A8) {
+        D_0051F9B8 = arg0;
     }
-    D_0051F9B0[0] += 1;
+    D_0051F9B0 += 1;
     return arg0;
 }
 

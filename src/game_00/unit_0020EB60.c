@@ -36,7 +36,7 @@ typedef struct Obj_0020EB60 {
     /* 0x10 */ void *unk_10;
 } Obj_0020EB60;
 
-extern s32 D_00522DA0[];
+extern s32 D_00522DA0;
 
 typedef struct Obj_0020EFF0 {
     /* 0x00 */ struct Obj_0020EFF0 *next;
@@ -44,6 +44,12 @@ typedef struct Obj_0020EFF0 {
     /* 0x08 */ u32 unk_8;
     /* 0x0C */ int unk_C;
 } Obj_0020EFF0;
+
+typedef struct Obj_0020EDE0 {
+    u8 unk_0[0x4];
+    /* 0x04 */ Obj_0020F0E0 unk_4;
+    /* 0x14 */ s32 unk_14;
+} Obj_0020EDE0;
 
 /* Links count blocks after the header into a list. Each block holds size bytes plus
    the 4-byte link, rounded up to 16. The last block's link is cleared. */
@@ -103,7 +109,35 @@ s32 func_0020ECF0(s32 arg0, s32 arg1, char *arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020ED50);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020EDE0);
+// counts the nodes of the circular list starting at unk_4 whose flags word is 0, when unk_14 is set;
+// a flags word other than 0, 1, 3 or 5 faults on purpose by writing to address 1
+u32 func_0020EDE0(Obj_0020EDE0 *p)
+{
+    Obj_0020F0E0 *node;
+    u32 count;
+
+    if (p->unk_14 != 0) {
+        node = &p->unk_4;
+        count = 0;
+        do {
+            switch (node->flags) {
+            case 0:
+                count++;
+                break;
+            case 1:
+            case 3:
+            case 5:
+                break;
+            default:
+                *(long long *)1 = 0;
+                break;
+            }
+            node = node->link_0;
+        } while (node != &p->unk_4);
+        return count;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020EB60", func_0020EE60);
 
@@ -154,7 +188,7 @@ void *func_0020EFF0(s32 arg0, s32 arg1)
     if (((end + 0x3F) & ~0x3F) - end != 0) {
         arg1 += 0x40 - (((end + 0x3F) & ~0x3F) - end);
     }
-    arg1 += D_00522DA0[0];
+    arg1 += D_00522DA0;
     if (best != 0 && best_size >= arg1 + 0x20) {
         node = (Obj_0020EFF0 *)(end - arg1 - 0x10);
         node->unk_C = 5;

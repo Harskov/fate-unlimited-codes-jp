@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_00524798[];
+extern s32 D_00524798;
 
 void func_002186C0(s32);
 
@@ -13,7 +13,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0024B270", func_0024BD20);
 u32 *func_0024C200(s32 arg0, s32 arg1, u32 *arg2)
 {
     if (((*arg2 >> 8) & 0xFF) == 0) {
-        func_002186C0(D_00524798[0]);
+        func_002186C0(D_00524798);
         arg2 = arg2 + 1;
     }
     return arg2;

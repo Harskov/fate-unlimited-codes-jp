@@ -25,7 +25,7 @@ void func_002052F0();
 
 void func_0020CFD0(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 extern char D_00501A60[];
 
@@ -107,8 +107,8 @@ void func_0020BF40(f32 (*arg0)[4], s32 arg1, s32 arg2)
     f32 c;
 
     i = (arg2 + 2) >> 2;
-    s = D_00522D98[0][i & 0x3FFF];
-    c = D_00522D98[0][(i + 0x1000) & 0x3FFF];
+    s = D_00522D98[i & 0x3FFF];
+    c = D_00522D98[(i + 0x1000) & 0x3FFF];
 
     switch (arg1) {
     case 0:
@@ -168,8 +168,8 @@ void func_0020C060(f32 (*arg0)[4], s32 arg1, s32 arg2)
     f32 c;
 
     i = (arg2 + 2) >> 2;
-    s = D_00522D98[0][i & 0x3FFF];
-    c = D_00522D98[0][(i + 0x1000) & 0x3FFF];
+    s = D_00522D98[i & 0x3FFF];
+    c = D_00522D98[(i + 0x1000) & 0x3FFF];
 
     switch (arg1) {
     case 0:

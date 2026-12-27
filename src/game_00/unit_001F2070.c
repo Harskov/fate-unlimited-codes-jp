@@ -212,7 +212,7 @@ void func_001F2860(Obj_001F2860 *arg0, s32 arg1, s32 arg2)
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F28B0);
 
 // Returns 1 when the name that func_002ABCA0 gives begins with "hira_", otherwise 0
-s32 func_001F2CA0(Obj_001F2CA0 *arg0)
+s32 func_001F2CA0(Obj_001F2CA0 *arg0, s32 arg1)
 {
     Sub_001F2CA0 *sub = arg0->unk_18;
     s8 *name;

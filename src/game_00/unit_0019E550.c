@@ -56,7 +56,7 @@ typedef struct Obj_001A2620 {
     /* 0x24 */ s32 unk_24;
 } Obj_001A2620;
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_0019DA00(Obj *o);
 
@@ -283,7 +283,7 @@ s32 func_001A1270(Obj *o)
 
     if (!(flags & 0x2))
         return -1;
-    if (D_0051D8A0[0] & 0x400)
+    if (D_0051D8A0 & 0x400)
         return -1;
     bits = o->flags_1E0;
     if (!(bits & 0x100000) && (bits & 0x2000))
@@ -380,7 +380,7 @@ s32 func_001A1980(Obj_001A2680 *arg0)
     func_001AA630(arg0);
     func_001AA110(arg0);
     func_001B3960(arg0);
-    if ((D_0051D8A0[0] & 1) && (D_0051D8A0[0] & 0x8004)) {
+    if ((D_0051D8A0 & 1) && (D_0051D8A0 & 0x8004)) {
         arg0->unk_1F0 |= 0x10;
     }
     return 1;
@@ -425,31 +425,17 @@ s32 func_001A1B80(Obj_001A1B80 *arg0)
         if (p2->unk_10 >= 0 && p2->unk_10 != arg0->unk_22A) {
             return 0;
         }
-        i = 0;
-        while (1) {
+        for (i = 0; i < 2; i++) {
             v = p2->unk_14[i];
-            if (v >= 0) {
-                if (func_00333720(arg0, v) == 0) {
-                    return 0;
-                }
-                goto block_26;
+            if (v >= 0 && func_00333720(arg0, v) == 0) {
+                return 0;
             }
-block_26:
-            ;
             v = p2->unk_1C[i];
-            if (v >= 0) {
-                if (func_00333720(arg0, v) != 0) {
-                    return 0;
-                }
-                goto block_30;
-            }
-block_30:
-            ;
-            i++;
-            if (i >= 2) {
-                return 1;
+            if (v >= 0 && func_00333720(arg0, v) != 0) {
+                return 0;
             }
         }
+        return 1;
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_0051D728[];
+extern s32 D_0051D728;
 
 typedef struct Entry {
     char pad[0x20];
@@ -142,7 +142,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B3DA0", func_001B4150);
 
 void func_001B4240(Obj_001B4240 *o)
 {
-    D_0051D728[0] -= 1;
+    D_0051D728 -= 1;
     o->unk_14 = -1;
 }
 
@@ -181,13 +181,13 @@ s32 func_001B42A0(void)
             o = e->unk_0;
         }
     } while (found != 0);
-    D_0051D728[0] += 1;
+    D_0051D728 += 1;
     return id;
 }
 
 void func_001B4320(void)
 {
-    D_0051D728[0] = 0;
+    D_0051D728 = 0;
 }
 
 void func_001B4330(Holder *arg0, s32 arg1, s32 arg2, s32 arg3)

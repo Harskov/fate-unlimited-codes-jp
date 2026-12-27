@@ -18,11 +18,11 @@ void func_002535E0(int id, u16 time, void *arg);
 
 int func_00253500(Obj_00253500 *arg0, int arg1);
 
-extern s32 gSemaId[];
+extern s32 gSemaId;
 
-extern s32 gSemaId_3DF8F8[];
+extern s32 gSemaId_3DF8F8;
 
-extern s32 D_00529538[];
+extern s32 D_00529538;
 
 extern Obj_00253500 D_00529660;
 
@@ -57,16 +57,16 @@ int SleepThread(void);
 
 void func_002535E0(int id, u16 time, void *arg);
 
-extern s32 D_00529548[];
+extern s32 D_00529548;
 
 typedef struct Obj_00253740 {
     u8 pad_0[0xC];
     /* 0x0C */ s16 unk_C;
 } Obj_00253740;
 
-extern s32 D_00529540[];
+extern s32 D_00529540;
 
-extern s32 D_00529550[];
+extern s32 D_00529550;
 
 extern s32 D_00529658[];
 
@@ -93,25 +93,25 @@ int func_002530F0(int arg0)
     Obj_00529560 *p;
     u32 data;
 
-    i = D_00529548[0];
+    i = D_00529548;
     p = &D_00529560[i];
     if (p->unk_0 >= 0) {
         return -1;
     }
     data = (arg0 & 0xFF) << 16;
     p->unk_0 = (data & 0xFFFFFF) | 0x4A000000;
-    D_00529548[0] = (i + 1) % 32;
+    D_00529548 = (i + 1) % 32;
     return 0;
 }
 
 int func_00253160(void)
 {
-    s32 i = D_00529548[0];
+    s32 i = D_00529548;
     Obj_00529560 *p = &D_00529560[i];
 
     if (p->unk_0 < 0) {
         p->unk_0 = 0x40000000;
-        D_00529548[0] = (i + 1) % 32;
+        D_00529548 = (i + 1) % 32;
         return 0;
     }
     return -1;
@@ -126,7 +126,7 @@ int func_002533B0(void)
     s32 param[6];
     int sema;
 
-    if (D_00529538[0] != 0) {
+    if (D_00529538 != 0) {
         return 0;
     }
     func_002534A0();
@@ -139,21 +139,21 @@ int func_002533B0(void)
     param[5] = 0;
     param[2] = 1;
     param[1] = 1;
-    if (gSemaId[0] < 0) {
+    if (gSemaId < 0) {
         sema = CreateSema(param);
         if (sema <= 0) {
             return -1;
         }
-        gSemaId[0] = sema;
+        gSemaId = sema;
     }
-    if (gSemaId_3DF8F8[0] < 0) {
+    if (gSemaId_3DF8F8 < 0) {
         sema = CreateSema(param);
         if (sema <= 0) {
             return -1;
         }
-        gSemaId_3DF8F8[0] = sema;
+        gSemaId_3DF8F8 = sema;
     }
-    D_00529538[0] = 1;
+    D_00529538 = 1;
     return 0;
 }
 
@@ -162,9 +162,9 @@ void func_002534A0(void)
     int i;
     s32 *p;
 
-    D_00529540[0] = 0;
-    D_00529550[0] = 0;
-    D_00529548[0] = 0;
+    D_00529540 = 0;
+    D_00529550 = 0;
+    D_00529548 = 0;
     i = 0x1F;
     for (p = D_00529658; i >= 0; i--) {
         *p = -1;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_005231D8[];
+extern s32 D_005231D8;
 
 typedef struct Obj_00210CA0 {
     u8 unk_0[8];
@@ -16,7 +16,7 @@ typedef struct Obj_00210D40 {
     /* 0x0C */ void **unk_C;
 } Obj_00210D40;
 
-extern s32 D_005231F0[];
+extern s32 D_005231F0;
 
 void func_00210E70();
 
@@ -42,9 +42,9 @@ s32 func_00210FB0(Obj_00210E10 *arg0, s32 arg1, s32 arg2);
 
 extern s32 D_005231E0[];
 
-extern s32 D_005231E8[];
+extern s32 D_005231E8;
 
-extern s32 D_005231EC[];
+extern s32 D_005231EC;
 
 extern s32 D_00522DB0[];
 
@@ -163,10 +163,10 @@ static s32 func_00210E10(Obj_00210E10 *arg0)
     if (arg0->unk_10 == 0) {
         return 0;
     }
-    if (D_005231E8[0] != arg0->unk_18) {
+    if (D_005231E8 != arg0->unk_18) {
         return 0;
     }
-    if (D_005231EC[0] >= 0 && D_005231EC[0] != arg0->unk_1C) {
+    if (D_005231EC >= 0 && D_005231EC != arg0->unk_1C) {
         return 0;
     }
     return 1;
@@ -184,7 +184,7 @@ void func_00210F70(Obj_00210F70 *o)
 
 s32 func_00210F90(s32 arg0, s32 arg1, s32 arg2)
 {
-    return func_00210FB0((Obj_00210E10 *)(D_005231F0[0] + arg0 * 48), arg1, arg2);
+    return func_00210FB0((Obj_00210E10 *)(D_005231F0 + arg0 * 48), arg1, arg2);
 }
 
 s32 func_00210FB0(Obj_00210E10 *arg0, s32 arg1, s32 arg2)
@@ -192,7 +192,7 @@ s32 func_00210FB0(Obj_00210E10 *arg0, s32 arg1, s32 arg2)
     s32 result;
 
     result = -1;
-    D_005231D8[0] = 0;
+    D_005231D8 = 0;
     do {
         arg0 = (void *)arg0->unk_0;
         if (arg0->unk_8 == 0) {
@@ -202,7 +202,7 @@ s32 func_00210FB0(Obj_00210E10 *arg0, s32 arg1, s32 arg2)
             func_00210D90(arg0);
         }
         result = arg0->unk_8(func_00210CA0((Obj_00210CA0 *)arg0), arg1);
-    } while (arg2 == 0 || D_005231D8[0] < arg2);
+    } while (arg2 == 0 || D_005231D8 < arg2);
     func_00210F70((Obj_00210F70 *)D_005231E0);
     return result;
 }
@@ -226,20 +226,20 @@ s32 func_00211070(void *arg0, s32 arg1)
 
 void func_00211110(int a, int b)
 {
-    func_00210E70(D_005231F0[0], a, b);
+    func_00210E70(D_005231F0, a, b);
 }
 
 void func_00211130(int v)
 {
-    func_00210E70(D_005231F0[0], v, 0);
+    func_00210E70(D_005231F0, v, 0);
 }
 
 s32 func_00211150(void)
 {
-    return D_005231D8[0];
+    return D_005231D8;
 }
 
 void func_00211160(int v)
 {
-    D_005231D8[0] = v;
+    D_005231D8 = v;
 }

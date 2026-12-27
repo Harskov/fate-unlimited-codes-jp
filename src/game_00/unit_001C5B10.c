@@ -3,7 +3,7 @@
 
 extern s32 D_0051D7F0[];
 
-extern s32 D_0051D800[];
+extern s32 D_0051D800;
 
 extern s32 D_0051D860[];
 
@@ -42,7 +42,7 @@ extern Obj_00531B60 D_00531B60[];
 #include "game_00/tbl_0051D890.h"
 #include "game_00/obj_0019D1E0.h"
 
-extern s32 D_0051D894[];
+extern s32 D_0051D894;
 
 void *func_0020F180(s32 *arg0, s32 arg1);
 
@@ -108,7 +108,7 @@ void func_0015A2E0(void *);
 
 void func_001C5D60(Obj_0019D1E0 *);
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 s32 func_001C5B10(Obj_001C5B10 *arg0, s32 arg1)
 {
@@ -224,7 +224,7 @@ void func_001C64A0(void)
     Node0051C858 *p;
     s32 i;
 
-    if (D_0051D8A0[0] & 2) {
+    if (D_0051D8A0 & 2) {
         for (i = 0; i < 2; i++) {
             for (p = D_0051C858[i]->next; p != 0; p = p->next) {
                 func_001C5D60(p->unk_0);
@@ -333,7 +333,7 @@ void func_001C6720(void)
 void func_001C67F0(void)
 {
     memset(D_0051D7F0, 0, 0x64);
-    D_0051D800[0] = 0x40000000;
+    D_0051D800 = 0x40000000;
     memset(D_0051D860, 0, 0x28);
 }
 
@@ -352,7 +352,7 @@ void func_001C68C0(void)
 
     v = D_0051D890.unk_0[0].flags | 0x80;
     D_0051D890.unk_0[0].flags = v;
-    switch (D_0051D894[0]) {
+    switch (D_0051D894) {
     case 7:
         D_0051D890.unk_0[0].flags &= ~0x80;
         return;

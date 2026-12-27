@@ -9,19 +9,19 @@ int DisableIntc(int intc);
 
 s32 RemoveIntcHandler(s32 cause, s32 handler_id);
 
-extern s32 gHandlerId[];
+extern s32 gHandlerId;
 
 void func_002E5AC8();
 
 void func_002E5E40();
 
-extern s32 D_00522D6C[];
+extern s32 D_00522D6C;
 
-extern s32 D_00522D70[];
+extern s32 D_00522D70;
 
-extern s32 D_00522D74[];
+extern s32 D_00522D74;
 
-extern s32 D_00522D78[];
+extern s32 D_00522D78;
 
 void *func_0020A590(s32 arg0, s32 arg1, s32 arg2);
 
@@ -152,11 +152,11 @@ void func_0020BC10(f32 *arg0, f32 *arg1);
 // fills the four handler slots with the timer-0 callbacks and returns the first slot's address
 s32 *func_0020A540(void)
 {
-    D_00522D6C[0] = (s32)func_0020A640;
-    D_00522D70[0] = (s32)func_0020A610;
-    D_00522D74[0] = (s32)func_0020A5F0;
-    D_00522D78[0] = (s32)func_0020A590;
-    return D_00522D6C;
+    D_00522D6C = (s32)func_0020A640;
+    D_00522D70 = (s32)func_0020A610;
+    D_00522D74 = (s32)func_0020A5F0;
+    D_00522D78 = (s32)func_0020A590;
+    return &D_00522D6C;
 }
 
 void *func_0020A590(s32 arg0, s32 arg1, s32 arg2)
@@ -193,7 +193,7 @@ void *func_0020A640(s32 arg0, s32 arg1)
 void func_0020A650(void)
 {
     DisableIntc(9);
-    RemoveIntcHandler(9, gHandlerId[0]);
+    RemoveIntcHandler(9, gHandlerId);
     func_002E5AC8();
     func_002E5E40();
 }

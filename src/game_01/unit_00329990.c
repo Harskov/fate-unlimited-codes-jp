@@ -5,7 +5,7 @@
 #include "game_01/obj_00326DB0.h"
 #include "libc.h"
 
-extern s32 D_00531998[];
+extern s32 D_00531998;
 
 typedef struct Obj_0032C980_B {
     /* 0x00 */ s32 counter;
@@ -52,7 +52,7 @@ typedef struct Elem_0032C890 {
     u8 pad_8[0x368];
 } Elem_0032C890;
 
-extern Elem_0032C890 **D_00531988[];
+extern Elem_0032C890 **D_00531988;
 
 s32 func_0020E4A0(s32, s32, s32, s32);
 
@@ -60,7 +60,7 @@ s32 func_0020E5F0(s32, s32, s32, s32);
 
 s32 func_00329990(void)
 {
-    return D_00531998[0];
+    return D_00531998;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00329990", func_003299A0);
@@ -95,7 +95,7 @@ void func_0032C890(Obj_0032C890 *arg0)
     if (sub == 0 || table == 0) {
         return;
     }
-    elem = &(*D_00531988[0])[sub->unk_0];
+    elem = &(*D_00531988)[sub->unk_0];
     arg0->unk_2E4--;
     if (arg0->unk_2E4 > 0) {
         return;
@@ -154,7 +154,7 @@ void func_0032D1C0(Obj_00326DB0 *arg0)
         mean[2] = sum.unk_4[2] / n;
     } else {
         func_0019AE60();
-        func_0015D130(mean, D_0051E444[0]->unk_84);
+        func_0015D130(mean, D_0051E444->unk_84);
     }
     if (*flags & 1) {
         mean[1] = 0.0f;

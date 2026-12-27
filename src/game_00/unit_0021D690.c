@@ -12,7 +12,7 @@ extern s32 D_00527820[];
 
 extern void func_0021D030(void *);
 
-extern s32 gChangeThreadPriorityResult[];
+extern s32 gChangeThreadPriorityResult;
 
 void RotateThreadReadyQueue(s32);
 
@@ -20,15 +20,15 @@ extern s32 D_003DF610[];
 
 extern s32 D_003DF630[];
 
-extern s32 D_005275A8[];
+extern s32 D_005275A8;
 
-extern s32 D_005275B8[];
+extern s32 D_005275B8;
 
-extern s32 D_005275C0[];
+extern s32 D_005275C0;
 
 extern s32 D_005275D0[];
 
-extern s32 D_00527940[];
+extern s32 D_00527940;
 
 void func_00209A30(s32, s32);
 
@@ -64,11 +64,11 @@ void FlushCache(s32);
 
 extern s32 D_00527880[];
 
-extern s32 D_00527948[];
+extern s32 D_00527948;
 
 extern s32 D_00527950[];
 
-extern s32 D_00527998[];
+extern s32 D_00527998;
 
 void func_0021E040();
 
@@ -78,25 +78,25 @@ void func_0021E340();
 
 extern s32 D_00527800[];
 
-extern s32 gAddDmacHandlerResult[];
+extern s32 gAddDmacHandlerResult;
 
-extern s32 gCreateThreadResult[];
+extern s32 gCreateThreadResult;
 
-extern s32 D_005279A0[];
+extern s32 D_005279A0;
 
-extern s32 D_005279A8[];
+extern s32 D_005279A8;
 
-extern s32 D_005279B0[];
+extern s32 D_005279B0;
 
-extern s32 D_005279B8[];
+extern s32 D_005279B8;
 
-extern s32 D_005279C8[];
+extern s32 D_005279C8;
 
-extern s32 D_005279D0[];
+extern s32 D_005279D0;
 
-extern s32 D_005279D8[];
+extern s32 D_005279D8;
 
-extern s32 D_005279E0[];
+extern s32 D_005279E0;
 
 extern s32 _gp[];
 
@@ -179,7 +179,7 @@ extern u64 D_003DF5E0[2];
 
 extern s32 D_00527630[];
 
-extern u64 D_00527650[];
+extern u64 D_00527650;
 
 void *func_00120950(s32, s32);
 
@@ -214,15 +214,15 @@ typedef struct Obj_0021D690 {
     /* 0x1AB40 */ u8 unk_1AB40[0x1AB00];
 } Obj_0021D690;
 
-extern s32 D_00527580[];
+extern s32 D_00527580;
 
-extern s32 D_00527588[];
+extern s32 D_00527588;
 
-extern s32 D_00527590[];
+extern s32 D_00527590;
 
-extern volatile s32 D_00527598[];
+extern volatile s32 D_00527598;
 
-extern volatile s32 D_005275A0[];
+extern volatile s32 D_005275A0;
 
 extern s32 D_00527720[];
 
@@ -269,10 +269,10 @@ int func_0021D690(void)
 
     chan = sceDmaGetChan(2);
     func_0013E810(0);
-    if (D_00527580[0] != 0) {
-        D_00527588[0]++;
-        D_005275A0[0] = sceGsSyncPath(1, 0);
-        if (D_005275A0[0] == 0) {
+    if (D_00527580 != 0) {
+        D_00527588++;
+        D_005275A0 = sceGsSyncPath(1, 0);
+        if (D_005275A0 == 0) {
             p = func_00221000(D_00527800);
             if (p == 0) {
                 asm {
@@ -282,25 +282,25 @@ int func_0021D690(void)
                 return 0;
             }
             /* bit 13 of the GS CSR (0x12001000): the field being displayed */
-            D_00527598[0] = (*(volatile u64 *)0x12001000 >> 13) & 1;
-            if (D_00527598[0] & 1) {
+            D_00527598 = (*(volatile u64 *)0x12001000 >> 13) & 1;
+            if (D_00527598 & 1) {
                 address = func_0021D870((u32)D_00527720);
             } else {
                 address = func_0021D870((u32)D_00527630);
             }
             /* Both coordinates use the GS origin at 2048. */
-            func_00102520(address, 0x800, 0x800, D_00527598[0] ^ 1);
-            if (D_00527598[0] == 0 && p->unk_0 == 2) {
+            func_00102520(address, 0x800, 0x800, D_00527598 ^ 1);
+            if (D_00527598 == 0 && p->unk_0 == 2) {
                 sceGsSwapDBuff(D_005275D0, 0);
                 sceGsSyncPath(0, 0);
                 sceDmaSend(chan, p->unk_40);
                 p->unk_0 = 1;
-            } else if (D_00527598[0] == 1 && p->unk_0 == 1) {
+            } else if (D_00527598 == 1 && p->unk_0 == 1) {
                 sceGsSwapDBuff(D_005275D0, 1);
                 sceGsSyncPath(0, 0);
                 sceDmaSend(chan, p->unk_1AB40);
                 p->unk_0 = 0;
-                D_00527590[0] = 1;
+                D_00527590 = 1;
             }
         }
     }
@@ -346,7 +346,7 @@ void func_0021DC80(s32 r, s32 g, s32 b, s32 w, s32 h)
     D_00527620.w0.unk_0_60 = 1;
     D_00527620.w0.unk_8_0 = 0xE;
     sceGsSetDefDrawEnv(D_00527630, 0, w, ((h / 2 + 31) / 32 + (h + 31) / 32) * 64, 0, 0);
-    D_00527650[0] = 0;
+    D_00527650 = 0;
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsPutDrawEnv(&D_00527620);
@@ -393,7 +393,7 @@ void func_0021DF50(Obj_0021DF50 *arg0)
 
 int func_0021DFE0(Obj_0021E0F0 *arg0)
 {
-    if (D_00527940[0] != -1 && D_00527940[0] < arg0->unk_08) {
+    if (D_00527940 != -1 && D_00527940 < arg0->unk_08) {
         return 1;
     }
     return 0;
@@ -417,36 +417,36 @@ void func_0021E0F0(s32 arg0)
     /* the DMAC's D_CTRL and D_STAT registers */
     *(s32 *)0x1000E000 |= 3;
     *(s32 *)0x1000E010 = 4;
-    func_0021F160(D_00527998[0]);
+    func_0021F160(D_00527998);
     sceMpegInit();
-    func_00220EE0(D_00527880, D_005279C8[0], 0x13D800, D_005279B0[0], D_005279D0[0], 0x100, D_005279A0[0], 0x200);
-    if (D_005275A8[0] != 0) {
-        func_0021D510(D_00527820, D_005279B8[0], 0xC000, 0x6000);
+    func_00220EE0(D_00527880, D_005279C8, 0x13D800, D_005279B0, D_005279D0, 0x100, D_005279A0, 0x200);
+    if (D_005275A8 != 0) {
+        func_0021D510(D_00527820, D_005279B8, 0xC000, 0x6000);
     }
-    mpegAddStrCallback(D_00527880, 0, 0, func_0021EEE0, (void *)D_00527998[0]);
-    if (D_005275A8[0] != 0) {
-        mpegAddStrCallback(D_00527880, 2, 0, func_0021EE00, (void *)D_00527998[0]);
+    mpegAddStrCallback(D_00527880, 0, 0, func_0021EEE0, (void *)D_00527998);
+    if (D_005275A8 != 0) {
+        mpegAddStrCallback(D_00527880, 2, 0, func_0021EE00, (void *)D_00527998);
     }
-    func_002211B0(D_00527800, func_0021D870(D_005279E0[0]), D_005279D8[0], 2);
+    func_002211B0(D_00527800, func_0021D870(D_005279E0), D_005279D8, 2);
     param.unk_20 = 0;
     param.unk_04 = func_00220C20;
-    param.unk_08 = D_005279A8[0];
+    param.unk_08 = D_005279A8;
     param.unk_0C = 0x4000;
-    param.unk_14 = gChangeThreadPriorityResult[0];
+    param.unk_14 = gChangeThreadPriorityResult;
     param.unk_10 = _gp;
-    gCreateThreadResult[0] = CreateThread(&param);
-    StartThread(gCreateThreadResult[0], D_00527880);
+    gCreateThreadResult = CreateThread(&param);
+    StartThread(gCreateThreadResult, D_00527880);
     while (!func_0021F650(D_00527950, arg0)) {
         DelayThread(0x1046);
     }
     sceGsSyncVCallback(func_0021D690);
-    gAddDmacHandlerResult[0] = AddDmacHandler(2, func_0021D640, 0);
+    gAddDmacHandlerResult = AddDmacHandler(2, func_0021D640, 0);
     EnableDmac(2);
 }
 
 s32 func_0021E300(void)
 {
-    if (D_005275A8[0] != 0) {
+    if (D_005275A8 != 0) {
         return func_0021D1C0(D_00527820);
     }
     return 1;
@@ -454,7 +454,7 @@ s32 func_0021E300(void)
 
 void func_0021E330(void)
 {
-    RotateThreadReadyQueue(gChangeThreadPriorityResult[0]);
+    RotateThreadReadyQueue(gChangeThreadPriorityResult);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E340);
@@ -462,9 +462,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E340);
 s32 func_0021E760(s32 arg0)
 {
     func_0021E0F0(arg0);
-    func_0021E340(D_00527880, D_00527998[0], D_00527950);
+    func_0021E340(D_00527880, D_00527998, D_00527950);
     func_0021E040();
-    return D_00527948[0];
+    return D_00527948;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E7B0);
@@ -473,20 +473,20 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E8E0);
 
 void func_0021EB20(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_00209A30(D_00524798[0], 1);
+    func_00209A30(D_00524798, 1);
     func_00209910();
     func_0020A260(0);
     sceGsResetPath();
     sceDmaReset(1);
     sceGsResetGraph(0, 1, 2, 1);
-    D_005275C0[0] = 0xE0;
-    D_005275B8[0] = 0xE0;
+    D_005275C0 = 0xE0;
+    D_005275B8 = 0xE0;
     func_0021DC80(0, 0, 0, 0x280, 0x1C0);
-    sceGsSetDefDBuff(D_005275D0, 0, 0x280, (s16)D_005275C0[0], 0, 0, 1);
+    sceGsSetDefDBuff(D_005275D0, 0, 0x280, (s16)D_005275C0, 0, 0, 1);
     FlushCache(0);
     func_0015B6A0();
     func_0015AF90(0, 0x1E);
-    if (D_005275A8[0] == 0) {
+    if (D_005275A8 == 0) {
         func_00254760(3, D_003DF630[arg0], 0, 0, 1.0f, 0.0f, 1);
         for (;;) {
             if (func_002543F0(0) == 3) {
@@ -496,7 +496,7 @@ void func_0021EB20(s32 arg0, s32 arg1, s32 arg2)
             DelayThread(0x40D8);
         }
     }
-    D_00527940[0] = 0xF;
+    D_00527940 = 0xF;
     func_0021E7B0(D_003DF610[arg0]);
     sceGsSyncPath(0, 0);
     func_0020A260(1);
@@ -513,7 +513,15 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021EEE0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F000);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021F040);
+// Stores in *arg1 the address where the ring buffer's filled bytes start and returns
+// how many bytes are filled; an empty buffer leaves *arg1 unchanged.
+s32 func_0021F040(Obj_0021F0A0 *arg0, u8 **arg1)
+{
+    if (arg0->unk_460004 != 0) {
+        *arg1 = &arg0->unk_0[(arg0->unk_460008 + (arg0->unk_460000 - arg0->unk_460004)) % arg0->unk_460008];
+    }
+    return arg0->unk_460004;
+}
 
 s32 func_0021F0A0(Obj_0021F0A0 *arg0, s32 arg1)
 {

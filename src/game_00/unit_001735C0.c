@@ -8,7 +8,7 @@
 
 extern int D_00522E20[];
 
-extern int D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 extern int D_00523AF0[];
 
@@ -16,18 +16,18 @@ extern int D_00523D50[];
 
 extern s32 D_0051AC50[];
 
-extern s32 D_0051AC54[];
+extern s32 D_0051AC54;
 
-extern s32 D_0051AC58[];
+extern s32 D_0051AC58;
 
-extern s32 D_0051AC5C[];
+extern s32 D_0051AC5C;
 
 #include "libc.h"
 #include "game_00/unit_001735C0.h"
 
 void func_00176490(int a, int b, int c, int d);
 
-extern void (*D_0052C158[])(int, int);
+extern void (*D_0052C158)(s32, s32);
 
 void func_00202010(s32);
 
@@ -177,7 +177,7 @@ void func_00176140(int kind, void **out)
         *out = D_00523AF0;
         break;
     case 40:
-        *out = D_005231C0;
+        *out = &D_005231C0;
         break;
     case 41:
         *out = &D_0051D890;
@@ -219,8 +219,8 @@ void func_001761F0(unsigned int arg0)
                 break;
             }
         } else {
-            p1 = D_0051AC54[0];
-            p2 = D_0051AC58[0];
+            p1 = D_0051AC54;
+            p2 = D_0051AC58;
         }
         if (arg0 & 0x80) {
             p0 = (arg0 >> 11) & 3;
@@ -230,7 +230,7 @@ void func_001761F0(unsigned int arg0)
         if (arg0 & 0x100) {
             p3 = (arg0 >> 13) & 3;
         } else {
-            p3 = D_0051AC5C[0];
+            p3 = D_0051AC5C;
         }
         func_00176490(p0, p1, p2, p3);
     }
@@ -256,36 +256,36 @@ void func_001762D0(int arg0, int arg1, int arg2, int arg3)
         break;
     }
 
-    D_0051AC54[0] = arg1;
+    D_0051AC54 = arg1;
     switch (arg1) {
     case 0:
-        D_0052C158[0](6, 0);
+        D_0052C158(6, 0);
         break;
     case 1:
-        D_0052C158[0](6, 1);
+        D_0052C158(6, 1);
         break;
     }
 
-    D_0051AC58[0] = arg2;
+    D_0051AC58 = arg2;
     switch (arg2) {
     case 0:
-        D_0052C158[0](8, 0);
+        D_0052C158(8, 0);
         break;
     case 1:
-        D_0052C158[0](8, 1);
+        D_0052C158(8, 1);
         break;
     }
 
-    D_0051AC5C[0] = arg3;
+    D_0051AC5C = arg3;
     switch (arg3) {
     case 0:
-        D_0052C158[0](0x14, 1);
+        D_0052C158(0x14, 1);
         break;
     case 1:
-        D_0052C158[0](0x14, 2);
+        D_0052C158(0x14, 2);
         break;
     case 2:
-        D_0052C158[0](0x14, 3);
+        D_0052C158(0x14, 3);
         break;
     }
 }
@@ -313,41 +313,41 @@ void func_00176490(int a, int b, int c, int d)
         }
     }
 
-    if (D_0051AC54[0] != b) {
-        D_0051AC54[0] = b;
+    if (D_0051AC54 != b) {
+        D_0051AC54 = b;
         switch (b) {
         case 0:
-            D_0052C158[0](6, 0);
+            D_0052C158(6, 0);
             break;
         case 1:
-            D_0052C158[0](6, 1);
+            D_0052C158(6, 1);
             break;
         }
     }
 
-    if (D_0051AC58[0] != c) {
-        D_0051AC58[0] = c;
+    if (D_0051AC58 != c) {
+        D_0051AC58 = c;
         switch (c) {
         case 0:
-            D_0052C158[0](8, 0);
+            D_0052C158(8, 0);
             break;
         case 1:
-            D_0052C158[0](8, 1);
+            D_0052C158(8, 1);
             break;
         }
     }
 
-    if (D_0051AC5C[0] != d) {
-        D_0051AC5C[0] = d;
+    if (D_0051AC5C != d) {
+        D_0051AC5C = d;
         switch (d) {
         case 0:
-            D_0052C158[0](0x14, 1);
+            D_0052C158(0x14, 1);
             break;
         case 1:
-            D_0052C158[0](0x14, 2);
+            D_0052C158(0x14, 2);
             break;
         case 2:
-            D_0052C158[0](0x14, 3);
+            D_0052C158(0x14, 3);
             break;
         }
     }
@@ -388,7 +388,7 @@ void func_00176880(void)
 {
     memset(D_0051AC50, 0, 0x10);
     D_0051AC50[0] = 0;
-    D_0051AC54[0] = 0;
-    D_0051AC58[0] = 0;
-    D_0051AC5C[0] = 0;
+    D_0051AC54 = 0;
+    D_0051AC58 = 0;
+    D_0051AC5C = 0;
 }

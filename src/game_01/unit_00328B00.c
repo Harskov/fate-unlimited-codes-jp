@@ -44,9 +44,9 @@ extern s32 D_005319A4[];
 
 extern s32 D_00522DB0[];
 
-extern s32 D_00531990[];
+extern s32 D_00531990;
 
-extern s32 D_00531B50[];
+extern s32 D_00531B50;
 
 void func_0020F230();
 
@@ -56,9 +56,9 @@ void func_00329050();
 
 void func_00329960(void);
 
-extern s32 D_005244C4[];
+extern s32 D_005244C4;
 
-extern s32 D_00523DAC[];
+extern s32 D_00523DAC;
 
 void func_00211130(s32);
 
@@ -114,7 +114,7 @@ typedef struct Elem_00531B20 {
 
 extern Elem_00531B20 D_00531B20[];
 
-extern Obj_00328D10 *D_00531998[];
+extern Obj_00328D10 *D_00531998;
 
 s32 func_003291D0(s32 *arg0, s32 arg1, s32 arg2);
 
@@ -181,9 +181,9 @@ typedef struct Node_00328DD0 {
 
 void *func_00328EA0(s32, s32, s32);
 
-/* With arg1 set, calls func_00328BE0(0, arg1) and keeps D_00531998[0] across the call (bit 0 also sets *arg0 to 0xF0;
+/* With arg1 set, calls func_00328BE0(0, arg1) and keeps D_00531998 across the call (bit 0 also sets *arg0 to 0xF0;
    bits 0x1F8 skip the call). With arg1 clear, moves *arg0 from 0xF0 or 0 to 1, or from 1 calls func_00328D10
-   and clears D_00531998[0]; any other value of *arg0 returns at once. */
+   and clears D_00531998; any other value of *arg0 returns at once. */
 s32 func_00328B00(s32 *arg0, s32 arg1)
 {
     Obj_00328D10 *saved;
@@ -191,13 +191,13 @@ s32 func_00328B00(s32 *arg0, s32 arg1)
     if (arg1 != 0) {
         if (arg1 & 1) {
             *arg0 = 0xF0;
-            saved = D_00531998[0];
+            saved = D_00531998;
             func_00328BE0(0, arg1);
-            D_00531998[0] = saved;
+            D_00531998 = saved;
         } else if ((arg1 & 0x1F8) == 0) {
-            saved = D_00531998[0];
+            saved = D_00531998;
             func_00328BE0(0, arg1);
-            D_00531998[0] = saved;
+            D_00531998 = saved;
         }
         return 0;
     }
@@ -208,7 +208,7 @@ s32 func_00328B00(s32 *arg0, s32 arg1)
         break;
     case 1:
         func_00328D10(0, 0);
-        D_00531998[0] = 0;
+        D_00531998 = 0;
         break;
     case 0xF0:
         *arg0 = 1;
@@ -245,7 +245,7 @@ void func_00328D10(s32 arg0, s32 arg1)
         while (entry->unk_0 != (Obj_00328D10 *)1) {
             next = entry->next;
             obj = entry->unk_0;
-            D_00531998[0] = obj;
+            D_00531998 = obj;
             if (func_003291D0(&obj->unk_C, arg1, 0) == 0) {
                 func_00329120(obj, 1);
             }
@@ -335,20 +335,20 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329050);
 void func_00329120(Obj_00328D10 *arg0, s32 arg1)
 {
     if (arg1 & 2) {
-        D_00531998[0] = arg0;
+        D_00531998 = arg0;
         arg0->unk_C = 0xF0;
         func_003291D0(&arg0->unk_C, 0, 0);
     }
     if (arg1 & 1) {
         func_00179380(&arg0->unk_44);
     }
-    func_00177580((void **)D_00531B50[0], (void **)arg0);
+    func_00177580((void **)D_00531B50, (void **)arg0);
 }
 
 void func_003291B0(s32 arg0)
 {
-    D_00523DAC[0] = 0x3E9;
-    D_005244C4[0] = arg0;
+    D_00523DAC = 0x3E9;
+    D_005244C4 = arg0;
     func_00211130(0x8000);
 }
 
@@ -440,9 +440,9 @@ void func_003297B0(s32 arg0)
         func_00329720(i, 0);
     }
     func_00329960();
-    func_0020F230(D_00522DB0, D_00531B50[0]);
-    func_00210D60(D_00531990[0]);
-    D_00531990[0] = 0;
+    func_0020F230(D_00522DB0, D_00531B50);
+    func_00210D60(D_00531990);
+    D_00531990 = 0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00328B00", func_00329830);

@@ -8,7 +8,7 @@ void func_0016CFD0(void *dst, void *src, f32 scale);
 
 f32 func_0016E8F0();
 
-extern u16 *D_00522D88[];
+extern u16 *D_00522D88;
 
 s32 func_0020DDA0(f32 x);
 
@@ -228,7 +228,7 @@ s32 func_0020DDA0(f32 x)
     } else {
         i = (s32)(v - 0.5f);
     }
-    return D_00522D88[0][i];
+    return D_00522D88[i];
 }
 
 s32 func_0020DE10(void *arg0, s32 arg1, s32 arg2, s32 arg3)

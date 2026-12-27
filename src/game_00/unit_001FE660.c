@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 D_003D7A90[];
+extern s32 D_003D7A90;
 
-extern s16 D_0051FDE8[];
+#include "game_00/obj_0051FDE0.h"
 
 extern s32 D_00522DB0[];
 
@@ -18,7 +18,7 @@ void func_00200690();
 #include "libc.h"
 #include "game_00/unit_001FE660.h"
 
-extern s32 D_0051FDD8[];
+extern s32 D_0051FDD8;
 
 extern char *strchr(const char *s, int c);
 
@@ -33,24 +33,12 @@ void func_002D0B70(void *arg0);
 
 extern int strcmp(const char *a, const char *b);
 
-extern s32 D_0051FDE0[];
-
-typedef struct Obj_001FEFC0 {
-    /* 0x00 */ s32 unk_0;
-    /* 0x04 */ s32 unk_4;
-    /* 0x08 */ struct Obj_001FEFC0 *next;
-} Obj_001FEFC0;
-
-extern Obj_001FEFC0 *D_0051FDF8[];
-
 typedef struct Obj_00200A90 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ u8 unk_4[0xC];
     /* 0x10 */ u8 unk_10[0x20];
     /* 0x30 */ s32 unk_30;
 } Obj_00200A90;
-
-extern s32 D_0051FDEC[];
 
 int func_00200E30(int arg0);
 
@@ -67,10 +55,6 @@ typedef struct Obj_00200580 {
 void *func_00177B00(void **);
 
 void func_001795F0(void *, void *, void *);
-
-extern s32 D_0051FDE4[];
-
-extern s32 D_0051FDF0[];
 
 typedef struct Obj_00200BB0 {
     /* 0x00 */ u8 unk_0[0x30];
@@ -126,12 +110,12 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEDF0);
 
 s32 func_001FEEE0(void)
 {
-    return D_003D7A90[0];
+    return D_003D7A90;
 }
 
 s32 func_001FEEF0(s32 arg0)
 {
-    D_003D7A90[0] = arg0;
+    D_003D7A90 = arg0;
     return arg0;
 }
 
@@ -144,11 +128,11 @@ void *func_001FEFB0(s32 arg0, s32 arg1)
 
 void func_001FEFC0(s32 arg0)
 {
-    Obj_001FEFC0 *p;
+    Node_00178060 *p;
 
-    p = D_0051FDF8[0];
+    p = D_0051FDE0.unk_10.unk_8;
     while (p->unk_0 != 1) {
-        p = p->next;
+        p = p->unk_8;
     }
 }
 
@@ -192,33 +176,53 @@ void func_002003C0(char *dst, char *src)
 
 s16 func_00200420(void)
 {
-    return D_0051FDE8[0];
+    return D_0051FDE0.unk_8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_00200430);
+// Returns the first word of node arg0 (counted from 0) in the list at 0x10 of D_0051FDE0. Returns 0 if the block has no
+// pool at 0xC, arg0 is not below the number at 0xA, or the walk first reaches the end node, whose first word is 1.
+s32 func_00200430(s32 arg0)
+{
+    Node_00178060 *node;
+    Node_00178060 *next;
+    s32 i;
+
+    i = 0;
+    if (D_0051FDE0.unk_C == 0)
+        return 0;
+    if (arg0 >= D_0051FDE0.unk_A)
+        return 0;
+    for (node = D_0051FDE0.unk_10.unk_8; node->unk_0 != 1; node = next) {
+        next = node->unk_8;
+        if (i == arg0)
+            return node->unk_0;
+        i++;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_002004B0);
 
 s32 func_00200550(s32 arg0, s32 arg1)
 {
     if (arg1 == 0)
-        D_0051FDD8[0] = arg0;
-    return D_0051FDD8[0];
+        D_0051FDD8 = arg0;
+    return D_0051FDD8;
 }
 
 void *func_00200580(char *arg0)
 {
     Obj_00200580 *obj;
 
-    D_0051FDE8[0]++;
-    obj = func_00177B00((void **)D_0051FDEC[0]);
+    D_0051FDE0.unk_8++;
+    obj = func_00177B00(D_0051FDE0.unk_C);
     if (obj == 0) {
         *(s64 *)1 = 0;
     }
-    func_001795F0(obj, obj->unk_4, D_0051FDF0);
+    func_001795F0(obj, obj->unk_4, &D_0051FDE0.unk_10);
     func_002003C0((char *)obj->unk_10, arg0);
     obj->unk_0 = 0;
-    obj->unk_30 = D_0051FDE4[0];
+    obj->unk_30 = D_0051FDE0.unk_4;
     obj->unk_38 = 0;
     obj->unk_34 = 1;
     memset(obj->unk_3C, 0, 0xCU);
@@ -227,8 +231,8 @@ void *func_00200580(char *arg0)
 
 s32 func_00200630(s32 arg0)
 {
-    s32 old = D_0051FDE0[0];
-    D_0051FDE0[0] = arg0 & 0xFFF08000;
+    s32 old = D_0051FDE0.unk_0;
+    D_0051FDE0.unk_0 = arg0 & 0xFFF08000;
     return old;
 }
 
@@ -246,18 +250,18 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_002009A0);
 s32 func_00200A90(char *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     Obj_00200A90 *sub;
-    Obj_001FEFC0 *p;
+    Node_00178060 *p;
     s32 kind;
-    Obj_001FEFC0 *next;
+    Node_00178060 *next;
     s32 n;
 
     n = 0;
-    if (D_0051FDEC[0] == 0) {
+    if (!D_0051FDE0.unk_C) {
         return 0;
     }
     kind = func_00200E30(arg1);
-    for (p = D_0051FDF8[0]; p->unk_0 != 1; p = next) {
-        next = p->next;
+    for (p = D_0051FDE0.unk_10.unk_8; p->unk_0 != 1; p = next) {
+        next = p->unk_8;
         sub = (void *)p->unk_0;
         if (arg3 >= 0 && sub->unk_30 != arg3) {
             continue;
@@ -272,18 +276,18 @@ s32 func_00200A90(char *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 s32 func_00200BB0(s32 arg0, s32 arg1, s32 arg2)
 {
-    Obj_001FEFC0 *node;
-    Obj_001FEFC0 *next;
+    Node_00178060 *node;
+    Node_00178060 *next;
     Obj_00200BB0 *obj;
     s32 count;
     s32 key;
 
     count = 0;
-    if (!D_0051FDEC[0]) {
+    if (!D_0051FDE0.unk_C) {
         return 0;
     }
-    for (node = D_0051FDF8[0]; node->unk_0 != 1; node = next) {
-        next = node->next;
+    for (node = D_0051FDE0.unk_10.unk_8; node->unk_0 != 1; node = next) {
+        next = node->unk_8;
         obj = (Obj_00200BB0 *)node->unk_0;
         if (arg2 >= 0 && obj->unk_30 != arg2) {
             continue;

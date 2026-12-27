@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern short D_0051F350[];
+#include "game_00/obj_0051F350.h"
 
-extern void (*D_0052C158[])(int, int);
+extern void (*D_0052C158)(s32, s32);
 
 typedef struct Obj_001E7870 {
     u8 unk_0;
@@ -54,7 +54,7 @@ void func_001E8C60(void *);
 
 void func_001E8BC0(void *);
 
-extern u32 D_00523AFC[];
+extern u32 D_00523AFC;
 
 typedef struct Obj_001E7A40 {
     /* 0x00 */ s32 flags;
@@ -120,8 +120,8 @@ void func_001E79D0(int *arg0, s32 arg1)
         func_00302160(0);
         func_00302178(0);
     }
-    if (D_0051F350[0] != 0) {
-        D_0052C158[0](0xE, 0);
+    if (D_0051F350.unk_0 != 0) {
+        D_0052C158(0xE, 0);
     }
 }
 
@@ -133,12 +133,12 @@ void func_001E7A40(Obj_001E7A40 *arg0, s32 arg1)
     if ((arg0->flags & 0x400003) || v == 0) {
         return;
     }
-    D_0051F350[0] = 1;
-    if (!(D_00523AFC[0] & 0x80) || (arg0->flags & 0x10)) {
-        D_0051F350[0] = 0;
+    D_0051F350.unk_0 = 1;
+    if (!(D_00523AFC & 0x80) || (arg0->flags & 0x10)) {
+        D_0051F350.unk_0 = 0;
     }
-    if (D_0051F350[0] != 0) {
-        D_0052C158[0](0xE, 1);
+    if (D_0051F350.unk_0 != 0) {
+        D_0052C158(0xE, 1);
     }
     if (!(arg0->flags & 8)) {
         func_00202010(1);
@@ -149,9 +149,9 @@ void func_001E7A40(Obj_001E7A40 *arg0, s32 arg1)
         func_00201E40(1);
     }
     if (arg0->flags & 0x200) {
-        D_0052C158[0](0x14, 1);
+        D_0052C158(0x14, 1);
     } else {
-        D_0052C158[0](0x14, 2);
+        D_0052C158(0x14, 2);
     }
     if (arg0->flags & 0x1000) {
         func_00302160(1);
@@ -172,11 +172,11 @@ void func_001E7BB0(Obj_001E7BB0 *arg0, s32 arg1)
     }
     sub = arg0->unk_1A0[arg1].unk_C;
     func_001E8C60(arg0);
-    if (!(D_00523AFC[0] & 0x80) || (arg0->flags & 0x10)) {
+    if (!(D_00523AFC & 0x80) || (arg0->flags & 0x10)) {
         w = 0;
     }
     if (w != 0) {
-        D_0052C158[0](0xE, 1);
+        D_0052C158(0xE, 1);
     }
     if (arg0->flags & 0x1000) {
         func_00302160(1);
@@ -190,7 +190,7 @@ void func_001E7BB0(Obj_001E7BB0 *arg0, s32 arg1)
         func_00302178(0);
     }
     if (w != 0) {
-        D_0052C158[0](0xE, 0);
+        D_0052C158(0xE, 0);
     }
     func_001E8BC0(arg0);
 }

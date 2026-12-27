@@ -2,11 +2,11 @@
 #include "types.h"
 #include "game_00/tbl_0051D890.h"
 
-extern u32 D_0051D8A0[];
+extern u32 D_0051D8A0;
 
-extern s32 D_0051E438[];
+extern s32 D_0051E438;
 
-extern u32 D_00523AFC[];
+extern u32 D_00523AFC;
 
 #include "libc.h"
 
@@ -43,9 +43,9 @@ typedef struct Obj_00522E90 {
 
 extern Obj_00522E90 D_00522E90[];
 
-extern s32 D_0051D894[];
+extern s32 D_0051D894;
 
-extern s32 D_005239C8[];
+extern s32 D_005239C8;
 
 typedef struct Obj_0051D8B0 {
     u8 unk_0[0x28];
@@ -66,17 +66,7 @@ extern Obj_0019D040 *func_0019D040(s32 arg0);
 
 extern void func_001C7B30(void *arg0);
 
-extern s32 D_00522E20[];
-
-extern s32 D_00522E30[];
-
-extern s32 D_00522E34[];
-
-extern s32 D_00522E38[];
-
-extern s32 D_00522E3C[];
-
-extern s16 D_00522E62[];
+#include "game_00/obj_00522E20.h"
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7170);
 
@@ -94,7 +84,7 @@ s32 func_001C7880(s32 arg0)
     u32 limit;
     u32 count;
 
-    if (D_0051D894[0] != 2)
+    if (D_0051D894 != 2)
         return 0;
     if (func_001CF280(2, obj->unk_28) == 13)
         return 0;
@@ -103,7 +93,7 @@ s32 func_001C7880(s32 arg0)
 
     r = 0;
     if (obj->unk_28 == 2) {
-        switch (D_005239C8[0]) {
+        switch (D_005239C8) {
         case 0:
             limit = 0x43238;
             break;
@@ -117,7 +107,7 @@ s32 func_001C7880(s32 arg0)
         if (e->unk_14 >= limit)
             r = 1;
 
-        switch (D_005239C8[0]) {
+        switch (D_005239C8) {
         case 0:
             count = 2;
             limit = 0x320C8;
@@ -145,28 +135,28 @@ void func_001C7A00(void)
     Obj_0019D040 *obj;
 
     found = 0;
-    if (D_0051D8A0[0] & 2) {
+    if (D_0051D8A0 & 2) {
         entry = D_00522E90;
         for (i = 0; i < 2; i++) {
             obj = func_0019D040(i);
             if (obj != 0 && obj->unk_2448 == 0) {
                 if (found == 0) {
-                    D_00522E38[0] = 0;
-                    D_00522E3C[0] = 0;
-                    D_00522E34[0] = 0;
-                    D_00522E30[0] = 0;
-                    D_00522E62[0] = 0;
+                    D_00522E20.unk_18 = 0;
+                    D_00522E20.unk_1C = 0;
+                    D_00522E20.unk_14 = 0;
+                    D_00522E20.unk_10 = 0;
+                    D_00522E20.unk_42 = 0;
                 }
-                D_00522E30[0] |= entry->unk_10;
-                D_00522E34[0] |= entry->flags;
-                D_00522E3C[0] |= entry->unk_1C;
-                D_00522E38[0] |= entry->unk_18;
+                D_00522E20.unk_10 |= entry->unk_10;
+                D_00522E20.unk_14 |= entry->flags;
+                D_00522E20.unk_1C |= entry->unk_1C;
+                D_00522E20.unk_18 |= entry->unk_18;
                 found = 1;
             }
             entry++;
         }
     }
-    func_001C7B30(D_00522E20);
+    func_001C7B30(&D_00522E20);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7B30);
@@ -176,9 +166,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001C7170", func_001C7D70);
 void func_001C85B0(void)
 {
     memset(D_0051D890.b0, 0, 0xC40);
-    D_0051E438[0] = 1;
-    if (!(D_00523AFC[0] & 4)) {
-        D_0051D8A0[0] |= 0x10000000;
+    D_0051E438 = 1;
+    if (!(D_00523AFC & 4)) {
+        D_0051D8A0 |= 0x10000000;
     }
 }
 

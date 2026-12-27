@@ -6,47 +6,47 @@ void *func_00204740(void *arg0, s32 arg1, s32 arg2);
 
 extern s32 D_003D7B18[];
 
-extern s32 D_00522B08[];
+extern s32 D_00522B08;
 
-extern s32 *D_00522B0C[];
+extern s32 *D_00522B0C;
 
 extern s32 D_00520060[];
 
 extern s32 D_00520064[];
 
-extern s32 D_00520070[];
+extern s32 D_00520070;
 
-extern s32 D_00520074[];
+extern s32 D_00520074;
 
-extern s32 D_00520078[];
+extern s32 D_00520078;
 
-extern s32 D_0052007C[];
+extern s32 D_0052007C;
 
-extern f32 D_003D7AD0[];
+extern f32 D_003D7AD0;
 
-extern f32 D_003D7AD4[];
+extern f32 D_003D7AD4;
 
-extern f32 D_003D7AD8[];
+extern f32 D_003D7AD8;
 
-extern f32 D_003D7ADC[];
+extern f32 D_003D7ADC;
 
-extern f32 D_003D7AE0[];
+extern f32 D_003D7AE0;
 
-extern f32 D_003D7AE4[];
+extern f32 D_003D7AE4;
 
-extern f32 D_003D7AE8[];
+extern f32 D_003D7AE8;
 
-extern f32 D_003D7AF0[];
+extern f32 D_003D7AF0;
 
-extern f32 D_003D7AF4[];
+extern f32 D_003D7AF4;
 
-extern f32 D_003D7AF8[];
+extern f32 D_003D7AF8;
 
-extern f32 D_003D7B00[];
+extern f32 D_003D7B00;
 
-extern f32 D_003D7B04[];
+extern f32 D_003D7B04;
 
-extern f32 D_003D7B08[];
+extern f32 D_003D7B08;
 
 
 void func_00178060(s32 *arg0);
@@ -69,9 +69,9 @@ s32 func_002E6CC0(void);
 
 void func_002EDCA8(s32 arg0, s32 arg1);
 
-extern s32 D_00522B10[];
+extern s32 D_00522B10;
 
-extern s32 D_00522B14[];
+extern s32 D_00522B14;
 
 void func_002B5E40();
 
@@ -140,15 +140,15 @@ void func_00302020(Obj_00204420 *arg0, f32 arg1);
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
 {
-    if (D_00520074[0] != 0) {
-        if (D_00520078[0] != 0) {
-            func_002E6D18(D_00520078[0]);
+    if (D_00520074 != 0) {
+        if (D_00520078 != 0) {
+            func_002E6D18(D_00520078);
         }
-        func_002B5E40(D_00520074[0]);
+        func_002B5E40(D_00520074);
     }
-    if (D_0052007C[0] != 0 && (D_00520060[0] & 0x800)) {
-        func_002C1A78(D_0052007C[0]);
-        D_0052007C[0] = 0;
+    if (D_0052007C != 0 && (D_00520060[0] & 0x800)) {
+        func_002C1A78(D_0052007C);
+        D_0052007C = 0;
     }
 }
 
@@ -163,31 +163,31 @@ void func_00204090(void)
 
     memset(D_00520060, 0, 0x24);
     func_00178060(D_00520064);
-    D_00520070[0] = 0;
+    D_00520070 = 0;
     D_00520060[0] = 0;
-    D_00520074[0] = func_002B5D58(1);
-    if (D_00520074[0] != 0) {
-        init[0] = D_003D7AD0[0];
-        init[1] = D_003D7AD4[0];
-        init[2] = D_003D7AD8[0];
-        init[3] = D_003D7ADC[0];
-        vecA[0] = D_003D7AE0[0];
-        vecA[1] = D_003D7AE4[0];
-        vecA[2] = D_003D7AE8[0];
-        vecB[0] = D_003D7AF0[0];
-        vecB[1] = D_003D7AF4[0];
-        vecB[2] = D_003D7AF8[0];
-        vecC[0] = D_003D7B00[0];
-        vecC[1] = D_003D7B04[0];
-        vecC[2] = D_003D7B08[0];
-        D_00520078[0] = func_002E6CC0();
-        func_002E66E0(D_00520078[0]);
-        func_002E6460(D_00520078[0], vecA, 0);
-        func_002E64E0(D_00520078[0], vecB, 2, 90.0f);
-        func_002E64E0(D_00520078[0], vecC, 2, 90.0f);
-        func_002E6C50(D_00520078[0]);
-        func_002EDCA8(D_00520074[0], D_00520078[0]);
-        func_002B5EE0(D_00520074[0], init);
+    D_00520074 = func_002B5D58(1);
+    if (D_00520074 != 0) {
+        init[0] = D_003D7AD0;
+        init[1] = D_003D7AD4;
+        init[2] = D_003D7AD8;
+        init[3] = D_003D7ADC;
+        vecA[0] = D_003D7AE0;
+        vecA[1] = D_003D7AE4;
+        vecA[2] = D_003D7AE8;
+        vecB[0] = D_003D7AF0;
+        vecB[1] = D_003D7AF4;
+        vecB[2] = D_003D7AF8;
+        vecC[0] = D_003D7B00;
+        vecC[1] = D_003D7B04;
+        vecC[2] = D_003D7B08;
+        D_00520078 = func_002E6CC0();
+        func_002E66E0(D_00520078);
+        func_002E6460(D_00520078, vecA, 0);
+        func_002E64E0(D_00520078, vecB, 2, 90.0f);
+        func_002E64E0(D_00520078, vecC, 2, 90.0f);
+        func_002E6C50(D_00520078);
+        func_002EDCA8(D_00520074, D_00520078);
+        func_002B5EE0(D_00520074, init);
     }
     D_00520060[0] |= 0x800;
     extent[5] = -150.0f;
@@ -196,7 +196,7 @@ void func_00204090(void)
     extent[2] = 150.0f;
     extent[1] = 150.0f;
     extent[0] = 150.0f;
-    D_0052007C[0] = func_002C1CE0(extent);
+    D_0052007C = func_002C1CE0(extent);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204270);
@@ -325,14 +325,14 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204900);
 
 void func_00204A10(void)
 {
-    if (D_00522B10[0] == 0) {
+    if (D_00522B10 == 0) {
         return;
     }
-    func_002EDCA8(D_00522B10[0], 0);
-    func_002E6D18(D_00522B14[0]);
-    func_002B5E40(D_00522B10[0]);
-    D_00522B10[0] = 0;
-    D_00522B14[0] = 0;
+    func_002EDCA8(D_00522B10, 0);
+    func_002E6D18(D_00522B14);
+    func_002B5E40(D_00522B10);
+    D_00522B10 = 0;
+    D_00522B14 = 0;
 }
 
 void func_00204A70(s32 arg0)
@@ -341,10 +341,10 @@ void func_00204A70(s32 arg0)
 
 s32 func_00204A80(s32 idx)
 {
-    s32 *tbl = D_00522B0C[0];
+    s32 *tbl = D_00522B0C;
     s32 r;
 
-    if (idx > 0 && idx < D_00522B08[0]) {
+    if (idx > 0 && idx < D_00522B08) {
         r = tbl[idx];
     } else {
         r = tbl[2];

@@ -64,7 +64,7 @@ extern char D_00501590[];
 
 extern char D_005015B0[];
 
-extern u16 *D_00522D90[];
+extern u16 *D_00522D90;
 
 void func_0015EE20(Vec4 *v, f32 x, f32 y, f32 z);
 
@@ -146,9 +146,9 @@ void func_0015D130(void *dst, void *src);
 
 extern s32 D_00522DB0[];
 
-extern void *D_0051F178[];
+extern void *D_0051F178;
 
-extern void *D_0051F180[];
+extern void *D_0051F180;
 
 void *func_0020F180(void *, s32);
 
@@ -170,13 +170,13 @@ void func_002E4DB8(s32 arg0, f32 *arg1);
 
 void func_001E51D0(void)
 {
-    if (D_0051F178[0] != 0) {
-        func_0020F230(D_00522DB0, D_0051F178[0]);
-        D_0051F178[0] = 0;
+    if (D_0051F178 != 0) {
+        func_0020F230(D_00522DB0, D_0051F178);
+        D_0051F178 = 0;
     }
-    if (D_0051F180[0] != 0) {
-        func_0020F230(D_00522DB0, D_0051F180[0]);
-        D_0051F180[0] = 0;
+    if (D_0051F180 != 0) {
+        func_0020F230(D_00522DB0, D_0051F180);
+        D_0051F180 = 0;
     }
 }
 
@@ -185,12 +185,12 @@ void func_001E5230(void)
     void *p;
 
     p = func_0020F180(D_00522DB0, 0xC8);
-    D_0051F178[0] = p;
+    D_0051F178 = p;
     if (p == 0) {
         *(long long *)1 = 0;
     }
     p = func_0020EC40(0xF, 0x60);
-    D_0051F180[0] = p;
+    D_0051F180 = p;
     if (p == 0) {
         *(long long *)1 = 0;
     }
@@ -319,7 +319,7 @@ void func_001E5860(Obj_001E5860 *arg0)
     func_002052F0(D_005014E0, arg0->unk_44, arg0->unk_48, arg0->unk_4C);
     func_0015EE20(&axis, 0.0f, 1.0f, 0.0f);
     i = CLAMP((s32)(8192.0f * (1.0f + (f32)(s32)(10430.378f * func_0016E8F0(&v, &axis)))), 0, 0x4001);
-    ang = 57.295776f * (s32)D_00522D90[0][i] - 90.0f;
+    ang = 57.295776f * (s32)D_00522D90[i] - 90.0f;
     dir = 57.295776f * (0.0000958738f * func_0020DBB0(-v.z, v.x));
     dist = func_001E6C10(arg0);
     func_002052F0(D_00501500, ang, dir, dist, arg0->unk_54);

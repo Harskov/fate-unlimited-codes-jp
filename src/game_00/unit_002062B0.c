@@ -5,9 +5,9 @@
 
 extern u8 gMode[];
 
-extern u8 D_00522BD1[];
+extern u8 D_00522BD1;
 
-extern u8 D_00522BD2[];
+extern u8 D_00522BD2;
 
 extern void (*D_00522BC8[])(void);
 
@@ -45,7 +45,7 @@ s32 sceCdSync(s32 mode);
 
 s32 sceCdGetError(void);
 
-extern s32 D_00522C40[];
+extern s32 D_00522C40;
 
 s32 func_00206430();
 
@@ -90,12 +90,12 @@ int func_002062B0(s32 arg0)
     return 0;
 }
 
-int func_002062C0(void)
+int func_002062C0(s32 arg0)
 {
     return 0;
 }
 
-int func_002062D0(void)
+int func_002062D0(char *arg0)
 {
     return -2;
 }
@@ -249,8 +249,8 @@ void func_00206AA0(char *dst, char *src)
 void func_00206B50(void)
 {
     gMode[0] = 0;
-    D_00522BD1[0] = 1;
-    D_00522BD2[0] = 0;
+    D_00522BD1 = 1;
+    D_00522BD2 = 0;
     D_00522BC8[0] = func_00206B80;
 }
 
@@ -280,7 +280,7 @@ s32 func_00206B90(char *name)
 
 s32 func_00206C20(char *name)
 {
-    switch (D_00522C40[0]) {
+    switch (D_00522C40) {
     case 3:
         return func_00207010((char *)name);
     case 0:
@@ -337,7 +337,7 @@ s32 func_00206F70(char *arg0, void *arg1, s32 arg2, s32 arg3)
     if (result != 0)
         return result;
 
-    switch (D_00522C40[0]) {
+    switch (D_00522C40) {
     case 3:
     case 0:
         return func_00206ED0(arg0, arg1, arg2, arg3);

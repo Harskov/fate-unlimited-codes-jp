@@ -14,7 +14,7 @@ void func_00324A80();
 
 void func_0032FF90();
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_00323A70(Obj_00324A30 *arg0);
 
@@ -40,7 +40,7 @@ void func_003241B0(void *arg0, Obj_00324A30 *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 skip;
 
-    skip = (D_0051D8A0[0] & 0x12000000) && (arg1->flags_0 & 0x100000);
+    skip = (D_0051D8A0 & 0x12000000) && (arg1->flags_0 & 0x100000);
     if (skip) {
         return;
     }

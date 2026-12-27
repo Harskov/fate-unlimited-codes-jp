@@ -70,7 +70,7 @@ typedef struct Obj_003565B0 {
     /* 0x10 */ unsigned char unk_10[0x70];
 } Obj_003565B0;
 
-extern int D_0051A938[];
+extern int D_0051A938;
 
 extern void func_003562B0();
 
@@ -125,7 +125,7 @@ Obj_003565B0 *func_003565B0(void *arg0, int arg1)
 {
     Obj_003565B0 *obj;
 
-    if (obj = func_002112D0(arg0, func_003562B0, D_0051A938[0])) {
+    if (obj = func_002112D0(arg0, func_003562B0, D_0051A938)) {
         memset(obj, 0, 0x80);
         func_00178060(&obj->unk_10);
         obj->unk_8 = arg1;

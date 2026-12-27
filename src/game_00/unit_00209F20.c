@@ -2,7 +2,7 @@
 #include "types.h"
 #include "game_00/unit_00209F20.h"
 
-extern u64 D_00522D60[];
+extern u64 D_00522D60;
 
 extern s32 D_00522DB0[];
 
@@ -44,7 +44,7 @@ s32 sceSifInitIopHeap(void);
 
 s32 sceSifLoadModule(const char *path, s32 argc, const char *argv);
 
-extern s32 D_00524790[];
+extern s32 D_00524790;
 
 s32 func_002E4C58();
 
@@ -60,7 +60,7 @@ void func_0020FA50(void);
 
 s32 func_00301E50();
 
-extern s32 D_00524798[];
+extern s32 D_00524798;
 
 void func_0013E828();
 
@@ -90,7 +90,39 @@ void sceGsSyncV(s32);
 
 void scePadInit(s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00209F20", func_00209F20);
+void *func_00120950(s32, s32);
+
+void func_0020EB50(void);
+
+extern s32 D_00522D50;
+
+extern s32 D_00522DD0[];
+
+extern s32 D_536280[];
+
+void func_0020F380(s32 *, s32, s32);
+
+void func_00209F20(u32 arg0)
+{
+    void *obj;
+    s32 n;
+
+    n = arg0;
+    if (n == 0) {
+        n = (0x01FBCFFF - (s32)D_536280) & ~0x3F;
+    }
+    while (1) {
+        obj = func_00120950(0x40, n);
+        D_00522D50 = (s32)obj;
+        if (obj != 0) {
+            break;
+        }
+        n -= 0x100;
+    }
+    func_0020F380(D_00522DD0, (s32)obj, 0xFE0000);
+    func_0020F380(D_00522DB0, D_00522D50 + 0xFE0000, n - 0xFE0000);
+    func_0020EB50();
+}
 
 // reboots the IOP from the disc's IOPRP310.IMG, then loads the IRX modules, retrying each until it loads
 void func_00209FD0(void)
@@ -148,7 +180,7 @@ s32 func_0020A1B0(s32 arg0)
     if (func_002E4C78(arg0) == 0) {
         return 0;
     }
-    D_00524790[0] &= 0xFFFBFFFF;
+    D_00524790 &= 0xFFFBFFFF;
     return arg0;
 }
 
@@ -157,7 +189,7 @@ s32 func_0020A210(s32 arg0)
     if (func_002E4C58(arg0) == 0) {
         return 0;
     }
-    D_00524790[0] |= 0x40000;
+    D_00524790 |= 0x40000;
     return arg0;
 }
 
@@ -172,19 +204,19 @@ void func_0020A260(s32 arg0)
             if (arg0 == 1) {
                 func_0013E828();
             }
-            if (func_0020A210(D_00524798[0]) != 0) {
-                func_0020A1B0(D_00524798[0]);
+            if (func_0020A210(D_00524798) != 0) {
+                func_0020A1B0(D_00524798);
             }
-            func_002E4CD0(D_00524798[0], 0, 1);
-            func_002E4C98(D_00524798[0], func_00209AA0(), 3);
+            func_002E4CD0(D_00524798, 0, 1);
+            func_002E4C98(D_00524798, func_00209AA0(), 3);
             func_0020FA50();
         }
     } else {
-        func_00209A30(D_00524798[0], 1);
+        func_00209A30(D_00524798, 1);
         func_00209910();
         func_003109D0();
         while (func_00301E50() == 0) {
-            func_00209A30(D_00524798[0], 1);
+            func_00209A30(D_00524798, 1);
             func_00209910();
         }
     }
@@ -192,12 +224,11 @@ void func_0020A260(s32 arg0)
 
 void func_0020A380(s32 arg0)
 {
-    // !FAKE: the bytes store zero into the argument when it is already zero (bnez over a daddu); the author's form behind that redundant store is unknown
-    if (arg0 == 0) {
-        arg0 = 0;
-    }
-    if (arg0 != 0) {
-        if (arg0 > 2) {
+    // probably a lower clamp: `arg0 <= 0 ? 0 : arg0` on an unsigned argument compiles to the same code
+    s32 n = arg0 == 0 ? 0 : arg0;
+
+    if (n != 0) {
+        if (n > 2) {
             func_0020EE60(D_00522DB0);
         }
         func_00207F00(1);
@@ -225,7 +256,7 @@ int func_0020A4E0(int cause)
 {
     if (cause == 9 && (*(volatile u32 *)0x10000010 & 0x800)) {
         *(volatile u32 *)0x10000010 |= 0x800;
-        D_00522D60[0] += 0x10000;
+        D_00522D60 += 0x10000;
     }
     asm {
         sync

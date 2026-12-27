@@ -11,9 +11,9 @@ s32 func_0015B240(s32 arg0);
 
 void func_00254560(s32 arg0);
 
-extern s32 D_00523EB4[];
+extern s32 D_00523EB4;
 
-extern s32 D_00523EB8[];
+extern s32 D_00523EB8;
 
 s32 func_001C8750(void);
 
@@ -34,8 +34,8 @@ extern Obj_001CE060 D_0051E930;
 
 s32 func_001CDE30(void)
 {
-    D_00523EB4[0] = 5;
-    D_00523EB8[0] = func_001C8750();
+    D_00523EB4 = 5;
+    D_00523EB8 = func_001C8750();
     func_00211130(0x20000);
     return 0;
 }

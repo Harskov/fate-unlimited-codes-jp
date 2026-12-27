@@ -49,7 +49,7 @@ typedef struct Obj_0019DAF0 {
     Elem_0019DAF0 *unk_22C;
 } Obj_0019DAF0;
 
-extern s32 D_0051D9B8[];
+extern s32 D_0051D9B8;
 
 void func_00358030(Obj_0019DAF0 *, s32, s32, s32);
 
@@ -95,7 +95,7 @@ typedef struct Sub_0019DCF0 {
     /* 0x18 */ struct Obj_0019DCF0 *unk_18;
 } Sub_0019DCF0;
 
-extern s32 D_0051D8BC[];
+extern s32 D_0051D8BC;
 
 typedef struct Obj_0019DA50 {
     /* 0x0000 */ u8 unk_0[0x1E8];
@@ -137,7 +137,7 @@ s32 func_0019A9A0(void *);
 
 void func_00359590(void *);
 
-extern s32 D_0051E444[];
+extern s32 D_0051E444;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0019D960", func_0019D960);
 
@@ -171,9 +171,9 @@ void func_0019DAF0(Obj_0019DAF0 *arg0)
     Sub_0019DAF0 *s = e->unk_18;
     s32 i;
 
-    if (D_0051D9B8[0] < 0xF0) {
+    if (D_0051D9B8 < 0xF0) {
         i = 1;
-    } else if (D_0051D9B8[0] < 0x4B0) {
+    } else if (D_0051D9B8 < 0x4B0) {
         i = 0;
     } else {
         i = 2;
@@ -253,7 +253,7 @@ void func_0019DCF0(Obj_0019DCC0 *arg0)
     if (arg0->flags & 0x60) {
         return;
     }
-    if (arg0->unk2510 != 0 && arg0->unk2510->unk_24D0 >= D_0051D8BC[0] - 1) {
+    if (arg0->unk2510 != 0 && arg0->unk2510->unk_24D0 >= D_0051D8BC - 1) {
         v = 1;
     }
     w = v != 0 ? sub->unk_64 : sub->unk_60;
@@ -330,7 +330,7 @@ void func_0019E2D0(Obj_0019E200 *arg0)
 
 void func_0019E3C0(Obj_0019E3C0 *arg0)
 {
-    if (func_0019A9A0((void *)D_0051E444[0]) == 0) {
+    if (func_0019A9A0((void *)D_0051E444) == 0) {
         arg0->unk_24A8 = func_0020E5F0(arg0->unk_24A8, -1, -1, 0xF423F);
         arg0->unk_24B8 = func_0020E5F0(arg0->unk_24B8, -1, 0, 0xF423F);
         arg0->unk_24BC = func_0020E5F0(arg0->unk_24BC, -1, 0, 0xF423F);

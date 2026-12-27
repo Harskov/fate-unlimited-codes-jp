@@ -1,13 +1,13 @@
 #include "common.h"
 #include "libc.h"
 
-extern int D_0051AC70[];
+extern int D_0051AC70;
 
-extern int D_0051AC78[];
+extern int D_0051AC78;
 
-extern int D_0051AE40[];
+extern int D_0051AE40;
 
-extern int D_0051AE58[];
+extern int D_0051AE58;
 
 extern int D_00522DB0[];
 
@@ -95,12 +95,12 @@ s32 func_002E5148(s32, f32 *);
 
 void func_0015D130(void *, void *);
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_0017A710(void)
 {
-    func_0020F230(D_00522DB0, D_0051AC70[0]);
-    D_0051AC78[0] = 0;
+    func_0020F230(D_00522DB0, D_0051AC70);
+    D_0051AC78 = 0;
 }
 
 int func_0017A740(int n)
@@ -109,18 +109,18 @@ int func_0017A740(int n)
     int *e;
     int i;
 
-    D_0051AE58[0] = 0;
-    D_0051AE40[0] = 0;
+    D_0051AE58 = 0;
+    D_0051AE40 = 0;
     pool = func_0020F180(D_00522DB0, n * 0xD0);
-    D_0051AC70[0] = pool;
-    D_0051AC78[0] = 0;
+    D_0051AC70 = pool;
+    D_0051AC78 = 0;
     for (i = 0; i < n; i++) {
         e = (int *)func_0017A820(&pool, 0xD0);
         if (e == 0)
             return i;
         memset(e, 0, 0xD0);
-        *e = D_0051AC78[0];
-        D_0051AC78[0] = (int)e;
+        *e = D_0051AC78;
+        D_0051AC78 = (int)e;
     }
     return i;
 }
@@ -216,7 +216,7 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
     if (flags & 4) {
         return 1;
     }
-    if ((flags & 0x10) && (D_0051D8A0[0] & 0x09000000)) {
+    if ((flags & 0x10) && (D_0051D8A0 & 0x09000000)) {
         return 1;
     }
     if (flags & 0x80000) {
@@ -231,21 +231,21 @@ s32 func_0017C950(void *arg0, Obj_0017C950 *arg1)
         }
     }
     if (arg1->flags_94 & 0x20) {
-        if (arg1->unk_D0 && (D_0051D8A0[0] & 0x200000) && arg1->unk_D0->unk_23A8) {
+        if (arg1->unk_D0 && (D_0051D8A0 & 0x200000) && arg1->unk_D0->unk_23A8) {
             return 1;
         }
     } else {
-        if (D_0051D8A0[0] & 0x200000) {
+        if (D_0051D8A0 & 0x200000) {
             return 1;
         }
         if (func_0019C690(0)) {
             return 1;
         }
     }
-    if (!(arg1->flags_94 & 0x40) && (D_0051D8A0[0] & 0x400)) {
+    if (!(arg1->flags_94 & 0x40) && (D_0051D8A0 & 0x400)) {
         return 1;
     }
-    if ((arg1->flags_94 & 0x80) && (D_0051D8A0[0] & 0x400) && arg1->unk_D0 && (arg1->unk_D0->flags & 0x02000000)) {
+    if ((arg1->flags_94 & 0x80) && (D_0051D8A0 & 0x400) && arg1->unk_D0 && (arg1->unk_D0->flags & 0x02000000)) {
         return 1;
     }
     if ((arg1->flags_94 & 0x100) && arg1->unk_D0 && func_0019C740(arg1->unk_D0) == 0) {

@@ -51,7 +51,7 @@ typedef struct Obj_00377630 {
 
 void func_0036CE00();
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 typedef struct Elem_003770F0 {
     /* 0x00 */ u8 unk_0[0x3C];
@@ -188,11 +188,11 @@ void func_003773D0(Obj_00377630 *arg0)
         return;
     switch (arg0->unk_8) {
     case 1:
-        if ((D_0051D8A0[0] & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
+        if ((D_0051D8A0 & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
             arg0->flags |= 2;
         break;
     case 2:
-        if ((D_0051D8A0[0] & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
+        if ((D_0051D8A0 & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
             arg0->flags |= 2;
         if (arg0->flags & 2) {
             arg0->unk_28 = 1.0f;
@@ -217,11 +217,11 @@ void func_00377500(Obj_00377630 *arg0)
         return;
     switch (arg0->unk_8) {
     case 1:
-        if ((D_0051D8A0[0] & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
+        if ((D_0051D8A0 & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
             arg0->flags |= 2;
         break;
     case 2:
-        if ((D_0051D8A0[0] & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
+        if ((D_0051D8A0 & 0x8) || (arg0->unk_10->flags_1E0 & 0x100000))
             arg0->flags |= 2;
         if (arg0->flags & 2) {
             arg0->unk_28 = 1.0f;

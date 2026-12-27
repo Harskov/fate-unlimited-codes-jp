@@ -5,21 +5,9 @@ void *func_002C2C38(void *arg0);
 
 s32 func_00204EE0(void *arg0);
 
-extern s32 D_00522B24[];
-
-extern s16 D_00522B28[];
-
-extern volatile s16 D_00522B2A[];
-
-extern s32 D_00522B30[];
-
-extern s32 D_00522B34[];
-
 void func_002050F0(void);
 
-extern s32 D_00509318[];
-
-extern s32 D_00522B20[];
+extern s32 D_00509318;
 
 extern u8 D_0052C138[];
 
@@ -44,11 +32,19 @@ typedef struct Obj_00204EE0 {
     s16 unk_16;
 } Obj_00204EE0;
 
-extern Obj_00204EE0 *D_00522B2C[];
+typedef struct Obj_00522B20 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s16 unk_8;
+    /* 0x0A */ s16 unk_A;
+    /* 0x0C */ Obj_00204EE0 *unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+} Obj_00522B20;
 
-extern s32 D_00522BB8[];
+extern Obj_00522B20 D_00522B20;
 
-extern s32 D_00522BBC[];
+#include "game_00/obj_00522B80.h"
 
 s32 func_0020FA40(void);
 
@@ -107,7 +103,7 @@ void func_00204E20(void *arg0)
     Obj_00204EE0 *prev;
     Obj_00204EE0 *item;
 
-    item = D_00522B2C[0];
+    item = D_00522B20.unk_C;
     prev = 0;
     while (item != 0) {
         if (item->unk_8 == arg0) {
@@ -120,9 +116,9 @@ void func_00204E20(void *arg0)
         if (prev != 0) {
             prev->link = item->link;
         } else {
-            D_00522B2C[0] = item->link;
+            D_00522B20.unk_C = item->link;
         }
-        D_00522B2A[0]--;
+        D_00522B20.unk_A--;
         if (item->unk_4 != 0) {
             func_0020F230(D_00522DB0, item->unk_4);
         }
@@ -142,16 +138,16 @@ s32 func_00204EE0(void *arg0)
     o->link = 0;
     o->unk_8 = arg0;
     o->unk_4 = 0;
-    o->unk_C = D_00522B2A[0];
-    if (D_00522B2A[0] != 0) {
-        last = D_00522B2C[0];
+    o->unk_C = D_00522B20.unk_A;
+    if (D_00522B20.unk_A != 0) {
+        last = D_00522B20.unk_C;
         while (last->link != 0)
             last = last->link;
         last->link = o;
     } else {
-        D_00522B2C[0] = o;
+        D_00522B20.unk_C = o;
     }
-    D_00522B2A[0] = D_00522B2A[0] + 1;
+    D_00522B20.unk_A++;
     o->unk_E = 0;
     o->unk_10 = 0;
     o->unk_14 = 0;
@@ -193,17 +189,17 @@ s32 func_00205090(void *arg0)
 void func_002050A0(void)
 {
     func_002050F0();
-    D_00522B24[0] = 0;
-    D_00522B28[0] = 1;
-    D_00522B2A[0] = 0;
-    D_00522B2C[0] = 0;
-    D_00522B30[0] = 0;
-    D_00522B34[0] = 0;
+    D_00522B20.unk_4 = 0;
+    D_00522B20.unk_8 = 1;
+    D_00522B20.unk_A = 0;
+    D_00522B20.unk_C = 0;
+    D_00522B20.unk_10 = 0;
+    D_00522B20.unk_14 = 0;
 }
 
 void func_002050F0(void)
 {
-    D_00522B20[0] = *(s32 *)(D_0052C138 + D_00509318[0] + 0x40);
+    D_00522B20.unk_0 = *(s32 *)(D_0052C138 + D_00509318 + 0x40);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204AD0", func_00205120);
@@ -232,8 +228,8 @@ void func_00205760(s32 arg0, s32 arg1)
     if (func_0020FA40() >= 2) {
         return;
     }
-    D_00522BB8[0] = arg0;
-    D_00522BBC[0] = arg1;
+    D_00522B80.unk_38 = arg0;
+    D_00522B80.unk_3C = arg1;
 }
 
 // compares the result of func_0020FA40 with 2 and does nothing with it; the body under

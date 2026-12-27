@@ -44,15 +44,15 @@ void func_0017A610(Ent0051AC78 *arg0);
 
 void func_00167130();
 
-extern Ent0051AC78 *D_0051AC78[];
+extern Ent0051AC78 *D_0051AC78;
 
-extern unsigned int D_0051AE58[];
+extern unsigned int D_0051AE58;
 
-extern unsigned int D_0051AE40[];
+extern unsigned int D_0051AE40;
 
-extern s32 D_0051AC60[];
+extern s32 D_0051AC60;
 
-extern s32 D_0051AC68[];
+extern s32 D_0051AC68;
 
 void func_0015D710();
 
@@ -146,7 +146,7 @@ void func_00179310(Obj_00179310 *arg0)
     p = arg0->unk_8;
     for (q = p->unk_0; q != (void *)1; q = p->unk_0) {
         func_00179380((Link *)q->unk_10);
-        func_0015D710((void *)D_0051AC60[0], q);
+        func_0015D710((void *)D_0051AC60, q);
         p = p->unk_8;
     }
 }
@@ -163,7 +163,7 @@ void func_001793A0(Ent0051AC78 *arg0)
 {
     if (arg0 != 0) {
         func_00179380((Link *)&arg0->unk_10);
-        func_0015D710(D_0051AC60[0], arg0);
+        func_0015D710(D_0051AC60, arg0);
     }
 }
 
@@ -172,7 +172,7 @@ void func_001793E0(Link *arg0)
     Link *cur = arg0->next;
 
     while (cur->unk_0 != 1) {
-        func_0015D710(D_0051AC60[0], cur->unk_0);
+        func_0015D710(D_0051AC60, cur->unk_0);
         cur = cur->next;
     }
     func_00210D60(arg0);
@@ -182,7 +182,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_00179450);
 
 Node *func_00179570(s32 arg0, Ent0051AC78 *arg1)
 {
-    Node *node = func_002112D0(arg0, func_00179450, D_0051AC68[0]);
+    Node *node = func_002112D0(arg0, func_00179450, D_0051AC68);
 
     if (node != 0) {
         memset(node, 0, 0x18);
@@ -199,7 +199,7 @@ void func_001795F0(void *arg0, void *arg1, Node *arg2)
 
 Obj_00179600 *func_00179600(Sub_00179600 *arg0)
 {
-    Obj_00179600 *obj = func_0015D810(D_0051AC60[0]);
+    Obj_00179600 *obj = func_0015D810(D_0051AC60);
 
     if (obj == 0) {
         return 0;
@@ -262,8 +262,8 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_0017A3C0);
 
 void func_0017A420(void)
 {
-    D_0051AC68[0] = (s32)func_00211400(0x20, 0x18);
-    D_0051AC60[0] = (s32)func_0020EC40(0x12C, 0x60);
+    D_0051AC68 = (s32)func_00211400(0x20, 0x18);
+    D_0051AC60 = (s32)func_0020EC40(0x12C, 0x60);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00179310", func_0017A460);
@@ -308,9 +308,9 @@ void func_0017A610(Ent0051AC78 *arg0)
     callback = (void (*)())arg0->unk_C0;
     if (callback != 0)
         callback();
-    arg0->next = D_0051AC78[0];
-    D_0051AC78[0] = arg0;
-    D_0051AE58[0] -= 1;
+    arg0->next = D_0051AC78;
+    D_0051AC78 = arg0;
+    D_0051AE58 -= 1;
 }
 
 Ent0051AC78 *func_0017A670(char kind, short id)
@@ -318,9 +318,9 @@ Ent0051AC78 *func_0017A670(char kind, short id)
     Ent0051AC78 *e;
     unsigned int n;
 
-    e = D_0051AC78[0];
+    e = D_0051AC78;
     if (e != 0) {
-        D_0051AC78[0] = e->next;
+        D_0051AC78 = e->next;
         e->next = 0;
         e->counter = 1;
         e->unk_C9 = 0;
@@ -333,10 +333,10 @@ Ent0051AC78 *func_0017A670(char kind, short id)
         e->unk_4 = 0;
         e->unk_C6 = id;
 
-        n = D_0051AE58[0] + 1;
-        D_0051AE58[0] = n;
-        if (D_0051AE40[0] < n)
-            D_0051AE40[0] = n;
+        n = D_0051AE58 + 1;
+        D_0051AE58 = n;
+        if (D_0051AE40 < n)
+            D_0051AE40 = n;
     }
     return e;
 }

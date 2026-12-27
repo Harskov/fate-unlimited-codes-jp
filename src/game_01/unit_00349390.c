@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u32 D_0051D8A0[];
+extern u32 D_0051D8A0;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 #include "game_00/obj_0021A3F0.h"
 
@@ -39,7 +39,7 @@ void func_0032D3C0(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5,
 // the same empty early return on bits 0x12000000 of D_0051D8A0 as func_0034DD10
 void func_00349390(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }
@@ -51,14 +51,14 @@ void func_003493B0(Obj_003493B0 *arg0)
     Sub_003493B0 v;
     f32 x;
 
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
     col[0] = arg0->unk_210;
     col[1] = arg0->unk_210;
     col[2] = arg0->unk_210;
     col[3] = arg0->unk_210;
-    if (D_005231C0[0] == 0) {
+    if (D_005231C0.unk_0 == 0) {
         arg0->counter++;
     }
     x = (f32)arg0->unk_2D8 * (f32)arg0->counter;
@@ -75,7 +75,7 @@ void func_003493B0(Obj_003493B0 *arg0)
 // the same empty early return on bits 0x12000000 of D_0051D8A0 as func_0034DD10
 void func_003494F0(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }
@@ -98,7 +98,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00349390", func_0034A020);
 // probably a body compiled out of the release build
 void func_0034DD10(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }
@@ -108,7 +108,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00349390", func_0034DD30);
 // the same empty early return on bits 0x12000000 of D_0051D8A0 as func_0034DD10
 void func_0034EA20(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }
@@ -118,7 +118,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00349390", func_0034EA40);
 // the same empty early return on bits 0x12000000 of D_0051D8A0 as func_0034DD10
 void func_00351EF0(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }

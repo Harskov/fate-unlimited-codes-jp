@@ -1,11 +1,7 @@
 #include "common.h"
 #include "libc.h"
 
-typedef struct Obj_005247CC {
-    u8 pad_0[0x60];
-    s32 unk_60;
-    s32 unk_64;
-} Obj_005247CC;
+#include "game_00/obj_005247A0.h"
 
 typedef struct Sub_00525150 {
     s32 unk_0;
@@ -14,9 +10,7 @@ typedef struct Sub_00525150 {
     s32 unk_C;
 } Sub_00525150;
 
-extern Obj_005247CC *D_005247CC[];
-
-extern Obj_005247CC *D_005247E0[];
+extern Obj_005247CC *D_005247E0;
 
 extern Sub_00525150 D_00525150;
 
@@ -216,15 +210,14 @@ int func_00212B60(int *ids)
     return count;
 }
 
-float func_00212BA0(volatile int *ids, float x)
+float func_00212BA0(int *ids, float x)
 {
     float total = 24.0f;
+    int i;
 
-    // !FAKE: volatile reproduces the separate load of *ids at each of the three tests; the plain int pointer lets the compiler reuse one load
-    while (*ids != 0xFFFF) {
-        if (*ids == 0xFFFE)
+    for (i = 0; ids[i] != 0xFFFF; i++) {
+        if (ids[i] == 0xFFFE)
             total += 24.0f + x;
-        ids++;
     }
     return total;
 }
@@ -264,8 +257,8 @@ void func_00213170(void)
     local.unk_0 = 0;
     local.unk_4 = 0;
     memcpy(&D_00525150, &local, 0x10);
-    func_0020A1B0(D_005247CC[0]);
-    func_002EA188(D_005247CC[0]->unk_60, D_005247E0[0]->unk_60, &local);
-    func_002EA188(D_005247CC[0]->unk_64, D_005247E0[0]->unk_64, &local);
-    func_0020A210(D_005247CC[0]);
+    func_0020A1B0(D_005247A0.unk_2C);
+    func_002EA188(D_005247A0.unk_2C->unk_60, D_005247E0->unk_60, &local);
+    func_002EA188(D_005247A0.unk_2C->unk_64, D_005247E0->unk_64, &local);
+    func_0020A210(D_005247A0.unk_2C);
 }

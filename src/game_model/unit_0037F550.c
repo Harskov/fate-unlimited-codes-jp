@@ -116,25 +116,24 @@ void func_00165EA0(f32 *, f32 *, f32 *);
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F550);
 
-// !FAKE: the object pointer is loaded again before each of the first four stores; the plain D_005361A0[0] cast shares one load, the volatile view forces the reloads
 void func_0037F670(s32 arg0, s32 arg1, void *arg2, void *arg3)
 {
     Obj_005361A0 *obj;
 
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_128 = 2;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_168 = 0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_16C = arg0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_170 = arg1;
+    D_005361A0->unk_128 = 2;
+    D_005361A0->unk_168 = 0;
+    D_005361A0->unk_16C = arg0;
+    D_005361A0->unk_170 = arg1;
     if (arg1 >= 0) {
-        ((Obj_005361A0 *)D_005361A0[0])->unk_170 = func_0020E5F0(arg1, 0, 0, arg0 / 2);
+        D_005361A0->unk_170 = func_0020E5F0(arg1, 0, 0, arg0 / 2);
     }
     if (arg2 != 0) {
-        func_0015D130(((Obj_005361A0 *)D_005361A0[0])->unk_138, arg2);
+        func_0015D130(D_005361A0->unk_138, arg2);
     } else {
-        obj = (Obj_005361A0 *)D_005361A0[0];
+        obj = D_005361A0;
         func_0015D130(obj->unk_138, obj->unk_2C);
     }
-    func_0015D130(((Obj_005361A0 *)D_005361A0[0])->unk_144, arg3);
+    func_0015D130(D_005361A0->unk_144, arg3);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F760);
@@ -143,7 +142,7 @@ void func_0037F7A0(Elem_0037F7A0 *arg0)
 {
     Obj_0037F7A0 *o;
 
-    o = (Obj_0037F7A0 *)D_005361A0[0];
+    o = (Obj_0037F7A0 *)D_005361A0;
     if (o->counter >= 16) {
         return;
     }
@@ -152,61 +151,59 @@ void func_0037F7A0(Elem_0037F7A0 *arg0)
     } else {
         func_0015D130(&o->unk_48[o->counter], arg0);
     }
-    o = (Obj_0037F7A0 *)D_005361A0[0];
+    o = (Obj_0037F7A0 *)D_005361A0;
     o->counter++;
 }
 
-// !FAKE: the object pointer is loaded again before every store; the plain D_005361A0[0] cast shares one load, the volatile view forces the reloads
 void func_0037F830(f32 arg0)
 {
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_38 = 2;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_108 = 0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_10C = 0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_118 = 0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_11C = arg0;
+    D_005361A0->unk_38 = 2;
+    D_005361A0->unk_108 = 0;
+    D_005361A0->unk_10C = 0;
+    D_005361A0->unk_118 = 0;
+    D_005361A0->unk_11C = arg0;
 }
 
-// !FAKE: the object pointer is loaded again before every store; the plain D_005361A0[0] cast shares one load, the volatile view forces the reloads
 void func_0037F880(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3)
 {
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_38 = 1;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_108 = 0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_10C = arg0;
-    (*(Obj_005361A0 *volatile *)D_005361A0)->unk_110 = arg1;
+    D_005361A0->unk_38 = 1;
+    D_005361A0->unk_108 = 0;
+    D_005361A0->unk_10C = arg0;
+    D_005361A0->unk_110 = arg1;
     if (arg1 >= 0)
-        (*(Obj_005361A0 *volatile *)D_005361A0)->unk_110 = func_0020E5F0(arg1, 0, 0, arg0 / 2);
+        D_005361A0->unk_110 = func_0020E5F0(arg1, 0, 0, arg0 / 2);
     if (arg2 != 0)
-        func_0015D130((*(Obj_005361A0 *volatile *)D_005361A0)->unk_48, arg2);
+        func_0015D130(D_005361A0->unk_48, arg2);
     else
-        func_0015D130((*(Obj_005361A0 **)D_005361A0)->unk_48, (*(Obj_005361A0 **)D_005361A0)->unk_8);
-    func_0015D130((*(Obj_005361A0 *volatile *)D_005361A0)->unk_54, arg3);
+        func_0015D130(D_005361A0->unk_48, D_005361A0->unk_8);
+    func_0015D130(D_005361A0->unk_54, arg3);
 }
 
 s32 func_0037F970(void)
 {
-    return D_005361A0[0];
+    return (s32)D_005361A0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037F550", func_0037F980);
 
 void func_0037FA80(void)
 {
-    if (D_005361A0[0] == 0)
+    if (D_005361A0 == 0)
         return;
-    func_0020F230(D_00522DB0, D_005361A0[0]);
-    D_005361A0[0] = 0;
+    func_0020F230(D_00522DB0, D_005361A0);
+    D_005361A0 = 0;
 }
 
 s32 func_0037FAC0(s32 arg0)
 {
-    if (D_005361A0[0] != 0) {
-        return D_005361A0[0];
+    if (D_005361A0 != 0) {
+        return (s32)D_005361A0;
     }
-    D_005361A0[0] = func_0020F180(D_00522DB0, 0x1AC);
-    memset((void *)D_005361A0[0], 0, 0x1AC);
-    ((s32 *)D_005361A0[0])[1] = arg0;
+    D_005361A0 = (Obj_005361A0 *)func_0020F180(D_00522DB0, 0x1AC);
+    memset(D_005361A0, 0, 0x1AC);
+    ((Obj_0037F7A0 *)D_005361A0)->unk_4 = arg0;
     func_0037F980();
-    return D_005361A0[0];
+    return (s32)D_005361A0;
 }
 
 u32 *func_0037FB40(void *arg0, void *arg1, u32 *arg2)

@@ -2,15 +2,15 @@
 #include "eekernel.h"
 #include "types.h"
 
-extern s32 gAddIntcHandlerResult[];
+extern s32 gAddIntcHandlerResult;
 
-extern u32 D_00522E08[];
+extern u32 D_00522E08;
 
-extern u32 D_00522E18[];
+extern u32 D_00522E18;
 
-extern s32 D_00522E10[];
+extern s32 D_00522E10;
 
-extern s32 D_005231F0[];
+extern s32 D_005231F0;
 
 s32 func_00210C10(s32 a, s32 b);
 
@@ -31,25 +31,13 @@ typedef struct Obj_0020FC50 {
     /* 0x28 */ u8 unk_28[0x3C];
 } Obj_0020FC50;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
-extern s16 D_005231C2[];
+extern s32 D_005231B0;
 
-extern s16 D_005231C6[];
+extern s32 D_005231A8;
 
-extern s16 D_005231C4[];
-
-extern s32 D_005231CC[];
-
-extern s32 D_005231D0[];
-
-extern s32 D_005231C8[];
-
-extern s32 D_005231B0[];
-
-extern s32 D_005231A8[];
-
-extern s32 D_005231A0[];
+extern s32 D_005231A0;
 
 typedef struct Obj_0020FCD0 {
     u8 pad_0[0x20];
@@ -89,29 +77,29 @@ typedef struct Obj_0020FAE0 {
 
 void func_0020FFD0(s32, s32, void *);
 
-extern s32 D_00522DE8[];
+extern s32 D_00522DE8;
 
-extern s32 D_00522DF8[];
+extern s32 D_00522DF8;
 
 void func_0020FC50(Obj_0020FC50 *o, s32 a, s32 b);
 
 s32 func_0020FA40(void)
 {
-    return D_00522E10[0];
+    return D_00522E10;
 }
 
 void func_0020FA50(void)
 {
-    if (gAddIntcHandlerResult[0] != -1 && D_00522E08[0] <= D_00522E18[0]) {
+    if (gAddIntcHandlerResult != -1 && D_00522E08 <= D_00522E18) {
         do {
             DelayThread(1);
-        } while (D_00522E08[0] <= D_00522E18[0]);
+        } while (D_00522E08 <= D_00522E18);
     }
 }
 
 void func_0020FAC0(u32 v)
 {
-    D_00522E18[0] = v;
+    D_00522E18 = v;
 }
 
 void func_0020FAD0(s32 arg0)
@@ -132,10 +120,10 @@ void func_0020FAE0(Obj_0020FC50 *arg0, Obj_0020FAE0 *arg1)
     arg1->unk_22 = 0;
     arg1->unk_20 = 0;
     i = 0;
-    while (i < D_00522DF8[0]) {
+    while (i < D_00522DF8) {
         if (arg0->unk_2 >= 0) {
             arg0->unk_C = arg0->unk_10;
-            if (D_00522DE8[0] != 1) {
+            if (D_00522DE8 != 1) {
                 func_0020FFD0(i, 0, arg0);
             } else {
                 func_0020FFD0(0, i, arg0);
@@ -239,32 +227,32 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020FA40", func_00210AF0);
 
 void func_00210B30(s32 arg0)
 {
-    D_005231C0[0] = 0;
-    D_005231C2[0] = 0;
-    D_005231C4[0] = 0;
-    D_005231CC[0] = 0;
-    D_005231D0[0] = 0;
-    D_005231C6[0] = 0;
-    D_005231C8[0] = arg0;
-    D_005231B0[0] = 0;
+    D_005231C0.unk_0 = 0;
+    D_005231C0.unk_2 = 0;
+    D_005231C0.unk_4 = 0;
+    D_005231C0.unk_C = 0;
+    D_005231C0.unk_10 = 0;
+    D_005231C0.unk_6 = 0;
+    D_005231C0.unk_8 = arg0;
+    D_005231B0 = 0;
     if (arg0 < 0) {
-        D_005231C4[0] = -1;
+        D_005231C0.unk_4 = -1;
     }
-    D_005231A8[0] = D_005231C4[0];
-    D_005231A0[0] = D_005231C4[0];
+    D_005231A8 = D_005231C0.unk_4;
+    D_005231A0 = D_005231C0.unk_4;
 }
 
 void func_00210BB0(s16 arg0)
 {
-    D_005231C2[0] = 8;
-    D_005231C6[0] = arg0;
-    if (D_005231C6[0] == 0) {
-        D_005231C0[0] = 0;
-        D_005231C2[0] = 0;
+    D_005231C0.unk_2 = 8;
+    D_005231C0.unk_6 = arg0;
+    if (D_005231C0.unk_6 == 0) {
+        D_005231C0.unk_0 = 0;
+        D_005231C0.unk_2 = 0;
     }
 }
 
 s32 func_00210C00(s32 arg0)
 {
-    return func_00210C10(D_005231F0[0], arg0);
+    return func_00210C10(D_005231F0, arg0);
 }

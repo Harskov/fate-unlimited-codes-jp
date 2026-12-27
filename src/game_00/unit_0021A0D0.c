@@ -149,13 +149,13 @@ s32 func_002ED838(s32, s32);
 
 #include "game_00/obj_0021A3F0.h"
 
-extern f32 D_003DF5A8[];
+extern f32 D_003DF5A8;
 
-extern f32 D_003DF5AC[];
+extern f32 D_003DF5AC;
 
-extern f32 D_003DF5B0[];
+extern f32 D_003DF5B0;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 
 void func_0021BF20(Obj96 *arg0);
@@ -263,7 +263,7 @@ void func_0015D130(void *, void *);
 
 void *func_0020CE90(void *);
 
-extern Sub_0021BC90 *D_0051E444[];
+extern Sub_0021BC90 *D_0051E444;
 
 typedef struct Elem_0021C190 {
     /* 0x00 */ u8 unk_0[0x40];
@@ -407,7 +407,39 @@ typedef struct Unk_0021CA90 {
 
 extern char D_00501E40[];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A0D0);
+typedef struct Sub_0021A0D0 {
+    u8 unk_0[0x3C];
+} Sub_0021A0D0;
+
+typedef struct Elem_0021A0D0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ Sub_0021A0D0 *unk_4;
+} Elem_0021A0D0;
+
+typedef struct Obj_0021A0D0 {
+    /* 0x00 */ s32 unk_0;
+    u8 pad_4[0x18];
+    /* 0x1C */ Elem_0021A0D0 *unk_1C;
+} Obj_0021A0D0;
+
+// Points unk_1C at the entries that follow the header, then points each entry at its
+// run of records; the first run starts after the last entry.
+Obj_0021A0D0 *func_0021A0D0(void *arg0)
+{
+    Obj_0021A0D0 *obj;
+    Elem_0021A0D0 *elems;
+    s32 i;
+
+    elems = (Elem_0021A0D0 *)((Obj_0021A0D0 *)arg0 + 1);
+    obj = arg0;
+    obj->unk_1C = elems;
+    arg0 = elems + obj->unk_0;
+    for (i = 0; i < obj->unk_0; i++) {
+        obj->unk_1C[i].unk_4 = arg0;
+        arg0 = (Sub_0021A0D0 *)arg0 + obj->unk_1C[i].unk_0;
+    }
+    return obj;
+}
 
 void func_0021A140(s32 arg0)
 {
@@ -669,7 +701,7 @@ s32 func_0021B0D0(Obj_0021BFD0 *arg0)
 }
 
 // for each entry with an object at +0x54: re-applies the records its keys at +0x4 and +0x8 select when their names differ,
-// then probably rebuilds the entry's matrix from the object's values; flagged entries go to func_0021BF20 while D_005231C0 is clear
+// then probably rebuilds the entry's matrix from the object's values; flagged entries go to func_0021BF20 while the first halfword of D_005231C0 is 0
 s32 func_0021B140(Obj_0021BFD0 *arg0)
 {
     f32 vec1[4];
@@ -694,9 +726,9 @@ s32 func_0021B140(Obj_0021BFD0 *arg0)
                 }
             }
             if (!(arg0->unk_1690[i].flags & 0x1) || (arg0->unk_1690[i].flags & 0x2)) {
-                vec1[0] = D_003DF5A8[0];
-                vec1[1] = D_003DF5AC[0];
-                vec1[2] = D_003DF5B0[0];
+                vec1[0] = D_003DF5A8;
+                vec1[1] = D_003DF5AC;
+                vec1[2] = D_003DF5B0;
                 vec0[0] = -0.5f;
                 vec0[1] = -0.5f;
                 vec0[2] = 0.0f;
@@ -710,7 +742,7 @@ s32 func_0021B140(Obj_0021BFD0 *arg0)
                 func_0020D0C0(arg0->unk_1690[i].unk_0);
             }
         }
-        if (D_005231C0[0] == 0) {
+        if (D_005231C0.unk_0 == 0) {
             if ((arg0->unk_1690[i].flags & 0x1) && !(arg0->unk_1690[i].flags & 0x2))
                 func_0021BF20(&arg0->unk_1690[i]);
         }
@@ -726,8 +758,8 @@ void func_0021BC90(void *arg0)
 {
     void *sub;
 
-    if (D_0051E444[0] != 0) {
-        sub = D_0051E444[0]->unk_334->unk_4->unk_10;
+    if (D_0051E444 != 0) {
+        sub = D_0051E444->unk_334->unk_4->unk_10;
         func_0020D070(arg0);
         func_001F9060(func_0020CEB0(arg0), func_0020CEB0(sub));
         func_0015D130(func_0020CEA0(arg0), func_0020CEA0(sub));

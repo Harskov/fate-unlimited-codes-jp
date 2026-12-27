@@ -90,17 +90,17 @@ typedef struct Obj_001F0D10 {
 
 void func_002E64E0(s32, f32 *, s32, f32);
 
-extern f32 D_003D75A8[];
+extern f32 D_003D75A8;
 
-extern f32 D_003D75AC[];
+extern f32 D_003D75AC;
 
-extern f32 D_003D75B0[];
+extern f32 D_003D75B0;
 
-extern f32 D_003D75B8[];
+extern f32 D_003D75B8;
 
-extern f32 D_003D75BC[];
+extern f32 D_003D75BC;
 
-extern f32 D_003D75C0[];
+extern f32 D_003D75C0;
 
 typedef struct Obj_001EE390 {
     /* 0x00 */ u8 unk_0[4];
@@ -345,12 +345,12 @@ void func_001F0D10(Obj_001F0D10 *arg0, f32 fparg0, f32 fparg1)
     if (arg0 != 0 && arg0->unk_10 != 0) {
         v = arg0->unk_10->unk_4;
         if (v != 0) {
-            vec[0] = D_003D75A8[0];
-            vec[1] = D_003D75AC[0];
-            vec[2] = D_003D75B0[0];
-            vec2[0] = D_003D75B8[0];
-            vec2[1] = D_003D75BC[0];
-            vec2[2] = D_003D75C0[0];
+            vec[0] = D_003D75A8;
+            vec[1] = D_003D75AC;
+            vec[2] = D_003D75B0;
+            vec2[0] = D_003D75B8;
+            vec2[1] = D_003D75BC;
+            vec2[2] = D_003D75C0;
             func_002E64E0(v, vec, 0, fparg1);
             func_002E64E0(v, vec2, 2, fparg0);
         }

@@ -1,11 +1,11 @@
 #include "common.h"
 #include "game_00/vec.h"
 
-extern s32 D_0051D754[];
+extern s32 D_0051D754;
 
-extern s32 D_0051D760[];
+extern s32 D_0051D760;
 
-extern s32 D_0051D75C[];
+extern s32 D_0051D75C;
 
 void func_0015D130();
 
@@ -15,9 +15,9 @@ f32 func_0016E8F0();
 
 extern s32 D_0051D78C[];
 
-extern f32 D_0051D798[];
+extern f32 D_0051D798;
 
-extern f32 D_0051D79C[];
+extern f32 D_0051D79C;
 
 typedef struct Obj16 {
     /* 0x00 */ s32 flags;
@@ -26,7 +26,7 @@ typedef struct Obj16 {
     /* 0x0C */ f32 unk_C;
 } Obj16;
 
-extern s32 D_0051D758[];
+extern s32 D_0051D758;
 
 void func_0016E9E0(Vec4 *out, Vec4 *a, Vec4 *b);
 
@@ -64,7 +64,7 @@ s32 func_001B6190(Obj_001B6190 *arg0, s32 arg1, s32 arg2)
 
 s32 func_001B6220(void)
 {
-    return D_0051D754[0];
+    return D_0051D754;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B6230);
@@ -143,26 +143,26 @@ void func_001B6FD0(s32 *arg0, f32 *arg1, f32 *arg2)
         func_0015D130(arg0, D_0051D78C);
     }
     if (arg1 != 0) {
-        *arg1 = D_0051D798[0];
+        *arg1 = D_0051D798;
     }
     if (arg2 != 0) {
-        *arg2 = D_0051D79C[0];
+        *arg2 = D_0051D79C;
     }
 }
 
 s32 func_001B7040(s32 *arg0, s32 arg1, s32 arg2)
 {
     if (arg0 == 0) {
-        D_0051D75C[0] = -1;
-    } else if (D_0051D75C[0] >= 0 && arg1 != 0) {
-        D_0051D75C[0] += 1;
+        D_0051D75C = -1;
+    } else if (D_0051D75C >= 0 && arg1 != 0) {
+        D_0051D75C += 1;
         if (arg2 != 0)
             *arg0 |= 0x40;
         else
             *arg0 |= 0x140;
         func_0015D130(arg0 + 8, arg1);
     }
-    return D_0051D75C[0];
+    return D_0051D75C;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B70C0);
@@ -170,16 +170,16 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001B6090", func_001B70C0);
 s32 func_001B7230(s32 *arg0)
 {
     if (arg0 != 0) {
-        D_0051D760[0] += 1;
+        D_0051D760 += 1;
         *arg0 |= 0x100;
     }
-    return D_0051D760[0];
+    return D_0051D760;
 }
 
 s32 func_001B7270(Obj16 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4)
 {
     if ((arg0->flags & 5) != 5) {
-        D_0051D758[0] += 1;
+        D_0051D758 += 1;
     }
     arg0->flags |= 5;
     arg0->unk_4 = arg1;

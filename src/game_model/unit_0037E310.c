@@ -128,11 +128,11 @@ void func_0037F4F0(void)
 {
     s32 *count;
 
-    if (D_005361A0[0] == 0)
+    if (D_005361A0 == 0)
         return;
     func_0037F220();
     func_0037ED90();
-    count = &((Obj_005361A0 *)D_005361A0[0])->unk_17C;
+    count = &D_005361A0->unk_17C;
     if (*count > 0) {
         *count = *count - 1;
     }

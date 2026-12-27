@@ -274,7 +274,7 @@ extern int D_00523B38[];
 
 s32 func_0019E550();
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 void func_0019DDB0(Obj *);
 
@@ -426,7 +426,7 @@ void func_001AC300(Obj *arg0, s32 arg1)
     if (arg0->flags & 0x80) {
         return;
     }
-    if (D_005231C0[0] == 0) {
+    if (D_005231C0.unk_0 == 0) {
         func_00332F20(arg0);
         func_001A49E0(arg0);
         func_0019DDB0(arg0);
@@ -669,8 +669,7 @@ int func_001AD1D0(void)
         return 0;
     for (i = 0; i < 2; i++) {
         for (n = D_0051C858[i]->next; n != 0; n = n->next) {
-            // !FAKE: the test is made into 0 or 1 and inverted in a local before the branch; a plain `x != 0` test folds into the branch
-            zero = !(n->unk_0->unk_23A8 != 0);
+            zero = !n->unk_0->unk_23A8;
             if (!zero)
                 return 1;
         }

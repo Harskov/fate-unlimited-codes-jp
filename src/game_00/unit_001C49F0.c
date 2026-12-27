@@ -83,7 +83,7 @@ typedef struct Obj_001C4C30 {
     /* 0x2448 */ Sub_001C4C30 *unk_2448;
 } Obj_001C4C30;
 
-extern f32 *volatile D_00522D98[];
+extern f32 *D_00522D98;
 
 void func_0020FCD0(void *arg0, void *arg1);
 
@@ -215,7 +215,6 @@ int func_001C4C20(Obj *p)
 }
 
 // Convert degrees to two scaled components. An angle of -1 clears both.
-// !FAKE: volatile makes the second lookup reload the table pointer after the first store.
 int func_001C4C30(void *arg0, int arg1, int arg2)
 {
     Obj_001C4C30 *p = arg0;
@@ -234,8 +233,8 @@ int func_001C4C30(void *arg0, int arg1, int arg2)
             } else {
                 idx = ((s32)(10430.378f * (3.1415927f * (f32)arg1 / 180.0f)) + 2) >> 2;
                 scale = (f32)arg2;
-                e->unk_20 = (s16)(scale * D_00522D98[0][(idx + 0x1000) & 0x3FFF]);
-                e->unk_22 = (s16)(scale * D_00522D98[0][idx & 0x3FFF]);
+                e->unk_20 = (s16)(scale * D_00522D98[(idx + 0x1000) & 0x3FFF]);
+                e->unk_22 = (s16)(scale * D_00522D98[idx & 0x3FFF]);
             }
             func_0020FCD0(e, &e->unk_10);
             func_0020FC50(e, e->unk_C, e->unk_10);

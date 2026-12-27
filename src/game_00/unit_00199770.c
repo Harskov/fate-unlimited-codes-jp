@@ -3,9 +3,9 @@
 #include "game_00/tbl_0051D890.h"
 #include "game_00/unit_001E6380.h"
 
-extern int D_0051C804[];
+extern int D_0051C804;
 
-extern int D_0051C830[];
+extern int D_0051C830;
 
 #include "libc.h"
 
@@ -38,7 +38,7 @@ typedef struct Obj_00524798 {
     int unk_64;
 } Obj_00524798;
 
-extern int D_0052479C[];
+extern int D_0052479C;
 
 extern void func_0015EE20(float *v, float x, float y, float z);
 
@@ -149,7 +149,7 @@ void func_0016E9E0(void *, void *, void *);
 
 void func_002E6C50(void *);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 typedef struct Obj_00199D00 {
     /* 0x00 */ u8 unk_0[0x78];
@@ -206,9 +206,9 @@ typedef struct Obj_0019BF90 {
     /* 0x2D4 */ float unk_2D4;
 } Obj_0019BF90;
 
-extern s16 D_00522EB0[];
+extern s16 D_00522EB0;
 
-extern s16 D_00522EB2[];
+extern s16 D_00522EB2;
 
 extern void *func_0019D0B0(int a);
 
@@ -380,20 +380,20 @@ void func_0019ADE0(Obj0051E444 *o, int mode, float value)
 
 int func_0019AE60(void)
 {
-    Obj0051E444 *p = D_0051E444[0];
+    Obj0051E444 *p = D_0051E444;
     if (p != 0)
         return p->unk_334;
-    return D_00524798[0];
+    return D_00524798;
 }
 
 int func_0019AE90(void)
 {
-    return D_0051C804[0];
+    return D_0051C804;
 }
 
 void func_0019AEA0(int v)
 {
-    D_0051C804[0] = v;
+    D_0051C804 = v;
 }
 
 void func_0019AEB0(Obj0051E444 *o, int arg1, int arg2)
@@ -454,8 +454,8 @@ void func_0019B180(Obj_0019B180 *arg0)
     }
     func_0020CF00(vec, 1, p = &arg0->unk_1C->unk_4->unk_10);
     func_0020CF00(vec2, 0, p);
-    h = D_00522D98[0][(((s32)(arg0->unk_298 * 0x4D * 182.04445f) + 2) >> 2) & 0x3FFF];
-    f = D_00522D98[0][(((s32)(arg0->unk_298 * 0x45 * 182.04445f) + 2) >> 2) & 0x3FFF];
+    h = D_00522D98[(((s32)(arg0->unk_298 * 0x4D * 182.04445f) + 2) >> 2) & 0x3FFF];
+    f = D_00522D98[(((s32)(arg0->unk_298 * 0x45 * 182.04445f) + 2) >> 2) & 0x3FFF];
     f2 = h * func_0020E200(arg0->unk_298, arg0->unk_288, arg0->unk_294, arg0->unk_28C, 0.0f);
     g = f * func_0020E200(arg0->unk_298, arg0->unk_288, arg0->unk_294, arg0->unk_290, 0.0f);
     func_0016CFD0(vec2, vec2, f2);
@@ -524,26 +524,26 @@ void func_0019BBE0(Obj_0019BBE0 *arg0)
 {
     Sub_0019BBE0 *p;
 
-    func_002EA188(arg0->unk_334->unk_60, ((Sub_0019BBE0 *)D_00524798[0])->unk_60, arg0->unk_340);
-    func_002EA188(arg0->unk_334->unk_64, ((Sub_0019BBE0 *)D_00524798[0])->unk_64, arg0->unk_340);
-    p = (void *)D_00524798[0];
-    D_00524798[0] = (s32)arg0->unk_334;
+    func_002EA188(arg0->unk_334->unk_60, ((Sub_0019BBE0 *)D_00524798)->unk_60, arg0->unk_340);
+    func_002EA188(arg0->unk_334->unk_64, ((Sub_0019BBE0 *)D_00524798)->unk_64, arg0->unk_340);
+    p = (void *)D_00524798;
+    D_00524798 = (s32)arg0->unk_334;
     if (func_0020A210((s32)arg0->unk_334) != 0) {
         func_00211130(0x100);
         func_0020A1B0((s32)arg0->unk_334);
         func_001E8B70(0);
     }
-    D_00524798[0] = (s32)p;
+    D_00524798 = (s32)p;
 }
 
 void func_0019BC90(Obj_0019BC90 *arg0)
 {
     Sub_0019BC90 *p;
 
-    func_002EA188(arg0->unk_334->unk_60, ((Sub_0019BC90 *)D_00524798[0])->unk_60, arg0->unk_340);
-    func_002EA188(arg0->unk_334->unk_64, ((Sub_0019BC90 *)D_00524798[0])->unk_64, arg0->unk_340);
-    p = (void *)D_00524798[0];
-    D_00524798[0] = (s32)arg0->unk_334;
+    func_002EA188(arg0->unk_334->unk_60, ((Sub_0019BC90 *)D_00524798)->unk_60, arg0->unk_340);
+    func_002EA188(arg0->unk_334->unk_64, ((Sub_0019BC90 *)D_00524798)->unk_64, arg0->unk_340);
+    p = (void *)D_00524798;
+    D_00524798 = (s32)arg0->unk_334;
     if (func_0020A210((s32)arg0->unk_334) != 0) {
         func_00211130(0x10);
         func_00211130(0x40);
@@ -552,14 +552,14 @@ void func_0019BC90(Obj_0019BC90 *arg0)
         func_0020A1B0((s32)arg0->unk_334);
         func_001E8B70(0);
     }
-    D_00524798[0] = (s32)p;
+    D_00524798 = (s32)p;
 }
 
 void func_0019BD60(Obj0051E444 *o)
 {
     func_0019AFE0(o);
     if (o->flags & 0x40) {
-        D_0051E444[0] = 0;
+        D_0051E444 = 0;
     }
     if (o->flags & 0x100) {
         func_00219080();
@@ -585,16 +585,15 @@ Obj0051E444 *func_0019BDD0(Obj0051E444 *o)
     func_0015EE20(o->unk_84, 0.0f, 0.0f, 0.0f);
     func_0015EE20(o->unk_90, 0.0f, 0.0f, 1.0f);
     if (o->flags & 0x80) {
-        // !FAKE: the reference reloads D_00524798 after every store into o; the plain reads share one load, the volatile view forces the reloads
-        o->unk_334 = ((volatile int *)D_00524798)[0];
-        o->unk_32C = ((Obj_00524798 *)((volatile int *)D_00524798)[0])->unk_60;
-        o->unk_330 = ((Obj_00524798 *)((volatile int *)D_00524798)[0])->unk_64;
-        o->unk_338 = ((Obj_00524798 *)((volatile int *)D_00524798)[0])->unk_4;
-        o->unk_33C = D_0052479C[0];
+        o->unk_334 = D_00524798;
+        o->unk_32C = ((Obj_00524798 *)D_00524798)->unk_60;
+        o->unk_330 = ((Obj_00524798 *)D_00524798)->unk_64;
+        o->unk_338 = ((Obj_00524798 *)D_00524798)->unk_4;
+        o->unk_33C = D_0052479C;
     } else {
         func_0019B090(o);
-        func_002C3E88(D_0052479C[0], o->unk_334);
-        o->unk_33C = D_0052479C[0];
+        func_002C3E88(D_0052479C, o->unk_334);
+        o->unk_33C = D_0052479C;
     }
     o->unk_340[0] = 0;
     o->unk_340[1] = 0;
@@ -604,10 +603,10 @@ Obj0051E444 *func_0019BDD0(Obj0051E444 *o)
     memset(o->unk_B8, 0, 0x80);
     memset(&o->unk_138, 0, 0x150);
     func_0019B470(o);
-    saved = D_00524798[0];
-    D_00524798[0] = o->unk_334;
+    saved = D_00524798;
+    D_00524798 = o->unk_334;
     func_001E7560(&o->unk_10, o->unk_334, 0);
-    D_00524798[0] = saved;
+    D_00524798 = saved;
     o->unk_10 |= 0x100;
     o->unk_10 |= 0x40;
     func_0019ADA0(o, 0);
@@ -624,14 +623,14 @@ void func_0019BF90(Obj_0019BF90 *o)
     if (func_0019D0B0(0) == 0) {
         return;
     }
-    scale = fabsf(D_00522EB0[0] / 128.0f);
-    if (D_00522EB0[0] > 10) {
+    scale = fabsf(D_00522EB0 / 128.0f);
+    if (D_00522EB0 > 10) {
         limit = o->unk_2C0;
         n = (s16)(limit * scale);
         if ((o->flags & 0x1000) && n > limit) {
             n = limit;
         }
-    } else if (D_00522EB0[0] < -10) {
+    } else if (D_00522EB0 < -10) {
         limit = o->unk_2C4;
         n = (s16)(limit * scale);
         if ((o->flags & 0x1000) && n > limit) {
@@ -640,14 +639,14 @@ void func_0019BF90(Obj_0019BF90 *o)
     } else {
         n = 0;
     }
-    scale = fabsf(D_00522EB2[0] / 128.0f);
-    if (D_00522EB2[0] < -10) {
+    scale = fabsf(D_00522EB2 / 128.0f);
+    if (D_00522EB2 < -10) {
         limit = o->unk_2D4;
         f = limit * fabsf(scale);
         if ((o->flags & 0x2000) && f > limit) {
             f = limit;
         }
-    } else if (D_00522EB2[0] > 10) {
+    } else if (D_00522EB2 > 10) {
         limit = o->unk_2D0;
         f = limit * scale;
         if ((o->flags & 0x2000) && f < limit) {
@@ -662,12 +661,12 @@ void func_0019BF90(Obj_0019BF90 *o)
 
 void func_0019C1D0(int v)
 {
-    D_0051C830[0] = v;
+    D_0051C830 = v;
 }
 
 int func_0019C1E0(void)
 {
-    return D_0051C830[0];
+    return D_0051C830;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019C1F0);

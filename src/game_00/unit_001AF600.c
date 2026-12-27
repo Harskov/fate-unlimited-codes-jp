@@ -33,7 +33,7 @@ s32 func_001619C0();
 
 s64 func_001E9250(int);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 typedef struct Obj_001B0140 {
     /* 0x000 */ u8 pad_0[0x3C];
@@ -110,7 +110,7 @@ void func_0016CFD0(void *, void *, f32);
 
 void func_001AC280(void *);
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_001AF910(Obj_001B0140 *, f32 *);
 
@@ -199,7 +199,7 @@ void func_001AF7F0(Obj_001B0140 *arg0)
     func_001AFA90(arg0, vec);
     func_001AF910(arg0, vec);
     func_0016CFD0(vec, vec, func_001B0230(arg0));
-    if (!(D_0051D8A0[0] & 0x100000) && !(arg0->flags & 0x03000000) && !(arg0->unk_464 + vec[1] <= 7.0f)) {
+    if (!(D_0051D8A0 & 0x100000) && !(arg0->flags & 0x03000000) && !(arg0->unk_464 + vec[1] <= 7.0f)) {
         vec[1] = 7.0f - arg0->unk_464;
     }
     func_001E92E0(arg0->unk_3C, vec);
@@ -228,7 +228,7 @@ void func_001AFF90(Obj_001AFF90 *arg0, f32 *arg1)
     }
 
     arg1[2] += arg0->unk_4A0
-        * D_00522D98[0][((((s16)func_001E9250(arg0->unk_3C) + 2) >> 2) + 0x1000) & 0x3FFF];
+        * D_00522D98[((((s16)func_001E9250(arg0->unk_3C) + 2) >> 2) + 0x1000) & 0x3FFF];
 
     if (arg0->unk_4A0 > zero) {
         arg0->unk_4A0 += arg0->unk_4A4 * func_001B0230(arg0);
@@ -274,7 +274,7 @@ void func_001B0140(Obj_001B0140 *arg0, f32 *arg1)
     }
 
     *arg1 += arg0->unk_490
-        * D_00522D98[0][(((s16)func_001E9250(arg0->unk_3C) + 2) >> 2) & 0x3FFF];
+        * D_00522D98[(((s16)func_001E9250(arg0->unk_3C) + 2) >> 2) & 0x3FFF];
 
     if (arg0->unk_490 > zero) {
         arg0->unk_490 += arg0->unk_494;

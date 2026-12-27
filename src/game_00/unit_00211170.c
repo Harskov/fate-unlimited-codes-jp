@@ -23,7 +23,7 @@ typedef struct Obj_00211370 {
 
 void *func_00211370(Obj_00211370 *arg0, Obj_00211370 *arg1, s32 (*arg2)());
 
-extern Obj_00211370 *D_005231F0[];
+extern Obj_00211370 *D_005231F0;
 
 void func_002111E0(Obj_00211370 *);
 
@@ -43,7 +43,7 @@ void *func_002113E0(Node_002113E0 **head);
 
 void *func_00211360(Obj_00211370 *p, Obj_00211370 *arg1, s32 (*arg2)());
 
-extern s32 D_005231D8[];
+extern s32 D_005231D8;
 
 extern s32 D_005231E0[];
 
@@ -69,7 +69,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00211170", func_002111E0);
 
 void func_00211260(void)
 {
-    func_002111E0(D_005231F0[0]);
+    func_002111E0(D_005231F0);
 }
 
 void func_00211270(s32 arg0, s32 arg1)
@@ -94,7 +94,7 @@ void *func_002112D0(s32 arg0, s32 (*arg1)(), Node_002113E0 **arg2)
     p = func_002113E0(arg2);
     if (p == 0)
         return 0;
-    r = func_00211360(&D_005231F0[0][(arg0 + 1) % 30], p, arg1);
+    r = func_00211360(&D_005231F0[(arg0 + 1) % 30], p, arg1);
     p->unk_C = arg2;
     return r;
 }
@@ -147,7 +147,7 @@ void *func_00211410(s32 arg0, s32 (*arg1)(), s32 arg2)
 
     if (p == 0)
         return 0;
-    return func_00211360(&D_005231F0[0][(arg0 + 1) % 30], p, arg1);
+    return func_00211360(&D_005231F0[(arg0 + 1) % 30], p, arg1);
 }
 
 void *func_00211490(s32 arg0, s32 (*arg1)(), s32 arg2)
@@ -156,7 +156,7 @@ void *func_00211490(s32 arg0, s32 (*arg1)(), s32 arg2)
 
     if (p == 0)
         return 0;
-    return func_00211360(&D_005231F0[0][(arg0 + 1) % 30], p, arg1);
+    return func_00211360(&D_005231F0[(arg0 + 1) % 30], p, arg1);
 }
 
 void *func_00211510(s32 arg0, s32 (*arg1)(), s32 arg2)
@@ -165,21 +165,21 @@ void *func_00211510(s32 arg0, s32 (*arg1)(), s32 arg2)
 
     if (p == 0)
         return 0;
-    return func_00211370(&D_005231F0[0][arg0], p, arg1);
+    return func_00211370(&D_005231F0[arg0], p, arg1);
 }
 
 void func_00211580(Obj_00211370 *arg0)
 {
     if (arg0 != 0) {
-        D_005231F0[0] = arg0;
+        D_005231F0 = arg0;
     } else {
-        D_005231F0[0] = D_00523200;
+        D_005231F0 = D_00523200;
     }
 }
 
 void func_002115C0(void)
 {
-    D_005231D8[0] = 0;
+    D_005231D8 = 0;
     func_00211600(D_00523200, 0x1E);
     func_00211580(0);
     func_00210F70(D_005231E0);

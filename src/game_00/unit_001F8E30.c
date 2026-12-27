@@ -88,19 +88,19 @@ void func_001FA530(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3);
 
 void func_001FA560(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3);
 
-extern f32 D_0051FDB8[];
+extern f32 D_0051FDB8;
 
-extern f32 D_0051FDBC[];
+extern f32 D_0051FDBC;
 
-extern f32 D_0051FDC0[];
+extern f32 D_0051FDC0;
 
-extern f32 D_0051FDC4[];
+extern f32 D_0051FDC4;
 
 extern f32 D_0051FDC8[];
 
-extern f32 D_0051FDCC[];
+extern f32 D_0051FDCC;
 
-extern f32 D_0051FDD0[];
+extern f32 D_0051FDD0;
 
 extern void func_0015D130(f32 *arg0, f32 *arg1);
 
@@ -253,25 +253,25 @@ void func_001FAED0(Obj_001FAED0 *arg0, Sub_001FAED0 *arg1)
     f32 wz;
     f32 wx;
 
-    D_0051FDB8[0] = arg1->unk_8 / 8192.0f;
-    D_0051FDBC[0] = arg1->unk_A / 8192.0f;
-    D_0051FDC0[0] = arg1->unk_C / 8192.0f;
-    D_0051FDC4[0] = arg1->unk_E / 8192.0f;
+    D_0051FDB8 = arg1->unk_8 / 8192.0f;
+    D_0051FDBC = arg1->unk_A / 8192.0f;
+    D_0051FDC0 = arg1->unk_C / 8192.0f;
+    D_0051FDC4 = arg1->unk_E / 8192.0f;
     D_0051FDC8[0] = arg1->unk_10 / 512.0f;
-    D_0051FDCC[0] = arg1->unk_12 / 512.0f;
-    D_0051FDD0[0] = arg1->unk_14 / 512.0f;
-    x = D_0051FDB8[0];
-    y = D_0051FDBC[0];
-    z = D_0051FDC0[0];
+    D_0051FDCC = arg1->unk_12 / 512.0f;
+    D_0051FDD0 = arg1->unk_14 / 512.0f;
+    x = D_0051FDB8;
+    y = D_0051FDBC;
+    z = D_0051FDC0;
     xx = x * x;
     yy = y * y;
     zz = z * z;
     yz = y * z;
     zx = z * x;
     xy = x * y;
-    wx = D_0051FDC4[0] * x;
-    wy = D_0051FDC4[0] * y;
-    wz = D_0051FDC4[0] * z;
+    wx = D_0051FDC4 * x;
+    wy = D_0051FDC4 * y;
+    wz = D_0051FDC4 * z;
     arg0->unk_0 = 1.0f - (yy + zz) * 2.0f;
     arg0->unk_4 = (xy + wz) * 2.0f;
     arg0->unk_8 = (zx - wy) * 2.0f;

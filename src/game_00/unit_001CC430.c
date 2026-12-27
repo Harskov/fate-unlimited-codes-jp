@@ -4,7 +4,7 @@ extern s32 D_003D6FB0[];
 
 extern s32 D_003D7130[];
 
-extern s32 D_003D7BD0[];
+extern s32 D_003D7BD0;
 
 extern s32 D_003D70F0[];
 
@@ -16,15 +16,26 @@ extern s32 D_003D70A0[];
 
 extern s32 D_003D7000[];
 
-extern s32 D_0051E4D0[];
+extern s32 D_0051E4D0;
 
 void func_001F1BE0();
 
 extern s32 D_0051E4E0[][25];
 
-extern s32 D_0051E670[];
+typedef struct Sub_0051E670 {
+    /* 0x00 */ u8 unk_0[0x14];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 unk_18[0x48];
+} Sub_0051E670;
 
-extern s32 D_0052479C[];
+typedef struct Obj_0051E670 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ Sub_0051E670 unk_4;
+} Obj_0051E670;
+
+extern Obj_0051E670 D_0051E670[];
+
+extern s32 D_0052479C;
 
 void func_001F1DB0();
 
@@ -32,20 +43,20 @@ void func_001F1FA0();
 
 extern void *memset(void *s, int c, int n);
 
-/* Searches the 25-word entries 4 to 10 that start at D_0051E670 for the first whose word 6 holds 3.
-   Returns the address of that entry's word 1, or 0 when no entry holds 3. */
-s32 *func_001CC430(void)
+/* Searches the seven entries at D_0051E670 for the first whose word at 0x18 is 3. Returns the address of its part at 0x4,
+   or 0 when no entry holds 3. */
+Sub_0051E670 *func_001CC430(void)
 {
     s32 i;
-    s32 *p;
+    Obj_0051E670 *p;
+    Sub_0051E670 *sub;
 
     p = D_0051E670;
     for (i = 4; i < 11; i++) {
-        // !FAKE: the address of word 1 is taken before the test so that it fills the bne delay slot; a plain `return p + 1;` inside the if fills a branch-likely slot with the counter step instead
-        s32 *ret = p + 1;
-        if (p[6] == 3)
-            return ret;
-        p += 25;
+        sub = &p->unk_4;
+        if (sub->unk_14 == 3)
+            return sub;
+        p++;
     }
     return 0;
 }
@@ -58,7 +69,7 @@ s32 *func_001CC470(s32 arg0)
 void func_001CC4A0(void)
 {
     func_001F1BE0();
-    D_0051E4D0[0] = 0;
+    D_0051E4D0 = 0;
 }
 
 void func_001CC4D0(void)
@@ -67,7 +78,7 @@ void func_001CC4D0(void)
     s32 *p;
     s32 size;
 
-    if (D_0051E4D0[0] != 0) {
+    if (D_0051E4D0 != 0) {
         return;
     }
     memset(D_0051E4E0, 0, 0x450);
@@ -91,9 +102,9 @@ void func_001CC4D0(void)
             size = 0x50;
             break;
         }
-        func_001F1DB0(p, D_0052479C[0], size);
+        func_001F1DB0(p, D_0052479C, size);
     }
-    D_0051E4D0[0] = 1;
+    D_0051E4D0 = 1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CC430", func_001CC5D0);
@@ -113,41 +124,41 @@ s32 func_001CDC90(s32 arg0)
 s32 func_001CDCB0(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 0x14)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D7130[arg0];
 }
 
 s32 func_001CDCF0(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 0xB)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D70F0[arg0];
 }
 
 s32 func_001CDD30(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 3)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D7120[arg0];
 }
 
 s32 func_001CDD70(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 0xB)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D70F0[arg0];
 }
 
 s32 func_001CDDB0(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 0x14)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D70A0[arg0];
 }
 
 s32 func_001CDDF0(s32 arg0)
 {
     if (arg0 < 0 || arg0 >= 0x14)
-        return D_003D7BD0[0];
+        return D_003D7BD0;
     return D_003D7050[arg0];
 }

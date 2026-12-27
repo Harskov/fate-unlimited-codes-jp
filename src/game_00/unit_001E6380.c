@@ -1,7 +1,7 @@
 #include "common.h"
 #include "game_00/unit_001E6380.h"
 
-extern s32 D_0051F220[];
+extern s32 D_0051F220;
 
 void func_001E7420(int *arg0, int arg1, int arg2);
 
@@ -45,7 +45,7 @@ typedef struct Obj_001E6960 {
     Sub_001E6960 *unk_60;
 } Obj_001E6960;
 
-extern s32 D_00524798[];
+extern s32 D_00524798;
 
 typedef struct Obj_001E6530 {
     /* 0x00 */ u8 unk_0[0x50];
@@ -133,7 +133,7 @@ f32 func_001E6C10(Obj_001E6C10 *arg0)
 
 s32 func_001E6C20(void)
 {
-    return D_0051F220[0];
+    return D_0051F220;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E6380", func_001E6C30);
@@ -151,6 +151,6 @@ void func_001E7560(int *arg0, int arg1, int arg2)
 
 void func_001E7570(int *arg0, int arg1)
 {
-    D_0051F220[0] = (s32)arg0;
-    func_001E7420(arg0, D_00524798[0], arg1);
+    D_0051F220 = (s32)arg0;
+    func_001E7420(arg0, D_00524798, arg1);
 }

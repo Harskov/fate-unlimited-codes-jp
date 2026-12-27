@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 D_0051A9B8[];
+extern s32 D_0051A9B8;
 
-extern s32 D_0051A9C0[];
+extern s32 D_0051A9C0;
 
 extern s32 D_00522DB0[];
 
@@ -22,13 +22,13 @@ void func_0020F230();
 
 void func_0015E8A0(void)
 {
-    func_0015DD20(D_0051A9B8[0]);
+    func_0015DD20(D_0051A9B8);
     func_00184030();
     func_0017EB30();
     func_00184190();
     func_0017EB80();
     func_0017A710();
-    func_0020F230(D_00522DB0, D_0051A9C0[0]);
+    func_0020F230(D_00522DB0, D_0051A9C0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015E8A0", func_0015E900);

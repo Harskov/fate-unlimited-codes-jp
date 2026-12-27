@@ -67,9 +67,9 @@ typedef struct Obj84 {
     /* 0x48 */ u8 pad_48[0xC];
 } Obj84;
 
-extern s32 D_0051A8B8[];
+extern s32 D_0051A8B8;
 
-extern s32 D_0051A960[];
+extern s32 D_0051A960;
 
 Obj64 *func_0015D810(s32 arg0);
 
@@ -161,7 +161,7 @@ Obj84 *func_0025C5E0(Sub_0025C5E0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     s32 i;
 
 
-    if (!(p = func_002112D0(0x12, func_0025C070, D_0051A960[0]))) {
+    if (!(p = func_002112D0(0x12, func_0025C070, D_0051A960))) {
         return 0;
     }
     memset(p, 0, 0x54);
@@ -184,7 +184,7 @@ Obj84 *func_0025C5E0(Sub_0025C5E0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     p->unk_44 = 1.0f;
     p->unk_C = 0x80;
     for (i = 0; i < arg2; i++) {
-        Obj64 *q = func_0015D810(D_0051A8B8[0]);
+        Obj64 *q = func_0015D810(D_0051A8B8);
 
         if (!q) {
             break;

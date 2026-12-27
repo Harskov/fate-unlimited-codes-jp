@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 D_0051D8F8[];
+extern s32 D_0051D8F8;
 
-extern s32 D_0051D938[];
+extern s32 D_0051D938;
 
 #include "game_00/tbl_0051D890.h"
 
@@ -84,14 +84,14 @@ void func_0016E9E0(void *, void *, void *);
 
 f32 func_00167D10(f32 *, f32 *);
 
-extern Node_00334850 *D_0051E444[];
+extern Node_00334850 *D_0051E444;
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00333920", func_00333920);
 
 void func_003342F0(void)
 {
-    D_0051D8F8[0] |= 1;
-    D_0051D938[0] |= 1;
+    D_0051D8F8 |= 1;
+    D_0051D938 |= 1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00333920", func_00334320);
@@ -145,7 +145,7 @@ void func_00334850(Obj_00334850 *arg0)
     obj->unk_7C = arg0->unk_210;
     func_00165EA0(vec3, vec2, vec);
     func_0018FC60(vec3, vec3);
-    func_001E6BC0(D_0051E444[0]->unk_10, vec4);
+    func_001E6BC0(D_0051E444->unk_10, vec4);
     func_0016E920(vec3, vec3, vec4);
     func_0016CFD0(vec3, vec3, f);
     func_0016E9E0(obj->unk_14, vec, vec3);

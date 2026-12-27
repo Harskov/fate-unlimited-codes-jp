@@ -7,13 +7,7 @@ typedef struct Obj_00222930 {
     /* 0x00 */ s32 unk_0;
 } Obj_00222930;
 
-typedef struct Node {
-    /* 0x00 */ Obj_00222930 *unk_0;
-    s32 unk_4;
-    struct Node *next;
-} Node;
-
-extern Node *D_00527A14[];
+#include "game_00/obj_00527A00.h"
 
 typedef struct Obj_00223940 {
     /* 0x00 */ s32 unk_0;
@@ -40,10 +34,6 @@ typedef struct Obj_00223FD0 {
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ u8 pad_8[8];
 } Obj_00223FD0;
-
-extern s32 D_00527A08[];
-
-extern s32 D_00527A0C[];
 
 void func_00167130();
 
@@ -88,7 +78,7 @@ extern s32 D_00522E90[];
 
 extern s32 D_00522EF4[];
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 extern s32 D_00523900[];
 
@@ -181,7 +171,7 @@ s32 *func_00223760(s32 arg0, Obj_00223760 *arg1, s32 *arg2)
         arg1->unk_0 = D_00523AF0;
         break;
     case 0x37:
-        arg1->unk_0 = D_005231C0;
+        arg1->unk_0 = &D_005231C0;
         break;
     case 0x38:
         arg1->unk_0 = D_0051D890;
@@ -260,32 +250,32 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00223E00);
 
 s32 func_00223EA0(s32 arg0)
 {
-    Node *n;
+    Node_00178060 *n;
 
-    n = D_00527A14[0];
-    while ((s32)n->unk_0 != 1) {
-        if (n->unk_0->unk_0 == arg0) {
+    n = D_00527A00.unk_C.unk_8;
+    while (n->unk_0 != 1) {
+        if (((Obj_00222930 *)n->unk_0)->unk_0 == arg0) {
             return 1;
         }
-        n = n->next;
+        n = n->unk_8;
     }
     return 0;
 }
 
 void func_00223EF0(s32 arg0)
 {
-    Node *p;
+    Node_00178060 *p;
     Obj_00222930 *q;
 
-    p = D_00527A14[0];
-    for (q = p->unk_0; q != (Obj_00222930 *)1; q = p->unk_0) {
+    p = D_00527A00.unk_C.unk_8;
+    for (q = (Obj_00222930 *)p->unk_0; q != (Obj_00222930 *)1; q = (Obj_00222930 *)p->unk_0) {
         if (q->unk_0 == arg0) {
             func_00179380(p);
             func_0020F230(D_00522DB0, q);
-            D_00527A08[0]--;
+            D_00527A00.unk_8--;
             break;
         }
-        p = p->next;
+        p = p->unk_8;
     }
 }
 
@@ -295,8 +285,8 @@ void func_00223F70(Obj_00222930 *arg0)
 
     n = (Obj_00223FD0 *)func_0020F180(D_00522DB0, 0x10);
     n->unk_0 = arg0;
-    func_001795F0(n, &n->unk_4, D_00527A0C);
-    D_00527A08[0] += 1;
+    func_001795F0(n, &n->unk_4, &D_00527A00.unk_C);
+    D_00527A00.unk_8 += 1;
 }
 
 void func_00223FD0(Obj_00222930 *arg0)
@@ -305,8 +295,28 @@ void func_00223FD0(Obj_00222930 *arg0)
 
     n = (Obj_00223FD0 *)func_0020F180(D_00522DB0, 0x10);
     n->unk_0 = arg0;
-    func_00167130(n, &n->unk_4, D_00527A0C);
-    D_00527A08[0] += 1;
+    func_00167130(n, &n->unk_4, &D_00527A00.unk_C);
+    D_00527A00.unk_8 += 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00222930", func_00224030);
+// adds 1 to the 8-bit counter until no object in the list holds its value, then returns it;
+// the list ends at the node whose first word is 1
+s32 func_00224030(void)
+{
+    Node_00178060 *head;
+    Node_00178060 *n;
+    s32 found;
+
+    head = &D_00527A00.unk_C;
+    do {
+        found = 0;
+        D_00527A00.unk_4 = (D_00527A00.unk_4 + 1) & 0xFF;
+        for (n = head->unk_8; n->unk_0 != 1; n = n->unk_8) {
+            if (((Obj_00222930 *)n->unk_0)->unk_0 == D_00527A00.unk_4) {
+                found = 1;
+                break;
+            }
+        }
+    } while (found != 0);
+    return D_00527A00.unk_4;
+}

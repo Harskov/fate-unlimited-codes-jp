@@ -1,19 +1,9 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00529D90[];
+#include "game_00/obj_00529D90.h"
 
 extern s32 D_00523900[];
-
-extern f32 D_00529D9C[];
-
-extern f32 D_00529DA0[];
-
-extern f32 D_00529DA4[];
-
-extern f32 D_00529DA8[];
-
-extern f32 D_00529DAC[];
 
 s32 func_00255590(void);
 
@@ -39,11 +29,7 @@ typedef struct Obj22 {
 
 extern Obj22 D_00529DB0[];
 
-extern volatile s32 D_00529D94[];
-
-extern volatile s32 D_00529D98[];
-
-void func_00252FD0(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4);
+s32 func_00252FD0(u32 arg0, u32 arg1, s16 arg2, s32 arg3, s32 arg4);
 
 s32 func_00254AC0(s32 arg0);
 
@@ -116,10 +102,10 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_002544C0", func_00254760);
 
 void func_002548D0(void)
 {
-    D_00529D94[0] = 0;
-    D_00529D98[0] = 0;
-    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
-    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
+    D_00529D90.unk_4 = 0;
+    D_00529D90.unk_8 = 0;
+    func_00252FD0(1, D_00529D90.unk_4, D_00529D90.unk_8, 0, 0);
+    func_00252FD0(1, D_00529D90.unk_4, D_00529D90.unk_8, 0, 0);
 }
 
 void func_00254940(f32 arg0)
@@ -128,13 +114,13 @@ void func_00254940(f32 arg0)
 
     func_002548D0();
     arg0 = func_0020E570(arg0, 0.0f, -1.0f, 1.0f);
-    D_00529D94[0] = 5;
-    D_00529D98[0] = (amount = func_0020E430(fabsf(arg0), 0, 0x7FFF));
+    D_00529D90.unk_4 = 5;
+    D_00529D90.unk_8 = (amount = func_0020E430(fabsf(arg0), 0, 0x7FFF));
     if (arg0 < 0.0f) {
         amount *= -1.0f;
-        D_00529D98[0] = amount;
+        D_00529D90.unk_8 = amount;
     }
-    func_00252FD0(1, D_00529D94[0], (s16)D_00529D98[0], 0, 0);
+    func_00252FD0(1, D_00529D90.unk_4, D_00529D90.unk_8, 0, 0);
 }
 
 void func_00254A10(void)
@@ -191,15 +177,15 @@ f32 func_00254B90(u32 arg0)
 {
     switch (arg0) {
     case 5:
-        return D_00529D9C[0];
+        return D_00529D90.unk_C;
     case 0:
-        return D_00529DA0[0];
+        return D_00529D90.unk_10;
     case 1:
-        return D_00529DA4[0];
+        return D_00529D90.unk_14;
     case 2:
-        return D_00529DA8[0];
+        return D_00529D90.unk_18;
     case 3:
-        return D_00529DAC[0];
+        return D_00529D90.unk_1C;
     case 4:
         return 1.0f;
     default:
@@ -212,26 +198,26 @@ void func_00254C20(s32 arg0, f32 arg1)
 {
     switch (arg0) {
     case 5:
-        D_00529D9C[0] = arg1;
+        D_00529D90.unk_C = arg1;
         break;
     case 0:
-        D_00529DA0[0] = arg1;
+        D_00529D90.unk_10 = arg1;
         break;
     case 1:
-        D_00529DA4[0] = arg1;
+        D_00529D90.unk_14 = arg1;
         break;
     case 2:
-        D_00529DA8[0] = arg1;
+        D_00529D90.unk_18 = arg1;
         break;
     case 3:
-        D_00529DAC[0] = arg1;
+        D_00529D90.unk_1C = arg1;
         break;
     }
 }
 
 s32 func_00254CA0(void)
 {
-    return D_00529D90[0];
+    return D_00529D90.unk_0;
 }
 
 void func_00254CB0(s32 arg0)
@@ -241,12 +227,12 @@ void func_00254CB0(s32 arg0)
 
     switch (arg0) {
     case 0:
-        D_00529D90[0] = 0;
+        D_00529D90.unk_0 = 0;
         func_00253080(0);
         func_001468B8(1);
         break;
     case 1:
-        D_00529D90[0] = 1;
+        D_00529D90.unk_0 = 1;
         func_00253080(1);
         func_001468B8(0);
         break;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_00522D80[];
+extern s32 D_00522D80;
 
 void srand();
 
@@ -10,12 +10,11 @@ extern f32 D_00523D50[][4];
 
 extern s32 D_00522DB0[];
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
-// !FAKE: both tables are read again after every store and after the value is computed; the plain pointers share one load, volatile forces the reloads
-extern u16 *volatile D_00522D90[];
+extern u16 *D_00522D90;
 
-extern u16 *volatile D_00522D88[];
+extern u16 *D_00522D88;
 
 void func_0020D070(f32 (*)[4]);
 
@@ -149,7 +148,7 @@ void func_0020E720(s32 arg0)
 {
     if (arg0 == 0)
         arg0 += 1;
-    D_00522D80[0] = arg0;
+    D_00522D80 = arg0;
     srand(arg0);
 }
 
@@ -161,8 +160,8 @@ f32 func_0020E7D0(void)
     s32 seed;
     s32 bits;
 
-    seed = (u32)D_00522D80[0] * 214013LL + 2531011;
-    D_00522D80[0] = seed;
+    seed = (u32)D_00522D80 * 214013LL + 2531011;
+    D_00522D80 = seed;
     bits = ((u32)seed >> 16) & 0xFFFF;
     return (f32)bits / 65536.0f;
 }
@@ -172,8 +171,8 @@ s32 func_0020E850(s32 arg0, s32 arg1)
 {
     s32 seed;
 
-    seed = (s64)((u32)D_00522D80[0] * 214013LL + 0x269EC3);
-    D_00522D80[0] = seed;
+    seed = (s64)((u32)D_00522D80 * 214013LL + 0x269EC3);
+    D_00522D80 = seed;
     return arg0 + ((u32)((((u32)seed >> 16) & 0xFFFF) * (arg1 - arg0)) >> 16);
 }
 
@@ -182,8 +181,8 @@ s32 func_0020E8C0(void)
 {
     s32 seed;
 
-    seed = (u32)D_00522D80[0] * 214013LL + 2531011;
-    D_00522D80[0] = seed;
+    seed = (u32)D_00522D80 * 214013LL + 2531011;
+    D_00522D80 = seed;
     return ((u32)seed >> 16) & 0xFFFF;
 }
 
@@ -195,22 +194,22 @@ void func_0020E920(void)
     s32 i;
 
     func_0020D070(D_00523D50);
-    D_00522D98[0] = func_0020F180(D_00522DB0, 0x10000);
-    D_00522D90[0] = func_0020F180(D_00522DB0, 0x8002);
-    D_00522D88[0] = func_0020F180(D_00522DB0, 0x1002);
+    D_00522D98 = func_0020F180(D_00522DB0, 0x10000);
+    D_00522D90 = func_0020F180(D_00522DB0, 0x8002);
+    D_00522D88 = func_0020F180(D_00522DB0, 0x1002);
 
     for (i = 0; i < 0x4000; i++) {
-        D_00522D98[0][i] = sinf(0.017453292f * (360.0f * i / 16384.0f));
+        D_00522D98[i] = sinf(0.017453292f * (360.0f * i / 16384.0f));
     }
     for (i = 0; i < 0x4000; i++) {
-        D_00522D90[0][i] = (s32)(10430.378f * func_0012F110((i * 2) / 16384.0f - 1.0f));
+        D_00522D90[i] = (s32)(10430.378f * func_0012F110((i * 2) / 16384.0f - 1.0f));
     }
-    D_00522D90[0][0x3FFF] = 0x5B;
-    D_00522D90[0][0x4000] = 0;
+    D_00522D90[0x3FFF] = 0x5B;
+    D_00522D90[0x4000] = 0;
     for (i = 0; i < 0x800; i++) {
-        D_00522D88[0][i] = (s32)(10430.378f * atanf(i / 2048.0f));
+        D_00522D88[i] = (s32)(10430.378f * atanf(i / 2048.0f));
     }
-    D_00522D88[0][0x800] = 0x2000;
+    D_00522D88[0x800] = 0x2000;
 
     sceCdReadClock(clock);
     func_0020E720(clock[1] + clock[2] + clock[3] + clock[5] + clock[6] + clock[7] + func_0020A440());

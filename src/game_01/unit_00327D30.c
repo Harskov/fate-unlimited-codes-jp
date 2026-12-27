@@ -5,7 +5,7 @@ extern s32 D_00522DB0[];
 
 void func_0020F230();
 
-extern s32 D_00531988[];
+extern s32 D_00531988;
 
 void func_00327E80();
 
@@ -39,7 +39,7 @@ typedef struct Obj_00302240 {
 
 s32 func_00302240(void);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 void func_00165EE0(float *, float *);
 
@@ -69,11 +69,11 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00327D30", func_00327E80);
 
 void func_00328090(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
-    s32 saved = D_00531988[0];
+    s32 saved = D_00531988;
 
-    D_00531988[0] = arg0;
+    D_00531988 = arg0;
     func_00327E80(arg3, arg1, arg4, arg2, arg5, arg6, arg7);
-    D_00531988[0] = saved;
+    D_00531988 = saved;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_00327D30", func_003280F0);
@@ -314,7 +314,7 @@ void *func_003289E0(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 arg3)
     func_00165EE0(v, arg1);
     // Truncate to a whole angle unit before converting to the table index.
     angle = ((s32)(f32)(s32)(182.04445f * arg3) + 2) >> 2;
-    table = D_00522D98[0];
+    table = D_00522D98;
     func_0020C740(arg0, v, 1.0f - table[(angle + 0x1000) & 0x3FFF], table[angle & 0x3FFF], arg2);
     return arg0;
 }

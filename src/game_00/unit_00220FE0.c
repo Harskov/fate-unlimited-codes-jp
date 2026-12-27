@@ -11,7 +11,7 @@ typedef struct Obj00221190 {
 
 typedef struct Obj00221080 {
     u8 unk_0[0xC];
-    s32 unk_C;
+    /* 0x0C */ volatile s32 unk_C; /* func_00220C20 waits in a loop until this word is 0 */
 } Obj00221080;
 
 typedef struct Obj00221170 {
@@ -74,11 +74,10 @@ extern void (*D_0052C158)(s32, s32);
 
 void func_002E6908(void *, void *(*)(void *), void *);
 
-void func_00220FE0(volatile Obj00221080 *arg0)
+void func_00220FE0(Obj00221080 *arg0)
 {
-    // !FAKE: the counter is loaded again before the decrement; a volatile view of the object forces the reload
     if (arg0->unk_C > 0) {
-        arg0->unk_C = arg0->unk_C - 1;
+        arg0->unk_C--;
     }
 }
 

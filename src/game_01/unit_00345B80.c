@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u32 D_0051D8A0[];
+extern u32 D_0051D8A0;
 
 typedef struct Sub_00346AB0 {
     u8 unk_0[0x1E8];
@@ -56,7 +56,7 @@ extern char gFormat_506CA0[];
 
 extern char gFormat_506CC0[];
 
-extern s32 D_0051D894[];
+extern s32 D_0051D894;
 
 int sprintf(char *, const char *, ...);
 
@@ -102,7 +102,7 @@ void func_00346060(Obj_00346060 *arg0)
     colors[3] = arg0->unk_210;
     obj = func_001B03B0();
     mode = func_001B03C0();
-    if (D_0051D894[0] != 6) {
+    if (D_0051D894 != 6) {
         return;
     }
     if (!obj) {
@@ -176,7 +176,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_00345B80", func_00347290);
 // the same empty early return on bits 0x12000000 of D_0051D8A0 as func_0034DD10
 void func_00348DA0(void)
 {
-    if (D_0051D8A0[0] & 0x12000000) {
+    if (D_0051D8A0 & 0x12000000) {
         return;
     }
 }

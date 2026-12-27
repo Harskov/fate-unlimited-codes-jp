@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern f32 D_003D7AC0[];
+extern f32 D_003D7AC0;
 
 
 void func_002EA0B0();
@@ -22,11 +22,11 @@ typedef struct Obj_00203230 {
     /* 0x08 */ struct Obj_00203230 *next;
 } Obj_00203230;
 
-extern s32 D_0051D968[];
+extern s32 D_0051D968;
 
-extern Obj_00203230 *D_0052006C[];
+extern Obj_00203230 *D_0052006C;
 
-extern s32 D_00523AFC[];
+extern s32 D_00523AFC;
 
 void func_00203010();
 
@@ -45,7 +45,7 @@ typedef struct Obj_00203870 {
 
 extern s32 D_00520060[];
 
-extern s32 D_0052007C[];
+extern s32 D_0052007C;
 
 void func_002C4108();
 
@@ -160,7 +160,7 @@ void func_00179380(void *);
 
 void func_0020F230(void *, void *);
 
-extern s32 D_00520070[];
+extern s32 D_00520070;
 
 extern s32 D_00522DB0[];
 
@@ -222,9 +222,9 @@ s32 func_00203E30(s32 arg0, s32 *arg1);
 
 void func_002C3E88(int, void *);
 
-extern s32 D_00520074[];
+extern s32 D_00520074;
 
-extern s32 D_0052479C[];
+extern s32 D_0052479C;
 
 typedef struct Obj_00203980 {
     /* 0x00 */ u8 unk_0[0xC];
@@ -410,8 +410,8 @@ void func_00203230(void)
 {
     Obj_00203230 *p;
 
-    if ((D_00523AFC[0] & 0x10) && D_0051D968[0] == 0) {
-        p = D_0052006C[0];
+    if ((D_00523AFC & 0x10) && D_0051D968 == 0) {
+        p = D_0052006C;
         while (p->unk_0 != (Sub_00203AB0 *)1) {
             func_00203010(p->unk_0);
             p = p->next;
@@ -432,11 +432,11 @@ s32 func_00203520(Obj_00203520 *arg0)
     if (!arg0->unk_2C) {
         return 0;
     }
-    func_00202D30((Obj_00202D30 *)arg0->unk_2C, (Obj_00202D30 *)D_00520074[0]);
+    func_00202D30((Obj_00202D30 *)arg0->unk_2C, (Obj_00202D30 *)D_00520074);
     func_00202D80((s32)arg0->unk_2C, arg0->unk_54);
     func_00202C80((Obj_00202C80 *)arg0->unk_2C, arg0->unk_48);
     arg0->flags &= ~0x1000;
-    func_002C3E88(D_0052479C[0], arg0->unk_2C);
+    func_002C3E88(D_0052479C, arg0->unk_2C);
     arg0->unk_34 = func_00202E90(0x80);
     if (arg0->unk_34) {
         arg0->unk_30 = func_00202AB0(0x80);
@@ -460,7 +460,7 @@ void func_00203630(s32 arg0)
     Obj_00203230 *node;
     Sub_00203AB0 *item;
 
-    node = D_0052006C[0];
+    node = D_0052006C;
     for (item = node->unk_0; item != (Sub_00203AB0 *)1; item = node->unk_0) {
         item->unk_28 = arg0;
         if (!(item->flags & 1)) {
@@ -479,8 +479,8 @@ void func_00203870(Obj_00203870 *arg0)
     if (arg0 != 0) {
         arg = arg0->unk_38;
         if (arg != 0) {
-            if (D_0052007C[0] != 0 && (D_00520060[0] & 0x800)) {
-                func_002C4108(D_0052007C[0], arg);
+            if (D_0052007C != 0 && (D_00520060[0] & 0x800)) {
+                func_002C4108(D_0052007C, arg);
             }
             D_00520060[0] &= ~0x4000;
         }
@@ -493,11 +493,11 @@ void func_002038E0(Obj_00203870 *arg0)
     if (arg0 == 0 || arg0->unk_38 == 0)
         return;
 
-    if (D_0052007C[0] != 0 && (D_00520060[0] & 0x800)) {
-        func_002C4020(D_0052007C[0], arg0->unk_38);
+    if (D_0052007C != 0 && (D_00520060[0] & 0x800)) {
+        func_002C4020(D_0052007C, arg0->unk_38);
         func_002B1E28((void *)arg0->unk_38, (void (*)())func_00203DB0, 0);
     } else {
-        D_0052007C[0] = arg0->unk_3C;
+        D_0052007C = arg0->unk_3C;
     }
     D_00520060[0] |= 0x4000;
 }
@@ -519,7 +519,7 @@ void func_00203980(Obj_00203980 *arg0, s32 arg1)
 
 void func_00203A30(f32 fparg0)
 {
-    D_003D7AC0[0] = fparg0;
+    D_003D7AC0 = fparg0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203A40);
@@ -533,7 +533,7 @@ s32 func_00203AB0(void)
     s32 flagged;
     Sub_00203AB0 *item;
 
-    node = D_0052006C[0];
+    node = D_0052006C;
     flagged = 0;
     item = node->unk_0;
     total = 0;
@@ -559,7 +559,7 @@ void func_00203B00(Obj_00203B00 *arg0)
     if (sub != 0) {
         arg0->unk_0 &= ~0x40;
         func_00179380(sub);
-        D_00520070[0]--;
+        D_00520070--;
         func_00203460(sub);
         q = sub->unk_18;
         for (i = 1; i < sub->unk_14; i++) {
@@ -604,7 +604,7 @@ Obj5C *func_00203C20(Obj_00203C20 *arg0)
     arg0->unk_58 = p;
     arg0->unk_0 |= 0x40;
     func_001795F0(p, p, D_00520064);
-    D_00520070[0]++;
+    D_00520070++;
     p->unk_C = 0;
     p->unk_10 = arg0;
     p->unk_24 = arg0->unk_38;

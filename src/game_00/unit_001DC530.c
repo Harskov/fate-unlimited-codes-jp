@@ -16,11 +16,11 @@ typedef struct Obj_001DCE20 {
 
 extern s32 D_00501320[];
 
-extern s32 D_0051EE78[];
+extern s32 D_0051EE78;
 
-extern s32 D_0051EE80[];
+extern s32 D_0051EE80;
 
-extern s32 D_0051EF98[];
+extern s32 D_0051EF98;
 
 void func_001D6E30();
 
@@ -42,7 +42,7 @@ typedef struct Node_001DC530 {
     s32 unk_150;
 } Node_001DC530;
 
-extern s32 *D_0051EF90[];
+extern s32 *D_0051EF90;
 
 typedef struct Obj_001DCE30 {
     /* 0x000 */ u8 unk_0[4];
@@ -75,14 +75,14 @@ void *func_001DC530(Obj_001DC530 *arg0, s32 arg1, s32 arg2)
     Node_001DC530 *entry;
 
     if (arg2 != 0) {
-        node = (s32 *)D_0051EF90[0][2];
+        node = (s32 *)D_0051EF90[2];
     } else {
         node = arg0->unk_23E8;
     }
     entry = (Node_001DC530 *)*node;
     while ((s32)entry != 1) {
         if (entry->unk_150 == arg1 && !(entry->flags & 0x80000000)) {
-            D_0051EF90[0] = node;
+            D_0051EF90 = node;
             return entry;
         }
         node = (s32 *)node[2];
@@ -125,19 +125,19 @@ void func_001DCE30(Obj_001DCE30 *arg0)
         func_001CBC70(arg0->unk_64);
     }
     func_00179380(arg0->unk_4);
-    func_0015D710(D_0051EE78[0], arg0);
+    func_0015D710(D_0051EE78, arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001DC530", func_001DCEB0);
 
 void func_001DCF40(void)
 {
-    if (D_0051EE80[0] == 0) {
-        D_0051EE80[0] = 1;
-        D_0051EE78[0] = func_0020EC40(0x5A, 0xDFC);
+    if (D_0051EE80 == 0) {
+        D_0051EE80 = 1;
+        D_0051EE78 = func_0020EC40(0x5A, 0xDFC);
         func_001E2860();
     }
     func_001D6E30();
     func_001DEC90();
-    D_0051EF98[0] = 0;
+    D_0051EF98 = 0;
 }

@@ -173,7 +173,17 @@ int func_001BB420(Obj_0019D1E0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB4B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001BAF60", func_001BB560);
+// Returns 1 when unk_C is 6 and func_00333720 returns nonzero for argument 8, otherwise 0.
+int func_001BB560(Obj_0019D1E0 *arg0)
+{
+    if (arg0 == 0)
+        return 0;
+    switch (arg0->unk_C) {
+    case 6:
+        return func_00333720(arg0, 8) != 0;
+    }
+    return 0;
+}
 
 int func_001BB5B0(Obj_0019D1E0 *arg0)
 {

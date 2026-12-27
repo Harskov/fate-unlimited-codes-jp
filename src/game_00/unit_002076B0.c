@@ -1,13 +1,13 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00522C78[];
+extern s32 D_00522C78;
 
 s32 func_00207CE0(char *arg0, s32 arg1);
 
-extern s16 D_00522C80[];
+#include "game_00/obj_00522C80.h"
 
-extern char *D_003D7BB0[];
+extern char *D_003D7BB0;
 
 #include "libc.h"
 #include "game_00/unit_002076B0.h"
@@ -20,11 +20,9 @@ typedef struct Obj_002084D0 {
     s32 unk_10;
 } Obj_002084D0;
 
-extern s32 D_00522C70[];
+extern s32 D_00522C70;
 
 extern int strcmp(const char *a, const char *b);
-
-extern s32 D_00522C84[];
 
 typedef struct Obj_002077F0 {
     /* 0x00 */ s32 unk_0;
@@ -33,9 +31,9 @@ typedef struct Obj_002077F0 {
     /* 0x09 */ u8 pad_9[0x7F];
 } Obj_002077F0;
 
-extern s32 D_00522C48[];
+extern s32 D_00522C48;
 
-extern Obj_002077F0 *D_00522C60[];
+extern Obj_002077F0 *D_00522C60;
 
 typedef struct Obj_00208200 {
     u8 unk_0[0x10];
@@ -57,8 +55,6 @@ typedef struct Obj_00207830 {
 
 s32 func_00208700(void *arg0, s32 arg1, s32 arg2);
 
-extern void **D_00522C8C[];
-
 void func_00177580(void * *, void * *);
 
 void func_00179380(void *);
@@ -72,14 +68,6 @@ typedef struct Obj_002084F0 {
     u8 unk_1C;
 } Obj_002084F0;
 
-typedef struct Sub_00208200 {
-    Obj_00208200 *unk_0;
-    s32 unk_4;
-    /* 0x08 */ struct Sub_00208200 *next;
-} Sub_00208200;
-
-extern Sub_00208200 *D_00522C98[];
-
 int func_00208410(char *arg0, char *arg1);
 
 typedef struct Obj_00208280 {
@@ -91,25 +79,19 @@ typedef struct Obj_00208280 {
     /* 0x1C */ char unk_1C[0x20];
 } Obj_00208280;
 
-extern s32 D_00522C90[];
-
 void *func_00177B00(void **head);
 
 void func_001795F0(void *arg0, void *arg1, void *arg2);
 
 void func_00208470(char *dst, char *src);
 
-extern Obj_002077F0 *D_00522C58[];
+extern Obj_002077F0 *D_00522C58;
 
 typedef struct Sub_00207830 {
     u8 unk_0[4];
     /* 0x04 */ s32 count;
     Obj_00207830 *unk_8;
 } Sub_00207830;
-
-extern s16 D_00522C82[];
-
-extern s32 D_00522C88[];
 
 void * func_0020EC40(s32, s32);
 
@@ -140,7 +122,7 @@ typedef struct Obj_00522C60 {
 
 extern char D_00501998[];
 
-extern s32 D_00522C50[];
+extern s32 D_00522C50;
 
 char *strcat(char *, const char *);
 
@@ -150,13 +132,13 @@ u32 func_00206DC0();
 
 s32 func_002084D0(Obj_002084D0 *arg0);
 
-extern s32 D_00522C68[];
+extern s32 D_00522C68;
 
 s32 func_00208740(s32 arg0, void *arg1, s32 arg2);
 
 s32 func_002076B0(char *arg0)
 {
-    char *found = strstr(arg0, D_003D7BB0[0]);
+    char *found = strstr(arg0, D_003D7BB0);
     if (found != 0 && found == arg0) {
         return 1;
     }
@@ -166,9 +148,9 @@ s32 func_002076B0(char *arg0)
 char *func_00207700(char *dst)
 {
     if (dst != 0) {
-        strcpy(dst, D_003D7BB0[0]);
+        strcpy(dst, D_003D7BB0);
     }
-    return D_003D7BB0[0];
+    return D_003D7BB0;
 }
 
 int func_00207730(char *a, char *b)
@@ -198,9 +180,9 @@ int func_002077F0(void)
     Obj_002077F0 *p;
 
     i = 0;
-    n = D_00522C48[0];
+    n = D_00522C48;
     if (0 < n) {
-        p = D_00522C60[0];
+        p = D_00522C60;
         do {
             if (p->unk_4 == 0)
                 break;
@@ -220,9 +202,9 @@ Obj_00207830 *func_00207830(char *arg0)
     Sub_00207830 *sub;
     Obj_00207830 *e;
 
-    for (i = 0; i < D_00522C48[0]; i++) {
-        p = &D_00522C60[0][i];
-        D_00522C58[0] = p;
+    for (i = 0; i < D_00522C48; i++) {
+        p = &D_00522C60[i];
+        D_00522C58 = p;
         sub = (Sub_00207830 *)p->unk_4;
         if (sub != 0) {
             for (j = 0; j < sub->count; j++) {
@@ -253,9 +235,9 @@ void func_00207980(s32 arg0)
     Sub_00207830 *sub;
     s32 j;
 
-    sub = (Sub_00207830 *)D_00522C60[0][arg0].unk_4;
+    sub = (Sub_00207830 *)D_00522C60[arg0].unk_4;
     if (sub != 0) {
-        switch (D_00522C60[0][arg0].unk_0 & 0xF) {
+        switch (D_00522C60[arg0].unk_0 & 0xF) {
         case 0:
             break;
         case 1:
@@ -278,7 +260,7 @@ void func_00207980(s32 arg0)
             break;
         }
     }
-    func_00207E60(&D_00522C60[0][arg0]);
+    func_00207E60(&D_00522C60[arg0]);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207AC0);
@@ -300,7 +282,7 @@ s32 func_00207CE0(char *arg0, s32 arg1)
     s32 i;
 
     idx = func_002077F0();
-    if (idx >= D_00522C48[0]) {
+    if (idx >= D_00522C48) {
         *(long long *)1 = 0;
     }
     if (func_002076B0(arg0) != 0) {
@@ -327,10 +309,10 @@ s32 func_00207CE0(char *arg0, s32 arg1)
             ((Elem_00207CE0 *)hdr->unk_8)[i].unk_24 += p;
         }
     }
-    ((Obj_00522C60 *)D_00522C60)->unk_0[idx].unk_0 = kind;
-    ((Obj_00522C60 *)D_00522C60)->unk_0[idx].unk_4 = p;
-    func_00207790((char *)&((Obj_00522C60 *)D_00522C60)->unk_0[idx].unk_8, buf);
-    D_00522C50[0]++;
+    ((Obj_00522C60 *)&D_00522C60)->unk_0[idx].unk_0 = kind;
+    ((Obj_00522C60 *)&D_00522C60)->unk_0[idx].unk_4 = p;
+    func_00207790((char *)&((Obj_00522C60 *)&D_00522C60)->unk_0[idx].unk_8, buf);
+    D_00522C50++;
     return idx + 1;
 }
 
@@ -345,29 +327,29 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207E70);
 
 void func_00207F00(s32 arg0)
 {
-    Sub_00208200 *node;
+    Node_00178060 *node;
 
     if (arg0 != 0) {
-        node = D_00522C98[0];
-        while (node->unk_0 != (Obj_00208200 *)1) {
-            node = node->next;
+        node = D_00522C80.unk_10.unk_8;
+        while (node->unk_0 != 1) {
+            node = node->unk_8;
         }
     }
 }
 
 s32 func_00207F50(void)
 {
-    return D_00522C78[0] - D_00522C84[0];
+    return D_00522C78 - D_00522C80.unk_4;
 }
 
 s32 func_00207F70(void)
 {
-    return D_00522C78[0];
+    return D_00522C78;
 }
 
 s16 *func_00207F80(void)
 {
-    return D_00522C80;
+    return &D_00522C80.unk_0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207F90);
@@ -402,13 +384,13 @@ s32 func_002081D0(char *arg0)
 
 Obj_00208200 *func_00208200(char *arg0)
 {
-    Sub_00208200 *node = D_00522C98[0];
-    Obj_00208200 *p = node->unk_0;
+    Node_00178060 *node = D_00522C80.unk_10.unk_8;
+    Obj_00208200 *p = (Obj_00208200 *)node->unk_0;
     while (p != (Obj_00208200 *)1) {
         if (func_00208410(p->unk_1C, arg0) == 0)
             return p;
-        node = node->next;
-        p = node->unk_0;
+        node = node->unk_8;
+        p = (Obj_00208200 *)node->unk_0;
     }
     return 0;
 }
@@ -417,9 +399,9 @@ Obj_00208280 *func_00208280(s32 arg0, char *arg1)
 {
     Obj_00208280 *p;
 
-    D_00522C80[0]++;
-    p = func_00177B00(D_00522C8C[0]);
-    func_001795F0(p, p->unk_4, D_00522C90);
+    D_00522C80.unk_0++;
+    p = func_00177B00(D_00522C80.unk_C);
+    func_001795F0(p, p->unk_4, &D_00522C80.unk_10);
     func_00208470(p->unk_1C, arg1);
     p->unk_10 = arg0;
     return p;
@@ -432,11 +414,11 @@ Obj_00208280 *func_00208300(char *arg0, s32 arg1, s32 arg2, s32 arg3)
     u32 w;
 
     arg2 = (arg2 + 0x1F) & ~0x1F;
-    if (*D_00522C80 + 1 >= D_00522C82[0]) {
+    if (D_00522C80.unk_0 + 1 >= D_00522C80.unk_2) {
         return 0;
     }
-    v = D_00522C84[0];
-    if (v + arg2 >= ((u32 *)D_00522C78)[0]) {
+    v = D_00522C80.unk_4;
+    if (v + arg2 >= ((u32 *)&D_00522C78)[0]) {
         p = func_00208280(arg1, arg0);
         p->unk_14 = arg2;
         p->unk_0 = arg3 | 0x10000;
@@ -445,10 +427,10 @@ Obj_00208280 *func_00208300(char *arg0, s32 arg1, s32 arg2, s32 arg3)
         return 0;
     }
     func_00208740(v, (void *)arg1, arg2);
-    w = D_00522C84[0] + arg2;
-    D_00522C84[0] = w;
-    if (D_00522C68[0] < w) {
-        D_00522C68[0] = w;
+    w = D_00522C80.unk_4 + arg2;
+    D_00522C80.unk_4 = w;
+    if (D_00522C68 < w) {
+        D_00522C68 = w;
     }
     p = func_00208280(v, arg0);
     p->unk_14 = arg2;
@@ -479,7 +461,7 @@ void func_00208470(char *dst, char *src)
 
 s32 func_002084D0(Obj_002084D0 *arg0)
 {
-    return arg0->unk_10 + D_00522C70[0];
+    return arg0->unk_10 + D_00522C70;
 }
 
 s32 func_002084F0(Obj_002084F0 *arg0)
@@ -487,13 +469,13 @@ s32 func_002084F0(Obj_002084F0 *arg0)
     s32 *p;
 
     if (arg0 != 0) {
-        D_00522C80[0] -= 1;
+        D_00522C80.unk_0 -= 1;
         p = arg0->unk_C;
         arg0->flags = 0;
         arg0->unk_1C = 0;
         arg0->unk_10 = 0;
         func_00179380(arg0->unk_4);
-        func_00177580(D_00522C8C[0], (void **)arg0);
+        func_00177580(D_00522C80.unk_C, (void **)arg0);
         return *p;
     }
     return 0;
@@ -501,17 +483,17 @@ s32 func_002084F0(Obj_002084F0 *arg0)
 
 s32 func_00208570(s32 arg0, s32 arg1)
 {
-    Sub_00208200 *node;
+    Node_00178060 *node;
     Obj_002084F0 *obj;
-    Sub_00208200 *next;
+    Node_00178060 *next;
     s32 count;
 
     count = 0;
-    if (D_00522C8C[0] == 0) {
+    if (D_00522C80.unk_C == 0) {
         return 0;
     }
-    for (node = D_00522C98[0]; node->unk_0 != (Obj_00208200 *)1; node = next) {
-        next = node->next;
+    for (node = D_00522C80.unk_10.unk_8; node->unk_0 != 1; node = next) {
+        next = node->unk_8;
         obj = (Obj_002084F0 *)node->unk_0;
         if ((arg0 == 0 || (obj->flags & arg0)) && !(obj->flags & arg1)) {
             if ((obj->flags & 0x10000) && obj->unk_10 != 0) {
@@ -524,36 +506,34 @@ s32 func_00208570(s32 arg0, s32 arg1)
     return count;
 }
 
-// clears the words at D_00522C84 and D_00522C88 and the halfwords at D_00522C80 and D_00522C82;
-// a nonzero arg0 goes into D_00522C82, and func_0020EC40's result for it into D_00522C8C;
-// both paths then call func_00178060 on D_00522C90
+// empties the block at D_00522C80; a nonzero arg0 is its number of entries, which func_0020EC40 allocates
 void func_00208660(s32 arg0)
 {
     if (arg0 != 0) {
-        D_00522C88[0] = 0;
-        D_00522C84[0] = 0;
-        D_00522C80[0] = 0;
-        D_00522C82[0] = arg0;
-        D_00522C8C[0] = func_0020EC40(D_00522C82[0], 0x3C);
-        func_00178060(D_00522C90);
+        D_00522C80.unk_8 = 0;
+        D_00522C80.unk_4 = 0;
+        D_00522C80.unk_0 = 0;
+        D_00522C80.unk_2 = arg0;
+        D_00522C80.unk_C = func_0020EC40(D_00522C80.unk_2, 0x3C);
+        func_00178060(&D_00522C80.unk_10);
         return;
     }
-    D_00522C88[0] = 0;
-    D_00522C84[0] = 0;
-    D_00522C80[0] = 0;
-    D_00522C82[0] = 0;
-    D_00522C8C[0] = 0;
-    func_00178060(D_00522C90);
+    D_00522C80.unk_8 = 0;
+    D_00522C80.unk_4 = 0;
+    D_00522C80.unk_0 = 0;
+    D_00522C80.unk_2 = 0;
+    D_00522C80.unk_C = 0;
+    func_00178060(&D_00522C80.unk_10);
 }
 
 s32 func_00208700(void *arg0, s32 arg1, s32 arg2)
 {
-    memcpy(arg0, (void *)(D_00522C70[0] + arg1), arg2);
+    memcpy(arg0, (void *)(D_00522C70 + arg1), arg2);
     return arg2;
 }
 
 s32 func_00208740(s32 arg0, void *arg1, s32 arg2)
 {
-    memcpy((void *)(D_00522C70[0] + arg0), arg1, arg2);
+    memcpy((void *)(D_00522C70 + arg0), arg1, arg2);
     return arg2;
 }

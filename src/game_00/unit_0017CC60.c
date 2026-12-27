@@ -4,7 +4,7 @@
 
 #include "game_00/obj_0017E940.h"
 
-extern int D_0051AE60[];
+extern int D_0051AE60;
 
 typedef struct Obj_0017E770 {
     u8 pad_0[0xB8];
@@ -13,7 +13,7 @@ typedef struct Obj_0017E770 {
 
 f32 func_0015DED0(void);
 
-extern u16 D_003D6AC8[];
+extern u16 D_003D6AC8;
 
 s32 func_001837C0(s32);
 
@@ -61,9 +61,9 @@ typedef struct Sub_0017E7E0 {
     /* 0x08 */ void (*unk_8)(struct Obj_0017E940 *);
 } Sub_0017E7E0;
 
-extern s32 D_0051AD50[];
+extern s32 D_0051AD50;
 
-extern s32 D_0051AD48[];
+extern s32 D_0051AD48;
 
 void func_0015E7E0(void *);
 
@@ -90,11 +90,11 @@ s32 func_0017E7A0(void)
 {
     s32 n;
 
-    n = D_003D6AC8[0] + 1;
-    D_003D6AC8[0] = n;
+    n = D_003D6AC8 + 1;
+    D_003D6AC8 = n;
     if ((n & 0xFFFF) < 0x100) {
         n = 0x100;
-        D_003D6AC8[0] = n;
+        D_003D6AC8 = n;
     }
     return n & 0xFFFF;
 }
@@ -118,15 +118,15 @@ Obj_0017E940 *func_0017E7E0(Obj_0017E940 *arg0, Obj_0017E940 *arg1)
         arg0->unk_CC->unk_8(arg0);
     }
     if (arg1 == 0) {
-        D_0051AD48[0] = (s32)arg0->next;
+        D_0051AD48 = (s32)arg0->next;
     } else {
         arg1->next = arg0->next;
     }
     if (arg0->unk_C0 != 0) {
         func_0017A460(arg0);
     }
-    arg0->next = (Obj_0017E940 *)D_0051AD50[0];
-    D_0051AD50[0] = (s32)arg0;
+    arg0->next = (Obj_0017E940 *)D_0051AD50;
+    D_0051AD50 = (s32)arg0;
     func_0017E920();
     arg0->unk_10 = 0;
     return arg1;
@@ -134,7 +134,7 @@ Obj_0017E940 *func_0017E7E0(Obj_0017E940 *arg0, Obj_0017E940 *arg1)
 
 void func_0017E920(void)
 {
-    D_0051AE60[0]--;
+    D_0051AE60--;
 }
 
 void func_0017E940(Obj_0017E940 *arg0)

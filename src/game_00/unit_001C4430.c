@@ -87,7 +87,7 @@ typedef struct Obj_001C4770 {
 } Obj_001C4770;
 
 /* a table of floats read through a pointer; the unknown size keeps the pointer out of small data */
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 void func_0015D130(f32 *arg0, f32 *arg1);
 
@@ -245,7 +245,7 @@ s32 func_001C4770(Obj_001C4770 *arg0, s32 arg1, s32 arg2, f32 arg3)
         func_0015D130(vec, arg0->unk_460);
         /* degrees to the 0x10000-per-turn angle unit */
         angle = (s32)((65536.0f / 360.0f) * arg1);
-        table = D_00522D98[0];
+        table = D_00522D98;
         vec[0] += arg3 * table[((arg0->unk_484 + angle + 2) >> 2) & 0x3FFF];
         vec[2] += arg3 * table[(((arg0->unk_484 + angle + 2) >> 2) + 0x1000) & 0x3FFF];
         if (func_001AB5D0(arg0, vec, arg2, 0) != 0) {

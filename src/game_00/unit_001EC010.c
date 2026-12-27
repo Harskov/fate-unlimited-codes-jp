@@ -1,17 +1,17 @@
 #include "common.h"
 #include "libc.h"
 
-extern f32 D_0051FA00[];
+extern f32 D_0051FA00;
 
-extern f32 D_0051FA04[];
+extern f32 D_0051FA04;
 
-extern s32 D_0051FA08[];
+extern s32 D_0051FA08;
 
-extern f32 D_0051F9D4[];
+extern f32 D_0051F9D4;
 
 extern f32 D_0051F9E0[];
 
-extern s32 D_0051F9EC[];
+extern s32 D_0051F9EC;
 
 void func_001EC730(s32, f32, f32, f32, f32, s32, s32);
 
@@ -76,7 +76,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC130);
 // bytes exchanged and its top byte 0xFF, then passes D_0051F9E0 to func_002F7E20
 void func_001EC290(void)
 {
-    s32 color = D_0051F9EC[0];
+    s32 color = D_0051F9EC;
     void (**const set)(s32, s32) = &D_0052C158;
 
     (*set)(0x10, 1);
@@ -88,26 +88,26 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC320);
 
 void func_001EC6A0(s32 arg0)
 {
-    func_001EC730(arg0, D_0051F9D4[0], D_0051FA00[0], D_0051F9E0[0], D_0051FA04[0], D_0051F9EC[0], D_0051FA08[0]);
+    func_001EC730(arg0, D_0051F9D4, D_0051FA00, D_0051F9E0[0], D_0051FA04, D_0051F9EC, D_0051FA08);
 }
 
 void func_001EC6E0(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
 {
-    func_001EC730(arg0, arg1, D_0051FA00[0], arg2, D_0051FA04[0], arg3, D_0051FA08[0]);
+    func_001EC730(arg0, arg1, D_0051FA00, arg2, D_0051FA04, arg3, D_0051FA08);
 }
 
 void func_001EC700(s32 arg0, s32 arg1, f32 arg2, f32 arg3)
 {
-    func_001EC730(arg0, D_0051F9D4[0], arg2, D_0051F9E0[0], arg3, D_0051F9EC[0], arg1);
+    func_001EC730(arg0, D_0051F9D4, arg2, D_0051F9E0[0], arg3, D_0051F9EC, arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC730);
 
 void func_001EC7F0(s32 arg0, f32 arg1, f32 arg2)
 {
-    D_0051FA00[0] = arg1;
-    D_0051FA04[0] = arg2;
-    D_0051FA08[0] = arg0;
+    D_0051FA00 = arg1;
+    D_0051FA04 = arg2;
+    D_0051FA08 = arg0;
 }
 
 void func_001EC810(void)

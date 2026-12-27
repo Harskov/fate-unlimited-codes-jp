@@ -9,7 +9,7 @@ typedef struct Obj_0037C120 {
     /* 0x14 */ s32 unk_14;
 } Obj_0037C120;
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_0037C170();
 
@@ -18,9 +18,9 @@ typedef struct Obj_0037C980 {
     /* 0x74 */ f32 unk_74[4];
 } Obj_0037C980;
 
-extern s32 D_00523EB4[];
+extern s32 D_00523EB4;
 
-extern s32 D_00523EB8[];
+extern s32 D_00523EB8;
 
 extern s32 D_00536170[];
 
@@ -322,7 +322,7 @@ s32 func_0037C090(Obj_0037C090 *arg0, Obj_0037C170 *arg1)
 
 s32 func_0037C120(s32 arg0, Obj_0037C120 *arg1)
 {
-    if (D_0051D8A0[0] & arg1->unk_14) {
+    if (D_0051D8A0 & arg1->unk_14) {
         func_0037C170(arg1);
     }
     return arg1->flags & 1;
@@ -342,8 +342,8 @@ void func_0037C1E0(s32 arg0)
     p = func_0019D040(0);
     a = D_00536170[arg0];
     r = p->unk_C == a && p->unk_10 == 0;
-    D_00523EB4[0] = a;
-    D_00523EB8[0] = r;
+    D_00523EB4 = a;
+    D_00523EB8 = r;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0037BA30", func_0037C260);

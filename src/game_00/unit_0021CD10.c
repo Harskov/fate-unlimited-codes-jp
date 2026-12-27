@@ -4,9 +4,9 @@
 
 int sceGsSyncV(int mode);
 
-extern int D_00527580[];
+extern int D_00527580;
 
-extern int D_00527588[];
+extern int D_00527588;
 
 int sceSdRemote();
 
@@ -59,7 +59,7 @@ void func_0010B810();
 
 void func_0021D450(Obj_0021D510 *arg0);
 
-extern int D_00527590[];
+extern int D_00527590;
 
 extern int D_00527800[];
 
@@ -244,7 +244,7 @@ int func_0021D510(Obj_0021D510 *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 void func_0021D5E0(void)
 {
-    D_00527580[0] = 0;
+    D_00527580 = 0;
 }
 
 /* probably waits for the next video field: spins until sceGsSyncV(0) returns a field other than the one passed in */
@@ -252,15 +252,15 @@ void func_0021D5F0(int field)
 {
     while (sceGsSyncV(0) == field) {
     }
-    D_00527580[0] = 1;
-    D_00527588[0] = 0;
+    D_00527580 = 1;
+    D_00527588 = 0;
 }
 
 int func_0021D640(void)
 {
-    if (D_00527590[0] != 0) {
+    if (D_00527590 != 0) {
         func_00220FE0(D_00527800);
-        D_00527590[0] = 0;
+        D_00527590 = 0;
     }
     asm {
         sync

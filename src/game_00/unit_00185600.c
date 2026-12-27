@@ -10,9 +10,9 @@ typedef struct Obj_00185890 {
     /* 0x23A8 */ s32 unk_23A8;
 } Obj_00185890;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 int func_001AD1D0(void);
 
@@ -44,18 +44,18 @@ int func_00185750(Obj_00185750 *arg0, s32 arg1)
         return 1;
 
     if (!(arg1 & 0x400)) {
-        if (D_0051D8A0[0] & 0x200000)
+        if (D_0051D8A0 & 0x200000)
             return 1;
         if (func_0019C690(0) != 0)
             return 1;
-    } else if (arg0 != 0 && (D_0051D8A0[0] & 0x200000) && arg0->unk_23A8 != 0) {
+    } else if (arg0 != 0 && (D_0051D8A0 & 0x200000) && arg0->unk_23A8 != 0) {
         return 1;
     }
 
-    if (!(arg1 & 0x1000) && (D_0051D8A0[0] & 0x400))
+    if (!(arg1 & 0x1000) && (D_0051D8A0 & 0x400))
         return 1;
 
-    if ((arg1 & 0x2000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->flags & 0x2000000))
+    if ((arg1 & 0x2000) && (D_0051D8A0 & 0x400) && arg0 != 0 && (arg0->flags & 0x2000000))
         return 1;
 
     return 0;
@@ -65,7 +65,7 @@ int func_00185750(Obj_00185750 *arg0, s32 arg1)
    other code asks before acting. */
 int func_00185890(Obj_00185890 *arg0, s32 arg1)
 {
-    if (D_005231C0[0] != 0)
+    if (D_005231C0.unk_0 != 0)
         return 1;
 
     if ((arg1 & 0x4000) && arg0 != 0) {
@@ -80,18 +80,18 @@ int func_00185890(Obj_00185890 *arg0, s32 arg1)
     }
 
     if (!(arg1 & 0x400)) {
-        if (D_0051D8A0[0] & 0x200000)
+        if (D_0051D8A0 & 0x200000)
             return 1;
         if (func_0019C690(0) != 0)
             return 1;
-    } else if (arg0 != 0 && (D_0051D8A0[0] & 0x200000) && arg0->unk_23A8 != 0) {
+    } else if (arg0 != 0 && (D_0051D8A0 & 0x200000) && arg0->unk_23A8 != 0) {
         return 1;
     }
 
-    if (!(arg1 & 0x1000) && (D_0051D8A0[0] & 0x400))
+    if (!(arg1 & 0x1000) && (D_0051D8A0 & 0x400))
         return 1;
 
-    if ((arg1 & 0x2000) && (D_0051D8A0[0] & 0x400) && arg0 != 0 && (arg0->flags & 0x2000000))
+    if ((arg1 & 0x2000) && (D_0051D8A0 & 0x400) && arg0 != 0 && (arg0->flags & 0x2000000))
         return 1;
 
     return 0;

@@ -3,7 +3,7 @@
 #include "game_00/vec.h"
 #include "libc.h"
 
-extern u32 D_0051D8A0[];
+extern u32 D_0051D8A0;
 
 f32 func_002E0290(f32 *arg0);
 
@@ -97,7 +97,7 @@ typedef struct Elem_00166F90 {
     f32 unk_50;
 } Elem_00166F90;
 
-extern s32 D_0051AC60[];
+extern s32 D_0051AC60;
 
 void *func_0015D810(s32 a0);
 
@@ -164,10 +164,10 @@ s32 func_00166F30(s32 a0, Obj_00166F30 *a1)
 
 int func_00166F60(s32 arg0)
 {
-    Obj0051E444 *p = D_0051E444[0];
+    Obj0051E444 *p = D_0051E444;
     if (p != 0)
         return p->unk_334;
-    return D_00524798[0];
+    return D_00524798;
 }
 
 /* Takes a 0x54-byte record from func_0015D810 (probably a pool at D_0051AC60), clears it,
@@ -177,7 +177,7 @@ Elem_00166F90 *func_00166F90(Obj_00166F90 *a0, s32 a1, s32 a2, u8 a3, u8 a4, s32
 {
     Elem_00166F90 *p;
 
-    p = func_0015D810(D_0051AC60[0]);
+    p = func_0015D810(D_0051AC60);
     if (p == 0)
         return 0;
     memset(p, 0, sizeof(Elem_00166F90));
@@ -397,7 +397,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_0016F720);
 
 int func_001711F0(void)
 {
-    return !(D_0051D8A0[0] & 0x20000000);
+    return !(D_0051D8A0 & 0x20000000);
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00166E80", func_00171210);

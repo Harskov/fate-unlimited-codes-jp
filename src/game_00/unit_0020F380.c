@@ -1,23 +1,23 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00522DA0[];
+extern s32 D_00522DA0;
 
-extern s32 D_00522DE8[];
+extern s32 D_00522DE8;
 
-extern s32 D_00522E10[];
+extern s32 D_00522E10;
 
 extern s16 D_00522E90[];
 
 extern s16 D_00522EF4[];
 
-extern s32 D_00522E08[];
+extern s32 D_00522E08;
 
-extern s32 D_00522E20[];
+#include "game_00/obj_00522E20.h"
 
 void func_0020FAE0();
 
-extern s32 D_00523D90[];
+extern s32 D_00523D90;
 
 s32 AddIntcHandler(s32, s32 (*)(), s32);
 
@@ -25,13 +25,13 @@ void EnableIntc(s32);
 
 s32 scePadPortOpen(s32, s32, void *);
 
-extern s32 gAddIntcHandlerResult[];
+extern s32 gAddIntcHandlerResult;
 
-extern s32 D_00522DF0[];
+extern s32 D_00522DF0;
 
-extern s32 D_00522DF8[];
+extern s32 D_00522DF8;
 
-extern s32 D_00522E00[];
+extern s32 D_00522E00;
 
 extern u8 D_00522F80[];
 
@@ -58,73 +58,6 @@ typedef struct Sub_0020F380 {
 } Sub_0020F380;
 
 void func_0020F400(int v);
-
-extern s32 D_00522E80[];
-
-extern s16 D_00522E22[];
-
-extern s16 D_00522E24[];
-
-extern s16 D_00522E26[];
-
-extern s16 D_00522E2A[];
-
-extern s32 D_00522E2C[];
-
-extern s32 D_00522E30[];
-
-extern s32 D_00522E34[];
-
-extern s32 D_00522E38[];
-
-extern s32 D_00522E3C[];
-
-extern s16 D_00522E40[];
-
-extern s16 D_00522E42[];
-
-extern s16 D_00522E44[];
-
-extern s16 D_00522E46[];
-
-extern s16 D_00522E62[];
-
-typedef struct Obj_0020F6C0 {
-    /* 0x00 */ s16 unk_0;
-    /* 0x02 */ u8 pad_2[2];
-    /* 0x04 */ s16 unk_4;
-    /* 0x06 */ s16 unk_6;
-    /* 0x08 */ s16 unk_8;
-    /* 0x0A */ s16 unk_A;
-    /* 0x0C */ s32 unk_C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ s16 unk_20;
-    /* 0x22 */ s16 unk_22;
-    /* 0x24 */ s16 unk_24;
-    /* 0x26 */ s16 unk_26;
-    /* 0x28 */ s16 unk_28;
-    /* 0x2A */ s16 unk_2A;
-    /* 0x2C */ u8 pad_2C[4];
-    /* 0x30 */ s16 unk_30;
-    /* 0x32 */ s16 unk_32;
-    /* 0x34 */ s16 unk_34;
-    /* 0x36 */ s16 unk_36;
-    /* 0x38 */ s16 unk_38;
-    /* 0x3A */ s16 unk_3A;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ u8 pad_3E[2];
-    /* 0x40 */ s16 unk_40;
-    /* 0x42 */ s16 unk_42;
-    /* 0x44 */ u8 unk_44[6];
-    /* 0x4A */ u8 unk_4A[6];
-    /* 0x50 */ u8 unk_50[12];
-    /* 0x5C */ s16 unk_5C;
-    /* 0x5E */ s16 unk_5E;
-    /* 0x60 */ s32 unk_60;
-} Obj_0020F6C0;
 
 void DisableIntc(s32);
 
@@ -154,7 +87,7 @@ void func_0020F380(Obj_0020F380 *arg0, Sub_0020F380 *arg1, s32 arg2)
 
 void func_0020F400(int v)
 {
-    D_00522DA0[0] = v;
+    D_00522DA0 = v;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020F380", func_0020F410);
@@ -165,9 +98,9 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020F380", func_0020F530);
 
 void func_0020F650(void)
 {
-    func_0020FAE0(D_00522E90, D_00522E20);
-    D_00522E10[0] = D_00522E08[0];
-    D_00522E08[0] = 0;
+    func_0020FAE0(D_00522E90, &D_00522E20);
+    D_00522E10 = D_00522E08;
+    D_00522E08 = 0;
 }
 
 void func_0020F690(void)
@@ -176,29 +109,28 @@ void func_0020F690(void)
     D_00522EF4[0] &= ~8;
 }
 
-/* clears the state words before D_00522E90, then resets both 0x64-byte records there,
-   each taking its own index at +0x60 */
+/* resets the record at D_00522E20, then both records at D_00522E90, each taking its own index at 0x60 */
 void func_0020F6C0(void)
 {
     s32 i;
     s32 k;
     Obj_0020F6C0 *p;
 
-    D_00522E80[0] = -1;
-    D_00522E24[0] = 0;
-    D_00522E26[0] = 0;
-    D_00522E22[0] = 0;
-    D_00522E30[0] = 0;
-    D_00522E2C[0] = 0;
-    D_00522E2A[0] = 0;
-    D_00522E34[0] = 0;
-    D_00522E38[0] = 0;
-    D_00522E3C[0] = 0;
-    D_00522E62[0] = 0;
-    D_00522E46[0] = 0;
-    D_00522E44[0] = 0;
-    D_00522E42[0] = 0;
-    D_00522E40[0] = 0;
+    D_00522E20.unk_60 = -1;
+    D_00522E20.unk_4 = 0;
+    D_00522E20.unk_6 = 0;
+    D_00522E20.unk_2 = 0;
+    D_00522E20.unk_10 = 0;
+    D_00522E20.unk_C = 0;
+    D_00522E20.unk_A = 0;
+    D_00522E20.unk_14 = 0;
+    D_00522E20.unk_18 = 0;
+    D_00522E20.unk_1C = 0;
+    D_00522E20.unk_42 = 0;
+    D_00522E20.unk_26 = 0;
+    D_00522E20.unk_24 = 0;
+    D_00522E20.unk_22 = 0;
+    D_00522E20.unk_20 = 0;
 
     for (i = 0, p = (Obj_0020F6C0 *)D_00522E90; i < 2; i++, p++) {
         p->unk_60 = i;
@@ -251,7 +183,7 @@ void *func_0020F850(void *arg0)
 
 s32 func_0020F860(void)
 {
-    return D_00522DE8[0];
+    return D_00522DE8;
 }
 
 void func_0020F870(void)
@@ -259,17 +191,17 @@ void func_0020F870(void)
     s32 i;
 
     DisableIntc(3);
-    RemoveIntcHandler(3, gAddIntcHandlerResult[0]);
-    D_00522DF8[0] = 2;
+    RemoveIntcHandler(3, gAddIntcHandlerResult);
+    D_00522DF8 = 2;
     i = 0;
     do {
         while (scePadPortClose(i, 0) != 1) {
         }
         i++;
-    } while (i < D_00522DF8[0]);
-    D_00522DE8[0] = 0;
+    } while (i < D_00522DF8);
+    D_00522DE8 = 0;
     scePadEnd();
-    D_00522E00[0] = 0;
+    D_00522E00 = 0;
 }
 
 void func_0020F900(void)
@@ -278,10 +210,10 @@ void func_0020F900(void)
     s16 *info;
     u8 *buf;
 
-    gAddIntcHandlerResult[0] = AddIntcHandler(3, func_0020FA00, 0);
+    gAddIntcHandlerResult = AddIntcHandler(3, func_0020FA00, 0);
     EnableIntc(3);
     func_0020F6C0();
-    D_00522DF8[0] = 2;
+    D_00522DF8 = 2;
     i = 0;
     info = D_00522E90;
     buf = D_00522F80;
@@ -295,21 +227,21 @@ void func_0020F900(void)
         i++;
         info += 50;
         buf += 0x100;
-    } while (i < D_00522DF8[0]);
-    D_00522E00[0] = 1;
-    D_00522DE8[0] = 0;
-    D_00522DF0[0] = 1;
+    } while (i < D_00522DF8);
+    D_00522E00 = 1;
+    D_00522DE8 = 0;
+    D_00522DF0 = 1;
 }
 
 void func_0020F9F0(void)
 {
-    D_00522E10[0] = 0;
+    D_00522E10 = 0;
 }
 
 s32 func_0020FA00(void)
 {
-    D_00522E08[0] += 1;
-    D_00523D90[0] += 1;
+    D_00522E08 += 1;
+    D_00523D90 += 1;
     asm {
         sync
         ei

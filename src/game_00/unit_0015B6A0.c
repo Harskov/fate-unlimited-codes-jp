@@ -6,7 +6,7 @@ void func_0013E810();
 
 int func_0015B6B0(void);
 
-extern s32 D_00523DAC[];
+extern s32 D_00523DAC;
 
 void func_00211130(s32);
 
@@ -26,39 +26,31 @@ extern s32 D_0051A500[];
 
 extern s32 D_0051A510[];
 
-extern s32 D_0051A514[];
-
-extern s32 D_0051A518[];
-
-extern s32 D_0051A51C[];
-
 extern s32 D_0051A520[];
 
-extern s32 D_0051A524[];
+typedef struct Obj_0051A550 {
+    /* 0x00 */ s32 *unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Obj_0051A550;
 
-extern s32 D_0051A528[];
+typedef struct Obj_0051A564 {
+    /* 0x00 */ s32 *unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+} Obj_0051A564;
 
-extern s32 D_0051A52C[];
+typedef struct Obj_0051A530 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ Obj_0051A550 unk_20;
+    /* 0x34 */ Obj_0051A564 unk_34;
+    /* 0x44 */ s32 unk_44;
+} Obj_0051A530;
 
-extern s32 D_0051A530[];
-
-extern s32 D_0051A550[];
-
-extern s32 D_0051A554[];
-
-extern s32 D_0051A558[];
-
-extern s32 D_0051A55C[];
-
-extern s32 D_0051A560[];
-
-extern s32 D_0051A564[];
-
-extern s32 D_0051A568[];
-
-extern s32 D_0051A56C[];
-
-extern s32 D_0051A570[];
+extern Obj_0051A530 D_0051A530;
 
 extern s32 D_00522DB0[];
 
@@ -91,13 +83,13 @@ extern s32 func_0020F180();
 
 extern f32 D_003D63F0[];
 
-extern s32 D_00523DA8[];
+extern s32 D_00523DA8;
 
 s32 func_0015BCA0(s32 arg0, s32 arg1, s32 arg2);
 
 extern s32 D_0051A5C0[];
 
-extern s32 D_005240B4[];
+extern s32 D_005240B4;
 
 s32 func_00211150(void);
 
@@ -144,32 +136,28 @@ void func_0015B6E0(void)
     s32 i;
     s32 v;
 
-    memset(D_0051A530, 0, 0x48);
-    D_0051A550[0] = (s32)D_004FE1D0;
-    D_0051A554[0] = 0;
-    D_0051A558[0] = 0;
-    D_0051A55C[0] = 0;
-    D_0051A560[0] = 0;
-    func_00142D10(D_0051A550);
-    D_0051A564[0] = (s32)D_004FE1D8;
-    D_0051A568[0] = 0x20;
-    D_0051A570[0] = (D_0051A568[0] + 1) * 64 + 0x200;
-    D_0051A56C[0] = func_0020F180(D_00522DB0, D_0051A570[0]);
-    func_00142E10(D_0051A564);
+    memset(&D_0051A530, 0, sizeof(D_0051A530));
+    D_0051A530.unk_20.unk_0 = D_004FE1D0;
+    D_0051A530.unk_20.unk_4 = 0;
+    D_0051A530.unk_20.unk_8 = 0;
+    D_0051A530.unk_20.unk_C = 0;
+    D_0051A530.unk_20.unk_10 = 0;
+    func_00142D10(&D_0051A530.unk_20);
+    D_0051A530.unk_34.unk_0 = D_004FE1D8;
+    D_0051A530.unk_34.unk_4 = 0x20;
+    D_0051A530.unk_34.unk_C = (D_0051A530.unk_34.unk_4 + 1) * 64 + 0x200;
+    D_0051A530.unk_34.unk_8 = func_0020F180(D_00522DB0, D_0051A530.unk_34.unk_C);
+    func_00142E10(&D_0051A530.unk_34);
     func_0013DEF0(0);
     func_0015A7C0();
     func_0015B6A0();
     func_0013F148(2, 2);
     func_0013C4E0();
     func_00207320(3);
-    D_0051A520[0] = 0;
-    D_0051A510[0] = 0;
-    D_0051A524[0] = 0;
-    D_0051A514[0] = 0;
-    D_0051A528[0] = 0;
-    D_0051A518[0] = 0;
-    D_0051A52C[0] = 0;
-    D_0051A51C[0] = 0;
+    for (i = 0; i < 4; i++) {
+        D_0051A520[i] = 0;
+        D_0051A510[i] = 0;
+    }
     memset(D_0051A500, 0, 0x10);
     for (i = 0; i < 3; i++) {
         D_0051A500[i] = 0;
@@ -250,21 +238,21 @@ void func_0015BC20(s32 arg0, s32 arg1)
     if (arg0 == 0) {
         return;
     }
-    D_00523DAC[0] = 1010;
-    D_005240B4[0] = arg0;
+    D_00523DAC = 1010;
+    D_005240B4 = arg0;
     func_00211130(0x8000);
 }
 
 void func_0015BC60(s32 arg0)
 {
-    D_00523DAC[0] = 1001;
+    D_00523DAC = 1001;
     func_00211130(0x8000);
 }
 
 s32 func_0015BC80(s32 arg0)
 {
-    D_00523DA8[0] = arg0;
-    D_00523DAC[0] = -1;
+    D_00523DA8 = arg0;
+    D_00523DAC = -1;
     return func_0015BCA0(arg0, 0x8000, 1);
 }
 

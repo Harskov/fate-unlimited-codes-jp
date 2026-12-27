@@ -2,7 +2,7 @@
 #include "game_model/obj_0036EBE0.h"
 #include "libc.h"
 
-extern s32 D_00532048[];
+extern s32 D_00532048;
 
 extern s32 D_00532060[];
 
@@ -219,7 +219,7 @@ s32 func_0036E510(Sub_0036E6D0 *arg0)
     s32 i;
     s32 j;
 
-    node = (Obj_0036E8C0 *)D_00532048[0];
+    node = (Obj_0036E8C0 *)D_00532048;
     if (node == 0)
         return 0;
     while (node != 0) {
@@ -284,7 +284,7 @@ void func_0036E8C0(void)
 {
     Obj_0036E8C0 *node;
 
-    node = (Obj_0036E8C0 *)D_00532048[0];
+    node = (Obj_0036E8C0 *)D_00532048;
     if (node != 0) {
         while (node != 0) {
             if (node->unk_0 != 0)
@@ -304,7 +304,7 @@ void func_0036E930(void *arg0)
     if (arg0 == 0) {
         return;
     }
-    head = (void *)D_00532048[0];
+    head = (void *)D_00532048;
     if (head == 0) {
         return;
     }
@@ -316,7 +316,7 @@ void func_0036E930(void *arg0)
             func_0036E6D0(obj, 1);
             func_0020F230(D_00522DB0, obj);
             p->unk_C = 0;
-            D_00532048[0] = (s32)func_0015A410(func_0015A360(p));
+            D_00532048 = (s32)func_0015A410(func_0015A360(p));
             return;
         }
     }
@@ -328,7 +328,7 @@ void func_0036E930(void *arg0)
             func_0036E6D0(obj, 1);
             func_0020F230(D_00522DB0, obj);
             p->unk_C = 0;
-            D_00532048[0] = (s32)func_0015A410(func_0015A360(p));
+            D_00532048 = (s32)func_0015A410(func_0015A360(p));
             return;
         }
     }
@@ -338,7 +338,7 @@ void func_0036E930(void *arg0)
    to func_0036E6D0 and func_0020F230, then passes the list head to func_0015A2E0 and clears it */
 void func_0036EA30(void)
 {
-    Obj_0036E8C0 *node = (Obj_0036E8C0 *)D_00532048[0];
+    Obj_0036E8C0 *node = (Obj_0036E8C0 *)D_00532048;
     Obj_0036E6D0 *obj;
 
     if (node != 0) {
@@ -349,14 +349,14 @@ void func_0036EA30(void)
             func_0020F230(D_00522DB0, obj);
             node = node->next;
         }
-        func_0015A2E0(D_00532048[0]);
-        D_00532048[0] = 0;
+        func_0015A2E0(D_00532048);
+        D_00532048 = 0;
     }
 }
 
 void func_0036EAC0(void)
 {
-    D_00532048[0] = 0;
+    D_00532048 = 0;
     memset(D_00532060, 0, 0x4100);
 }
 

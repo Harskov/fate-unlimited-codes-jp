@@ -79,8 +79,7 @@ typedef struct Obj_00213C60 {
     /* 0x30 */ s32 unk_30;
 } Obj_00213C60;
 
-// !FAKE: the global is read again for every record, after the store before it; a volatile read is the plain C that keeps the load in the loop
-extern volatile f32 D_00525120[];
+extern f32 D_00525120;
 
 /* the kind-1 record, beside the kind-2 one func_00213C60 builds and the larger ones of Obj_00215AF0 */
 typedef struct Obj_00217920 {
@@ -119,7 +118,7 @@ typedef struct Obj_00524800 {
 
 extern Obj_00524800 D_00524800;
 
-extern s32 D_00524808[];
+extern s32 D_00524808;
 
 extern void (*D_0052C168[])(int, void *, int);
 
@@ -127,7 +126,7 @@ void func_0021A2F0(int arg);
 
 void func_00218870(int arg);
 
-extern f32 *D_00522D98[];
+extern f32 *D_00522D98;
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00213210", func_00213210);
 
@@ -152,8 +151,8 @@ void func_00213560(f32 *arg0, f32 *arg1, s16 arg2)
     f32 y;
     f32 x;
 
-    c = D_00522D98[0][(arg2 + 2 >> 2) + 0x1000 & 0x3FFF];
-    s = D_00522D98[0][arg2 + 2 >> 2 & 0x3FFF];
+    c = D_00522D98[(arg2 + 2 >> 2) + 0x1000 & 0x3FFF];
+    s = D_00522D98[arg2 + 2 >> 2 & 0x3FFF];
     y = *arg1;
     x = *arg0;
     *arg0 = x * c - y * s;
@@ -352,7 +351,7 @@ void func_002171C0(void)
 {
     Obj_00524800 *p = &D_00524800;
 
-    if (D_00524808[0] == 0)
+    if (D_00524808 == 0)
         return;
     func_0021A2F0(p->unk_C);
     func_00218870(p->unk_10);
@@ -453,7 +452,7 @@ void func_00217DF0(Obj_00217F60 *arg0, int arg1)
 
     for (i = 0; i < arg1; i++) {
         arg0[i].unk_8 = 3276.0f;
-        arg0[i].unk_18 = D_00525120[0];
+        arg0[i].unk_18 = D_00525120;
     }
 }
 

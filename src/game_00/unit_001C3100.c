@@ -76,7 +76,7 @@ typedef struct Obj_001C3A10_2 {
     /* 0x04 */ u8 unk_4;
 } Obj_001C3A10_2;
 
-extern s32 D_0051D8A0[];
+extern s32 D_0051D8A0;
 
 void func_001C3300(Sub_001C3A10 *arg0);
 
@@ -219,17 +219,17 @@ s32 func_001C3A10(s32 arg0, Obj_001C3A10 *arg1, Obj_001C3A10_2 *arg2)
 
     switch (arg2->unk_4) {
     case 0:
-        if (!(D_0051D8A0[0] & 2) || (elem->flags & 0x1000)) {
+        if (!(D_0051D8A0 & 2) || (elem->flags & 0x1000)) {
             func_001C3300(sub);
             ret = 1;
         }
         break;
     case 0x1B:
-        if ((D_0051D8A0[0] & 2) && sub->unk_2440 == arg2->unk_0)
+        if ((D_0051D8A0 & 2) && sub->unk_2440 == arg2->unk_0)
             ret = 1;
         break;
     case 0x45:
-        if ((D_0051D8A0[0] & 2) && sub->unk_2440 == 0)
+        if ((D_0051D8A0 & 2) && sub->unk_2440 == 0)
             ret = 1;
         break;
     }

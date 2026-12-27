@@ -40,7 +40,7 @@ typedef struct Obj0021F4D0 {
     s32 unk_30;
 } Obj0021F4D0;
 
-extern s32 D_005279E8[];
+extern s32 D_005279E8;
 
 void func_0013B038();
 
@@ -86,7 +86,7 @@ typedef struct Obj_0021F160 {
     s32 unk_460008;
 } Obj_0021F160;
 
-extern s32 D_005275B0[];
+extern s32 D_005275B0;
 
 s32 sceCdStRead(s32, s32, s32, s32 *);
 
@@ -103,7 +103,7 @@ int func_0021F190(Obj38 *obj, s32 arg1, s32 arg2)
     int ready;
 
     result = 0;
-    if (D_005279E8[0] != 0) {
+    if (D_005279E8 != 0) {
         ready = 0;
         switch (func_0013B9C8(obj->unk_34)) {
         case 4:
@@ -117,13 +117,13 @@ int func_0021F190(Obj38 *obj, s32 arg1, s32 arg2)
         }
         if (ready != 0) {
             result = func_0013B960(obj->unk_34) << 11;
-            D_005279E8[0] = 0;
+            D_005279E8 = 0;
         } else {
             DelayThread(0x1046);
         }
     } else {
         func_0013B038(obj->unk_34, arg2 >> 11, arg1);
-        D_005279E8[0] = 1;
+        D_005279E8 = 1;
     }
     return result;
 }
@@ -140,7 +140,7 @@ int func_0021F280(Obj38 *obj, s32 arg1, s32 arg2)
                 DelayThread(0x1046);
                 continue;
             }
-            D_005275B0[0] = 1;
+            D_005275B0 = 1;
         }
         break;
     }

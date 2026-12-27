@@ -143,7 +143,7 @@ s32 func_001E6C20(void);
 
 void func_001E6960(void *, void *, void *);
 
-extern s32 D_0051E444[];
+extern s32 D_0051E444;
 
 u32 *func_002468D0(void *arg0, Obj_00225730 *arg1, u32 *arg2)
 {
@@ -161,9 +161,10 @@ u32 *func_002468D0(void *arg0, Obj_00225730 *arg1, u32 *arg2)
         arg1->unk_54 = result;
         break;
     case 1:
+        result = D_0051E444 + 0x10;
+        arg1->unk_4C = result;
         cur++;
-        arg1->unk_4C = D_0051E444[0] + 0x10;
-        arg1->unk_54 = D_0051E444[0] + 0x10;
+        arg1->unk_54 = result;
         break;
     case 2:
         cur = func_00223250(arg0, arg1, &p, &q, cur);

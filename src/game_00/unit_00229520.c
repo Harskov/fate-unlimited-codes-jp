@@ -4,7 +4,7 @@
 
 extern char gFormat_5024C0[];
 
-extern s32 D_00524788[];
+extern s32 D_00524788;
 
 int sprintf(char *buf, const char *fmt, ...);
 
@@ -88,7 +88,7 @@ u32 *sys_bp(Obj_00225720 *ctx, Obj_00225730 *out, u32 *cmd)
         break;
     case 11:
         cmd++;
-        out->unk_54 = out->unk_4C = D_00524788[0];
+        out->unk_54 = out->unk_4C = D_00524788;
         break;
     case 12:
         cmd = func_002235A0(ctx, out, &tail, cmd);

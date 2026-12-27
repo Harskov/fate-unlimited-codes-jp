@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 D_00536160[];
+extern s32 D_00536160;
 
 #include "game_model/obj_0036EBE0.h"
 
@@ -165,7 +165,7 @@ typedef struct Sub_00379DC0 {
 
 void func_00379940(void)
 {
-    D_00536160[0] = 0;
+    D_00536160 = 0;
 }
 
 s32 func_00379950(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)

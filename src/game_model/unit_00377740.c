@@ -25,7 +25,7 @@ typedef struct Sub_00377B80 {
 
 extern s32 D_00522DB0[];
 
-extern s32 D_00536160[];
+extern s32 D_00536160;
 
 void *func_0020F180(s32 *arg0, s32 arg1);
 
@@ -227,11 +227,11 @@ void *func_00377B80(Obj_00377740 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
 
     p = func_0020F180(D_00522DB0, 0x420);
     if (p != 0) {
-        if (D_00536160[0] != 0) {
-            q = func_0015A450(D_00536160[0]);
+        if (D_00536160 != 0) {
+            q = func_0015A450(D_00536160);
         } else {
             q = func_0015A4F0();
-            D_00536160[0] = (s32)q;
+            D_00536160 = (s32)q;
         }
         if (q != 0) {
             q->unk_C = p;

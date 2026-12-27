@@ -1,7 +1,14 @@
 #include "common.h"
 #include "libc.h"
 
-extern char D_003DEED0[][20];
+typedef struct Elem_003DEED0 {
+    /* 0x00 */ char unk_0[4];
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ u8 pad_C[8];
+} Elem_003DEED0;
+
+extern Elem_003DEED0 D_003DEED0[];
 
 int func_002130B0(unsigned int);
 
@@ -22,21 +29,21 @@ extern s32 D_00523900[];
 
 extern s32 D_00523AF0[];
 
-extern s32 D_00523B00[];
+extern s32 D_00523B00;
 
-extern s32 D_00523B0C[];
+extern s32 D_00523B0C;
 
 extern s32 D_00523D50[];
 
-extern s32 D_00524780[];
+extern s32 D_00524780;
 
-extern s32 D_00524784[];
+extern s32 D_00524784;
 
-extern s32 D_00524788[];
+extern s32 D_00524788;
 
-extern s32 D_0052478C[];
+extern s32 D_0052478C;
 
-extern s32 D_00524790[];
+extern s32 D_00524790;
 
 void func_002116B0(void)
 {
@@ -44,13 +51,13 @@ void func_002116B0(void)
     memset(D_00523AF0, 0, 0x260U);
     memset(D_00523900, 0, 0x1F0U);
     memset(D_00523850, 0, 0xB0U);
-    D_00524780[0] = 0;
-    D_00524784[0] = 0;
-    D_00524788[0] = 0;
-    D_0052478C[0] = 0;
-    D_00524790[0] = 0;
-    D_00523B0C[0] = 0x10;
-    D_00523B00[0] = 3;
+    D_00524780 = 0;
+    D_00524784 = 0;
+    D_00524788 = 0;
+    D_0052478C = 0;
+    D_00524790 = 0;
+    D_00523B0C = 0x10;
+    D_00523B00 = 3;
 }
 
 int func_00211760(const char *arg0)
@@ -58,7 +65,7 @@ int func_00211760(const char *arg0)
     int i;
 
     for (i = 0; i < 0x4D; i++) {
-        if (strcmp(D_003DEED0[i], arg0) == 0) {
+        if (strcmp(D_003DEED0[i].unk_0, arg0) == 0) {
             return i;
         }
     }
@@ -73,12 +80,29 @@ char *func_002117D0(int arg0)
     if (arg0 < 0) {
         return 0;
     }
-    return D_003DEED0[arg0];
+    return D_003DEED0[arg0].unk_0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_00211810);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002116B0", func_002118B0);
+// Finds the first table entry that starts with the character at arg0 and copies the entry's two floats to arg1.
+// A space, or a character with no entry, leaves arg1 unchanged.
+void func_002118B0(const char *arg0, f32 *arg1)
+{
+    char c = *arg0;
+    int i;
+
+    if (c == ' ') {
+        return;
+    }
+    for (i = 0; i < 0x4D; i++) {
+        if (c == D_003DEED0[i].unk_0[0]) {
+            arg1[0] = D_003DEED0[i].unk_4;
+            arg1[1] = D_003DEED0[i].unk_8;
+            break;
+        }
+    }
+}
 
 f32 func_00211930(void)
 {
@@ -201,15 +225,14 @@ int func_00211F60(int *ids)
     return count;
 }
 
-float func_00211FA0(volatile int *arg0, float arg1)
+float func_00211FA0(int *arg0, float arg1)
 {
     float total = 20.0f;
+    int i;
 
-    // !FAKE: volatile reproduces the separate load of *arg0 at each of the three tests; the plain int pointer lets the compiler reuse one load
-    while (*arg0 != 0xFFFF) {
-        if (*arg0 == 0xFFFE)
+    for (i = 0; arg0[i] != 0xFFFF; i++) {
+        if (arg0[i] == 0xFFFE)
             total += 20.0f + arg1;
-        arg0++;
     }
     return total;
 }

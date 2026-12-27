@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern int D_003D75C8[];
+extern int D_003D75C8;
 
 extern void func_001F3850();
 
@@ -28,7 +28,7 @@ int func_001F4300(int arg0, int *arg1);
 
 extern void func_002E6908();
 
-extern int D_0052479C[];
+extern int D_0052479C;
 
 extern void func_002C42A0();
 
@@ -227,7 +227,24 @@ void func_001F3630(Obj_001F3630 *arg0, void *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F36E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F37D0);
+// returns 1 when str ends in '_' followed by the character at suffix
+int func_001F37D0(const char *str, const char *suffix)
+{
+    int found;
+    char c;
+
+    found = 0;
+    for (;;) {
+        c = *str;
+        if (c == '_') {
+            found = 1;
+        } else if (c == '\0') {
+            break;
+        }
+        str++;
+    }
+    return found ? (str[-1] == *suffix ? str[-2] == '_' : 0) : 0;
+}
 
 void func_001F3830(Obj_001F3830 *arg0, s32 arg1)
 {
@@ -242,7 +259,7 @@ void func_001F39D0(Obj_001F3830 *arg0, u32 arg1)
 {
     Sub_001F39D0 args;
 
-    if (arg0 == 0 || arg0->unk_38 == 0 || (arg1 & 0x8000E000) == 0 || D_003D75C8[0] == 0)
+    if (arg0 == 0 || arg0->unk_38 == 0 || (arg1 & 0x8000E000) == 0 || D_003D75C8 == 0)
         return;
 
     arg0->unk_0 &= ~0x8000E000;
@@ -285,7 +302,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F4070);
 
 void func_001F4150(int v)
 {
-    D_003D75C8[0] = v;
+    D_003D75C8 = v;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F4160);
@@ -318,7 +335,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F47B0);
 
 int func_001F4870(int arg0, int arg1)
 {
-    func_002C42A0(D_0052479C[0], arg0);
+    func_002C42A0(D_0052479C, arg0);
     func_002C4200(arg1, arg0);
     return arg0;
 }

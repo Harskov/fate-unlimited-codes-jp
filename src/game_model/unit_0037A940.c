@@ -43,7 +43,7 @@ f32 func_001A40B0(void *arg0);
 void func_0037C170(void *arg0);
 
 /* read absolutely (%hi/%lo), so its size stays unknown here */
-extern s32 D_0051D9C0[];
+extern s32 D_0051D9C0;
 
 f32 func_001A46A0(void *);
 
@@ -68,9 +68,9 @@ typedef struct Obj_0051D9A8 {
 extern Obj_0051D9A8 D_0051D9A8;
 
 /* read absolutely (%hi/%lo), so their sizes stay unknown here */
-extern s32 D_00523EB4[];
+extern s32 D_00523EB4;
 
-extern s32 D_00523EB8[];
+extern s32 D_00523EB8;
 
 typedef struct Obj_0037A940 {
     /* 0x000 */ u8 unk_0[0x18];
@@ -160,7 +160,7 @@ s32 func_0037A9D0(Obj_0037AF70 *arg0, s32 *arg1)
         if (!(arg0->flags_1E0 & 0x38)) {
             arg1[0] &= ~0x2;
             if (arg1[0] & 0x8) {
-                D_0051D9C0[0] = 0;
+                D_0051D9C0 = 0;
                 arg1[3] = 0;
                 arg1[0] &= ~0x1;
             }
@@ -181,7 +181,7 @@ s32 func_0037A9D0(Obj_0037AF70 *arg0, s32 *arg1)
     }
 
     if (cond) {
-        D_0051D9C0[0] = 0;
+        D_0051D9C0 = 0;
         arg1[3] = 0;
         arg1[0] &= ~0x1;
         if (arg1[0] & 0x200)
@@ -226,8 +226,8 @@ s32 func_0037AAF0(void *arg0)
 
     if (active == done) {
         if (!(base->flags & 0x20)) {
-            D_00523EB4[0] = 0;
-            D_00523EB8[0] = 0;
+            D_00523EB4 = 0;
+            D_00523EB8 = 0;
             func_00211130(0x40000);
         }
         return 1;

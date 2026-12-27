@@ -2,7 +2,7 @@
 #include "types.h"
 #include "libc.h"
 
-extern s32 D_0051A894[];
+extern s32 D_0051A894;
 
 typedef struct Obj_0031C790 {
     u8 pad_0[0x50];
@@ -27,7 +27,7 @@ typedef struct Obj_0018A100 {
     void *unk_C;
 } Obj_0018A100;
 
-extern s32 D_0051A8B0[];
+extern s32 D_0051A8B0;
 
 extern Obj_0018A100 *func_0018A100();
 
@@ -53,7 +53,7 @@ typedef struct Sub_0031C5B0 {
     /* 0x14 */ f32 unk_14;
 } Sub_0031C5B0;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
 f32 fabsf(f32);
 
@@ -88,7 +88,7 @@ typedef struct Obj_0031C450 {
     /* 0xA8 */ u8 unk_A8[8];
 } Obj_0031C450;
 
-extern s32 D_0051A930[];
+extern s32 D_0051A930;
 
 extern void func_00160340();
 
@@ -108,7 +108,7 @@ INCLUDE_ASM("asm/nonmatchings/game_01/unit_0031A5C0", func_0031A5C0);
 
 s32 func_0031A720(void)
 {
-    return D_0051A894[0];
+    return D_0051A894;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_01/unit_0031A5C0", func_0031A730);
@@ -133,7 +133,7 @@ void func_0031C3E0(s32 arg0)
     n = func_0018A100(arg0)->unk_C;
     v = n->unk_0;
     while (v != 1) {
-        func_0015D710(D_0051A8B0[0], v);
+        func_0015D710(D_0051A8B0, v);
         n = n->next;
         v = n->unk_0;
     }
@@ -144,7 +144,7 @@ Obj_0031C450 *func_0031C450(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     Obj_0031C450 *p;
 
-    if (p = func_002112D0(0x12, func_0031BEB0, D_0051A930[0])) {
+    if (p = func_002112D0(0x12, func_0031BEB0, D_0051A930)) {
         memset(p, 0, 0xB0);
         p = (Obj_0031C450 *)func_0018A100(p);
         func_00178060(p->unk_4);
@@ -180,7 +180,7 @@ void func_0031C5B0(Obj_0031C5B0 *arg0, Sub_0031C5B0 *arg1)
     f32 prod;
     f32 v;
 
-    if (arg0 == 0 || arg0->unk_50 == 0 || D_005231C0[0] != 0) {
+    if (arg0 == 0 || arg0->unk_50 == 0 || D_005231C0.unk_0 != 0) {
         return;
     }
     prod = arg1->unk_10 * arg1->unk_14;

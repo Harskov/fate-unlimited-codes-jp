@@ -44,7 +44,7 @@ typedef struct Obj_0015D700 {
 
 void func_0015E5C0();
 
-extern s32 D_0051A9B8[];
+extern s32 D_0051A9B8;
 
 void func_00210D60(void *arg0);
 
@@ -71,29 +71,29 @@ extern s32 D_0051A9E0[];
 
 extern s32 D_0051A9F0[];
 
-extern s32 D_003D65E8[];
+extern s32 D_003D65E8;
 
-extern s32 D_003D65F0[];
+extern s32 D_003D65F0;
 
-extern s32 D_003D65F8[];
+extern s32 D_003D65F8;
 
-extern s32 D_0051A9D4[];
+extern s32 D_0051A9D4;
 
-extern s32 D_0051A9D8[];
+extern s32 D_0051A9D8;
 
-extern s32 D_0051A9DC[];
+extern s32 D_0051A9DC;
 
-extern s32 D_0051A9E4[];
+extern s32 D_0051A9E4;
 
-extern s32 D_0051A9E8[];
+extern s32 D_0051A9E8;
 
-extern s32 D_0051A9EC[];
+extern s32 D_0051A9EC;
 
-extern s32 D_0051A9F4[];
+extern s32 D_0051A9F4;
 
-extern s32 D_0051A9F8[];
+extern s32 D_0051A9F8;
 
-extern s32 D_0051A9FC[];
+extern s32 D_0051A9FC;
 
 typedef struct Sub_0015D500 {
     /* 0x00 */ s32 unk_0;
@@ -162,7 +162,7 @@ void func_0015DA30();
 
 void func_0015DAF0();
 
-extern Obj_0015E5F0 *D_0051AD48[];
+extern Obj_0015E5F0 *D_0051AD48;
 
 struct Obj_0015D400;
 
@@ -198,7 +198,7 @@ void func_0020F230(s32 *, void *);
 
 void func_0015E7E0(Obj_0015E5F0 *p);
 
-extern Link_0015D710 *D_0051A9C0[];
+extern Link_0015D710 *D_0051A9C0;
 
 s32 func_0015D900(Obj_0015D700 *p);
 
@@ -209,11 +209,11 @@ typedef struct Obj_0015DD60 {
     /* 0x0C */ f32 unk_C;
 } Obj_0015DD60;
 
-extern s32 D_0051A9C8[];
+extern s32 D_0051A9C8;
 
-extern s16 D_005231C0[];
+#include "game_00/obj_005231C0.h"
 
-extern s32 D_00523DAC[];
+extern s32 D_00523DAC;
 
 typedef struct Obj_0015E650 {
     u8 pad_0[0x20];
@@ -258,7 +258,7 @@ typedef struct Elem_0015D640 {
     /* 0x40 */ s32 unk_40;
 } Elem_0015D640;
 
-extern volatile u32 D_00508C20[];
+extern u32 D_00508C20;
 
 void func_0015D700(Obj_0015D700 *p, s32 arg1);
 
@@ -449,11 +449,11 @@ s32 func_0015D640(Obj_0015D700 *p)
         if (p->flags & 1) {
             p->unk_C8->unk_34 -= s->unk_A0 - 2;
             if (p->unk_C8->unk_34 == 0) {
-                (*(Elem_0015D640 **)(p->unk_C8->unk_70 + D_00508C20[0]))->unk_40 |= 0x800000;
-                (*(Elem_0015D640 **)(p->unk_C8->unk_70 + D_00508C20[0]))->unk_4 = 0;
+                (*(Elem_0015D640 **)(p->unk_C8->unk_70 + D_00508C20))->unk_40 |= 0x800000;
+                (*(Elem_0015D640 **)(p->unk_C8->unk_70 + D_00508C20))->unk_4 = 0;
             }
         }
-        func_0015D710(D_0051A9C0[0], (Link_0015D710 *)s);
+        func_0015D710(D_0051A9C0, (Link_0015D710 *)s);
         func_0015D700(p, 0);
     }
     return 0;
@@ -510,7 +510,7 @@ s32 func_0015D900(Obj_0015D700 *p)
 {
     s32 node = p->unk_D4;
     if (node != 0) {
-        func_0015D710(D_0051A9C0[0], (Link_0015D710 *)node);
+        func_0015D710(D_0051A9C0, (Link_0015D710 *)node);
         func_0015D700(p, 0);
     }
     return 0;
@@ -520,7 +520,7 @@ s32 func_0015D950(Obj_0015D700 *p)
 {
     s32 node;
 
-    node = (s32)func_0015D810(D_0051A9C0[0]);
+    node = (s32)func_0015D810(D_0051A9C0);
     if (node != 0) {
         func_0015D700(p, node);
         p->unk_D8 = func_0015D2A0(1);
@@ -573,39 +573,39 @@ s32 *func_0015DBE0(s32 arg0)
 void func_0015DC30(void)
 {
     D_0051A9F0[0] = (s32)func_0015DAF0;
-    D_0051A9F4[0] = (s32)func_0015DA30;
-    D_0051A9F8[0] = (s32)func_0015D9B0;
-    D_0051A9FC[0] = D_003D65E8[0];
+    D_0051A9F4 = (s32)func_0015DA30;
+    D_0051A9F8 = (s32)func_0015D9B0;
+    D_0051A9FC = D_003D65E8;
     D_0051A9E0[0] = (s32)func_0015D950;
-    D_0051A9E4[0] = (s32)func_0015D900;
-    D_0051A9E8[0] = (s32)func_0015D830;
-    D_0051A9EC[0] = D_003D65F0[0];
+    D_0051A9E4 = (s32)func_0015D900;
+    D_0051A9E8 = (s32)func_0015D830;
+    D_0051A9EC = D_003D65F0;
     D_0051A9D0[0] = (s32)func_0015D720;
-    D_0051A9D4[0] = (s32)func_0015D640;
-    D_0051A9D8[0] = (s32)func_0015D500;
-    D_0051A9DC[0] = D_003D65F8[0];
+    D_0051A9D4 = (s32)func_0015D640;
+    D_0051A9D8 = (s32)func_0015D500;
+    D_0051A9DC = D_003D65F8;
 }
 
 void func_0015DD00(void)
 {
-    Obj_0015E5C0 *p = (Obj_0015E5C0 *)D_0051A9B8[0];
+    Obj_0015E5C0 *p = (Obj_0015E5C0 *)D_0051A9B8;
 
     p->unk_4 = p->unk_4 & 0xFFFF0000;
 }
 
 void func_0015DD20(s32 arg0)
 {
-    if (D_0051A9B8[0] == 0)
+    if (D_0051A9B8 == 0)
         return;
     func_00210D60((void *)arg0);
-    D_0051A9B8[0] = 0;
+    D_0051A9B8 = 0;
 }
 
 s32 func_0015DD60(Obj_0015DD60 *arg0, s32 arg1)
 {
     if (arg1 != 0) {
         if (arg1 & 0x8000) {
-            if (D_00523DAC[0] == 0x3E9 || D_00523DAC[0] == 0x3F8) {
+            if (D_00523DAC == 0x3E9 || D_00523DAC == 0x3F8) {
                 arg0->unk_0 = -1;
                 return 1;
             }
@@ -615,15 +615,15 @@ s32 func_0015DD60(Obj_0015DD60 *arg0, s32 arg1)
 
     switch (arg0->unk_0) {
     case 1:
-        if (D_005231C0[0] == 0)
+        if (D_005231C0.unk_0 == 0)
             arg0->counter--;
         if (arg0->counter != 0)
             break;
         /* fallthrough */
     case -1:
-        ((Obj_0015DED0 *)D_0051A9B8[0])->unk_C = arg0->unk_C;
+        ((Obj_0015DED0 *)D_0051A9B8)->unk_C = arg0->unk_C;
         func_00210D60(arg0);
-        D_0051A9C8[0]--;
+        D_0051A9C8--;
         break;
     }
     return 0;
@@ -633,7 +633,7 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015DE40);
 
 f32 func_0015DED0(void)
 {
-    Obj_0015DED0 *p = (Obj_0015DED0 *)D_0051A9B8[0];
+    Obj_0015DED0 *p = (Obj_0015DED0 *)D_0051A9B8;
 
     if (p != 0)
         return p->unk_C;
@@ -673,7 +673,7 @@ void func_0015E5F0(s32 arg0, s32 arg1, u32 arg2, u32 arg3)
 {
     Obj_0015E5F0 *p;
 
-    for (p = D_0051AD48[0]; p != 0; p = p->next) {
+    for (p = D_0051AD48; p != 0; p = p->next) {
         if (p->unk_9C == arg0 && p->unk_9F == arg1) {
             p->unk_94 |= arg2;
             p->unk_94 &= ~arg3;
@@ -706,7 +706,7 @@ void func_0015E6F0(s32 arg0, s32 arg1)
 {
     Obj_0015E5F0 *p;
 
-    for (p = D_0051AD48[0]; p != 0; p = p->next) {
+    for (p = D_0051AD48; p != 0; p = p->next) {
         if (p->unk_9C == arg0 && p->unk_9F == arg1) {
             func_0015E7E0(p);
         }
@@ -717,7 +717,7 @@ void func_0015E760(u32 arg0, u32 arg1)
 {
     Obj_0015E5F0 *p;
 
-    for (p = D_0051AD48[0]; p != 0; p = p->next) {
+    for (p = D_0051AD48; p != 0; p = p->next) {
         if (p->unk_9C >= arg0 && p->unk_9C <= arg1) {
             func_0015E7E0(p);
         }
