@@ -65,6 +65,15 @@ typedef struct Obj_00221090 {
 
 int func_00221170(Obj00221170 *o);
 
+typedef struct Obj_002222F0 {
+    u8 unk_0[0x4];
+    void *unk_4;
+} Obj_002222F0;
+
+extern void (*D_0052C158)(s32, s32);
+
+void func_002E6908(void *, void *(*)(void *), void *);
+
 void func_00220FE0(volatile Obj00221080 *arg0)
 {
     // !FAKE: the counter is loaded again before the decrement; a volatile view of the object forces the reload
@@ -160,7 +169,17 @@ void func_002222E0(s32 arg0)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220FE0", func_002222F0);
+// Sets the settings 1, 6 and 8 to 0 through the function pointer D_0052C158, then passes
+// func_00221D60 to func_002E6908 for the object at +4
+void func_002222F0(Obj_002222F0 *arg0)
+{
+    void (**const set)(s32, s32) = &D_0052C158;
+
+    (*set)(1, 0);
+    (*set)(6, 0);
+    (*set)(8, 0);
+    func_002E6908(arg0->unk_4, func_00221D60, 0);
+}
 
 void *func_00222370(void *arg0)
 {

@@ -30,6 +30,10 @@ typedef struct Obj_001EC070 {
 
 extern s32 D_0051F9D0[];
 
+extern void (*D_0052C158)(s32, s32);
+
+void func_002F7E20(s32, f32 *);
+
 void func_001EC010(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
 {
     s32 i;
@@ -68,7 +72,17 @@ void func_001EC0D0(Obj_001EC070 *arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC130);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC290);
+// Sets 0x10 to 1 and 0xF to the colour D_0051F9EC through D_0052C158, the colour with its first and third
+// bytes exchanged and its top byte 0xFF, then passes D_0051F9E0 to func_002F7E20
+void func_001EC290(void)
+{
+    s32 color = D_0051F9EC[0];
+    void (**const set)(s32, s32) = &D_0052C158;
+
+    (*set)(0x10, 1);
+    (*set)(0xF, 0xFF000000 | ((color & 0xFF) << 16) | (((u32)color >> 8 & 0xFF) << 8) | ((u32)color >> 16 & 0xFF));
+    func_002F7E20(4, D_0051F9E0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001EC010", func_001EC320);
 

@@ -237,11 +237,27 @@ void func_00102520(u64, s32, s32, s16);
 u64 func_0021D870(u32 arg0);
 
 typedef struct Obj_0021F0A0 {
-    /* 0x000000 */ u8 pad_0[0x460000];
+    /* 0x000000 */ u8 unk_0[0x460000];
     /* 0x460000 */ s32 unk_460000;
     /* 0x460004 */ s32 unk_460004;
     /* 0x460008 */ s32 unk_460008;
 } Obj_0021F0A0;
+
+typedef struct Obj_0021DF50 {
+    u8 unk_0[0xB4];
+    s32 unk_B4;
+    s64 unk_B8;
+} Obj_0021DF50;
+
+extern char D_00501ED0[];
+
+f32 func_0020A3D0(s64 *, s32);
+
+void sceMpegGetPictureAbort(Obj_0021DF50 *);
+
+void func_00220E40(s32 *);
+
+void func_0021E030(char *arg0);
 
 /* Swap the display buffer and send its DMA packet when the GS path is idle.
    Channel 2 sends the packet. Both exits use ExitHandler to restore interrupts. */
@@ -361,7 +377,19 @@ int func_0021DF20(Obj38 *obj)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021DF50);
+// Once unk_B4 is past 0x400 and more than 3,000,000 (probably microseconds: 3 seconds) have passed since
+// unk_B8, passes a message to func_0021E030, aborts the picture being decoded and sets unk_B4 back to 0
+void func_0021DF50(Obj_0021DF50 *arg0)
+{
+    if (arg0->unk_B4 > 0x400) {
+        if (func_0020A3D0(&arg0->unk_B8, 1) > 3000000.0f) {
+            func_0021E030(D_00501ED0);
+            sceMpegGetPictureAbort(arg0);
+            func_00220E40(D_00527880);
+            arg0->unk_B4 = 0;
+        }
+    }
+}
 
 int func_0021DFE0(Obj_0021E0F0 *arg0)
 {

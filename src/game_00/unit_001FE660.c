@@ -80,13 +80,39 @@ typedef struct Obj_00200BB0 {
     /* 0x3C */ s32 unk_3C;
 } Obj_00200BB0;
 
+extern char D_00501818[];
+
+void *func_002DF2F8(s32, s32, char *);
+
+s32 func_002D0C80(s32, void *);
+
+void func_002DF3A8(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE7F0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE8A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE9A0);
+// Opens the path D_00501818 followed by arg0, passes the stream to func_002D0C80 and closes it;
+// returns 1 when func_002D0C80 answers other than 0
+s32 func_001FE9A0(char *arg0, s32 arg1)
+{
+    char path[128];
+    void *stream;
+    s32 result = 0;
+
+    strcpy(path, D_00501818);
+    strcat(path, arg0);
+    stream = func_002DF2F8(2, 2, path);
+    if (stream != 0) {
+        if (func_002D0C80(arg1, stream) != 0) {
+            result = 1;
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEA40);
 

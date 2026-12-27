@@ -101,6 +101,19 @@ void *func_0020F180(void *, s32);
 
 extern s32 D_00522DB0[];
 
+typedef struct Sub_001F2CA0 Sub_001F2CA0;
+
+typedef struct Obj_001F2CA0 {
+    u8 unk_0[0x18];
+    Sub_001F2CA0 *unk_18;
+} Obj_001F2CA0;
+
+s32 func_002AB3B0(Sub_001F2CA0 *, s32);
+
+s32 func_002AB3E0(Sub_001F2CA0 *);
+
+s8 *func_002ABCA0(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2070);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2120);
@@ -198,7 +211,20 @@ void func_001F2860(Obj_001F2860 *arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F28B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2CA0);
+// Returns 1 when the name that func_002ABCA0 gives begins with "hira_", otherwise 0
+s32 func_001F2CA0(Obj_001F2CA0 *arg0)
+{
+    Sub_001F2CA0 *sub = arg0->unk_18;
+    s8 *name;
+
+    if (func_002AB3E0(sub) != 0) {
+        name = func_002ABCA0(func_002AB3B0(sub, 0), 0);
+        if (name[0] == 'h' && name[1] == 'i' && name[2] == 'r' && name[3] == 'a' && name[4] == '_') {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_001F2D40(s32 arg0, s32 arg1, f32 arg2)
 {

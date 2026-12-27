@@ -23,8 +23,6 @@ void func_00253870();
 
 extern s32 D_00522D48[];
 
-extern s32 D_00524798[];
-
 void func_002E4CD0();
 
 s32 func_00209EB0(void);
@@ -40,6 +38,8 @@ typedef struct Obj_00209DF0 {
     void *unk_60;
     void *unk_64;
 } Obj_00209DF0;
+
+extern Obj_00209DF0 *D_00524798;
 
 void func_002E6D18(void *);
 
@@ -75,13 +75,37 @@ s32 func_002E9FB0();
 
 void func_00209DF0(Obj_00209DF0 *arg0);
 
+extern s32 D_00522D20;
+
+extern s32 D_00523D94;
+
+extern s32 D_00524790;
+
+void func_0020FA50(void);
+
+void func_00211130(s32);
+
+void func_002E4C98(Obj_00209DF0 *, s32 *, s32);
+
+extern void *D_00522D28;
+
+extern void *D_0052479C;
+
+void func_00200EF0(void);
+
+void func_00205FC0(void);
+
+void func_002C1A78(void *);
+
+void func_002C3E60(void *, Obj_00209DF0 *);
+
 void func_002098A0(void)
 {
 }
 
-void func_002099F0(s32 arg0);
+void func_002099F0(Obj_00209DF0 *arg0);
 
-void func_002098B0(s32 arg0, s32 arg1)
+void func_002098B0(Obj_00209DF0 *arg0, s32 arg1)
 {
     func_002099F0(arg0);
     func_002098A0();
@@ -93,19 +117,35 @@ void func_002098B0(s32 arg0, s32 arg1)
 
 void func_00209910(void)
 {
-    func_002099F0(D_00524798[0]);
+    func_002099F0(D_00524798);
     func_002098A0();
-    func_00209950(D_00524798[0], 1);
+    func_00209950(D_00524798, 1);
     func_00253870();
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002098A0", func_00209950);
+// Calls the function in D_00522D48, sets D_00522D20 to 2 or 3 by bit 0x800 of D_00524790, passes it
+// with D_00522D18 to func_002E4C98 for arg0, and counts the call in D_00523D94
+void func_00209950(Obj_00209DF0 *arg0, s32 arg1)
+{
+    if (arg1 != 0) {
+        func_00211130(8);
+    }
+    ((void (*)(void))D_00522D48[0])();
+    if (D_00524790 & 0x800) {
+        D_00522D20 = 2;
+    } else {
+        D_00522D20 = 3;
+    }
+    func_002E4C98(arg0, D_00522D18, D_00522D20);
+    func_0020FA50();
+    D_00523D94++;
+}
 
-void func_002099F0(s32 arg0)
+void func_002099F0(Obj_00209DF0 *arg0)
 {
     func_00200F30();
     func_002059D0();
-    func_0020A1B0(arg0);
+    func_0020A1B0((s32)arg0);
 }
 
 void func_00209A30(s32 arg0, s32 arg1)
@@ -133,7 +173,26 @@ s32 *func_00209AA0(void)
     return D_00522D18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002098A0", func_00209AB0);
+// Releases what D_00524798 and D_0052479C point to and clears both, unless D_00522D28 is already null
+void func_00209AB0(void)
+{
+    if (D_00522D28 != 0) {
+        func_00200EF0();
+        func_00205FC0();
+        if (D_0052479C != 0 && D_00524798 != 0) {
+            func_002C3E60(D_0052479C, D_00524798);
+        }
+        if (D_00524798 != 0) {
+            func_00209DF0(D_00524798);
+        }
+        D_00524798 = 0;
+        if (D_0052479C != 0) {
+            func_002C1A78(D_0052479C);
+        }
+        D_0052479C = 0;
+        D_00522D28 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002098A0", func_00209B60);
 
@@ -217,7 +276,7 @@ s32 func_00209E70(void)
 
 s32 func_00209EB0(void)
 {
-    func_002E4CD0(D_00524798[0], 0, 1);
+    func_002E4CD0(D_00524798, 0, 1);
     return 0;
 }
 

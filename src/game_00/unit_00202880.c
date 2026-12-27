@@ -110,7 +110,8 @@ void func_002E4DB8(s32 arg0, f32 *arg1);
 typedef struct Obj_00202E90 {
     /* 0x00 */ u8 unk_0[4];
     /* 0x04 */ s32 unk_4;
-    /* 0x08 */ u8 unk_8[0x5C];
+    /* 0x08 */ u8 unk_8[0x58];
+    /* 0x60 */ s32 unk_60;
     /* 0x64 */ void *unk_64;
 } Obj_00202E90;
 
@@ -241,6 +242,10 @@ int func_002E6C10(void *);
 
 void func_0015D130(void *, void *);
 
+void func_002E4D10(void *);
+
+void func_002E6D18(void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202880);
 
 void func_00202A80(s32 arg0)
@@ -303,7 +308,30 @@ s32 func_00202D80(s32 arg0, f32 fparg0)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202E10);
+// Releases what +0x4 and +0x64 refer to, clears +0x60, then passes the object to func_002E4D10; a null object is ignored
+void func_00202E10(void *arg0)
+{
+    Obj_00202E90 *obj = arg0;
+    void *child;
+    void *attached;
+
+    if (obj != 0) {
+        child = (void *)obj->unk_4;
+        if (child != 0) {
+            func_002EDCA8((s32)obj, 0);
+            func_002E6D18(child);
+        }
+        attached = obj->unk_64;
+        if (attached != 0) {
+            obj->unk_64 = 0;
+            func_002EA0B0(attached);
+        }
+        if (obj->unk_60 != 0) {
+            obj->unk_60 = 0;
+        }
+        func_002E4D10(obj);
+    }
+}
 
 void *func_00202E90(s32 arg0)
 {

@@ -87,13 +87,13 @@ typedef struct Obj_00204740 {
 void func_002ED940(void *arg0);
 
 typedef struct Obj_002043E0 {
-    char *unk_0;
+    const char *unk_0;
     f32 unk_4;
 } Obj_002043E0;
 
-void func_002ED960(void *arg0, s32 (*arg1)(), void *arg2);
+void func_002ED960(void *arg0, void *(*arg1)(), void *arg2);
 
-s32 func_00204420();
+void *func_00204420();
 
 typedef struct Obj_00204800 {
     /* 0x000 */ u8 pad_0[0x188];
@@ -108,6 +108,34 @@ typedef union Obj4 {
 } Obj4;
 
 void func_002A71D8(void *arg0, s32 arg1);
+
+typedef struct Obj_00204860 {
+    u8 unk_0[0x18];
+    void *unk_18;
+} Obj_00204860;
+
+extern void *D_00522AE0;
+
+extern void *D_00522AF0;
+
+void *func_002A9D50(void *);
+
+void *func_002A91D0(void *arg0);
+
+void func_002A91E0(void *arg0, void *arg1);
+
+typedef struct Obj_00204420 {
+    u8 unk_0[0x10];
+    char unk_10[1]; /* the length is not known */
+} Obj_00204420;
+
+extern s32 D_00522AD8;
+
+int strcmp(const char *, const char *);
+
+void func_002044A0(char *arg0);
+
+void func_00302020(Obj_00204420 *arg0, f32 arg1);
 
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
@@ -188,7 +216,21 @@ s32 func_002043E0(void *arg0, char *arg1, f32 arg2)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204420);
+// Passes the string at +0x10 of arg0 to func_002044A0. When D_00522AD8 is set and that string equals
+// the one in arg1, calls func_00302020 on arg0 with the float in arg1
+void *func_00204420(Obj_00204420 *arg0, void *arg1)
+{
+    char *name = arg0->unk_10;
+    Obj_002043E0 *args = arg1;
+
+    func_002044A0(name);
+    if (D_00522AD8 != 0) {
+        if (strcmp(args->unk_0, name) == 0) {
+            func_00302020(arg0, args->unk_4);
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_002044A0);
 
@@ -255,7 +297,29 @@ void func_00204800(Obj_00204800 *arg0, u32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204860);
+// With arg1 clear, keeps the object's current value in D_00522AE0 and gives the object D_00522AF0.
+// With arg1 set, gives the object the kept value back
+void func_00204860(Obj_00204860 *arg0, s32 arg1)
+{
+    void *obj;
+
+    if (arg0->unk_18 == 0) {
+        return;
+    }
+    obj = func_002A9D50(arg0->unk_18);
+    if (obj == 0) {
+        return;
+    }
+    if (arg1 != 0) {
+        if (D_00522AE0 != 0) {
+            func_002A91E0(obj, D_00522AE0);
+        }
+        D_00522AE0 = 0;
+    } else {
+        D_00522AE0 = func_002A91D0(obj);
+        func_002A91E0(obj, D_00522AF0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204900);
 

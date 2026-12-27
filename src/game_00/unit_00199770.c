@@ -221,6 +221,10 @@ typedef struct Obj_00199DE0 {
     /* 0x84 */ s32 unk_84;
 } Obj_00199DE0;
 
+double tan(double x);
+
+void func_001E5EF0(int arg0, int *arg1, float arg2, float arg3, int arg4);
+
 void func_00199770(Obj0051E444 *o)
 {
     float a[4];
@@ -365,7 +369,14 @@ void func_0019ADA0(Obj0051E444 *arg0, void *arg1)
     func_0019ADE0(arg0, 3, arg0->unk_64);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019ADE0);
+// Passes func_001E5EF0 the tangent of half of value, an angle in degrees (probably a field of view)
+void func_0019ADE0(Obj0051E444 *o, int mode, float value)
+{
+    float t = 0.5f * value;
+
+    t = tan(0.017453292f * t); /* pi / 180 */
+    func_001E5EF0(o->unk_334, o->unk_340, t, o->unk_28, mode);
+}
 
 int func_0019AE60(void)
 {

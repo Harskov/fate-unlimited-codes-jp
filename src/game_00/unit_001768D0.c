@@ -8,6 +8,8 @@ typedef struct Ent {
     /* 0x00 */ int unk_0;
     u8 pad_4[0x34];
     /* 0x38 */ int unk_38;
+    u8 pad_3C[4];
+    /* 0x40 */ s32 unk_40;
 } Ent;
 
 typedef struct Elem_001777F0 {
@@ -90,7 +92,7 @@ typedef struct Obj_00177FE0 {
     /* 0x84 */ Node_00178060 unk_84;
 } Obj_00177FE0;
 
-Obj_00177FE0 *func_00178380(int arg0, int arg1, int arg2, int arg3);
+Obj_00177FE0 *func_00178380(int arg0, int arg1, int arg2, u32 arg3);
 
 void func_00178060(Node_00178060 *n);
 
@@ -143,6 +145,62 @@ typedef struct Obj_001771D0 {
 int func_001AD1D0(void);
 
 extern s16 D_005231C0[];
+
+typedef struct Obj30_00178A00 {
+    u8 unk_0[0x10];
+    char unk_10[0x20];
+} Obj30_00178A00;
+
+typedef struct Obj4_00178A00 {
+    Obj30_00178A00 *unk_0;
+} Obj4_00178A00;
+
+typedef struct Sub_00178A00 {
+    u8 unk_0[8];
+    s32 unk_8;
+    u8 unk_C[0x14];
+    Obj4_00178A00 **unk_20;
+    s32 unk_24;
+} Sub_00178A00;
+
+typedef struct Obj_00178A00 {
+    u8 unk_0[0x18];
+    Sub_00178A00 *unk_18;
+} Obj_00178A00;
+
+extern const char D_004FEA78[];
+
+extern const char D_004FEA80[];
+
+extern const char D_004FEA88[];
+
+extern const char D_004FEA90[];
+
+extern const char D_004FEA98[];
+
+extern const char D_004FEAA0[];
+
+extern char D_00523DB4[];
+
+s32 func_002AB3B0(s32, s32);
+
+s32 func_002AB3E0(void *);
+
+s32 func_002ABC60(s32);
+
+s8 *func_002ABCA0(s32, s32);
+
+s32 func_002ED838(s32, const char *);
+
+int sprintf(char *, const char *, ...);
+
+int sscanf(const char *, const char *, ...);
+
+char *strstr(const char *, const char *);
+
+char *strncpy(char *, const char *, unsigned int);
+
+#define IS_DIGIT(c) ((c) >= '0' && (c) <= '9')
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001768D0);
 
@@ -356,7 +414,7 @@ void *func_00177B00(Node_00177B00 **head)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00177B20);
 
-Obj_00177FE0 *func_00177FE0(int arg0, int arg1, int arg2, int arg3)
+Obj_00177FE0 *func_00177FE0(int arg0, int arg1, u32 arg2, int arg3)
 {
     Obj_00177FE0 *o;
 
@@ -413,4 +471,163 @@ void func_001787E0(Node *n)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001788E0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178A00);
+// Builds the record of one model part and adds it to arg1's list. For each material it takes a
+// record of its own and, when the texture's name ends in _a, _na or _ua and two digits, looks up
+// up to 16 textures numbered from there. The suffixes _a, _r and _o of a mesh name set the
+// record's place and flags. Returns arg0, or 0 after giving every record back
+Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
+{
+    s32 index;
+    s32 value;
+    s32 frame;
+    Elem_001777F0 *elems[16] = { 0 };
+    char base[0x20];
+    char file[0x20];
+    char rest[0x40];
+    Sub_001777F0 *sub;
+    Elem_001777F0 *elem;
+    Sub_00178A00 *geo;
+    Obj4_00178A00 *mat;
+    char *name;
+    char *end;
+    char *p;
+    s32 found;
+    s32 count;
+    s32 material;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    sub = func_00177B00((Node_00177B00 **)D_0051A900[0]);
+    if (sub == 0) {
+        goto fail;
+    }
+    memset(sub, 0, sizeof(Sub_001777F0));
+    geo = arg0->unk_18;
+    if (geo == 0) {
+        goto fail;
+    }
+    count = geo->unk_24;
+    geo->unk_8 |= 0x40;
+    for (i = 0; i < count; i++) {
+        elem = func_00177B00(D_0051A8F8[0]);
+        if (elem == 0) {
+            goto fail;
+        }
+        elems[i] = elem;
+        memset(elem, 0, sizeof(Elem_001777F0));
+        elem->unk_0 |= 1;
+        memcpy(elem->unk_8, geo->unk_20[i], 0x1C);
+        elem->unk_4 = geo->unk_20[i];
+        mat = elem->unk_4;
+        name = 0;
+        if (mat != 0 && mat->unk_0 != 0) {
+            name = mat->unk_0->unk_10;
+        }
+        if (name != 0) {
+            found = 0;
+            if (name[strlen(name) - 4] == '_' && name[strlen(name) - 3] == 'a' && IS_DIGIT(name[strlen(name) - 2]) && IS_DIGIT(name[strlen(name) - 1])) {
+                found = 1;
+            }
+            if (name[strlen(name) - 5] == '_' && name[strlen(name) - 4] == 'n' && name[strlen(name) - 3] == 'a' && IS_DIGIT(name[strlen(name) - 2]) && IS_DIGIT(name[strlen(name) - 1])) {
+                found = 1;
+            }
+            if (name[strlen(name) - 5] == '_' && name[strlen(name) - 4] == 'u' && name[strlen(name) - 3] == 'a' && IS_DIGIT(name[strlen(name) - 2]) && IS_DIGIT(name[strlen(name) - 1])) {
+                found = 1;
+            }
+            if (found) {
+                if ((elem->unk_24 = (int)func_00177B00((Node_00177B00 **)D_0051A8E8[0])) == 0) {
+                    goto fail;
+                }
+                memset(base, 0, sizeof(base));
+                memset(file, 0, sizeof(file));
+                memset((void *)elem->unk_24, 0, 0x40);
+                sscanf(name + (strlen(name) - 2), D_004FEA88, &frame);
+                strncpy(base, name, strlen(name) - 2);
+                for (j = 0;; j++) {
+                    if (j == 16) {
+                        break;
+                    }
+                    sprintf(file, D_004FEA90, base, frame);
+                    ((s32 *)elem->unk_24)[j] = func_002ED838(arg1->unk_8->unk_40, file);
+                    if (((s32 *)elem->unk_24)[j] == 0) {
+                        break;
+                    }
+                    frame++;
+                }
+                elem->unk_30 = frame;
+            }
+        }
+        sub->unk_8[sub->count] = elem;
+        sub->count++;
+    }
+    index = arg1->count;
+    if (!(arg1->flags & 4)) {
+        for (i = 0; i < func_002AB3E0(geo); i++) {
+            material = func_002AB3B0((s32)geo, i);
+            if (func_002ABC60(material) == 3) {
+                char *label = (char *)func_002ABCA0(material, 0);
+
+                if (strlen(label) >= 4) {
+                    end = label + (strlen(label) - 2);
+                    p = strstr(label, D_004FEA78);
+                    if (p != 0 && p < end && IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                        arg1->flags |= 8;
+                        sscanf(p + 2, D_004FEA80, &index, D_00523DB4);
+                    }
+                    p = strstr(label, D_004FEA98);
+                    if (p != 0 && p < end) {
+                        p += 2;
+                        if ((*p == 'z' || *p == 'b' || *p >= 'c') && IS_DIGIT(p[1])) {
+                            arg1->flags |= 0x400;
+                            for (k = 0; k < 3; k++) {
+                                switch (*p) {
+                                case 'z':
+                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    p += 2;
+                                    sub->unk_0 = (sub->unk_0 & ~0x600) | (value << 9) | 0x40;
+                                    break;
+                                case 'b':
+                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    p += 2;
+                                    sub->unk_0 = (sub->unk_0 & ~0x1800) | (value << 11) | 0x80;
+                                    break;
+                                case 'c':
+                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    p += 2;
+                                    sub->unk_0 = (sub->unk_0 & ~0x6000) | (value << 13) | 0x100;
+                                    break;
+                                case '_':
+                                    k = 3;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    p = strstr(label, D_004FEAA0);
+                    if (p != 0 && p < end && IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                        arg1->flags |= 0x10;
+                        sscanf(p + 2, D_004FEA80, &value, D_00523DB4);
+                        sub->unk_0 = (sub->unk_0 & ~0x3E) | (value << 1) | 1;
+                        if (((arg1->flags >> 4) & 0x1F) < value) {
+                            arg1->flags = (arg1->flags & ~(value << 4)) | (value << 4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sub->unk_4 = (int)arg0;
+    arg1->unk_10[index] = sub;
+    arg1->count++;
+    return arg0;
+
+fail:
+    if (sub != 0) {
+        func_00177580(D_0051A900[0], (void **)sub);
+    }
+    for (i = 0; elems[i] != 0; i++) {
+        func_00177580((void **)D_0051A8F8[0], (void **)elems[i]);
+    }
+    return 0;
+}

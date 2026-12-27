@@ -16,7 +16,9 @@ typedef struct Obj0051E444 {
     /* 0x008 */ int unk_8;
     /* 0x00C */ int unk_C;
     /* 0x010 */ int unk_10;
-    unsigned char pad_14[0x50];
+    unsigned char pad_14[0x14];
+    /* 0x028 */ float unk_28;
+    unsigned char pad_2C[0x38];
     /* 0x064 */ float unk_64;
     unsigned char pad_68[0x8];
     /* 0x070 */ int unk_70;

@@ -37,6 +37,12 @@ int func_00252A60(int arg0);
 
 void func_00252EC0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
 
+typedef struct Obj_00253500 Obj_00253500;
+
+extern Obj_00253500 D_00529660;
+
+int sceSifCallRpc(void *, unsigned int, unsigned int, void *, int, void *, int, void (*)(int), int);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252470);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_002526C0);
@@ -116,7 +122,18 @@ int func_00252A60(int arg0)
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00252470", func_00252AD0);
+// Waits on the semaphore, puts arg1 in the 16-byte buffer D_005296C0 and sends it as command arg0 without
+// waiting for the answer; func_00252B70 runs at the end. A failed send frees the semaphore and returns -9
+s32 func_00252AD0(s32 arg0, s32 arg1)
+{
+    WaitSema(gSemaId_3DF8F8[0]);
+    D_005296C0[0] = arg1;
+    if (sceSifCallRpc(&D_00529660, arg0, 1, D_005296C0, 16, D_005296C0, 16, func_00252B70, gSemaId_3DF8F8[0]) < 0) {
+        SignalSema(gSemaId_3DF8F8[0]);
+        return -9;
+    }
+    return 0;
+}
 
 void func_00252B70(int semid)
 {

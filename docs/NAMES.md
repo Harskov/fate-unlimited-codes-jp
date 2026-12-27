@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
-| Types | 4 of 1648 (1644 placeholders, 0 awaiting evidence) |
-| Members the matched code reaches | 562 of 5099 (4537 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 25 of 1425 (1400 placeholders, 0 awaiting evidence) |
+| Types | 4 of 1663 (1659 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 562 of 5129 (4567 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 25 of 1441 (1416 placeholders, 0 awaiting evidence) |
 
 ## Functions
 

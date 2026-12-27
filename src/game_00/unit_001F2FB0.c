@@ -8,6 +8,7 @@ typedef struct Obj_001F3110 {
 } Obj_001F3110;
 
 #include "game_00/func_002B1E28.h"
+#include "libc.h"
 
 typedef struct Obj_001F2FB0 {
     u8 unk_0[2];
@@ -224,7 +225,20 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2FB0", func_001F3470);
+// Reads the ending of the name: "_E" and a digit gives the digit, "_E" alone gives 9, any other name -1
+s32 func_001F3470(Obj_001F2FB0 *arg0)
+{
+    s8 *name = func_002ABCA0(func_002AB3B0(arg0->unk_18, 0), 0);
+    s32 length = strlen((char *)name);
+    s32 result = -1;
+
+    if (name[length - 3] == '_' && name[length - 2] == 'E') {
+        result = name[length - 1] - '0';
+    } else if (name[length - 2] == '_' && name[length - 1] == 'E') {
+        result = 9;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2FB0", func_001F3510);
 

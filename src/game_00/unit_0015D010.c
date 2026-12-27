@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eekernel.h"
 
 typedef struct Obj_0015E5C0 {
     int unk_0;
@@ -173,7 +174,7 @@ typedef struct Elem_0015D2F0 {
 
 typedef struct Sub_0015D400 {
     /* 0x00 */ s32 unk_0;
-    /* 0x04 */ Handler unk_4;
+    /* 0x04 */ s32 (*unk_4)();
     /* 0x08 */ s32 (*callback)(struct Obj_0015D400 *);
     /* 0x0C */ Elem_0015D2F0 *unk_C;
 } Sub_0015D400;
@@ -262,6 +263,12 @@ extern volatile u32 D_00508C20[];
 void func_0015D700(Obj_0015D700 *p, s32 arg1);
 
 void func_0015D710(Link_0015D710 *head, Link_0015D710 *node);
+
+s32 func_002814B0(s32);
+
+s32 func_00281580(s32);
+
+s32 func_002E5148(s32, f32 *);
 
 // negates unk_54 and clears a negative unk_60.y when unk_60 lies between the two corners
 // func_001E3800 returns, then copies unk_60 into the next slot of the sub-object's ring
@@ -378,7 +385,28 @@ s32 func_0015D400(Obj_0015D400 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D460);
+// Copies the four floats at +4 of the element into a local, passes them with the element's first word to
+// func_002E5148, and sets bit 4 of unk_94 when the answer is 0, or clears it when the answer is 1 or 2
+s32 func_0015D460(Obj_0015D400 *arg0)
+{
+    f32 sphere[4];
+    Elem_0015D2F0 *elem = arg0->unk_CC->unk_C;
+
+    sphere[0] = elem->unk_4.x;
+    sphere[1] = elem->unk_4.y;
+    sphere[2] = elem->unk_4.z;
+    sphere[3] = elem->unk_10;
+    switch (func_002E5148(elem->unk_0, sphere)) {
+    case 0:
+        arg0->unk_94 |= 4;
+        break;
+    case 1:
+    case 2:
+        arg0->unk_94 &= ~4;
+        break;
+    }
+    return 0;
+}
 
 s32 func_0015D500(Obj_0015D220 *arg0, f32 arg1)
 {
@@ -614,7 +642,22 @@ f32 func_0015DED0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015DF00);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015E530);
+// With arg1 set, asks func_002814B0 once and returns 1 when it answers 0. With arg1 clear, waits until
+// func_00281580 answers other than 0, then calls func_002814B0 and returns 0
+s32 func_0015E530(Sub_0015D640 *arg0, s32 arg1)
+{
+    if (arg1 != 0) {
+        if (func_002814B0(arg0->unk_70) == 0) {
+            return 1;
+        }
+    } else {
+        while (func_00281580(arg0->unk_70) == 0) {
+            DelayThread(1);
+        }
+        func_002814B0(arg0->unk_70);
+    }
+    return 0;
+}
 
 void func_0015E5C0(Obj_0015E5C0 *p)
 {

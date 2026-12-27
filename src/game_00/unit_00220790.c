@@ -86,6 +86,10 @@ void sceMpegAddCallback(Obj00220E90 *, s32, s32 (*)(void *, Obj002209C0 *), s32)
 
 s32 sceMpegCreate(Obj00220E90 *, s32, s32);
 
+extern void func_002209F0();
+
+s32 func_00220E20(Obj00220E20 *o, s32 value);
+
 s32 func_00220790(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, u8 *arg4, s32 arg5, u8 *arg6, s32 arg7)
 {
     if (arg1 + arg3 < arg5 + arg7) {
