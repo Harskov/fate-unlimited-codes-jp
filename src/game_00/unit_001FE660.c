@@ -75,7 +75,7 @@ void func_002DF3A8(void *, void *);
 typedef struct Obj_001FF000 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ u8 pad_4[0x30];
-    /* 0x34 */ s32 unk_34;
+    /* 0x34 */ s32 counter;
     /* 0x38 */ void *unk_38;
     /* 0x3C */ s32 unk_3C;
     /* 0x40 */ s32 unk_40;
@@ -237,9 +237,9 @@ void func_001FEFC0(s32 arg0)
 {
     Node_00178060 *p;
 
-    p = D_0051FDE0.unk_10.unk_8;
+    p = D_0051FDE0.unk_10.link;
     while (p->unk_0 != 1) {
-        p = p->unk_8;
+        p = p->link;
     }
 }
 
@@ -314,7 +314,7 @@ void *func_001FF000(void *arg0, s32 flags)
                 copy->unk_40 = cached->unk_40;
                 return copy;
             }
-            cached->unk_34++;
+            cached->counter++;
             return cached;
         }
     }
@@ -649,7 +649,7 @@ void func_002003C0(char *dst, char *src)
 
 s16 func_00200420(void)
 {
-    return D_0051FDE0.unk_8;
+    return D_0051FDE0.counter;
 }
 
 // Returns the first word of node arg0 (counted from 0) in the list at 0x10 of D_0051FDE0. Returns 0 if the block has no
@@ -665,8 +665,8 @@ s32 func_00200430(s32 arg0)
         return 0;
     if (arg0 >= D_0051FDE0.unk_A)
         return 0;
-    for (node = D_0051FDE0.unk_10.unk_8; node->unk_0 != 1; node = next) {
-        next = node->unk_8;
+    for (node = D_0051FDE0.unk_10.link; node->unk_0 != 1; node = next) {
+        next = node->link;
         if (i == arg0)
             return node->unk_0;
         i++;
@@ -687,7 +687,7 @@ void *func_00200580(char *arg0)
 {
     Obj_00200580 *obj;
 
-    D_0051FDE0.unk_8++;
+    D_0051FDE0.counter++;
     obj = func_00177B00(D_0051FDE0.unk_C);
     if (obj == 0) {
         *(s64 *)1 = 0;
@@ -733,8 +733,8 @@ s32 func_00200A90(char *arg0, s32 arg1, s32 arg2, s32 arg3)
         return 0;
     }
     kind = func_00200E30(arg1);
-    for (p = D_0051FDE0.unk_10.unk_8; p->unk_0 != 1; p = next) {
-        next = p->unk_8;
+    for (p = D_0051FDE0.unk_10.link; p->unk_0 != 1; p = next) {
+        next = p->link;
         sub = (void *)p->unk_0;
         if (arg3 >= 0 && sub->unk_30 != arg3) {
             continue;
@@ -759,8 +759,8 @@ s32 func_00200BB0(s32 arg0, s32 arg1, s32 arg2)
     if (!D_0051FDE0.unk_C) {
         return 0;
     }
-    for (node = D_0051FDE0.unk_10.unk_8; node->unk_0 != 1; node = next) {
-        next = node->unk_8;
+    for (node = D_0051FDE0.unk_10.link; node->unk_0 != 1; node = next) {
+        next = node->link;
         obj = (Obj_00200BB0 *)node->unk_0;
         if (arg2 >= 0 && obj->unk_30 != arg2) {
             continue;

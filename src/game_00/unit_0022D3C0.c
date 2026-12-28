@@ -58,7 +58,7 @@ typedef struct Sub_0022E400_2 {
 
 /* the record func_00177FE0, func_00178080 and func_001788E0 hand back */
 typedef struct Obj_0022E400_2 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ Sub_0022E400_2 *unk_8;
     /* 0x0C */ s32 unk_C;
@@ -371,7 +371,7 @@ u32 *func_0022E400(Obj_0022E400 *arg0, Obj_00225730 *arg1, u32 *pc)
         case 1:
             o = func_001788E0(b->i0, 1);
             func_002B1E28(o->unk_8->unk_38, (void (*)())func_0022E250, 0);
-            o->unk_0 |= 2;
+            o->flags |= 2;
             pc++;
             break;
         }
@@ -384,7 +384,7 @@ u32 *func_0022E400(Obj_0022E400 *arg0, Obj_00225730 *arg1, u32 *pc)
         pc = func_002235A0(arg0, arg1, &a, pc);
         o = (Obj_0022E400_2 *)a->i0;
         if (o != 0) {
-            if (o->unk_0 & 2) {
+            if (o->flags & 2) {
                 func_002B1E28(o->unk_8->unk_38, func_0022E120, 0);
             }
             func_001787E0(o);

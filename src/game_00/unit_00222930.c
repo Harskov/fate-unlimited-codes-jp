@@ -252,12 +252,12 @@ s32 func_00223EA0(s32 arg0)
 {
     Node_00178060 *n;
 
-    n = D_00527A00.unk_C.unk_8;
+    n = D_00527A00.unk_C.link;
     while (n->unk_0 != 1) {
         if (((Obj_00222930 *)n->unk_0)->unk_0 == arg0) {
             return 1;
         }
-        n = n->unk_8;
+        n = n->link;
     }
     return 0;
 }
@@ -267,15 +267,15 @@ void func_00223EF0(s32 arg0)
     Node_00178060 *p;
     Obj_00222930 *q;
 
-    p = D_00527A00.unk_C.unk_8;
+    p = D_00527A00.unk_C.link;
     for (q = (Obj_00222930 *)p->unk_0; q != (Obj_00222930 *)1; q = (Obj_00222930 *)p->unk_0) {
         if (q->unk_0 == arg0) {
             func_00179380(p);
             func_0020F230(D_00522DB0, q);
-            D_00527A00.unk_8--;
+            D_00527A00.counter--;
             break;
         }
-        p = p->unk_8;
+        p = p->link;
     }
 }
 
@@ -286,7 +286,7 @@ void func_00223F70(Obj_00222930 *arg0)
     n = (Obj_00223FD0 *)func_0020F180(D_00522DB0, 0x10);
     n->unk_0 = arg0;
     func_001795F0(n, &n->unk_4, &D_00527A00.unk_C);
-    D_00527A00.unk_8 += 1;
+    D_00527A00.counter += 1;
 }
 
 void func_00223FD0(Obj_00222930 *arg0)
@@ -296,7 +296,7 @@ void func_00223FD0(Obj_00222930 *arg0)
     n = (Obj_00223FD0 *)func_0020F180(D_00522DB0, 0x10);
     n->unk_0 = arg0;
     func_00167130(n, &n->unk_4, &D_00527A00.unk_C);
-    D_00527A00.unk_8 += 1;
+    D_00527A00.counter += 1;
 }
 
 // adds 1 to the 8-bit counter until no object in the list holds its value, then returns it;
@@ -311,7 +311,7 @@ s32 func_00224030(void)
     do {
         found = 0;
         D_00527A00.unk_4 = (D_00527A00.unk_4 + 1) & 0xFF;
-        for (n = head->unk_8; n->unk_0 != 1; n = n->unk_8) {
+        for (n = head->link; n->unk_0 != 1; n = n->link) {
             if (((Obj_00222930 *)n->unk_0)->unk_0 == D_00527A00.unk_4) {
                 found = 1;
                 break;

@@ -69,7 +69,7 @@ typedef struct Obj_001768D0 {
     /* 0x04 */ int unk_4;
     /* 0x08 */ u8 unk_8[8];
     /* 0x10 */ Obj_001777F0 *unk_10[10];
-    /* 0x38 */ int unk_38;
+    /* 0x38 */ int count_38;
     /* 0x3C */ Node *unk_3C[10];
     int count;
 } Obj_001768D0;
@@ -158,7 +158,7 @@ typedef struct Sub_00178A00 {
     s32 unk_8;
     u8 unk_C[0x14];
     Obj4_00178A00 **unk_20;
-    s32 unk_24;
+    /* 0x24 */ s32 count;
 } Sub_00178A00;
 
 typedef struct Obj_00178A00 {
@@ -172,7 +172,7 @@ extern const char D_004FEA80[];
 
 extern const char D_004FEA88[];
 
-extern const char D_004FEA90[];
+extern const char gFormat_4FEA90[];
 
 extern const char D_004FEA98[];
 
@@ -534,7 +534,7 @@ s32 func_00177B20(Obj_001768D0 *m, Ent *arg1, Node *src, u32 arg3)
             return 1;
         }
     }
-    for (i = 0; i < m->unk_38; i++) {
+    for (i = 0; i < m->count_38; i++) {
         func_00177580(D_0051A910, (void **)m->unk_10[i]);
     }
     for (i = 0; i < m->count; i++) {
@@ -568,7 +568,7 @@ void func_00178060(Node_00178060 *n)
 {
     n->unk_0 = 1;
     n->unk_4 = n;
-    n->unk_8 = n;
+    n->link = n;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178080);
@@ -641,7 +641,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
     if (geo == 0) {
         goto fail;
     }
-    count = geo->unk_24;
+    count = geo->count;
     geo->unk_8 |= 0x40;
     for (i = 0; i < count; i++) {
         elem = func_00177B00(D_0051A8F8);
@@ -682,7 +682,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
                     if (j == 16) {
                         break;
                     }
-                    sprintf(file, D_004FEA90, base, frame);
+                    sprintf(file, gFormat_4FEA90, base, frame);
                     ((s32 *)elem->unk_24)[j] = func_002ED838(arg1->unk_8->unk_40, file);
                     if (((s32 *)elem->unk_24)[j] == 0) {
                         break;

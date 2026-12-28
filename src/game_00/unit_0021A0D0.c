@@ -417,7 +417,7 @@ typedef struct Elem_0021A0D0 {
 } Elem_0021A0D0;
 
 typedef struct Obj_0021A0D0 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 count;
     u8 pad_4[0x18];
     /* 0x1C */ Elem_0021A0D0 *unk_1C;
 } Obj_0021A0D0;
@@ -501,8 +501,8 @@ Obj_0021A0D0 *func_0021A0D0(void *arg0)
     elems = (Elem_0021A0D0 *)((Obj_0021A0D0 *)arg0 + 1);
     obj = arg0;
     obj->unk_1C = elems;
-    arg0 = elems + obj->unk_0;
-    for (i = 0; i < obj->unk_0; i++) {
+    arg0 = elems + obj->count;
+    for (i = 0; i < obj->count; i++) {
         obj->unk_1C[i].unk_4 = arg0;
         arg0 = (Sub_0021A0D0 *)arg0 + obj->unk_1C[i].unk_0;
     }

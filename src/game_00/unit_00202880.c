@@ -248,7 +248,7 @@ void func_002E6D18(void *);
 
 typedef struct Obj_00203460 {
     /* 0x00 */ u8 unk_0[0xC];
-    /* 0x0C */ s32 unk_C;
+    /* 0x0C */ s32 flags;
     /* 0x10 */ u8 unk_10[0x18];
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ void *unk_2C;
@@ -440,8 +440,8 @@ void func_00203460(void *arg0)
 {
     Obj_00203460 *o = arg0;
 
-    if (o->unk_C & 1) {
-        o->unk_C &= ~1;
+    if (o->flags & 1) {
+        o->flags &= ~1;
         if (o->unk_28 != 0) {
             if (o->unk_2C != 0) {
                 func_002C3E60(D_0052479C, o->unk_2C);

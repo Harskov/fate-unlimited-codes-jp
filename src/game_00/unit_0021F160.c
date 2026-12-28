@@ -91,7 +91,7 @@ extern s32 D_005275B0;
 s32 sceCdStRead(s32, s32, s32, s32 *);
 
 typedef struct Sub_0021F420 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 lbn;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ u8 unk_8[0x1C];
 } Sub_0021F420;
@@ -235,7 +235,7 @@ int func_0021F420(Obj_0021F420 *arg0, char *arg1)
     mode.unk_0 = 0;
     mode.unk_1 = 0;
     mode.unk_2 = 0;
-    sceCdStStart(arg0->unk_8.unk_0, &mode);
+    sceCdStStart(arg0->unk_8.lbn, &mode);
     return 1;
 }
 

@@ -151,7 +151,7 @@ typedef struct Obj_00184030 {
 void *func_0020F180(void *, s32);
 
 typedef struct Obj_00183990 {
-    /* 0x00 */ s32 unk_0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ void *unk_8;
 } Obj_00183990;
@@ -173,7 +173,7 @@ typedef struct Sub_00185030 {
 
 typedef struct Obj_00185030 {
     u8 unk_0[0x34];
-    /* 0x34 */ s32 unk_34;
+    /* 0x34 */ s32 counter;
     u8 unk_38[0x38];
     /* 0x70 */ u8 *unk_70;
 } Obj_00185030;
@@ -287,10 +287,10 @@ void func_00183990(void)
 
     for (i = 0; i < 8; i++) {
         if (D_0051AE70[i].unk_8 != 0) {
-            if (D_0051AE70[i].unk_0 & 1) {
+            if (D_0051AE70[i].flags & 1) {
                 func_0020F230(D_00522DB0, D_0051AE70[i].unk_8);
             }
-            D_0051AE70[i].unk_0 = 0;
+            D_0051AE70[i].flags = 0;
             D_0051AE70[i].unk_4 = 0;
             D_0051AE70[i].unk_8 = 0;
         }
@@ -439,7 +439,7 @@ void func_00184850(s32 arg0)
     func_00183870(arg0);
     func_00185570();
     for (i = 0; i < 8; i++) {
-        D_0051AE70[i].unk_0 = 0;
+        D_0051AE70[i].flags = 0;
         D_0051AE70[i].unk_4 = 0;
         D_0051AE70[i].unk_8 = 0;
     }
@@ -504,8 +504,8 @@ void func_00185030(Obj_00185030 *arg0)
 {
     Sub_00185030 *entry;
 
-    arg0->unk_34 -= 1;
-    if (arg0->unk_34 == 0) {
+    arg0->counter -= 1;
+    if (arg0->counter == 0) {
         entry = *(Sub_00185030 **)(arg0->unk_70 + D_00508C20);
         entry->unk_40 |= 0x800000;
         (*(Sub_00185030 **)(arg0->unk_70 + D_00508C20))->unk_4 = 0;

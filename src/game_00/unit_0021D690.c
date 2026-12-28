@@ -261,7 +261,7 @@ void func_00220E40(s32 *);
 
 void func_0021E030(char *arg0);
 
-extern s32 D_00527988;
+extern s32 gThreadId;
 
 s32 DeleteThread(s32);
 
@@ -568,8 +568,8 @@ void func_0021E040(void)
     func_002211A0(D_00527800);
     TerminateThread(gCreateThreadResult);
     DeleteThread(gCreateThreadResult);
-    TerminateThread(D_00527988);
-    DeleteThread(D_00527988);
+    TerminateThread(gThreadId);
+    DeleteThread(gThreadId);
     DisableDmac(2);
     RemoveDmacHandler(2, gAddDmacHandlerResult);
     sceGsSyncVCallback(0);

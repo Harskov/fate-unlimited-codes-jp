@@ -5,7 +5,7 @@
 /* func_00208A80 sets the whole block: func_0020EC40's result for the number of entries at 0x2 goes
    to 0x8. func_00208840 takes an entry from it, adds 1 at 0x0 and links the entry at 0xC. */
 typedef struct Obj_00522D00 {
-    /* 0x00 */ s16 unk_0;
+    /* 0x00 */ s16 counter;
     /* 0x02 */ s16 unk_2;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ void **unk_8;

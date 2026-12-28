@@ -45,7 +45,7 @@ typedef struct Obj_00208A00 {
     /* 0x2C */ u8 unk_2C[4];
     /* 0x30 */ u32 unk_30;
     /* 0x34 */ u32 unk_34;
-    /* 0x38 */ u32 unk_38;
+    /* 0x38 */ u32 sectors;
     /* 0x3C */ char unk_3C[0x40];
 } Obj_00208A00;
 
@@ -145,14 +145,14 @@ void func_00208780(void)
 
 Obj_00208A00 *func_002087C0(char *arg0)
 {
-    Node_00178060 *node = D_00522D00.unk_C.unk_8;
+    Node_00178060 *node = D_00522D00.unk_C.link;
     Obj_00208A00 *entry = (Obj_00208A00 *)node->unk_0;
 
     while (entry != (Obj_00208A00 *)1) {
         if (func_002088B0(entry->unk_3C, arg0) == 0) {
             return entry;
         }
-        node = node->unk_8;
+        node = node->link;
         entry = (Obj_00208A00 *)node->unk_0;
     }
     return 0;
@@ -162,7 +162,7 @@ Obj_00208A00 *func_00208840(char *arg0)
 {
     Obj_00208A00 *obj;
 
-    D_00522D00.unk_0++;
+    D_00522D00.counter++;
     obj = func_00177B00(D_00522D00.unk_8);
     func_001795F0(obj, &obj->unk_4, &D_00522D00.unk_C);
     func_00208910(obj->unk_3C, arg0);
@@ -197,7 +197,7 @@ s32 func_00208A00(Obj_00208A00 *arg0)
 
     if (arg0 == 0)
         return 0;
-    D_00522D00.unk_0 -= 1;
+    D_00522D00.counter -= 1;
     p = arg0->unk_C;
     arg0->flags = 0;
     arg0->unk_14 = 0;
@@ -213,7 +213,7 @@ void func_00208A80(u16 arg0)
     s32 i;
 
     if (arg0) {
-        D_00522D00.unk_0 = 0;
+        D_00522D00.counter = 0;
         D_00522D00.unk_2 = arg0;
         D_00522D00.unk_4 = 0;
         D_00522D00.unk_8 = func_0020EC40(D_00522D00.unk_2, 0x7C);
@@ -224,7 +224,7 @@ void func_00208A80(u16 arg0)
         }
         return;
     }
-    D_00522D00.unk_0 = 0;
+    D_00522D00.counter = 0;
     D_00522D00.unk_2 = 0;
     D_00522D00.unk_4 = 0;
     D_00522D00.unk_8 = 0;
@@ -281,11 +281,11 @@ s32 func_00208C40(u32 mask)
 
     count = 0;
     if (D_00522D00.unk_8 != 0) {
-        node = D_00522D00.unk_C.unk_8;
+        node = D_00522D00.unk_C.link;
         while (node->unk_0 != 1) {
             if ((((Obj_00208A00 *)node->unk_0)->unk_28 & (mask & 0x00FFFFFF)) && !(((Obj_00208A00 *)node->unk_0)->flags & 0x100))
                 count++;
-            node = node->unk_8;
+            node = node->link;
         }
     }
     return count;
@@ -298,11 +298,11 @@ s32 func_00208CB0(void)
 
     count = 0;
     if (D_00522D00.unk_8 != 0) {
-        node = D_00522D00.unk_C.unk_8;
+        node = D_00522D00.unk_C.link;
         while (node->unk_0 != 1) {
             if (!(((Obj_00208A00 *)node->unk_0)->flags & 0x100))
                 count++;
-            node = node->unk_8;
+            node = node->link;
         }
     }
     return count;
@@ -390,14 +390,14 @@ s32 func_00209250(Sub_00209250 *arg0, Obj_00208A00 *arg1, s32 arg2)
             break;
         }
         if (arg1->unk_18 < arg1->unk_34) {
-            arg1->unk_38 = func_00206A80(0x32000);
-            if (arg1->unk_38 > arg1->unk_34 - arg1->unk_18) {
-                arg1->unk_38 = arg1->unk_34 - arg1->unk_18;
+            arg1->sectors = func_00206A80(0x32000);
+            if (arg1->sectors > arg1->unk_34 - arg1->unk_18) {
+                arg1->sectors = arg1->unk_34 - arg1->unk_18;
             }
             mode.unk_0 = 0;
             mode.unk_1 = 1;
             mode.unk_2 = 0;
-            if (sceCdRead(arg1->unk_30 + arg1->unk_18, arg1->unk_38, (void *)(arg1->unk_10 + (arg1->unk_18 << 11)), &mode) == 0) {
+            if (sceCdRead(arg1->unk_30 + arg1->unk_18, arg1->sectors, (void *)(arg1->unk_10 + (arg1->unk_18 << 11)), &mode) == 0) {
                 busy = 1;
                 break;
             }
@@ -411,7 +411,7 @@ s32 func_00209250(Sub_00209250 *arg0, Obj_00208A00 *arg1, s32 arg2)
         if (sceCdSync(1) == 0) {
             arg1->unk_20 = 4;
             if (sceCdGetError() == 0) {
-                arg1->unk_18 += arg1->unk_38;
+                arg1->unk_18 += arg1->sectors;
             }
         }
         break;

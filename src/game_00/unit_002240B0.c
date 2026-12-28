@@ -37,13 +37,13 @@ void func_00178060();
 
 s32 func_002240B0(void)
 {
-    return D_00527A00.unk_8;
+    return D_00527A00.counter;
 }
 
 void func_002240C0(void)
 {
     func_00178060(&D_00527A00.unk_C);
-    D_00527A00.unk_8 = 0;
+    D_00527A00.counter = 0;
 }
 
 void func_002240F0(s32 arg0)

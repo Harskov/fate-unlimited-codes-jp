@@ -210,7 +210,7 @@ void func_001E8BC0(s32 *arg0)
     s32 n;
 
     if (!(*arg0 & 0x2000) && !(*arg0 & 0x4000) && !(*arg0 & 0x8000) && D_0051F350.unk_2 == 0) {
-        for (n = D_0051F350.unk_4 - 1; n >= 0; n -= 1) {
+        for (n = D_0051F350.count - 1; n >= 0; n -= 1) {
             func_002C4200(D_0051F350.unk_8, D_0051F350.unk_C[n]);
         }
     }
@@ -224,14 +224,14 @@ void func_001E8C60(s32 *arg0)
     D_0051F350.unk_2 = 1;
     if (*arg0 & 0x400) {
         D_0051F350.unk_2 = 0;
-        D_0051F350.unk_4 = 0;
+        D_0051F350.count = 0;
         result = func_001E8DB0();
         D_0051F350.unk_8 = result;
         if (result == 0) {
             D_0051F350.unk_8 = D_0052479C;
         }
         func_002C2AD8(D_0051F350.unk_8, (s32)func_001E8DE0, &D_0051F350);
-        for (i = 0; i < D_0051F350.unk_4; i++) {
+        for (i = 0; i < D_0051F350.count; i++) {
             func_002C42A0(D_0051F350.unk_8, D_0051F350.unk_C[i]);
         }
     }

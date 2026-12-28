@@ -330,9 +330,9 @@ void func_00207F00(s32 arg0)
     Node_00178060 *node;
 
     if (arg0 != 0) {
-        node = D_00522C80.unk_10.unk_8;
+        node = D_00522C80.unk_10.link;
         while (node->unk_0 != 1) {
-            node = node->unk_8;
+            node = node->link;
         }
     }
 }
@@ -349,7 +349,7 @@ s32 func_00207F70(void)
 
 s16 *func_00207F80(void)
 {
-    return &D_00522C80.unk_0;
+    return &D_00522C80.counter;
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002076B0", func_00207F90);
@@ -384,12 +384,12 @@ s32 func_002081D0(char *arg0)
 
 Obj_00208200 *func_00208200(char *arg0)
 {
-    Node_00178060 *node = D_00522C80.unk_10.unk_8;
+    Node_00178060 *node = D_00522C80.unk_10.link;
     Obj_00208200 *p = (Obj_00208200 *)node->unk_0;
     while (p != (Obj_00208200 *)1) {
         if (func_00208410(p->unk_1C, arg0) == 0)
             return p;
-        node = node->unk_8;
+        node = node->link;
         p = (Obj_00208200 *)node->unk_0;
     }
     return 0;
@@ -399,7 +399,7 @@ Obj_00208280 *func_00208280(s32 arg0, char *arg1)
 {
     Obj_00208280 *p;
 
-    D_00522C80.unk_0++;
+    D_00522C80.counter++;
     p = func_00177B00(D_00522C80.unk_C);
     func_001795F0(p, p->unk_4, &D_00522C80.unk_10);
     func_00208470(p->unk_1C, arg1);
@@ -414,7 +414,7 @@ Obj_00208280 *func_00208300(char *arg0, s32 arg1, s32 arg2, s32 arg3)
     u32 w;
 
     arg2 = (arg2 + 0x1F) & ~0x1F;
-    if (D_00522C80.unk_0 + 1 >= D_00522C80.unk_2) {
+    if (D_00522C80.counter + 1 >= D_00522C80.unk_2) {
         return 0;
     }
     v = D_00522C80.unk_4;
@@ -469,7 +469,7 @@ s32 func_002084F0(Obj_002084F0 *arg0)
     s32 *p;
 
     if (arg0 != 0) {
-        D_00522C80.unk_0 -= 1;
+        D_00522C80.counter -= 1;
         p = arg0->unk_C;
         arg0->flags = 0;
         arg0->unk_1C = 0;
@@ -492,8 +492,8 @@ s32 func_00208570(s32 arg0, s32 arg1)
     if (D_00522C80.unk_C == 0) {
         return 0;
     }
-    for (node = D_00522C80.unk_10.unk_8; node->unk_0 != 1; node = next) {
-        next = node->unk_8;
+    for (node = D_00522C80.unk_10.link; node->unk_0 != 1; node = next) {
+        next = node->link;
         obj = (Obj_002084F0 *)node->unk_0;
         if ((arg0 == 0 || (obj->flags & arg0)) && !(obj->flags & arg1)) {
             if ((obj->flags & 0x10000) && obj->unk_10 != 0) {
@@ -512,7 +512,7 @@ void func_00208660(s32 arg0)
     if (arg0 != 0) {
         D_00522C80.unk_8 = 0;
         D_00522C80.unk_4 = 0;
-        D_00522C80.unk_0 = 0;
+        D_00522C80.counter = 0;
         D_00522C80.unk_2 = arg0;
         D_00522C80.unk_C = func_0020EC40(D_00522C80.unk_2, 0x3C);
         func_00178060(&D_00522C80.unk_10);
@@ -520,7 +520,7 @@ void func_00208660(s32 arg0)
     }
     D_00522C80.unk_8 = 0;
     D_00522C80.unk_4 = 0;
-    D_00522C80.unk_0 = 0;
+    D_00522C80.counter = 0;
     D_00522C80.unk_2 = 0;
     D_00522C80.unk_C = 0;
     func_00178060(&D_00522C80.unk_10);

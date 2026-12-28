@@ -49,13 +49,13 @@ typedef struct Obj_0017F3F0 {
     /* 0x00 */ u8 pad_0[0x10];
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ u8 pad_14[2];
-    /* 0x16 */ u16 unk_16;
+    /* 0x16 */ u16 flags_16;
     /* 0x18 */ u8 pad_18[8];
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ u8 pad_24[0xC];
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ u8 pad_34[0x60];
-    /* 0x94 */ s32 unk_94;
+    /* 0x94 */ s32 flags_94;
     /* 0x98 */ u8 pad_98[0x28];
     /* 0xC0 */ struct Obj_0017F430 *unk_C0;
 } Obj_0017F3F0;
@@ -223,7 +223,7 @@ Obj_0017F3F0 *func_0017F3F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     if (o == 0)
         return 0;
     o->unk_10 = arg3;
-    o->unk_16 = o->unk_16 | 0x200;
+    o->flags_16 = o->flags_16 | 0x200;
     return o;
 }
 
@@ -232,19 +232,19 @@ void func_0017F430(Obj_0017F3F0 *o)
     s32 v;
     Obj_0017F430 *sub;
 
-    if (o == 0 || (!(o->unk_94 & 0x8000) && (o->unk_94 & 0x20000))) {
+    if (o == 0 || (!(o->flags_94 & 0x8000) && (o->flags_94 & 0x20000))) {
         return;
     }
-    if (o->unk_16 & 0x200) {
+    if (o->flags_16 & 0x200) {
         v = o->unk_10;
         if (v == 0) {
             return;
         }
-        if ((o->unk_16 & 0x100) && (sub = o->unk_C0) != 0) {
+        if ((o->flags_16 & 0x100) && (sub = o->unk_C0) != 0) {
             if (sub->unk_4 == o) {
                 func_0015F060(&sub->unk_10, v, &o->unk_30);
             }
-        } else if ((o->unk_94 & 0x2000) && (sub = o->unk_C0) != 0) {
+        } else if ((o->flags_94 & 0x2000) && (sub = o->unk_C0) != 0) {
             func_0015F060(&sub->unk_10, v, &o->unk_30);
         } else {
             func_0015F060(&o->unk_20, v, &o->unk_30);

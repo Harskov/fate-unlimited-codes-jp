@@ -98,7 +98,7 @@ extern s32 D_00522D50;
 
 extern s32 D_00522DD0[];
 
-extern s32 D_536280[];
+extern s32 _end[];
 
 void func_0020F380(s32 *, s32, s32);
 
@@ -109,7 +109,7 @@ void func_00209F20(u32 arg0)
 
     n = arg0;
     if (n == 0) {
-        n = (0x01FBCFFF - (s32)D_536280) & ~0x3F;
+        n = (0x01FBCFFF - (s32)_end) & ~0x3F;
     }
     while (1) {
         obj = func_00120950(0x40, n);

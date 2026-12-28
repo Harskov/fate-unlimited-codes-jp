@@ -36,7 +36,7 @@ typedef struct Obj_00522B20 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ s16 unk_8;
-    /* 0x0A */ s16 unk_A;
+    /* 0x0A */ s16 counter;
     /* 0x0C */ Obj_00204EE0 *unk_C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
@@ -118,7 +118,7 @@ void func_00204E20(void *arg0)
         } else {
             D_00522B20.unk_C = item->link;
         }
-        D_00522B20.unk_A--;
+        D_00522B20.counter--;
         if (item->unk_4 != 0) {
             func_0020F230(D_00522DB0, item->unk_4);
         }
@@ -138,8 +138,8 @@ s32 func_00204EE0(void *arg0)
     o->link = 0;
     o->unk_8 = arg0;
     o->unk_4 = 0;
-    o->unk_C = D_00522B20.unk_A;
-    if (D_00522B20.unk_A != 0) {
+    o->unk_C = D_00522B20.counter;
+    if (D_00522B20.counter != 0) {
         last = D_00522B20.unk_C;
         while (last->link != 0)
             last = last->link;
@@ -147,7 +147,7 @@ s32 func_00204EE0(void *arg0)
     } else {
         D_00522B20.unk_C = o;
     }
-    D_00522B20.unk_A++;
+    D_00522B20.counter++;
     o->unk_E = 0;
     o->unk_10 = 0;
     o->unk_14 = 0;
@@ -191,7 +191,7 @@ void func_002050A0(void)
     func_002050F0();
     D_00522B20.unk_4 = 0;
     D_00522B20.unk_8 = 1;
-    D_00522B20.unk_A = 0;
+    D_00522B20.counter = 0;
     D_00522B20.unk_C = 0;
     D_00522B20.unk_10 = 0;
     D_00522B20.unk_14 = 0;

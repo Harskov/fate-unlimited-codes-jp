@@ -5,6 +5,6 @@
 typedef struct Node_00178060 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ struct Node_00178060 *unk_4;
-    /* 0x08 */ struct Node_00178060 *unk_8;
+    /* 0x08 */ struct Node_00178060 *link;
 } Node_00178060;
 #endif

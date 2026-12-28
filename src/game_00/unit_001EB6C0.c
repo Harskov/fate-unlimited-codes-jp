@@ -63,7 +63,7 @@ typedef struct Obj_001EB830 {
     /* 0x3C */ u8 unk_3C[0x14];
     /* 0x50 */ Sub_001EB830 *unk_50;
     /* 0x54 */ u8 unk_54[0x14];
-    /* 0x68 */ s32 unk_68;
+    /* 0x68 */ s32 count;
     /* 0x6C */ Elem_001EB830 *unk_6C;
 } Obj_001EB830;
 
@@ -81,7 +81,7 @@ void func_0020D040(void *, void *);
 
 void func_0020D070(f32 (*)[4]);
 
-f32 (*func_00268400(Sub_001EB830 *))[4][4];
+void *func_00268400(Sub_001EB830 *);
 
 s8 func_001EBC20(void *arg0, s32 arg1);
 
@@ -150,7 +150,7 @@ void func_001EB830(Obj_001EB830 *arg0)
     s32 i;
 
     if (arg0->unk_50 == 0) {
-        for (i = 0; i < arg0->unk_68; i++) {
+        for (i = 0; i < arg0->count; i++) {
             func_001F8830(&arg0->unk_6C[i], 0);
             arg0->unk_6C[i].unk_4 = arg0;
             arg0->unk_6C[i].unk_8 = 0;
@@ -164,7 +164,7 @@ void func_001EB830(Obj_001EB830 *arg0)
     }
     matrices = func_00268400(arg0->unk_50);
     nodes = arg0->unk_50->unk_10;
-    for (i = 0; i < arg0->unk_68; i++) {
+    for (i = 0; i < arg0->count; i++) {
         func_001F8830(&arg0->unk_6C[i], 0);
         arg0->unk_6C[i].unk_4 = arg0;
         arg0->unk_6C[i].unk_8 = matrices[i];

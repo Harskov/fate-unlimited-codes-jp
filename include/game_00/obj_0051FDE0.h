@@ -7,7 +7,7 @@
 typedef struct Obj_0051FDE0 {
     /* 0x00 */ s32 unk_0;
     /* 0x04 */ s32 unk_4;
-    /* 0x08 */ s16 unk_8;
+    /* 0x08 */ s16 counter;
     /* 0x0A */ s16 unk_A;
     /* 0x0C */ void **unk_C;
     /* 0x10 */ Node_00178060 unk_10;

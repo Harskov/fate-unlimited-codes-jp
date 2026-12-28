@@ -11,7 +11,7 @@ typedef struct Obj00221190 {
 
 typedef struct Obj00221080 {
     u8 unk_0[0xC];
-    /* 0x0C */ volatile s32 unk_C; /* func_00220C20 waits in a loop until this word is 0 */
+    /* 0x0C */ volatile s32 counter; /* func_00220C20 waits in a loop until this word is 0 */
 } Obj00221080;
 
 typedef struct Obj00221170 {
@@ -75,9 +75,9 @@ extern void (*D_0052C158)(s32, s32);
 void func_002E6908(void *, void *(*)(void *), void *);
 
 typedef struct Obj12_00221390 {
-    /* 0x0 */ f32 unk_0;
-    /* 0x4 */ f32 unk_4;
-    /* 0x8 */ f32 unk_8;
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
 } Obj12_00221390;
 
 typedef struct Obj4_00221390 {
@@ -101,7 +101,7 @@ typedef struct Obj1C_00221390 {
 
 typedef struct Sub_00221390 {
     /* 0x00 */ u8 unk_0[0x10];
-    /* 0x10 */ s32 unk_10;
+    /* 0x10 */ s32 count;
     /* 0x14 */ u8 unk_14[4];
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ u8 unk_1C[0x10];
@@ -171,16 +171,16 @@ static inline void inline_00221390(Obj24_00221390 *v, f32 x, f32 y, f32 z)
 {
     Obj12_00221390 q;
 
-    q.unk_0 = x;
-    q.unk_4 = y;
-    q.unk_8 = z;
+    q.x = x;
+    q.y = y;
+    q.z = z;
     v->unk_0 = q;
 }
 
 void func_00220FE0(Obj00221080 *arg0)
 {
-    if (arg0->unk_C > 0) {
-        arg0->unk_C--;
+    if (arg0->counter > 0) {
+        arg0->counter--;
     }
 }
 
@@ -194,7 +194,7 @@ Elem_002210E0 *func_00221000(Obj_002210E0 *o)
 
 int func_00221080(Obj00221080 *o)
 {
-    return o->unk_C == 0;
+    return o->counter == 0;
 }
 
 s32 func_00221090(Obj_00221090 *o)
@@ -287,7 +287,7 @@ Obj_00221390 *func_00221390(Obj_00221390 *arg0)
         to = 0;
         s = 0.0f;
         t = 1.0f;
-        tris = geo->unk_10;
+        tris = geo->count;
         if (func_002AB3E0(geo) != 0 && strcmp(func_002ABCA0(func_002AB3B0(geo, 0), 0), D_00501F78) == 0) {
             return arg0;
         }
@@ -335,17 +335,17 @@ Obj_00221390 *func_00221390(Obj_00221390 *arg0)
                     p[1] = from[b];
                     p[2] = from[c];
                 }
-                inline_00221390(&verts[i * 6], p[0].unk_0, p[0].unk_4, p[0].unk_8);
+                inline_00221390(&verts[i * 6], p[0].x, p[0].y, p[0].z);
                 inline_00221390_2(&verts[i * 6], &D_005279F8);
-                inline_00221390(&verts[i * 6 + 1], p[1].unk_0, p[1].unk_4, p[1].unk_8);
+                inline_00221390(&verts[i * 6 + 1], p[1].x, p[1].y, p[1].z);
                 inline_00221390_2(&verts[i * 6 + 1], &D_005279F8);
-                inline_00221390(&verts[i * 6 + 2], p[1].unk_0, p[1].unk_4, p[1].unk_8);
+                inline_00221390(&verts[i * 6 + 2], p[1].x, p[1].y, p[1].z);
                 inline_00221390_2(&verts[i * 6 + 2], &D_005279F8);
-                inline_00221390(&verts[i * 6 + 3], p[2].unk_0, p[2].unk_4, p[2].unk_8);
+                inline_00221390(&verts[i * 6 + 3], p[2].x, p[2].y, p[2].z);
                 inline_00221390_2(&verts[i * 6 + 3], &D_005279F8);
-                inline_00221390(&verts[i * 6 + 4], p[2].unk_0, p[2].unk_4, p[2].unk_8);
+                inline_00221390(&verts[i * 6 + 4], p[2].x, p[2].y, p[2].z);
                 inline_00221390_2(&verts[i * 6 + 4], &D_005279F8);
-                inline_00221390(&verts[i * 6 + 5], p[0].unk_0, p[0].unk_4, p[0].unk_8);
+                inline_00221390(&verts[i * 6 + 5], p[0].x, p[0].y, p[0].z);
                 inline_00221390_2(&verts[i * 6 + 5], &D_005279F8);
                 tri += 8;
             }

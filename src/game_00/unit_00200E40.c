@@ -65,14 +65,14 @@ void func_00200E60(int v)
 {
     if (v == 0) {
         D_0051FDE0.unk_0 = 0;
-        D_0051FDE0.unk_8 = 0;
+        D_0051FDE0.counter = 0;
         D_0051FDE0.unk_A = 0;
         D_0051FDE0.unk_C = 0;
         return;
     }
     D_0051FDE0.unk_0 = 0;
     D_0051FDE0.unk_4 = -1;
-    D_0051FDE0.unk_8 = 0;
+    D_0051FDE0.counter = 0;
     D_0051FDE0.unk_A = v;
     D_0051FDE0.unk_C = func_0020EC40(D_0051FDE0.unk_A, 0x48);
     func_00178060(&D_0051FDE0.unk_10);

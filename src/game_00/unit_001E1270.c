@@ -37,9 +37,9 @@ void func_0019ACF0();
 
 typedef struct Sub_001E2890 {
     /* 0x000 */ u8 unk_0[0x10];
-    /* 0x010 */ s32 unk_10;
-    /* 0x014 */ s32 unk_14;
-    /* 0x018 */ s32 unk_18;
+    /* 0x010 */ s32 flags_10;
+    /* 0x014 */ s32 flags_14;
+    /* 0x018 */ s32 flags_18;
     /* 0x01C */ u8 unk_1C[0x3CC];
     /* 0x3E8 */ f32 unk_3E8[3];
     /* 0x3F4 */ f32 unk_3F4[3];
@@ -166,7 +166,7 @@ void func_001E2890(Obj_001E2890 *arg0)
     Sub_001E2890 *move = arg0->unk_158;
     f32 frames = 1.0f;
 
-    if ((move->unk_14 & 0x20000) && arg0->unk_F4 != 0 && arg0->unk_104 != 0) {
+    if ((move->flags_14 & 0x20000) && arg0->unk_F4 != 0 && arg0->unk_104 != 0) {
         func_0015F060(point, arg0->unk_F4, arg0->unk_F8);
         func_0020BE60(step, -(arg0->unk_130 - 0xC000), -(arg0->unk_12C + 0x4000));
         step[2] += 1e-8f;
@@ -176,8 +176,8 @@ void func_001E2890(Obj_001E2890 *arg0)
         func_0020CDB0(arg0->unk_A0, 3, point);
     }
     func_0015D130(before, func_0020CE80(arg0->unk_20));
-    if (!(move->unk_18 & 0x1000)) {
-        if (move->unk_10 & 0x10) {
+    if (!(move->flags_18 & 0x1000)) {
+        if (move->flags_10 & 0x10) {
             func_001D6EA0(move, arg0);
         } else {
             move->unk_41C += move->unk_420;
@@ -188,10 +188,10 @@ void func_001E2890(Obj_001E2890 *arg0)
             func_0015D130(func_0020CE80(arg0->unk_20), place);
             func_0020D0C0(arg0->unk_20);
         }
-        if (move->unk_10 & 4) {
+        if (move->flags_10 & 4) {
             func_001DD960(move, arg0);
         }
-        if ((move->unk_10 & 0x10000000) && fabsf(move->unk_40C) > 0.0001f) {
+        if ((move->flags_10 & 0x10000000) && fabsf(move->unk_40C) > 0.0001f) {
             func_0015D130(point, func_0020CE80(arg0->unk_20));
             func_0015D130(place, point);
             func_00165EA0(point, point, before);
@@ -215,9 +215,9 @@ void func_001E2890(Obj_001E2890 *arg0)
     func_0015D130(move->unk_3F4, move->unk_3E8);
     func_0015D130(move->unk_3E8, func_0020CE80(arg0->unk_20));
     func_0015D130(move->unk_400, func_0020CE90(arg0->unk_20));
-    if (move->unk_10 & 0x1000000) {
+    if (move->flags_10 & 0x1000000) {
         func_001DD850(move, arg0);
-    } else if (move->unk_18 & 0x80) {
+    } else if (move->flags_18 & 0x80) {
         func_0020CC60(arg0->unk_60, 3, arg0->unk_20, 3);
     } else {
         func_0020D040(arg0->unk_60, arg0->unk_20);

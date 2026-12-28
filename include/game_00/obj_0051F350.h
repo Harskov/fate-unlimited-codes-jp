@@ -5,7 +5,7 @@
 typedef struct Obj_0051F350 {
     /* 0x00 */ s16 unk_0;
     /* 0x02 */ s16 unk_2;
-    /* 0x04 */ s32 unk_4;
+    /* 0x04 */ s32 count;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C[8];
 } Obj_0051F350;
