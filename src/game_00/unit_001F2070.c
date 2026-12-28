@@ -12,6 +12,7 @@ struct Obj4;
 struct Obj_001F27F0 *func_001F27F0(struct Obj_001F27F0 *, struct Obj4 *);
 
 #include "game_00/func_002B1E28.h"
+#include "libc.h"
 
 typedef struct Obj16 {
     /* 0x00 */ f32 x;
@@ -114,7 +115,36 @@ s32 func_002AB3E0(Sub_001F2CA0 *);
 
 s8 *func_002ABCA0(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2070);
+extern void *D_0051FA10;
+
+extern s32 D_0051FA20[4];
+
+extern s16 D_0051FA2C;
+
+void func_00178060(s32 *arg0);
+
+void *func_002B5D58(s32);
+
+void func_002B5EE0(void *, f32 *);
+
+s32 func_002E6CC0(void);
+
+void func_002EDCA8(void *, s32);
+
+// empties the light list at D_0051FA20 and, the first time, makes the light D_0051FA10 with a frame and the colour black
+void func_001F2070(void)
+{
+    memset(D_0051FA20, 0, 0x10);
+    func_00178060(D_0051FA20);
+    D_0051FA2C = 0;
+    if (D_0051FA10 == 0) {
+        f32 colour[4] = { 0 };
+
+        D_0051FA10 = func_002B5D58(1);
+        func_002EDCA8(D_0051FA10, func_002E6CC0());
+        func_002B5EE0(D_0051FA10, colour);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2070", func_001F2120);
 

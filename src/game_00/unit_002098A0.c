@@ -87,7 +87,7 @@ void func_00211130(s32);
 
 void func_002E4C98(Obj_00209DF0 *, s32 *, s32);
 
-extern void *D_00522D28;
+extern s32 D_00522D28;
 
 extern void *D_0052479C;
 
@@ -98,6 +98,28 @@ void func_00205FC0(void);
 void func_002C1A78(void *);
 
 void func_002C3E60(void *, Obj_00209DF0 *);
+
+extern s32 D_00522D34;
+
+void func_002012B0(void);
+
+void func_00202060(void);
+
+s32 func_00206040(s32, s32);
+
+void func_0020F9F0(void);
+
+void func_002C3E88(void *, Obj_00209DF0 *);
+
+void func_002E4F30(Obj_00209DF0 *, f32);
+
+void func_002E5000(Obj_00209DF0 *, f32);
+
+void *func_00209D00(s32 arg0, s32 arg1, s32 arg2);
+
+s32 func_00209E70(void);
+
+s32 func_00209EE0(s32 arg0);
 
 void func_002098A0(void)
 {
@@ -173,28 +195,51 @@ s32 *func_00209AA0(void)
     return D_00522D18;
 }
 
-// Releases what D_00524798 and D_0052479C point to and clears both, unless D_00522D28 is already null
+// Undoes func_00209B60: takes the camera out of the world, frees both and clears D_00522D28, unless D_00522D28 is already 0
 void func_00209AB0(void)
 {
-    if (D_00522D28 != 0) {
-        func_00200EF0();
-        func_00205FC0();
-        if (D_0052479C != 0 && D_00524798 != 0) {
-            func_002C3E60(D_0052479C, D_00524798);
-        }
-        if (D_00524798 != 0) {
-            func_00209DF0(D_00524798);
-        }
-        D_00524798 = 0;
-        if (D_0052479C != 0) {
-            func_002C1A78(D_0052479C);
-        }
-        D_0052479C = 0;
-        D_00522D28 = 0;
+    if (D_00522D28 == 0) {
+        return;
     }
+    func_00200EF0();
+    func_00205FC0();
+    if (D_0052479C != 0 && D_00524798 != 0) {
+        func_002C3E60(D_0052479C, D_00524798);
+    }
+    if (D_00524798 != 0) {
+        func_00209DF0(D_00524798);
+    }
+    D_00524798 = 0;
+    if (D_0052479C != 0) {
+        func_002C1A78(D_0052479C);
+    }
+    D_0052479C = 0;
+    D_00522D28 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002098A0", func_00209B60);
+// makes the world and the main camera, once: near clip plane 0.35, far clip plane 400
+void func_00209B60(void)
+{
+    if (D_00522D28 != 0) {
+        return;
+    }
+    D_00522D28 = 1;
+    func_00209EE0(0);
+    D_0052479C = (void *)func_00209E70();
+    if (D_0052479C == 0) {
+        *(s64 *)1 = 0;
+    }
+    if ((D_00524798 = func_00209D00(D_00522D30, D_00522D34, 1)) == 0) {
+        *(s64 *)1 = 0;
+    }
+    func_002E4F30(D_00524798, 0.35f);
+    func_002E5000(D_00524798, 400.0f);
+    func_002C3E88(D_0052479C, D_00524798);
+    func_0020F9F0();
+    func_00202060();
+    func_00206040(0, 0xC0);
+    func_002012B0();
+}
 
 void func_00209C60(void)
 {

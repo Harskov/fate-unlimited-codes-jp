@@ -76,6 +76,8 @@ typedef struct Obj_0021CD10 {
     Sub_0021CD10 *unk_18;
 } Obj_0021CD10;
 
+f32 func_00254A20(s32 arg0, f32 fparg0);
+
 Obj_0021CD10 *func_0021CD10(Obj_0021CD10 *arg0, s32 *arg1)
 {
     Sub_0021CD10 *sub;
@@ -195,7 +197,16 @@ void func_0021D370(Obj_0021D510 *arg0)
     func_0021D380(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021CD10", func_0021D380);
+// sets the volume to the full scale of func_00254A20's answer and starts the sound buffer's transfer; unk_0 becomes 2
+void func_0021D380(Obj_0021D510 *arg0)
+{
+    s32 size;
+
+    func_0021CD70((u32)(32767.0f * func_00254A20(0, 1.0f)));
+    size = arg0->unk_48 / 0x800 * 0x800;
+    sceSdRemote(1, 0x80E0, 0, 0x13, arg0->unk_44, size, arg0->unk_44 + arg0->unk_50);
+    arg0->unk_0 = 2;
+}
 
 // Sets unk_0 to 3 and stores in unk_50 how far the address returned by command 0x80E0 (low 24 bits)
 // lies past unk_44, then passes the 0x1000-byte buffer unk_58 to command 0x80D0 with 0x4000.

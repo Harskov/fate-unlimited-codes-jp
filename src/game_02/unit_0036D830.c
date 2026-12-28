@@ -109,9 +109,140 @@ typedef struct Obj_0036E2B0 {
 
 s32 *func_0016D020(s32, s32);
 
+typedef struct Entry_0036D890 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 unk_8[8];
+    /* 0x10 */ f32 unk_10[4][4];
+} Entry_0036D890;
+
+typedef struct Elem_0036D890 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ Entry_0036D890 *unk_8;
+    /* 0x0C */ f32 (*unk_C)[4];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ f32 unk_14[3];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ u8 unk_24[0xC];
+    /* 0x30 */ f32 unk_30[3];
+    /* 0x3C */ f32 unk_3C[3];
+    /* 0x48 */ f32 unk_48[3];
+    /* 0x54 */ f32 unk_54[3];
+    /* 0x60 */ u8 unk_60[4];
+    /* 0x64 */ f32 unk_64;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70[4][4];
+} Elem_0036D890;
+
+typedef struct Obj_0036D890 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ Elem_0036D890 *unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ u8 unk_10[4];
+    /* 0x14 */ f32 unk_14[8];
+    /* 0x34 */ char unk_34[0x20];
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ u8 unk_58[8];
+    /* 0x60 */ s32 unk_60;
+    /* 0x64 */ s32 unk_64;
+} Obj_0036D890;
+
+typedef struct Node_0036D890 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0x1C];
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+} Node_0036D890;
+
+typedef struct Sub_0036D890 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ f32 unk_10[3];
+    /* 0x1C */ u8 unk_1C[0xD4];
+} Sub_0036D890;
+
+void func_0015D130(void *, void *);
+
+Entry_0036D890 *func_00171E40(s32, s32);
+
+void func_0020D040(void *, void *);
+
+int func_002E6C10(void *);
+
+void func_0035A940(s32, Sub_0036D890 *, s32);
+
+s32 func_0036E630(Obj_0036E630 *arg0, s32 arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D830);
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036D890);
+// fills arg1 with arg3 elements, one for each bone index in arg4 of the model arg2: its frame and matrix, the four
+// vectors arg6 holds for it and its size arg7; the five numbers of arg5 are taken only where unk_14 is still all 0
+s32 func_0036D890(void *arg0, Obj_0036D890 *arg1, s32 arg2, s32 arg3, s32 *arg4, f32 *arg5, f32 (*arg6)[4][3], f32 *arg7, s32 arg8, s32 arg9, char *arg10)
+{
+    Sub_0036D890 bone;
+    Node_0036D890 *node;
+    s32 i;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg2 == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    if (arg4 == 0) {
+        return 0;
+    }
+    func_0036E630((Obj_0036E630 *)arg1, arg3);
+    if (!arg1->unk_14[0] && !arg1->unk_14[1] && !arg1->unk_14[2] && !arg1->unk_14[3]
+        && !arg1->unk_14[4] && !arg1->unk_14[5] && !arg1->unk_14[6] && !arg1->unk_14[7]) {
+        arg1->unk_14[0] = arg5[0];
+        arg1->unk_14[1] = arg5[1];
+        arg1->unk_14[2] = arg5[2];
+        arg1->unk_14[3] = arg5[3];
+        arg1->unk_14[4] = arg5[4];
+    }
+    for (i = 0; i < arg3; i++) {
+        arg1->unk_8[i].unk_4 = arg4[i];
+        arg1->unk_8[i].unk_8 = func_00171E40(arg2, arg1->unk_8[i].unk_4);
+        arg1->unk_8[i].unk_C = arg1->unk_8[i].unk_8->unk_10;
+        arg1->unk_8[i].unk_10 = func_002E6C10(arg1->unk_8[i].unk_8);
+        arg1->unk_8[i].unk_20 = arg1->unk_8[i].unk_8->unk_4;
+        func_0020D040(arg1->unk_8[i].unk_70, arg1->unk_8[i].unk_C);
+        func_0015D130(arg1->unk_8[i].unk_30, arg6[i][0]);
+        func_0015D130(arg1->unk_8[i].unk_3C, arg6[i][1]);
+        func_0015D130(arg1->unk_8[i].unk_48, arg6[i][2]);
+        func_0015D130(arg1->unk_8[i].unk_54, arg6[i][3]);
+        arg1->unk_8[i].unk_68 = arg7[i];
+        node = (Node_0036D890 *)func_0016D020(arg2, 3);
+        if (node == 0) {
+            arg1->unk_8[i].unk_64 = 1.0f;
+        } else {
+            arg1->unk_8[i].unk_64 = (node->unk_20 + node->unk_24 + node->unk_28) / 3.0f;
+        }
+        arg1->unk_8[i].unk_6C = arg1->unk_8[i].unk_68 * arg1->unk_8[i].unk_64;
+        func_0035A940(arg2, &bone, arg1->unk_8[i].unk_4);
+        func_0015D130(arg1->unk_8[i].unk_14, bone.unk_10);
+        node = (Node_0036D890 *)func_0016D020(arg2, arg1->unk_8[i].unk_4);
+        node->unk_0 |= 0x400000;
+        node->unk_0 &= ~0xE00;
+    }
+    arg1->unk_C = arg8;
+    arg1->unk_0 = 1;
+    if (arg9 != 0) {
+        arg1->unk_0 |= arg9;
+    }
+    strcpy(arg1->unk_34, arg10);
+    arg1->unk_54 = 0;
+    arg1->unk_60 = 0;
+    arg1->unk_64 = 0;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0036D830", func_0036DC20);
 

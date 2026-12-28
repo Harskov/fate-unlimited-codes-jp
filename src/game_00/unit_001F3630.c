@@ -201,6 +201,18 @@ void func_0020D070(void *);
 
 void func_002E6A70(s32, s32);
 
+extern int D_0051FA38;
+
+extern int D_00524798;
+
+void func_002C2AD8(int, int (*)(int, int), int);
+
+void func_002C3E60(int, int);
+
+void func_002C3E88(int, int);
+
+int func_001F4870(int arg0, int arg1);
+
 void func_001F3630(Obj_001F3630 *arg0, void *arg1)
 {
     s32 buf[2];
@@ -331,7 +343,21 @@ int func_001F4300(int arg0, int *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F4360);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F47B0);
+// makes arg0 the current world: the clumps and the camera go from the old world through D_0051FA38 into the new one
+void func_001F47B0(int arg0)
+{
+    if (D_0052479C == arg0) {
+        return;
+    }
+    func_002C2AD8(D_0052479C, func_001F4870, D_0051FA38);
+    func_002C3E60(D_0052479C, D_00524798);
+    D_0052479C = D_0051FA38;
+    func_002C3E88(D_0052479C, D_00524798);
+    func_002C2AD8(D_0052479C, func_001F4870, arg0);
+    func_002C3E60(D_0052479C, D_00524798);
+    D_0052479C = arg0;
+    func_002C3E88(D_0052479C, D_00524798);
+}
 
 int func_001F4870(int arg0, int arg1)
 {

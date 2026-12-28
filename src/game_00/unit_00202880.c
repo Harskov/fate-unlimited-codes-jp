@@ -246,6 +246,20 @@ void func_002E4D10(void *);
 
 void func_002E6D18(void *);
 
+typedef struct Obj_00203460 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ u8 unk_10[0x18];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ void *unk_2C;
+    /* 0x30 */ void *unk_30;
+    /* 0x34 */ void *unk_34;
+    /* 0x38 */ u8 unk_38[4];
+    /* 0x3C */ void *unk_3C;
+} Obj_00203460;
+
+void func_002C3E60(s32, void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00202880);
 
 void func_00202A80(s32 arg0)
@@ -421,7 +435,34 @@ void func_00203230(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_002032B0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00202880", func_00203460);
+// clears bit 0 of unk_C and, when the object still has the thing at unk_28, releases its cameras and textures
+void func_00203460(void *arg0)
+{
+    Obj_00203460 *o = arg0;
+
+    if (o->unk_C & 1) {
+        o->unk_C &= ~1;
+        if (o->unk_28 != 0) {
+            if (o->unk_2C != 0) {
+                func_002C3E60(D_0052479C, o->unk_2C);
+                func_00202E10(o->unk_2C);
+                o->unk_2C = 0;
+            }
+            if (o->unk_34 != 0) {
+                func_00202E10(o->unk_34);
+                o->unk_34 = 0;
+            }
+            if (o->unk_30 != 0) {
+                func_00202A80((s32)o->unk_30);
+                o->unk_30 = 0;
+            }
+            if (o->unk_3C != 0) {
+                func_00202A80((s32)o->unk_3C);
+                o->unk_3C = 0;
+            }
+        }
+    }
+}
 
 s32 func_00203520(Obj_00203520 *arg0)
 {

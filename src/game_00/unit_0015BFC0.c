@@ -44,6 +44,10 @@ s32 func_002ED838(s32, s32);
 
 s32 *func_00204730(s32, s32);
 
+void func_002ED960(s32, s32 (*)(s32, s32 *), s32 *);
+
+s32 func_0015C220(s32 arg0, s32 *arg1);
+
 void func_0015BFC0(s32 *arg0)
 {
     Obj_0015BFC0 *obj;
@@ -61,7 +65,25 @@ void func_0015BFC0(s32 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C020);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015BFC0", func_0015C160);
+// finds the entry in use whose second word is arg0, looks for arg2 through func_0015C220 in the entry's list number
+// arg1 and returns what that function stored, or 0
+s32 func_0015C160(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 query[3];
+    s32 list = 0;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_0051A630[i * 19] == 1 && arg0 == D_0051A630[i * 19 + 1]) {
+            list = D_0051A63C[i][arg1];
+            break;
+        }
+    }
+    memset(query, 0, sizeof(query));
+    query[0] = arg2;
+    func_002ED960(list, func_0015C220, query);
+    return query[2];
+}
 
 s32 func_0015C220(s32 arg0, s32 *arg1)
 {

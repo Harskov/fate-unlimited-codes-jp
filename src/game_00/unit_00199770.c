@@ -225,6 +225,16 @@ double tan(double x);
 
 void func_001E5EF0(int arg0, int *arg1, float arg2, float arg3, int arg4);
 
+void func_002C3E60(void *, int);
+
+void func_002E4D10(int);
+
+void func_002E6D18(int);
+
+void func_002EA0B0(void *);
+
+void func_002EDCA8(s32, s32);
+
 void func_00199770(Obj0051E444 *o)
 {
     float a[4];
@@ -434,7 +444,36 @@ void func_0019AEB0(Obj0051E444 *o, int arg1, int arg2)
     func_0019AA30(o);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019AFE0);
+// releases the camera the object made for itself: takes it out of its world and destroys its frame and both rasters;
+// bit 0x80 of flags says that the camera is not the object's own
+void func_0019AFE0(Obj0051E444 *o)
+{
+    void *world;
+    void *raster;
+    void *zraster;
+
+    if (!(o->flags & 0x80) && o->unk_334 != 0) {
+        raster = (void *)((Obj_00524798 *)o->unk_334)->unk_60;
+        zraster = (void *)((Obj_00524798 *)o->unk_334)->unk_64;
+        world = (void *)o->unk_33C;
+        if (world != 0) {
+            func_002C3E60(world, o->unk_334);
+            o->unk_33C = 0;
+        }
+        func_002EDCA8(o->unk_334, 0);
+        func_002E6D18(o->unk_338);
+        if (raster != 0) {
+            func_002EA0B0(raster);
+        }
+        ((Obj_00524798 *)o->unk_334)->unk_60 = 0;
+        if (zraster != 0) {
+            func_002EA0B0(zraster);
+        }
+        ((Obj_00524798 *)o->unk_334)->unk_64 = 0;
+        func_002E4D10(o->unk_334);
+        o->unk_334 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019B090);
 

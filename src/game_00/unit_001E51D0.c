@@ -168,6 +168,20 @@ typedef struct Obj_001E5EF0 {
 
 void func_002E4DB8(s32 arg0, f32 *arg1);
 
+extern s32 D_0051F250;
+
+extern char D_00501470[];
+
+extern char D_00501488[];
+
+extern char D_00501490[];
+
+s32 func_001E57F0(s32 arg0);
+
+void func_002C3CD0(Obj_001E5860_C *, s32);
+
+void func_002C4630(Obj_001E5860_C *, s32 (*)(s32), s32);
+
 void func_001E51D0(void)
 {
     if (D_0051F178 != 0) {
@@ -290,7 +304,23 @@ s32 func_001E54E0(void *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5510);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5740);
+// prints two lists of the object at unk_C, the second one through func_001E57F0, which counts what it prints
+// in D_0051F250; a list whose last line is not full ends with one more line break
+void func_001E5740(Obj_001E5860 *o)
+{
+    D_0051F250 = 0;
+    func_002052F0(D_00501470);
+    func_002C3CD0(o->unk_C, 0);
+    if (D_0051F250 != 0) {
+        func_002052F0(D_00501488);
+    }
+    D_0051F250 = 0;
+    func_002052F0(D_00501490);
+    func_002C4630(o->unk_C, func_001E57F0, 0);
+    if (D_0051F250 != 0) {
+        func_002052F0(D_00501488);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E57F0);
 

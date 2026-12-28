@@ -72,6 +72,113 @@ s32 func_002D0C80(s32, void *);
 
 void func_002DF3A8(void *, void *);
 
+typedef struct Obj_001FF000 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 pad_4[0x30];
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ void *unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ s32 unk_44;
+} Obj_001FF000;
+
+typedef struct Sub_001FF000 {
+    /* 0x00 */ void *unk_0;
+    /* 0x04 */ void *unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+} Sub_001FF000;
+
+extern char D_00501828[];
+
+extern char D_00501830[];
+
+extern char D_00501838[];
+
+extern char D_00501848[];
+
+extern char D_00501850[];
+
+extern char D_00501860[];
+
+extern char D_00501868[];
+
+extern char D_00501878[];
+
+extern char D_00501880[];
+
+extern char D_00501888[];
+
+extern char D_00501890[];
+
+extern char D_00501898[];
+
+extern char D_005018A0[];
+
+extern char D_005018A8[];
+
+extern char D_005018B0[];
+
+extern char D_005018B8[];
+
+extern char D_005018C0[];
+
+extern char D_005018C8[];
+
+extern char D_005018D0[];
+
+extern char D_005018D8[];
+
+extern char D_005018E0[];
+
+extern char D_005018E8[];
+
+extern char D_005018F0[];
+
+extern char D_00501900[];
+
+extern char D_00501908[];
+
+extern char D_00501910[];
+
+void *func_001EC130();
+
+void func_001F5B10();
+
+void *func_001FE660();
+
+s32 func_001FE7F0();
+
+void *func_001FE8A0();
+
+s32 func_001FEB20();
+
+void *func_001FEC10();
+
+void *func_001FED00();
+
+void *func_001FEDF0();
+
+void *func_001FEF00();
+
+s32 func_001FFDC0();
+
+void func_002002E0();
+
+void *func_002004B0(char *arg0);
+
+s32 func_00206C90();
+
+void func_0020F230();
+
+void *func_0021A0D0();
+
+void *func_002B2350();
+
+void *func_00200580(char *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE7F0);
@@ -136,7 +243,373 @@ void func_001FEFC0(s32 arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FF000);
+// loads the file arg0 of the kind that a bit of flags names, or shares one that is loaded already: each kind has its own
+// file extension and its own conversion, and bit 0x100000 asks for a new copy. Returns 0 when the file cannot be read
+void *func_001FF000(void *arg0, s32 flags)
+{
+    char path[256];
+    Obj_001FF000 *res = 0;
+    Obj_001FF000 *cached;
+    Obj_001FF000 *copy;
+    Sub_001FF000 *set;
+    void *data;
+    s32 mode;
+    void *file;
+    void *file2;
+
+    flags |= D_0051FDE0.unk_0;
+
+    if (flags & 1) {
+        func_002002E0(path, arg0, D_00501860);
+    } else if (flags & 2) {
+        func_002002E0(path, arg0, D_00501848);
+    } else if (flags & 8) {
+        func_002002E0(path, arg0, D_00501830);
+    } else if (flags & 4) {
+        func_002002E0(path, arg0, D_00501878);
+    } else if (flags & 0x10) {
+        func_002002E0(path, arg0, D_00501880);
+    } else if (flags & 0x20) {
+        func_002002E0(path, arg0, D_00501888);
+    } else if (flags & 0x40) {
+        func_002002E0(path, arg0, D_00501890);
+    } else if (flags & 0x80) {
+        func_002002E0(path, arg0, D_00501898);
+    } else if (flags & 0x100) {
+        func_002002E0(path, arg0, D_005018A0);
+    } else if (flags & 0x200) {
+        func_002002E0(path, arg0, D_00501828);
+    } else if (flags & 0x400) {
+        func_002002E0(path, arg0, D_005018A8);
+    } else if (flags & 0x800) {
+        func_002002E0(path, arg0, D_005018B0);
+    } else if (flags & 0x1000) {
+        func_002002E0(path, arg0, D_005018B8);
+    } else if (flags & 0x2000) {
+        func_002002E0(path, arg0, D_005018C0);
+    } else if (flags & 0x4000) {
+        func_002002E0(path, arg0, D_005018C8);
+    } else if (flags & 0x10000) {
+        func_002002E0(path, arg0, D_005018D0);
+    } else if (flags & 0x20000) {
+        func_002002E0(path, arg0, D_005018D8);
+    } else if (flags & 0x40000) {
+        func_002002E0(path, arg0, D_005018E0);
+    } else if (flags & 0x80000) {
+        func_002002E0(path, arg0, D_005018E8);
+    } else if (!(flags & 0x20F7FFF)) {
+        strcpy(path, arg0);
+    }
+
+    if (!(flags & 0x100000)) {
+        cached = func_002004B0(path);
+
+        if (cached != 0) {
+            if (flags & 1) {
+                copy = func_00200580(path);
+                copy->unk_38 = func_002B2350(cached->unk_38);
+                copy->unk_0 = flags | 0x1000000;
+                copy->unk_3C = cached->unk_3C;
+                copy->unk_44 = cached->unk_44;
+                copy->unk_40 = cached->unk_40;
+                return copy;
+            }
+            cached->unk_34++;
+            return cached;
+        }
+    }
+
+    if (!(flags & 0x20F7FFF)) {
+        flags |= func_001FFDC0(arg0);
+    }
+
+    if (flags & 1) {
+        if (D_003D7A90 & 1) {
+            char altPath[256];
+
+            func_002002E0(altPath, arg0, D_00501850);
+            mode = flags & 0x200000;
+            if ((data = func_001FEF00(altPath, mode)) == 0 && (data = func_001FEF00(path, mode)) == 0) {
+                return 0;
+            }
+        } else {
+            mode = flags & 0x200000;
+            if ((data = func_001FEF00(path, mode)) == 0) {
+                char altPath[256];
+
+                func_002002E0(altPath, arg0, D_00501850);
+                if ((data = func_001FEF00(altPath, mode)) == 0) {
+                    return 0;
+                }
+            }
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_001FED00(0, data);
+        func_0020F230(D_00522DB0, data);
+        res->unk_0 = flags;
+        func_002002E0(path, arg0, D_00501830);
+        data = func_001FEF00(path, mode);
+        if (data != 0) {
+            res->unk_3C = func_001FEB20(0, data);
+            func_0020F230(D_00522DB0, data);
+        }
+    } else if (flags & 2) {
+        if (D_003D7A90 & 1) {
+            char altPath[256];
+
+            func_002002E0(altPath, arg0, D_00501838);
+            mode = flags & 0x200000;
+            file = func_001FEF00(altPath, mode);
+            if (file == 0) {
+                file = func_001FEF00(path, mode);
+                if (file == 0) {
+                    return 0;
+                }
+            }
+        } else {
+            file = func_001FEF00(path, flags & 0x200000);
+            if (file == 0) {
+                return 0;
+            }
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_001FEC10(0, file);
+        func_0020F230(D_00522DB0, file);
+        res->unk_0 = flags;
+    } else if (flags & 8) {
+        data = 0;
+
+        if (flags & 0x20000000) {
+            char altPath[256];
+
+            func_002002E0(altPath, arg0, D_005018F0);
+            data = func_001FEF00(altPath, flags & 0x200000);
+        }
+        if (data == 0) {
+            flags &= ~0x20000000;
+            data = func_001FEF00(path, flags & 0x200000);
+        }
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_3C = func_001FEB20(0, data);
+        func_0020F230(D_00522DB0, data);
+        res->unk_0 = flags;
+    } else if (flags & 4) {
+        if (D_003D7A90 & 0x10) {
+            char altPath[256];
+
+            func_002002E0(altPath, arg0, D_00501868);
+            mode = flags & 0x200000;
+            file2 = func_001FEF00(altPath, mode);
+            if (file2 == 0) {
+                file2 = func_001FEF00(path, mode);
+                if (file2 == 0) {
+                    return 0;
+                }
+            }
+        } else {
+            file2 = func_001FEF00(path, flags & 0x200000);
+            if (file2 == 0) {
+                return 0;
+            }
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_001FEDF0(0, file2);
+        func_0020F230(D_00522DB0, file2);
+        res->unk_0 = flags;
+    } else if (flags & 0x10) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        func_001F5B10(data);
+        res->unk_0 = flags;
+    } else if (flags & 0x20) {
+        mode = flags & 0x200000;
+        set = func_001FEFB0(0x18, mode);
+        if (set == 0) {
+            return 0;
+        }
+        func_002002E0(path, arg0, D_00501878);
+        if (D_003D7A90 & 0x10) {
+            char altPath[256];
+
+            func_002002E0(altPath, arg0, D_00501868);
+            data = func_001FEF00(altPath, mode);
+            if (data == 0) {
+                data = func_001FEF00(path, mode);
+                if (data == 0) {
+                    func_0020F230(D_00522DB0, set);
+                    return 0;
+                }
+            }
+        } else {
+            data = func_001FEF00(path, mode);
+            if (data == 0) {
+                func_0020F230(D_00522DB0, set);
+                return 0;
+            }
+        }
+        set->unk_0 = func_001FEDF0(0, data);
+        func_0020F230(D_00522DB0, data);
+        func_002002E0(path, arg0, D_00501900);
+        set->unk_4 = func_001FEF00(path, mode);
+        if (set->unk_4 == 0) {
+            func_0020F230(D_00522DB0, set);
+            return 0;
+        }
+        set->unk_8 = func_001FE7F0(set->unk_4, D_00501888);
+        set->unk_10 = func_001FE7F0(set->unk_4, D_00501908);
+        set->unk_C = func_001FE7F0(set->unk_4, D_00501910);
+        set->unk_14 = 0;
+        if (set->unk_8 == 0 || set->unk_10 == 0 || set->unk_C == 0) {
+            func_0020F230(D_00522DB0, set->unk_4);
+            func_0020F230(D_00522DB0, set);
+        }
+        res = func_00200580(path);
+        res->unk_38 = set;
+        res->unk_0 = flags;
+    } else if (flags & 0x40) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    } else if (flags & 0x80) {
+        func_002002E0(path, arg0, D_00501898);
+        cached = func_002004B0(path);
+        if (cached != 0) {
+            res = func_00200580(path);
+            res->unk_38 = func_001FE660(0, cached, 0);
+        } else {
+            data = func_001FEF00(path, flags & 0x200000);
+
+            if (data == 0) {
+                return 0;
+            }
+            res = func_00200580(path);
+            if (flags & 0x80000000) {
+                res->unk_38 = func_001FE660(data, 0, 1);
+            } else {
+                res->unk_38 = func_001FE660(data, 0, 0);
+            }
+            func_0020F230(D_00522DB0, data);
+        }
+        res->unk_0 = flags;
+    } else if (flags & 0x100) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_001EC130(data);
+        res->unk_0 = flags;
+    } else if (flags & 0x200) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_001FE8A0(0, data);
+        func_0020F230(D_00522DB0, data);
+        res->unk_0 = flags;
+    } else if (flags & 0x400) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = func_0021A0D0(data);
+        res->unk_0 = flags;
+    } else if (flags & 0x800) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    } else if (flags & 0x1000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    } else if (flags & 0x2000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    } else if (flags & 0x4000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    } else if (flags & 0x10000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+        res->unk_3C = func_00206C90(path);
+    } else if (flags & 0x20000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+        res->unk_3C = func_00206C90(path);
+    } else if (flags & 0x40000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+        res->unk_3C = func_00206C90(path);
+    } else if (flags & 0x80000) {
+        data = func_001FEF00(path, flags & 0x200000);
+
+        if (data == 0) {
+            return 0;
+        }
+        res = func_00200580(path);
+        res->unk_38 = data;
+        res->unk_0 = flags;
+    }
+    return res;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FFDC0);
 

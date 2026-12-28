@@ -90,6 +90,24 @@ typedef struct Sub_00377770 {
 
 void func_00165EE0(float *, float *);
 
+typedef struct Obj_00377D20 {
+    /* 0x000 */ u8 unk_0[0x10];
+    /* 0x010 */ f32 unk_10[4][4];
+    /* 0x050 */ f32 unk_50[4][4];
+    /* 0x090 */ u8 unk_90[0x100];
+    /* 0x190 */ f32 unk_190[4][4];
+} Obj_00377D20;
+
+void func_0020D040(void *, void *);
+
+void func_002D9210(void *, void *, f32);
+
+void * func_002D9BF8(s32);
+
+void func_002D9CB8(void *);
+
+void func_002D9D18(void *, void *, void *);
+
 s32 func_00377740(Obj_00377740 *arg0, s32 arg1)
 {
     if (arg0 == 0)
@@ -259,4 +277,24 @@ void func_00377CC0(Obj_00377CC0 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377740", func_00377D20);
+// writes into unk_190 the matrix between unk_50 (at 0) and unk_10 (at 1) for the weight arg1
+void func_00377D20(Obj_00377D20 *arg0, f32 arg1)
+{
+    void * slerp;
+
+    if (arg0 == 0) {
+        return;
+    }
+    if (arg1 <= 0.0f) {
+        func_0020D040(arg0->unk_190, arg0->unk_50);
+    } else if (arg1 < 1.0f) {
+        slerp = func_002D9BF8(-1);
+        if (slerp != 0) {
+            func_002D9D18(slerp, arg0->unk_50, arg0->unk_10);
+            func_002D9210(slerp, arg0->unk_190, arg1);
+            func_002D9CB8(slerp);
+        }
+    } else {
+        func_0020D040(arg0->unk_190, arg0->unk_10);
+    }
+}

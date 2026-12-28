@@ -422,6 +422,74 @@ typedef struct Obj_0021A0D0 {
     /* 0x1C */ Elem_0021A0D0 *unk_1C;
 } Obj_0021A0D0;
 
+void func_002AD090(void *);
+
+void func_002AD988(void *, f32);
+
+void func_002ADA68(void *, f32);
+
+typedef struct Elem_0021C530 {
+    /* 0x00 */ u8 unk_0[0x60];
+} Elem_0021C530;
+
+typedef struct Unk_0021C530 {
+    /* 0x00 */ Elem_0021C530 *unk_0;
+    /* 0x04 */ s32 unk_4;
+} Unk_0021C530;
+
+typedef struct Node_0021C530 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+} Node_0021C530;
+
+typedef struct Entry_0021C530 {
+    /* 0x00 */ u8 unk_0[0x50];
+    /* 0x50 */ Node_0021C530 *unk_50;
+} Entry_0021C530;
+
+typedef struct Rec_0021C530 {
+    /* 0x00 */ u8 unk_0[0x14];
+    /* 0x14 */ s32 unk_14;
+} Rec_0021C530;
+
+typedef struct Sub_0021C530 {
+    /* 0x00 */ u8 unk_0[0x38];
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ Rec_0021C530 *unk_3C;
+} Sub_0021C530;
+
+typedef struct Obj_0021C530 {
+    /* 0x0000 */ s32 unk_0;
+    /* 0x0004 */ s32 unk_4;
+    /* 0x0008 */ u8 unk_8[4];
+    /* 0x000C */ s32 unk_C;
+    /* 0x0010 */ Sub_0021C530 *unk_10;
+    /* 0x0014 */ u8 unk_14[0xC];
+    /* 0x0020 */ u8 unk_20[8];
+    /* 0x0028 */ s32 unk_28;
+    /* 0x002C */ u8 unk_2C[0x6C];
+    /* 0x0098 */ Entry_0021C530 *unk_98;
+    /* 0x009C */ u8 unk_9C[0x15E8];
+    /* 0x1684 */ s32 *unk_1684;
+    /* 0x1688 */ s32 unk_1688;
+    /* 0x168C */ s32 unk_168C;
+    /* 0x1690 */ Elem_0021C530 *unk_1690;
+    /* 0x1694 */ s32 unk_1694;
+    /* 0x1698 */ s32 unk_1698;
+    /* 0x169C */ s32 unk_169C[0x40];
+    /* 0x179C */ u8 unk_179C[0x24];
+} Obj_0021C530;
+
+void func_001FE2F0(void *, Sub_0021C530 *, s32, s32);
+
+void func_0021CD10();
+
+void func_002C2978(Rec_0021C530 *, void (*)(), void *);
+
+Sub_0021BFD0 *func_0021C920(Sub_0021BFD0 *arg0, Obj_0021C920 *arg1);
+
+Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1);
+
 // Points unk_1C at the entries that follow the header, then points each entry at its
 // run of records; the first run starts after the last entry.
 Obj_0021A0D0 *func_0021A0D0(void *arg0)
@@ -801,7 +869,34 @@ void *func_0021BE90(s32 arg0, s32 arg1, s32 arg2)
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021BF20);
+// advances the animation at unk_40 by a sixtieth of a second when bit 0 of flags is set and bit 1 is clear:
+// forward through func_002AD988 for unk_50 1, through func_002ADA68 (probably backward) for 2
+void func_0021BF20(Obj96 *arg0)
+{
+    Sub_0021BFD0 *anim = arg0->unk_40;
+
+    if (anim == 0) {
+        return;
+    }
+    if (!(arg0->flags & 1)) {
+        return;
+    }
+    if (arg0->flags & 2) {
+        return;
+    }
+    switch (arg0->unk_50) {
+    case 0:
+        break;
+    case 1:
+        func_002AD988(anim, 1.0f / 60.0f);
+        func_002AD090(anim);
+        break;
+    case 2:
+        func_002ADA68(anim, 1.0f / 60.0f);
+        func_002AD090(anim);
+        break;
+    }
+}
 
 void func_0021BFD0(Obj_0021BFD0 *arg0, s32 arg1, s32 arg2, char *arg3)
 {
@@ -913,7 +1008,59 @@ void func_0021C4F0(Obj_0021C4F0 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021C530);
+// clears the object arg0 and makes its list of 0x60-byte elements, one for each part of the model or of the world arg1
+// that func_0021CD10 or unk_14 counts; a model also gets two words for each of its bones
+void func_0021C530(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    Obj_0021C530 *o = arg0;
+    Sub_0021C530 *source = (Sub_0021C530 *)arg1;
+    Unk_0021C530 fill;
+    s32 count;
+    s32 i;
+
+    memset(o, 0, sizeof(Obj_0021C530));
+    o->unk_0 = 0;
+    o->unk_C = arg3;
+    o->unk_4 = 0;
+    o->unk_1690 = 0;
+    o->unk_168C = -1;
+    o->unk_1688 = -1;
+    o->unk_10 = source;
+    o->unk_1698 = 0;
+    if (source->unk_38 != 0) {
+        func_001FE2F0(o->unk_20, source, 0, 1);
+        o->unk_28 |= 8;
+        count = o->unk_98->unk_50->unk_4 + 1;
+        o->unk_1684 = func_0020F180(D_00522DB0, count * 4);
+        for (i = 0; i < count; i++) {
+            o->unk_1684[i] = 0;
+        }
+        o->unk_1694 = 0;
+        func_002B1E28((void *)source->unk_38, func_0021CD10, &o->unk_1694);
+        if (o->unk_1694 != 0) {
+            o->unk_1690 = func_0020F180(D_00522DB0, o->unk_1694 * 0x60);
+            memset(o->unk_1690, 0, o->unk_1694 * 0x60);
+            fill.unk_0 = o->unk_1690;
+            fill.unk_4 = 0;
+            func_002B1E28((void *)source->unk_38, (void (*)())func_0021CA90, &fill);
+        }
+        for (i = 0; i < count; i++) {
+            o->unk_169C[i] = 1;
+        }
+        func_0021AF20((Obj_0021AF20 *)o);
+        o->unk_4 |= 0x2000;
+    } else {
+        o->unk_1694 = source->unk_3C->unk_14;
+        if (o->unk_1694 != 0) {
+            o->unk_1690 = func_0020F180(D_00522DB0, o->unk_1694 * 0x60);
+            memset(o->unk_1690, 0, o->unk_1694 * 0x60);
+            fill.unk_0 = o->unk_1690;
+            fill.unk_4 = 0;
+            func_002C2978(source->unk_3C, (void (*)())func_0021C920, &fill);
+        }
+        o->unk_4 |= 0x4000;
+    }
+}
 
 Sub_0021BFD0 *func_0021C920(Sub_0021BFD0 *arg0, Obj_0021C920 *arg1)
 {

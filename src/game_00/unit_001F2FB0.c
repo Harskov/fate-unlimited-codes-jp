@@ -42,21 +42,21 @@ typedef struct Sub_001F3190 {
     /* 0x24 */ s32 count;
 } Sub_001F3190;
 
-extern s32 D_005015C8[];
+extern char D_005015C8[];
 
-extern s32 D_005015D0[];
+extern char D_005015D0[];
 
-extern s32 D_005015D8[];
+extern char D_005015D8[];
 
-extern s32 D_005015E0[];
+extern char D_005015E0[];
 
-extern s32 D_005015E8[];
+extern char D_005015E8[];
 
-extern s32 D_005015F0[];
+extern char D_005015F0[];
 
 s32 func_001F3470(Obj_001F2FB0 *arg0);
 
-s32 func_001F3510(Obj_001F2FB0 *arg0, s32 *arg1);
+s32 func_001F3510(Obj_001F2FB0 *arg0, const char *arg1);
 
 s32 func_00203F50(Obj_001F2FB0 *arg0, s32 arg1);
 
@@ -71,6 +71,8 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1);
 s32 func_001F35C0(Obj_001F2FB0 *arg0);
 
 Obj_001F2FB0 *func_001F3010(Obj_001F2FB0 *arg0, s32 *arg1);
+
+char *strstr(const char *, const char *);
 
 Obj_001F2FB0 *func_001F2FB0(Obj_001F2FB0 *arg0, s32 *arg1)
 {
@@ -87,7 +89,7 @@ Obj_001F2FB0 *func_001F3010(Obj_001F2FB0 *arg0, s32 *arg1)
     s32 r;
     s32 flags;
 
-    r = func_001F3510(arg0, (s32 *)arg1[0]);
+    r = func_001F3510(arg0, (const char *)arg1[0]);
     if (r >= 0) {
         if (r == arg1[1]) {
             arg0->flags_2 |= 4;
@@ -240,7 +242,23 @@ s32 func_001F3470(Obj_001F2FB0 *arg0)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F2FB0", func_001F3510);
+// returns the two-digit decimal number that follows the text arg1 in the name of the geometry's first material,
+// or -1 when the name does not hold the text or no digit follows it
+s32 func_001F3510(Obj_001F2FB0 *arg0, const char *arg1)
+{
+    char *name = (char *)func_002ABCA0(func_002AB3B0(arg0->unk_18, 0), 0);
+    s32 number = -1;
+    s32 length = strlen(arg1);
+    char *found = strstr(name, arg1);
+
+    if (found != 0) {
+        if (found[length] >= '0' && found[length] <= '9') {
+            number = (found[length] - '0') * 10;
+            number += found[length + 1] - '0';
+        }
+    }
+    return number;
+}
 
 s32 func_001F35C0(Obj_001F2FB0 *arg0)
 {

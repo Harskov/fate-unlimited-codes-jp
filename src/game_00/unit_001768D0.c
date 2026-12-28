@@ -10,6 +10,8 @@ typedef struct Ent {
     /* 0x38 */ int unk_38;
     u8 pad_3C[4];
     /* 0x40 */ s32 unk_40;
+    u8 pad_44[0x1C];
+    /* 0x60 */ s16 *unk_60;
 } Ent;
 
 typedef struct Elem_001777F0 {
@@ -66,8 +68,8 @@ typedef struct Obj_001768D0 {
     /* 0x00 */ int unk_0;
     /* 0x04 */ int unk_4;
     /* 0x08 */ u8 unk_8[8];
-    /* 0x10 */ Obj_001777F0 *unk_10;
-    /* 0x14 */ u8 unk_14[0x28];
+    /* 0x10 */ Obj_001777F0 *unk_10[10];
+    /* 0x38 */ int unk_38;
     /* 0x3C */ Node *unk_3C[10];
     int count;
 } Obj_001768D0;
@@ -197,6 +199,37 @@ char *strstr(const char *, const char *);
 char *strncpy(char *, const char *, unsigned int);
 
 #define IS_DIGIT(c) ((c) >= '0' && (c) <= '9')
+
+typedef struct Elem_00177B20 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0xC];
+    /* 0x10 */ f32 unk_10[4];
+    /* 0x20 */ f32 unk_20[4];
+    /* 0x30 */ f32 unk_30[4];
+    /* 0x40 */ f32 unk_40[4];
+    /* 0x50 */ u8 unk_50[0x10];
+    /* 0x60 */ f32 unk_60[4][4];
+} Elem_00177B20;
+
+extern void **D_0051A910;
+
+extern f32 D_003D6850[];
+
+extern f32 D_003D6860[];
+
+extern f32 D_003D6870[];
+
+extern f32 D_003D6880[];
+
+Elem_00177B20 *func_0016D020(Ent *, s32);
+
+void func_0016F640(f32 *, f32 *);
+
+Ent *func_001F4BE0(Ent *, s32);
+
+void func_0020D040(void *, void *);
+
+void func_00210D60(void *);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001768D0);
 
@@ -393,9 +426,9 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
 
 fail:
     m->unk_4 = 0xF0;
-    m->unk_10->unk_0 = 0;
-    m->unk_10->unk_8 = 0;
-    m->unk_10->unk_60 = 0;
+    m->unk_10[0]->unk_0 = 0;
+    m->unk_10[0]->unk_8 = 0;
+    m->unk_10[0]->unk_60 = 0;
     return 0;
 }
 
@@ -408,7 +441,112 @@ void *func_00177B00(Node_00177B00 **head)
     return (void *)(n + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00177B20);
+// gives the slot arg3 of m a copy of the object arg1, with its bones at rest and the parts of src; when the copy or the
+// parts cannot be made, everything m holds goes back to the free lists and the result is 0
+s32 func_00177B20(Obj_001768D0 *m, Ent *arg1, Node *src, u32 arg3)
+{
+    Ent *copy;
+    Node *n;
+    Elem_00177B20 *bone;
+    Elem_00177B20 *from;
+    Elem_001777F0 *e;
+    s32 i;
+    s32 j;
+
+    if (arg3 >= m->count) {
+        return 0;
+    }
+    if ((copy = func_001F4BE0(arg1, -1))) {
+        n = m->unk_3C[arg3];
+        n->flags = src->flags & ~3;
+        n->unk_4 = copy;
+        n->unk_8 = arg1;
+        for (i = 0; i < *arg1->unk_60; i++) {
+            if ((bone = func_0016D020(copy, i))) {
+                from = func_0016D020(arg1, i);
+                func_0016F640(bone->unk_10, D_003D6850);
+                func_0016F640(bone->unk_20, D_003D6860);
+                func_0016F640(bone->unk_40, D_003D6870);
+                func_0016F640(bone->unk_30, D_003D6880);
+                func_0020D040(bone->unk_60, from->unk_60);
+                if (i == 0) {
+                    bone->unk_0 |= 0x2000000;
+                }
+                bone->unk_0 &= ~0x8000002;
+            }
+        }
+        copy->unk_0 &= 0x10001;
+        copy->unk_0 |= 0x20000;
+        copy->unk_0 &= ~1;
+        D_0051ABC0 = 0;
+        if (src->flags & 8) {
+            func_002B1E28((void *)n->unk_4->unk_38, func_001785D0, n);
+        } else {
+            n->count = src->count;
+            func_002B1E28((void *)n->unk_4->unk_38, func_00178730, n);
+        }
+        if (D_0051ABC0 != 1) {
+            for (i = 0; i < src->count; i++) {
+                Sub_001777F0 *s = src->unk_10[i];
+                Sub_001777F0 *d = n->unk_10[i];
+
+                d->unk_0 = s->unk_0;
+                d->count = s->count;
+                for (j = 0; j < s->count; j++) {
+
+                    Elem_001777F0 *part;
+
+                    if ((e = func_00177B00(D_0051A8F8)) == 0) {
+                        *(s64 *)1 = 0;
+                    }
+                    part = s->unk_8[j];
+                    memset(e, 0, sizeof(Elem_001777F0));
+                    memcpy(e->unk_8, part->unk_8, sizeof(e->unk_8));
+                    e->unk_4 = part->unk_4;
+                    e->unk_24 = part->unk_24;
+                    e->unk_30 = part->unk_30;
+                    e->unk_34 = 0.0f;
+                    e->unk_38 = 1.0f;
+                    e->unk_3C = 1.0f;
+                    e->unk_40 = 0.0f;
+                    e->unk_44 = 0.0f;
+                    e->unk_48 = 0.0f;
+                    e->unk_4C = 1.0f;
+                    e->unk_50 = 1.0f;
+                    e->unk_54 = 0.0f;
+                    e->unk_58 = 0.0f;
+                    d->unk_8[j] = e;
+                    if (func_002ADB48(e->unk_4) == 1) {
+                        /* one frame at 60 Hz */
+                        func_002AD8A8(e->unk_4, 1.0f / 60.0f);
+                        func_002AD090(e->unk_4);
+                    }
+                }
+            }
+            n->count = src->count;
+            memset(n->unk_60, 0, sizeof(n->unk_60));
+            memset(n->unk_90, 0, sizeof(n->unk_90));
+            n->unk_88 = 1.0f;
+            n->unk_84 = 1.0f;
+            n->unk_7C = 0.0f;
+            n->unk_80 = 600.0f;
+            n->unk_78 = 1;
+            return 1;
+        }
+    }
+    for (i = 0; i < m->unk_38; i++) {
+        func_00177580(D_0051A910, (void **)m->unk_10[i]);
+    }
+    for (i = 0; i < m->count; i++) {
+        if (m->unk_3C[i]->flags != 0) {
+            m->unk_3C[i]->unk_4->unk_0 &= ~0x20000;
+            m->unk_3C[i]->unk_4->unk_0 |= 1;
+        }
+        func_00177580(D_0051A908, (void **)m->unk_3C[i]);
+    }
+    func_00210D60(m);
+    return 0;
+}
 
 Obj_00177FE0 *func_00177FE0(int arg0, int arg1, u32 arg2, int arg3)
 {

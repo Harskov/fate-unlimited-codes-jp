@@ -90,6 +90,36 @@ extern s32 D_005275B0;
 
 s32 sceCdStRead(s32, s32, s32, s32 *);
 
+typedef struct Sub_0021F420 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 unk_8[0x1C];
+} Sub_0021F420;
+
+typedef struct Obj_0021F420 {
+    /* 0x00 */ u8 unk_0[4];
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ Sub_0021F420 unk_8;
+    /* 0x2C */ s32 unk_2C;
+} Obj_0021F420;
+
+typedef struct Unk_0021F420 {
+    /* 0x0 */ u8 unk_0;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ u8 unk_2;
+    /* 0x3 */ u8 pad_3;
+} Unk_0021F420;
+
+s32 func_00353FD0(Sub_0021F420 *, char *);
+
+s32 sceCdDiskReady(s32);
+
+s32 sceCdStInit(u32, u32, u32);
+
+s32 sceCdStStart(u32, Unk_0021F420 *);
+
+int sceSifAllocSysMemory(int, int, int);
+
 void func_0021F160(Obj_0021F160 *obj)
 {
     obj->unk_460004 = 0;
@@ -188,7 +218,26 @@ int func_0021F390(Obj38 *obj, s32 arg1)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021F160", func_0021F420);
+// opens the disc file arg1 for streaming: takes a stream buffer of 0x50 sectors on the I/O processor, looks the
+// file up and starts reading at its first sector; returns 0 and frees the buffer when the file is not found
+int func_0021F420(Obj_0021F420 *arg0, char *arg1)
+{
+    Unk_0021F420 mode;
+
+    sceCdDiskReady(0);
+    arg0->unk_2C = sceSifAllocSysMemory(0, 0x50 * 0x800 + 0x10, 0);
+    sceCdStInit(0x50, 5, (arg0->unk_2C + 0xF) & ~0xF);
+    if (func_00353FD0(&arg0->unk_8, arg1) == 0) {
+        func_0010B888(arg0->unk_2C);
+        return 0;
+    }
+    arg0->unk_4 = arg0->unk_8.unk_4;
+    mode.unk_0 = 0;
+    mode.unk_1 = 0;
+    mode.unk_2 = 0;
+    sceCdStStart(arg0->unk_8.unk_0, &mode);
+    return 1;
+}
 
 int func_0021F4D0(Obj0021F4D0 *obj, void *path)
 {
