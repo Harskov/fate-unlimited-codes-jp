@@ -41,6 +41,41 @@ extern s32 D_00525130;
 
 extern s32 D_00525128;
 
+typedef struct Sub_00218270 {
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ s32 unk_4;
+    /* 0x8 */ s32 unk_8;
+    /* 0xC */ s32 unk_C;
+} Sub_00218270;
+
+extern Sub_005247A0 *D_0051E444;
+
+extern Obj_005247CC *D_005247E0;
+
+extern Sub_00218270 D_00525150;
+
+extern s32 D_00523EB4;
+
+extern s32 D_00523EB8;
+
+extern s32 D_00523EBC;
+
+s32 func_002EA188(s32, s32, void *);
+
+s32 func_0020A210(s32 arg0);
+
+s32 func_0020A1B0(s32 arg0);
+
+void func_001E8B70(s32 arg0);
+
+void func_002185F0(void *arg0);
+
+void func_00218860(Obj *arg0);
+
+void func_002E4C98(void *, u8 *, s32);
+
+void func_00218790(void *arg0);
+
 void func_00218220(void)
 {
     Sub_005247A0 *o;
@@ -55,9 +90,87 @@ void func_00218220(void)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_00218270);
+// draws the players' shadows into the raster of the shadow camera: the two rasters of D_005247A0's camera become parts of the
+// main camera's, the picture is drawn through it, and the main camera D_00524798 is put back
+void func_00218270(void)
+{
+    Obj_005247CC *saved;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00218220", func_002183D0);
+    if (D_005247A0.unk_0 == 0) {
+        return;
+    }
+    if (D_005247A0.unk_0->unk_334 == 0) {
+        return;
+    }
+    if ((D_00524798 == 0) || (((Obj_005247CC *)D_00524798)->unk_60 == 0)) {
+        return;
+    }
+    func_002EA188(D_005247A0.unk_0->unk_334->unk_60, ((Obj_005247CC *)D_00524798)->unk_60, &D_005247A0.unk_0->unk_338[8]);
+    func_002EA188(D_005247A0.unk_0->unk_334->unk_64, ((Obj_005247CC *)D_00524798)->unk_64, &D_005247A0.unk_0->unk_338[8]);
+    D_00525150.unk_0 = 0;
+    D_00525150.unk_4 = 0;
+    D_00525150.unk_8 = 640;
+    D_00525150.unk_C = 448;
+    saved = (Obj_005247CC *)D_00524798;
+    D_005247E0 = saved;
+    if ((D_0051E444 != 0) && (D_0051E444->unk_334 != 0)) {
+        D_00524798 = (s32)D_0051E444->unk_334;
+    } else {
+        D_00524798 = (s32)D_005247A0.unk_0->unk_334;
+    }
+    func_00218860((Obj *) D_005247A0.unk_0);
+    if (func_0020A210(D_00524798) != 0) {
+        func_002185F0((void *)D_00524798);
+        D_00523EB8 = 0;
+        D_00523EB4 = 0;
+        D_00523EBC = 0;
+        func_0020A1B0(D_00524798);
+        func_001E8B70(0);
+    }
+    D_00524798 = (s32)saved;
+}
+
+// like func_00218270, for the second kind of shadow: the picture's depth is cleared first and func_00218790 draws
+void func_002183D0(void)
+{
+    Obj_005247CC *saved;
+
+    if (D_005247A0.unk_0 == 0) {
+        return;
+    }
+    if (D_005247A0.unk_0->unk_334 == 0) {
+        return;
+    }
+    if ((D_00524798 == 0) || (((Obj_005247CC *)D_00524798)->unk_60 == 0)) {
+        return;
+    }
+    func_002EA188(D_005247A0.unk_0->unk_334->unk_60, ((Obj_005247CC *)D_00524798)->unk_60, &D_005247A0.unk_0->unk_338[8]);
+    func_002EA188(D_005247A0.unk_0->unk_334->unk_64, ((Obj_005247CC *)D_00524798)->unk_64, &D_005247A0.unk_0->unk_338[8]);
+    saved = (Obj_005247CC *)D_00524798;
+    D_005247E0 = saved;
+    if ((D_0051E444 != 0) && (D_0051E444->unk_334 != 0)) {
+        D_00524798 = (s32)D_0051E444->unk_334;
+    } else {
+        D_00524798 = (s32)D_005247A0.unk_0->unk_334;
+    }
+    {
+        u8 colour[4] = { 0 };
+
+        // !FAKE: a plain read of D_00524798, which the compiler takes from the store before it; the original reads it again
+
+        func_002E4C98((void *)*(volatile s32 *)&D_00524798, colour, 2);
+    }
+    func_00218860((Obj *) D_005247A0.unk_0);
+    if (func_0020A210(D_00524798) != 0) {
+        func_00218790((void *)D_00524798);
+        D_00523EB8 = 0;
+        D_00523EB4 = 0;
+        D_00523EBC = 0;
+        func_0020A1B0(D_00524798);
+        func_001E8B70(0);
+    }
+    D_00524798 = (s32)saved;
+}
 
 void func_00218550(s32 arg0)
 {

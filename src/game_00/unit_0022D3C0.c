@@ -173,6 +173,7 @@ Obj_0022E120 *func_0022E120(Obj_0022E120 *arg0)
 {
     Sub_0022E120 *geo = arg0->unk_18;
     void *mat;
+
     void *base[4]; /* the length is a guess: only the first is read */
     void *dual[4];
     s32 count;

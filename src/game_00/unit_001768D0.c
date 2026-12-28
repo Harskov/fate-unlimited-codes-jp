@@ -96,8 +96,6 @@ void func_00178060(Node_00178060 *n);
 
 s32 func_002ADB48(void *);
 
-void func_001785D0();
-
 void func_00178730();
 
 #include "game_00/func_002B1E28.h"
@@ -232,6 +230,15 @@ void func_0020D040(void *, void *);
 void func_00210D60(void *);
 
 Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1);
+
+typedef struct Obj_001785D0 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ s32 unk_18;
+} Obj_001785D0;
+
+extern char D_0051ABD0[];
+
+Obj_001785D0 *func_001785D0(Obj_001785D0 *arg0, Node *arg1);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001768D0);
 
@@ -372,7 +379,7 @@ int func_001777F0(Obj_001768D0 *m, Node *src)
         n->flags = src->flags & ~3;
         D_0051ABC0 = 0;
         if (src->flags & 8) {
-            func_002B1E28((void *)n->unk_4->unk_38, func_001785D0, n);
+            func_002B1E28((void *)n->unk_4->unk_38, (void *)func_001785D0, n);
         } else {
             n->count = src->count;
             func_002B1E28((void *)n->unk_4->unk_38, func_00178730, n);
@@ -482,7 +489,7 @@ s32 func_00177B20(Obj_001768D0 *m, Ent *arg1, Node *src, u32 arg3)
         copy->unk_0 &= ~1;
         D_0051ABC0 = 0;
         if (src->flags & 8) {
-            func_002B1E28((void *)n->unk_4->unk_38, func_001785D0, n);
+            func_002B1E28((void *)n->unk_4->unk_38, (void *)func_001785D0, n);
         } else {
             n->count = src->count;
             func_002B1E28((void *)n->unk_4->unk_38, func_00178730, n);
@@ -495,7 +502,6 @@ s32 func_00177B20(Obj_001768D0 *m, Ent *arg1, Node *src, u32 arg3)
                 d->unk_0 = s->unk_0;
                 d->count = s->count;
                 for (j = 0; j < s->count; j++) {
-
                     Elem_001777F0 *part;
 
                     if ((e = func_00177B00(D_0051A8F8)) == 0) {
@@ -577,7 +583,38 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178080);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178380);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001785D0);
+// gives the atomic arg0 a part of its own in the list of arg1, at the index that stands behind "_a" in the name of its first
+// material of the kind 3; without a free part or an index it sets D_0051ABC0 and the walk over the atomics ends
+Obj_001785D0 *func_001785D0(Obj_001785D0 *arg0, Node *arg1)
+{
+    int index = -1;
+    Sub_001777F0 *part;
+    s32 geo;
+    s32 mat;
+    s32 i;
+
+    if (!(part = func_00177B00((Node_00177B00 **)D_0051A900))) {
+        D_0051ABC0 = 1;
+        return 0;
+    }
+    memset(part, 0, sizeof(Sub_001777F0));
+    geo = arg0->unk_18;
+    for (i = 0; i < func_002AB3E0((void *)geo); i++) {
+        mat = func_002AB3B0(geo, i);
+        if (func_002ABC60(mat) == 3) {
+            sscanf(strstr((char *) func_002ABCA0(mat, 0), "_a") + 2, "%d%s", &index, D_0051ABD0);
+            break;
+        }
+    }
+
+    if (index < 0) {
+        D_0051ABC0 = 1;
+        return 0;
+    }
+    part->unk_4 = (int)arg0;
+    arg1->unk_10[index] = part;
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_00178730);
 

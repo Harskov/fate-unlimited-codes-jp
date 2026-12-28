@@ -28,8 +28,8 @@ typedef struct Obj_0020F6C0 {
     /* 0x38 */ s16 unk_38;
     /* 0x3A */ s16 unk_3A;
     /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ u8 pad_3E[2];
-    /* 0x40 */ s16 unk_40;
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ u16 unk_40;
     /* 0x42 */ s16 unk_42;
     /* 0x44 */ u8 unk_44[6];
     /* 0x4A */ u8 unk_4A[6];

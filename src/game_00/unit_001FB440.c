@@ -167,6 +167,7 @@ void *func_002D0DC8(s32, s32);
 void *func_001FB440(Obj_001FB440 *arg0)
 {
     s32 type = arg0->unk_0->unk_0;
+
     union {
         Elem_001FB440 *elem;
         u8 *bytes;

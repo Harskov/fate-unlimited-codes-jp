@@ -149,6 +149,7 @@ s32 func_00194330(Obj_00194330 *arg0, s32 arg1)
     f32 speed;
     f32 total;
     f32 sum;
+
     double scale;
     s32 id;
     s32 i;
@@ -230,89 +231,89 @@ s32 func_00194330(Obj_00194330 *arg0, s32 arg1)
     }
     switch (arg0->unk_8) {
     case 0: {
-        Elem_00194330 *point;
-        Node_00194330 *node;
-
-        if (arg0->unk_2E == 0) {
-            Node_00194330 *node;
             Elem_00194330 *point;
+            Node_00194330 *node;
 
-            if (arg0->unk_0 & 0x200) {
-                if (arg0->unk_1C != 0) {
-                    speed = func_001A47A0(arg0->unk_1C);
-                    if (speed == 0.0f) {
-                        speed = 0.0001f;
+            if (arg0->unk_2E == 0) {
+                Node_00194330 *node;
+                Elem_00194330 *point;
+
+                if (arg0->unk_0 & 0x200) {
+                    if (arg0->unk_1C != 0) {
+                        speed = func_001A47A0(arg0->unk_1C);
+                        if (speed == 0.0f) {
+                            speed = 0.0001f;
+                        }
+                        scale = 1.0 / speed;
+                        arg0->unk_34 = arg0->unk_34 * scale;
+                        arg0->unk_36 = arg0->unk_36 * scale;
                     }
-                    scale = 1.0 / speed;
-                    arg0->unk_34 = arg0->unk_34 * scale;
-                    arg0->unk_36 = arg0->unk_36 * scale;
                 }
+                for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
+                    func_0015F060(point->unk_1C, point->unk_5D4, point->unk_10);
+                    func_0015F060(point->unk_28, point->unk_5D4, point->unk_10);
+                }
+                if (arg0->unk_0 & 0x80) {
+                    Elem_00194330 *point;
+                    Node_00194330 *node;
+                    Elem_00194330 *piece;
+                    Node_00194330 *link;
+
+                    node = arg0->unk_14;
+                    total = 0.0f;
+                    func_0015F060(place, node->unk_0->unk_5D4, node->unk_0->unk_10);
+                    for (i = 0; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8, i++) {
+                        if (i & 1) {
+                            func_0015F060(place, point->unk_5D4, point->unk_10);
+                            func_00165EA0(last, last, place);
+                            point->unk_5DC = func_00166F20(last);
+                        } else {
+                            func_0015F060(last, point->unk_5D4, point->unk_10);
+                            func_00165EA0(place, place, last);
+                            point->unk_5DC = func_00166F20(place);
+                        }
+                        total += point->unk_5DC;
+                    }
+                    sum = 0.0f;
+                    for (link = arg0->unk_14; (piece = link->unk_0) != (Elem_00194330 *)1; link = link->unk_8) {
+                        sum += piece->unk_5DC;
+                        piece->unk_5DC = sum / total;
+                    }
+                }
+                arg0->unk_2E++;
             }
             for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
+                func_0015D130(point->unk_28, point->unk_1C);
                 func_0015F060(point->unk_1C, point->unk_5D4, point->unk_10);
-                func_0015F060(point->unk_28, point->unk_5D4, point->unk_10);
             }
-            if (arg0->unk_0 & 0x80) {
-                Elem_00194330 *point;
-                Node_00194330 *node;
-                Elem_00194330 *piece;
-                Node_00194330 *link;
-
-                node = arg0->unk_14;
-                total = 0.0f;
-                func_0015F060(place, node->unk_0->unk_5D4, node->unk_0->unk_10);
-                for (i = 0; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8, i++) {
-                    if (i & 1) {
-                        func_0015F060(place, point->unk_5D4, point->unk_10);
-                        func_00165EA0(last, last, place);
-                        point->unk_5DC = func_00166F20(last);
-                    } else {
-                        func_0015F060(last, point->unk_5D4, point->unk_10);
-                        func_00165EA0(place, place, last);
-                        point->unk_5DC = func_00166F20(place);
-                    }
-                    total += point->unk_5DC;
-                }
-                sum = 0.0f;
-                for (link = arg0->unk_14; (piece = link->unk_0) != (Elem_00194330 *)1; link = link->unk_8) {
-                    sum += piece->unk_5DC;
-                    piece->unk_5DC = sum / total;
-                }
+            if (--arg0->unk_34 <= 0) {
+                arg0->unk_2E = 0;
+                arg0->unk_8 = 1;
             }
-            arg0->unk_2E++;
+            break;
         }
-        for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
-            func_0015D130(point->unk_28, point->unk_1C);
-            func_0015F060(point->unk_1C, point->unk_5D4, point->unk_10);
-        }
-        if (--arg0->unk_34 <= 0) {
-            arg0->unk_2E = 0;
-            arg0->unk_8 = 1;
-        }
-        break;
-    }
     case 1: {
-        Elem_00194330 *point;
-        Node_00194330 *node;
+            Elem_00194330 *point;
+            Node_00194330 *node;
 
-        for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
-            func_001941A0(arg0, point);
-        }
-        arg0->unk_2E = (arg0->unk_2E + arg0->unk_30) % arg0->unk_2A;
-        if (arg0->unk_2C < arg0->unk_2A) {
-            arg0->unk_2C += arg0->unk_30;
-            if (arg0->unk_2C > arg0->unk_2A) {
-                arg0->unk_2C = arg0->unk_2A;
+            for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
+                func_001941A0(arg0, point);
             }
+            arg0->unk_2E = (arg0->unk_2E + arg0->unk_30) % arg0->unk_2A;
+            if (arg0->unk_2C < arg0->unk_2A) {
+                arg0->unk_2C += arg0->unk_30;
+                if (arg0->unk_2C > arg0->unk_2A) {
+                    arg0->unk_2C = arg0->unk_2A;
+                }
+            }
+            if (arg0->unk_36 > -1) {
+                arg0->unk_36--;
+            }
+            if (arg0->unk_36 == 0) {
+                arg0->unk_8 = 0xEF;
+            }
+            break;
         }
-        if (arg0->unk_36 > -1) {
-            arg0->unk_36--;
-        }
-        if (arg0->unk_36 == 0) {
-            arg0->unk_8 = 0xEF;
-        }
-        break;
-    }
     case 0xEF:
         arg0->unk_8 = 0xF0;
         arg0->unk_36 = arg0->unk_40;
@@ -346,15 +347,15 @@ s32 func_00194330(Obj_00194330 *arg0, s32 arg1)
         }
         break;
     case 0xF1: {
-        Elem_00194330 *point;
-        Node_00194330 *node;
+            Elem_00194330 *point;
+            Node_00194330 *node;
 
-        for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
-            func_0015D710(D_0051A8D0, point);
+            for (node = arg0->unk_14; (point = node->unk_0) != (Elem_00194330 *)1; node = node->unk_8) {
+                func_0015D710(D_0051A8D0, point);
+            }
+            func_00210D60((Obj50 *)arg0);
+            break;
         }
-        func_00210D60((Obj50 *)arg0);
-        break;
-    }
     }
     return 0;
 }

@@ -51,6 +51,23 @@ extern s32 D_0051FE18;
 
 extern s32 D_0051FE1C;
 
+typedef struct Sub_002012B0 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Sub_002012B0;
+
+typedef struct Obj_002012B0 {
+    /* 0x00 */ u8 unk_0[0x60];
+    /* 0x60 */ Sub_002012B0 *unk_60;
+} Obj_002012B0;
+
+extern int D_00524798;
+
+s32 func_002E9FB0(s32, s32, s32, s32);
+
+s32 func_002EA188(s32, s32, void *);
+
 void func_00200E40(Obj_00200E40 *p, s32 arg1)
 {
     p->unk_30 = arg1;
@@ -89,7 +106,38 @@ void func_00200EF0(void)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00200E40", func_00200F30);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00200E40", func_002012B0);
+// sets the values from D_0051FE10 on to their first ones and makes the raster D_0051FE00 as a part, as large as the whole,
+// of the raster of the object D_00524798; it stays 0 when that fails
+void func_002012B0(void)
+{
+    s32 rect[4] = {0};
+
+    D_0051FE10 = 0;
+    D_0051FE14 = 0;
+    D_0051FE18 = 0;
+    D_0051FE1C = 0;
+    D_0051FE20 = 0x80808;
+    D_0051FE24 = 0;
+    D_0051FE28 = 0;
+    D_0051FE2C = 0;
+    D_0051FE30 = 0xFFFFFF;
+    D_0051FE34 = 0;
+    D_0051FE38 = 0;
+    D_0051FE3C = 0;
+    D_0051FE40 = 0xFFFFFF;
+    D_0051FE44 = 1.0f;
+    rect[2] = ((Obj_002012B0 *)D_00524798)->unk_60->unk_C;
+    rect[3] = ((Obj_002012B0 *)D_00524798)->unk_60->unk_10;
+    D_0051FE00 = func_002E9FB0(0, 0, 0, 0x85);
+    if (D_0051FE00 == 0) {
+        return;
+    }
+    if (func_002EA188(D_0051FE00, (s32)((Obj_002012B0 *)D_00524798)->unk_60, rect) != 0) {
+        return;
+    }
+    func_002EA0B0(D_0051FE00);
+    D_0051FE00 = 0;
+}
 
 int func_002013F0(void)
 {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game_00/unit_002076B0.h"
+#include "libc.h"
 
 typedef struct Obj_00225730 {
     /* 0x00 */ u8 unk_0[0x4C];
@@ -159,6 +160,8 @@ typedef struct Obj_00249C70 {
 void func_0020F230(s32 *, void *);
 
 void func_0026A8C0(void *, void *, void *);
+
+void *func_0020F180(s32 *arg0, s32 arg1);
 
 u32 *func_002468D0(void *arg0, Obj_00225730 *arg1, u32 *arg2)
 {
@@ -500,6 +503,7 @@ Obj_00249C70 *func_00249C70(Obj_00249C70 *arg0)
     Sub_00249C70 *geo = arg0->unk_18;
     s32 count = geo->unk_24;
     void *mat;
+
     Obj_0026A918 *matrix[4]; /* the length is a guess: only the first is read */
     s32 i;
 
@@ -519,6 +523,44 @@ Obj_00249C70 *func_00249C70(Obj_00249C70 *arg0)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249D60);
+// gives each material with the effect 5 a matrix for its texture coordinates and each one with the effect 6 two of them, with
+// the scale 1 on both axes; func_00249C70 frees them
+Obj_00249C70 *func_00249D60(Obj_00249C70 *arg0)
+{
+    Sub_00249C70 *geo = arg0->unk_18;
+    s32 count = geo->unk_24;
+    f32 *matrix;
+    f32 *second;
+    void *mat;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        mat = geo->unk_20[i];
+        switch (func_0026A1E8(mat)) {
+        case 5:
+            matrix = func_0020F180(D_00522DB0, 0x40);
+            if (matrix != 0) {
+                memset(matrix, 0, 0x40);
+                matrix[0] = 1.0f;
+                matrix[5] = 1.0f;
+                func_0026A8C0(mat, matrix, 0);
+            }
+            break;
+        case 6:
+            matrix = func_0020F180(D_00522DB0, 0x80);
+            if (matrix != 0) {
+                memset(matrix, 0, 0x80);
+                matrix[0] = 1.0f;
+                matrix[5] = 1.0f;
+                second = matrix + 16;
+                second[0] = 1.0f;
+                second[5] = 1.0f;
+                func_0026A8C0(mat, matrix, matrix + 16);
+            }
+            break;
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249EC0);

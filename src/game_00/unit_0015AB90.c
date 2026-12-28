@@ -33,7 +33,51 @@ float func_0020E410(float, float, float);
 
 void func_001448A0(s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015AB90", func_0015AB90);
+f32 func_00254A20(s32 arg0, f32 fparg0);
+
+extern void func_00144C10();
+
+f32 func_0020E200(f32 a, f32 b, s32 i, s32 n, s32 k);
+
+s32 func_0015AF20(f32 x);
+
+void func_0015B340(s32 i);
+
+// one frame of the four players of D_0051A420: the volume of one that plays goes on with its fade, and a player that has
+// faded to 0 or has come to its end is free again
+void func_0015AB90(void)
+{
+    s32 i;
+    Rec0051A424 *rec;
+    Sub_0015AB90 *fade;
+
+    for (i = 0, rec = D_0051A420; i < 4; i++, rec++) {
+        if (!(rec->flags & 4)) {
+            continue;
+        }
+        fade = &rec->unk_14;
+        if (fade->unk_0 != 0) {
+            fade->unk_4 = func_0020E200(fade->unk_8, fade->unk_C, fade->unk_10, fade->unk_14, fade->unk_18);
+            fade->unk_10++;
+            if (fade->unk_10 >= fade->unk_14) {
+                fade->unk_0 = 0;
+                if (fade->unk_C < 0.0001f) {
+                    func_0015B340(i);
+                    rec->flags &= ~4;
+                    rec->unk_C = -1;
+                    rec->unk_10 = 99;
+                    continue;
+                }
+            }
+        }
+        func_00144C10(rec->unk_4, func_0015AF20(func_00254A20(rec->unk_8, fade->unk_4)));
+        if (func_00143EA8(rec->unk_4) == 5) {
+            rec->flags &= ~4;
+            rec->unk_C = -1;
+            rec->unk_10 = 99;
+        }
+    }
+}
 
 s32 func_0015ACE0(s32 arg0, s32 arg1)
 {
@@ -143,8 +187,8 @@ s32 func_0015B240(s32 arg0)
     if (!(D_0051A420[arg0].flags & 4)) {
         return 0;
     }
-    if (D_0051A420[arg0].unk_14 != 0) {
-        if (D_0051A420[arg0].unk_20 < 0.0001f) {
+    if (D_0051A420[arg0].unk_14.unk_0 != 0) {
+        if (D_0051A420[arg0].unk_14.unk_C < 0.0001f) {
             return 1;
         }
     }
@@ -171,7 +215,7 @@ void func_0015B340(s32 i)
     func_0015B2E0(i);
     func_00143DB8(D_0051A420[i].unk_4);
     D_0051A420[i].flags &= ~4;
-    D_0051A420[i].unk_14 = 0;
+    D_0051A420[i].unk_14.unk_0 = 0;
     D_0051A420[i].unk_C = -1;
     D_0051A420[i].unk_10 = 99;
 }

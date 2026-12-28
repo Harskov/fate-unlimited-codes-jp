@@ -5,8 +5,11 @@ extern s32 D_00531F70[];
 int func_0035B700(s32 *arg0);
 
 typedef struct Obj_0035AC10 {
-    u8 unk_0[0x3C];
-    void *unk_3C;
+    u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+    u8 unk_14[0x28];
+    /* 0x3C */ void *unk_3C;
     u8 pad_40[0x19C];
     /* 0x1DC */ s32 flags;
 } Obj_0035AC10;
@@ -177,6 +180,17 @@ typedef struct Obj_0035A940 {
 } Obj_0035A940;
 
 int func_002E6C10(void *);
+
+typedef struct Item_0035B3C0 {
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ s32 unk_4;
+} Item_0035B3C0;
+
+extern Item_0035B3C0 D_004DC890[][4];
+
+s32 func_0035B530(Obj_0035AC10 *, void *);
+
+void func_002E65E0(s32, void *, s32);
 
 s32 func_0035A7B0(s32 arg0, Obj_0035A7B0 *arg1, Sub_0035A7B0 *arg2)
 {
@@ -477,7 +491,41 @@ int func_0035B390(void *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035B3C0);
+// 0 while the object arg1 belongs to arg0 and func_0035B530 gives 1 or 2; for 1 it sets the frames of the object's bones
+// from number 30 on to their matrices, once, which bit 0x4000000 of the object keeps
+int func_0035B3C0(Obj_0035AC10 *arg0, void *arg1)
+{
+    s32 frame;
+    s32 *bone;
+    s32 i;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    if (arg0->unk_3C != arg1) {
+        return 0;
+    }
+    switch (func_0035B530(arg0, arg1)) {
+    case 1:
+        if (!(*(s32 *)arg1 & 0x4000000)) {
+            for (i = 30; i <= D_004DC890[arg0->unk_C][arg0->unk_10].unk_0 + 29; i++) {
+                frame = func_00171E40(arg1, i);
+                bone = func_0016D020(arg1, i);
+                if (frame != 0 && bone != 0) {
+                    func_002E65E0(frame, &bone[0x60 / 4], 0);
+                }
+            }
+            *(s32 *)arg1 |= 0x4000000;
+        }
+        return 0;
+    case 2:
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035B530);
 

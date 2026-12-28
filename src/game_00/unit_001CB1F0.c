@@ -141,6 +141,28 @@ typedef struct Obj_001CBBB0 {
 
 void func_001CBC70(Obj_001CC220 *arg0);
 
+typedef struct Elem_001CC2E0 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ s32 unk_10;
+} Elem_001CC2E0;
+
+typedef struct Obj_001CC2E0 {
+    /* 0x00 */ u8 unk_0[0x3C];
+    /* 0x3C */ void *unk_3C;
+} Obj_001CC2E0;
+
+extern void *D_0052479C;
+
+s32 func_001F1510(void);
+
+Elem_001CC2E0 *func_001F14B0(s32 arg0);
+
+void *func_002C4378(s32);
+
+void func_001F0F50(void *arg0, Elem_001CC2E0 *arg1);
+
+void func_001F0FA0(void *arg0, Elem_001CC2E0 *arg1);
+
 s32 func_001CB1F0(Obj_001CB1F0 *arg0, Sub_001CB1F0 *arg1, s32 arg2)
 {
     s32 b;
@@ -423,4 +445,31 @@ void func_001CC290(Obj_001CC220 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     func_001CC220(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001CB1F0", func_001CC2E0);
+// takes every clump of the list that func_001F14B0 gives out of the world it is in and puts them into the one of arg0, or,
+// when arg0 is 0 and arg1 is not, into the world D_0052479C
+void func_001CC2E0(Obj_001CC2E0 *arg0, s32 arg1)
+{
+    Elem_001CC2E0 *elems[12]; /* the length is a guess: the list's own count is the only bound */
+    Elem_001CC2E0 *elem;
+    s32 count = func_001F1510();
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        elems[i] = func_001F14B0(i);
+    }
+    for (i = 0; i < count; i++) {
+        elem = elems[i];
+        func_001F0F50(func_002C4378(elem->unk_10), elem);
+    }
+    if (arg0 != 0) {
+        if (arg0->unk_3C != 0) {
+            for (i = 0; i < count; i++) {
+                func_001F0FA0(arg0->unk_3C, elems[i]);
+            }
+        }
+    } else if (arg1 != 0) {
+        for (i = 0; i < count; i++) {
+            func_001F0FA0(D_0052479C, elems[i]);
+        }
+    }
+}

@@ -2448,7 +2448,7 @@ func_0015A810	unit_0015A2E0	function	wip	core	boot chain: called from main, whic
 main	unit_0015A2E0	function	matched	core	boot chain: crt0 calls it; renamed from func_0015A9F0
 func_0015AA30	unit_0015A2E0	function	matched	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
 func_0015AA40	unit_0015A2E0	function	matched	platform	calls func_0013E828
-func_0015AB90	unit_0015AB90	function	asm	platform	calls func_00143EA8, func_00144C10
+func_0015AB90	unit_0015AB90	function	matched	platform	calls func_00143EA8, func_00144C10
 func_0015ACE0	unit_0015AB90	function	matched	platform	calls DelayThread, func_0013B9C8
 func_0015AE00	unit_0015AB90	function	wip	core	file path string
 func_0015AF20	unit_0015AB90	function	matched	platform	calls fptodp
@@ -2706,7 +2706,7 @@ func_00177FE0	unit_001768D0	function	matched	gameplay/game_00.016	call-graph com
 func_00178060	unit_001768D0	function	matched	core	utility called by 31 functions
 func_00178080	unit_001768D0	function	asm	gameplay/game_00.016	call-graph community of 50 function(s) from func_00177370
 func_00178380	unit_001768D0	function	wip	gameplay/game_00.016	call-graph community of 50 function(s) from func_00177370
-func_001785D0	unit_001768D0	function	wip	platform	calls func_002AB3B0, func_002AB3E0, func_002ABC60 …
+func_001785D0	unit_001768D0	function	matched	platform	calls func_002AB3B0, func_002AB3E0, func_002ABC60 …
 func_00178730	unit_001768D0	function	wip	gameplay/game_00.016	call-graph community of 50 function(s) from func_00177370
 func_001787E0	unit_001768D0	function	matched	gameplay/game_00.016	call-graph community of 50 function(s) from func_00177370
 func_001788E0	unit_001768D0	function	matched	platform	calls func_002B1E28
@@ -2719,7 +2719,7 @@ func_00179450	unit_00179310	function	wip	gameplay/game_00.010	call-graph communi
 func_00179570	unit_00179310	function	matched	gameplay/game_00.010	call-graph community of 167 function(s) from func_00160100
 func_001795F0	unit_00179310	function	matched	core	utility called by 24 functions
 func_00179600	unit_00179310	function	matched	platform	calls fptodp
-func_00179760	unit_00179310	function	asm	platform	calls fptodp
+func_00179760	unit_00179310	function	wip	platform	calls fptodp
 func_0017A1B0	unit_00179310	function	matched	platform	calls func_002D9210, func_002D9BF8, func_002D9D18
 func_0017A230	unit_00179310	function	matched	core	utility called by 26 functions
 func_0017A290	unit_00179310	function	wip	gameplay/game_00.017	call-graph community of 11 function(s) from func_0017A290
@@ -2866,7 +2866,7 @@ func_0018CB50	unit_0018BFB0	function	matched	gameplay/game_00.008	call-graph com
 func_0018CDA0	unit_0018BFB0	function	wip	gameplay/game_00.012	call-graph community of 102 function(s) from func_00166AF0
 func_0018CE70	unit_0018BFB0	function	matched	gameplay/game_00.012	call-graph community of 102 function(s) from func_00166AF0
 func_0018D000	unit_0018BFB0	function	matched	gameplay/game_00.012	call-graph community of 102 function(s) from func_00166AF0
-func_0018D060	unit_0018BFB0	function	asm	platform	EE hardware: timers
+func_0018D060	unit_0018BFB0	function	matched	platform	EE hardware: timers
 func_0018D1A0	unit_0018BFB0	function	asm	platform	calls func_003110A0, func_003116A0
 func_0018D710	unit_0018BFB0	function	asm	platform	calls func_003110A0, func_003116A0
 func_0018DD40	unit_0018BFB0	function	asm	platform	calls func_003110A0, func_003116A0
@@ -3587,7 +3587,7 @@ func_001CC010	unit_001CB1F0	function	matched	gameplay/game_00.007	call-graph com
 func_001CC220	unit_001CB1F0	function	matched	gameplay/game_00.007	call-graph community of 119 function(s) from func_0015BB60
 func_001CC240	unit_001CB1F0	function	matched	gameplay/game_00.007	call-graph community of 119 function(s) from func_0015BB60
 func_001CC290	unit_001CB1F0	function	matched	gameplay/game_00.007	call-graph community of 119 function(s) from func_0015BB60
-func_001CC2E0	unit_001CB1F0	function	asm	platform	calls func_002C4378
+func_001CC2E0	unit_001CB1F0	function	matched	platform	calls func_002C4378
 func_001CC430	unit_001CC430	function	matched	gameplay/game_00.007	call-graph community of 119 function(s) from func_0015BB60
 func_001CC470	unit_001CC430	function	matched	gameplay/game_00.007	call-graph community of 119 function(s) from func_0015BB60
 func_001CC4A0	unit_001CC430	function	matched	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
@@ -3666,7 +3666,7 @@ func_001D8240	unit_001D6EA0	function	matched	gameplay/game_00.011	call-graph com
 func_001D82A0	unit_001D6EA0	function	asm	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001D8810	unit_001D6EA0	function	asm	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001D8E50	unit_001D6EA0	function	matched	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
-func_001D8E80	unit_001D6EA0	function	asm	platform	EE hardware: timers
+func_001D8E80	unit_001D6EA0	function	wip	platform	EE hardware: timers
 func_001D9AE0	unit_001D6EA0	function	matched	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001D9B10	unit_001D6EA0	function	matched	platform	EE hardware: timers
 func_001DA0C0	unit_001D6EA0	function	matched	platform	EE hardware: timers
@@ -3716,7 +3716,7 @@ func_001DEED0	unit_001DCFB0	function	asm	platform	EE hardware: timers
 func_001DF180	unit_001DCFB0	function	matched	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001DF210	unit_001DCFB0	function	wip	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001DF390	unit_001DCFB0	function	matched	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
-func_001DF420	unit_001DCFB0	function	wip	platform	EE hardware: timers
+func_001DF420	unit_001DCFB0	function	matched	platform	EE hardware: timers
 func_001DFBE0	unit_001DCFB0	function	matched	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001DFC70	unit_001DFC70	function	wip	gameplay/game_00.011	call-graph community of 163 function(s) from func_00161E60
 func_001DFE70	unit_001DFC70	function	matched	platform	EE hardware: timers
@@ -3864,11 +3864,11 @@ func_001E7EC0	unit_001E7D20	function	matched	gameplay/game_00.006	call-graph com
 func_001E7F00	unit_001E7D20	function	matched	platform	calls func_002B06A8, func_002E5148
 func_001E7FA0	unit_001E7D20	function	asm	platform	calls func_00302160, func_00302178
 func_001E8150	unit_001E7D20	function	matched	platform	calls func_00302160, func_00302178
-func_001E8270	unit_001E7D20	function	asm	platform	calls func_00302160, func_00302178
+func_001E8270	unit_001E7D20	function	matched	platform	calls func_00302160, func_00302178
 func_001E83E0	unit_001E7D20	function	matched	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
 func_001E8400	unit_001E7D20	function	asm	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
-func_001E8580	unit_001E7D20	function	asm	platform	calls func_00302160, func_00302178
-func_001E8700	unit_001E7D20	function	asm	platform	calls func_00302160, func_00302178
+func_001E8580	unit_001E7D20	function	matched	platform	calls func_00302160, func_00302178
+func_001E8700	unit_001E7D20	function	matched	platform	calls func_00302160, func_00302178
 func_001E8870	unit_001E7D20	function	asm	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
 func_001E8AF0	unit_001E7D20	function	matched	platform	calls func_002B20D8
 func_001E8B70	unit_001E7D20	function	matched	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
@@ -4001,13 +4001,13 @@ func_001F3630	unit_001F3630	function	matched	platform	calls func_00267808, func_
 func_001F36E0	unit_001F3630	function	wip	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
 func_001F37D0	unit_001F3630	function	matched	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
 func_001F3830	unit_001F3630	function	matched	platform	calls func_002B1E28
-func_001F3850	unit_001F3630	function	asm	platform	calls func_00269BE0, func_00269FB0, func_0026A1E8 …
+func_001F3850	unit_001F3630	function	matched	platform	calls func_00269BE0, func_00269FB0, func_0026A1E8 …
 func_001F39D0	unit_001F3630	function	matched	platform	calls func_002A6FA8, func_002A7168, func_002A71D8 …
 func_001F3B60	unit_001F3630	function	wip	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
 func_001F3C70	unit_001F3630	function	asm	platform	calls func_0026A1E8, func_0026B448, func_0029E380 …
 func_001F4070	unit_001F3630	function	matched	platform	calls func_0026B448, func_0029E380
 func_001F4150	unit_001F3630	function	matched	gameplay/game_00.022	call-graph community of 54 function(s) from func_001CC4A0
-func_001F4160	unit_001F3630	function	asm	platform	calls func_00269FB0, func_0026A1E8, func_0026A4D0 …
+func_001F4160	unit_001F3630	function	wip	platform	calls func_00269FB0, func_0026A1E8, func_0026A4D0 …
 func_001F42D0	unit_001F3630	function	matched	platform	calls func_002E6908
 func_001F4300	unit_001F3630	function	matched	platform	calls func_002683F0, func_002E6908
 func_001F4360	unit_001F3630	function	asm	platform	calls func_002AB670
@@ -4131,8 +4131,8 @@ func_001FE9A0	unit_001FE660	function	matched	platform	calls func_002D0C80, func_
 func_001FEA40	unit_001FE660	function	matched	platform	calls func_002CF6A0, func_002D9EB8, func_002DF2F8 …
 func_001FEB20	unit_001FE660	function	matched	platform	calls func_002CF6A0, func_002D9EB8, func_002DF2F8 …
 func_001FEC10	unit_001FE660	function	matched	platform	calls func_002AF460, func_002D9EB8, func_002DF2F8 …
-func_001FED00	unit_001FE660	function	wip	platform	calls func_002B1378, func_002D9EB8, func_002DF2F8 …
-func_001FEDF0	unit_001FE660	function	wip	platform	calls func_002D9EB8, func_002DF2F8, func_002DF3A8 …
+func_001FED00	unit_001FE660	function	matched	platform	calls func_002B1378, func_002D9EB8, func_002DF2F8 …
+func_001FEDF0	unit_001FE660	function	matched	platform	calls func_002D9EB8, func_002DF2F8, func_002DF3A8 …
 func_001FEEE0	unit_001FE660	function	matched	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
 func_001FEEF0	unit_001FE660	function	matched	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
 func_001FEF00	unit_001FE660	function	wip	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
@@ -4161,7 +4161,7 @@ func_00200E50	unit_00200E40	function	matched	gameplay/game_00.025	call-graph com
 func_00200E60	unit_00200E40	function	matched	gameplay/game_00.008	call-graph community of 154 function(s) from func_0015BF70
 func_00200EF0	unit_00200E40	function	matched	platform	calls func_002EA0B0
 func_00200F30	unit_00200E40	function	asm	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
-func_002012B0	unit_00200E40	function	wip	platform	calls func_002E9FB0, func_002EA0B0, func_002EA188
+func_002012B0	unit_00200E40	function	matched	platform	calls func_002E9FB0, func_002EA0B0, func_002EA188
 func_002013F0	unit_00200E40	function	matched	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
 func_00201410	unit_00200E40	function	matched	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
 func_00201450	unit_00200E40	function	matched	gameplay/game_00.006	call-graph community of 70 function(s) from func_0015A6F0
@@ -4222,7 +4222,7 @@ func_00203EA0	unit_00202880	function	asm	gameplay/game_00.008	call-graph communi
 func_00203F50	unit_00202880	function	matched	platform	calls func_002AB3B0, func_002AB3E0, func_002ABCA0
 func_00204010	unit_00204010	function	matched	platform	calls func_002B5E40, func_002C1A78, func_002E6D18
 func_00204090	unit_00204010	function	matched	platform	calls func_002B5D58, func_002B5EE0, func_002C1CE0 …
-func_00204270	unit_00204010	function	wip	platform	calls func_002E9358
+func_00204270	unit_00204010	function	matched	platform	calls func_002E9358
 func_002043E0	unit_00204010	function	matched	platform	calls func_002ED960
 func_00204420	unit_00204010	function	matched	platform	calls func_00302020
 func_002044A0	unit_00204010	function	wip	gameplay/game_00.008	call-graph community of 154 function(s) from func_0015BF70
@@ -4515,7 +4515,7 @@ func_0020FAD0	unit_0020FA40	function	matched	gameplay/game_00.003	call-graph com
 func_0020FAE0	unit_0020FA40	function	matched	gameplay/game_00.003	call-graph community of 176 function(s) from func_00159E30
 func_0020FC50	unit_0020FA40	function	matched	gameplay/game_00.003	call-graph community of 176 function(s) from func_00159E30
 func_0020FCD0	unit_0020FA40	function	matched	gameplay/game_00.021	call-graph community of 189 function(s) from func_001A4730
-func_0020FFD0	unit_0020FA40	function	asm	platform	calls scePadEnterPressMode, scePadGetReqState, scePadGetState …
+func_0020FFD0	unit_0020FA40	function	matched	platform	calls scePadEnterPressMode, scePadGetReqState, scePadGetState …
 func_002108E0	unit_0020FA40	function	asm	gameplay/game_00.003	call-graph community of 176 function(s) from func_00159E30
 func_00210AF0	unit_0020FA40	function	wip	gameplay/game_00.003	call-graph community of 176 function(s) from func_00159E30
 func_00210B30	unit_0020FA40	function	matched	gameplay/game_00.003	call-graph community of 176 function(s) from func_00159E30
@@ -4618,8 +4618,8 @@ func_00217DF0	unit_00213210	function	matched	gameplay/game_00.018	call-graph com
 func_00217F60	unit_00213210	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
 func_00218090	unit_00213210	function	wip	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
 func_00218220	unit_00218220	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
-func_00218270	unit_00218220	function	asm	platform	calls func_002EA188
-func_002183D0	unit_00218220	function	asm	platform	calls func_002E4C98, func_002EA188
+func_00218270	unit_00218220	function	matched	platform	calls func_002EA188
+func_002183D0	unit_00218220	function	matched	platform	calls func_002E4C98, func_002EA188
 func_00218550	unit_00218220	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
 func_002185F0	unit_00218220	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
 func_002186C0	unit_00218220	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
@@ -4662,7 +4662,7 @@ func_0021A7B0	unit_0021A0D0	function	matched	gameplay/game_00.027	call-graph com
 func_0021A840	unit_0021A0D0	function	matched	gameplay/game_00.027	call-graph community of 112 function(s) from func_00200BB0
 func_0021A860	unit_0021A0D0	function	matched	gameplay/game_00.027	call-graph community of 112 function(s) from func_00200BB0
 func_0021A870	unit_0021A0D0	function	matched	gameplay/game_00.027	call-graph community of 112 function(s) from func_00200BB0
-func_0021A890	unit_0021A0D0	function	wip	platform	calls func_002AB3B0, func_002AB3E0, func_002ABC60 …
+func_0021A890	unit_0021A0D0	function	matched	platform	calls func_002AB3B0, func_002AB3E0, func_002ABC60 …
 func_0021AF20	unit_0021A0D0	function	matched	platform	calls func_002B1E28, func_002B2760
 func_0021B0D0	unit_0021A0D0	function	matched	gameplay/game_00.027	call-graph community of 112 function(s) from func_00200BB0
 func_0021B140	unit_0021A0D0	function	matched	platform	calls func_0026A3D8, func_0026A590, func_002B6D08
@@ -4789,7 +4789,7 @@ func_002211A0	unit_00220FE0	function	matched	gameplay/game_00.028	call-graph com
 func_002211B0	unit_00220FE0	function	matched	gameplay/game_00.028	call-graph community of 62 function(s) from func_0021BFD0
 func_00221360	unit_00220FE0	function	matched	gameplay/game_00.015	call-graph community of 107 function(s) from func_0016D000
 func_00221390	unit_00220FE0	function	matched	platform	calls func_002AB3B0, func_002AB3E0, func_002ABCA0 …
-func_00221C20	unit_00220FE0	function	wip	platform	calls func_002E6908, func_002E6C08
+func_00221C20	unit_00220FE0	function	matched	platform	calls func_002E6908, func_002E6C08
 func_00221D60	unit_00220FE0	function	matched	platform	calls func_002683F0, func_002E6C10
 func_00221DB0	unit_00220FE0	function	asm	platform	calls func_00268400, func_003110A0, func_003115F8 …
 func_002222E0	unit_00220FE0	function	matched	gameplay/game_00.027	call-graph community of 112 function(s) from func_00200BB0
@@ -4916,7 +4916,7 @@ func_00243890	unit_00242C60	function	asm	gameplay/game_00.005	call-graph communi
 func_002439E0	unit_00242C60	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_00243A80	unit_00242C60	function	asm	gameplay/game_00.002	call-graph community of 124 function(s) from func_00159A90
 func_00243CF0	unit_00242C60	function	wip	gameplay/game_00.002	call-graph community of 124 function(s) from func_00159A90
-func_00243DD0	unit_00242C60	function	asm	platform	calls sceCdReadClock, sceMcChdir, sceMcClose …
+func_00243DD0	unit_00242C60	function	matched	platform	calls sceCdReadClock, sceMcChdir, sceMcClose …
 func_00244A90	unit_00242C60	function	matched	gameplay/game_00.002	call-graph community of 124 function(s) from func_00159A90
 func_00244BC0	unit_00242C60	function	matched	platform	calls sceMcRead, sceMcSync
 func_00244CA0	unit_00242C60	function	matched	platform	calls sceMcRead, sceMcSync
@@ -4940,7 +4940,7 @@ func_00249A40	unit_002468D0	function	matched	platform	calls func_002B53E0
 func_00249A90	unit_002468D0	function	matched	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
 func_00249AC0	unit_002468D0	function	matched	platform	calls func_0026A1E8, func_0026A918
 func_00249C70	unit_002468D0	function	matched	platform	calls func_0026A1E8, func_0026A8C0, func_0026A918
-func_00249D60	unit_002468D0	function	asm	platform	calls func_0026A1E8, func_0026A8C0
+func_00249D60	unit_002468D0	function	matched	platform	calls func_0026A1E8, func_0026A8C0
 func_00249EC0	unit_002468D0	function	asm	platform	calls func_002B1E28, func_002C4020, func_002C4108 …
 func_0024B270	unit_0024B270	function	asm	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
 func_0024B6A0	unit_0024B270	function	asm	gameplay/game_00.025	call-graph community of 157 function(s) from func_001E52A0
@@ -7462,7 +7462,7 @@ func_003494F0	unit_00349390	function	matched	platform	EE hardware: GS privileged
 func_00349510	unit_00349390	function	asm	gameplay/game_00.029	call-graph community of 96 function(s) from func_0024CAE0
 func_00349780	unit_00349390	function	matched	gameplay/game_00.029	call-graph community of 96 function(s) from func_0024CAE0
 func_00349790	unit_00349390	function	matched	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
-func_003497A0	unit_00349390	function	asm	platform	calls fptodp
+func_003497A0	unit_00349390	function	matched	platform	calls fptodp
 func_0034A020	unit_00349390	function	asm	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
 func_0034DD10	unit_00349390	function	matched	platform	EE hardware: GS privileged
 func_0034DD30	unit_00349390	function	asm	gameplay/game_00.018	call-graph community of 162 function(s) from func_0019ADA0
@@ -7590,7 +7590,7 @@ func_0035AFC0	unit_0035A7B0	function	matched	gameplay/game_00.005	call-graph com
 func_0035B150	unit_0035A7B0	function	wip	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_0035B260	unit_0035A7B0	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_0035B390	unit_0035A7B0	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
-func_0035B3C0	unit_0035A7B0	function	asm	platform	calls func_002E65E0
+func_0035B3C0	unit_0035A7B0	function	matched	platform	calls func_002E65E0
 func_0035B530	unit_0035A7B0	function	asm	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_0035B6B0	unit_0035A7B0	function	matched	platform	calls func_002E6C10
 func_0035B700	unit_0035A7B0	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
@@ -7644,7 +7644,7 @@ func_00369F20	unit_00369D00	function	wip	platform	calls func_002E65E0, func_002E
 func_0036A0D0	unit_00369D00	function	matched	platform	calls func_002E65E0, func_002E6C10
 func_0036A280	unit_00369D00	function	matched	platform	calls func_002E65E0
 func_0036A4B0	unit_00369D00	function	asm	platform	calls func_002E6C10
-func_0036A830	unit_00369D00	function	asm	platform	calls func_002E6C10
+func_0036A830	unit_00369D00	function	wip	platform	calls func_002E6C10
 func_0036ABA0	unit_00369D00	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_0036ABD0	unit_00369D00	function	matched	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0
 func_0036AD10	unit_00369D00	function	asm	gameplay/game_00.005	call-graph community of 136 function(s) from func_0015A2E0

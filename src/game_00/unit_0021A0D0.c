@@ -103,8 +103,6 @@ void func_001795F0(Elem_0021AF20 *arg0, Elem_0021AF20 *arg1, Obj12 *arg2);
 
 void *func_0020F180(s32 *arg0, s32 arg1);
 
-void func_0021A890();
-
 #include "game_00/func_002B1E28.h"
 
 s32 func_002B2760(s32 arg0);
@@ -500,6 +498,27 @@ extern void (*D_0052C158)(s32, s32);
 
 s32 func_00302240(void);
 
+#define IS_DIGIT(c) ((c) >= '0' && (c) <= '9')
+
+typedef struct Obj_0021A890 {
+    /* 0x00 */ u8 unk_0[2];
+    /* 0x02 */ u8 unk_2;
+    /* 0x03 */ u8 unk_3[0x15];
+    /* 0x18 */ s32 unk_18;
+} Obj_0021A890;
+
+s32 func_002AB3B0(s32, s32);
+
+s32 func_002AB3E0(s32);
+
+s32 func_002ABC60(s32);
+
+s8 *func_002ABCA0(s32, s32);
+
+int sscanf();
+
+Obj_0021A890 *func_0021A890(Obj_0021A890 *arg0, Obj8 *arg1);
+
 // Points unk_1C at the entries that follow the header, then points each entry at its
 // run of records; the first run starts after the last entry.
 Obj_0021A0D0 *func_0021A0D0(void *arg0)
@@ -740,7 +759,130 @@ void func_0021A870(Unk_0021A870 *arg0)
     arg0->unk_8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A890);
+// takes the atomic arg0 into the next free entry of the list arg1 and reads its flags from the names of its materials:
+// each of the five texts of tags stands for a kind of flag, and two digits behind it for the value. A material
+// without the second text sets both bits 2 and 4
+Obj_0021A890 *func_0021A890(Obj_0021A890 *arg0, Obj8 *arg1)
+{
+    Obj_0021AF20 *o;
+    const char *tags[5] = { "_a", "_z", "_b", "_t", "_c" };
+    s32 value;
+    s32 geo;
+    s32 count;
+    s32 mat;
+    s32 i;
+    char *p;
+    s32 j;
+    char *name;
+
+    o = arg1->unk_0;
+    o->unk_17B4[arg1->unk_4].unk_14 = (s32)arg0;
+    if (arg0->unk_2 & 4) {
+        geo = arg0->unk_18;
+        count = func_002AB3E0(geo);
+        for (i = 0; i < count; i++) {
+            mat = func_002AB3B0(geo, i);
+            switch (func_002ABC60(mat)) {
+            case 3:
+                o->unk_17B4[arg1->unk_4].flags |= 2;
+                o->unk_17B4[arg1->unk_4].flags |= 4;
+                name = (char *) func_002ABCA0(mat, i);
+                for (j = 0; j < 5; j++) {
+                    p = strstr(name, tags[j]);
+                    if (p != 0) {
+                        switch (j) {
+                        case 0:
+                            o->unk_17B4[arg1->unk_4].flags |= 1;
+                            if (IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                                sscanf(p + 2, "%d", &o->unk_17B4[arg1->unk_4].unk_C);
+                            }
+                            break;
+
+                        case 1:
+                            if (IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                                sscanf(p + 2, "%d", &value);
+                                switch (value) {
+                                case 0:
+                                    o->unk_17B4[arg1->unk_4].flags &= ~2;
+                                    o->unk_17B4[arg1->unk_4].flags &= ~4;
+                                    break;
+
+                                case 1:
+                                    o->unk_17B4[arg1->unk_4].flags |= 2;
+                                    o->unk_17B4[arg1->unk_4].flags &= ~4;
+                                    break;
+
+                                case 2:
+                                    o->unk_17B4[arg1->unk_4].flags &= ~2;
+                                    o->unk_17B4[arg1->unk_4].flags |= 4;
+                                    break;
+
+                                case 3:
+                                    o->unk_17B4[arg1->unk_4].flags |= 2;
+                                    o->unk_17B4[arg1->unk_4].flags |= 4;
+                                    break;
+                                }
+                            }
+                            break;
+
+                        case 2:
+                            if (IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                                sscanf(p + 2, "%d", &value);
+                                switch (value) {
+                                case 0:
+                                    break;
+
+                                case 1:
+                                    o->unk_17B4[arg1->unk_4].flags |= 8;
+                                    break;
+
+                                case 2:
+                                    o->unk_17B4[arg1->unk_4].flags |= 0x10;
+                                    break;
+
+                                case 3:
+                                    o->unk_17B4[arg1->unk_4].flags |= 0x20;
+                                    break;
+                                }
+                            }
+                            break;
+
+                        case 3:
+                            o->unk_17B4[arg1->unk_4].flags |= 0x40;
+                            break;
+
+                        case 4:
+                            if (IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
+                                sscanf(p + 2, "%d", &value);
+                                switch (value) {
+                                case 0:
+                                    break;
+
+                                case 1:
+                                    o->unk_17B4[arg1->unk_4].flags |= 0x80;
+                                    break;
+
+                                case 2:
+                                    o->unk_17B4[arg1->unk_4].flags |= 0x100;
+                                    break;
+
+                                case 3:
+                                    o->unk_17B4[arg1->unk_4].flags |= 0x200;
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                break;
+            }
+        }
+    }
+    arg1->unk_4++;
+    return arg0;
+}
 
 // registers: s1 = the entry count func_002B2760 returns (n), sp+0x68 = the block handed to func_002B1E28 with func_0021A890 (ctx), a0 = the entry being visited (e)
 // builds the 24-byte entry table, then walks it by the key at +0xC from 0 to 99 twice:
@@ -760,7 +902,7 @@ void func_0021AF20(Obj_0021AF20 *arg0)
     memset(arg0->unk_17B4, 0, size);
     ctx.unk_0 = arg0;
     ctx.unk_4 = 0;
-    func_002B1E28((void *)arg0->unk_10->unk_38, func_0021A890, &ctx);
+    func_002B1E28((void *)arg0->unk_10->unk_38, (void *)func_0021A890, &ctx);
 
     func_00178060(&arg0->unk_179C);
     arg0->counter_17B8 = 0;

@@ -153,7 +153,7 @@ void *func_002004B0(char *arg0);
 
 void *func_00200580(char *arg0);
 
-void func_00204270(char *);
+s32 func_00204270(char *arg0);
 
 void *func_002ED4C0(void);
 
@@ -178,6 +178,16 @@ void func_002A7038(void *);
 void func_002A7C48(void *);
 
 void func_00204A10(void);
+
+extern s32 (*D_0052C22C)(char *);
+
+extern char *(*D_0052C20C)(char *, char *);
+
+char *strcat(char *, const char *);
+
+extern int sprintf(char *, const char *, ...);
+
+s32 func_002E9358(char *);
 
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
@@ -241,7 +251,47 @@ void func_00204090(void)
     D_0052007C = func_002C1CE0(extent);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204270);
+// sets the list of folders that textures are read from to the ones of arg0, a folder below data/: the folder itself, named by
+// arg0 up to its first '.' or '_', the folder of the file arg0 and textures/
+s32 func_00204270(char *arg0)
+{
+    char path[0x400];
+    char dir[0x400];
+    char mask[0x10];
+    s32 length;
+    s32 i;
+
+    strcpy(path, "data/");
+    strcat(path, arg0);
+    {
+        s32 (**const size)(char *) = &D_0052C22C;
+
+        length = (*size)(path);
+        for (i = 0; i <= length; i++) {
+            if (path[i] == '.' || path[i] == '_' || path[i] == 0) {
+                path[i] = '/';
+                path[i + 1] = ';';
+                path[i + 2] = 0;
+                break;
+            }
+        }
+        strcpy(dir, "data/");
+        strcat(dir, arg0);
+        for (i = (*size)(dir) - 1; i >= 0; i--) {
+            if (dir[i] == '/') {
+                dir[i + 1] = 0;
+                break;
+            }
+        }
+        if (i > 0) {
+            D_0052C20C(path, dir);
+        }
+        sprintf(mask, "textures%c", '/');
+        D_0052C20C(path, mask);
+        func_002E9358(path);
+    }
+    return 1;
+}
 
 // passes the string arg1 and the float arg2 as one record to func_00204420, which func_002ED960
 // calls on arg0; func_00204420 compares the string with strcmp and uses the float where it is equal

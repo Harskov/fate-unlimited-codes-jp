@@ -2,8 +2,6 @@
 
 extern int D_003D75C8;
 
-extern void func_001F3850();
-
 typedef struct Obj_001F3830 {
     /* 0x000 */ u32 unk_0;
     u8 pad_4[0x34];
@@ -107,8 +105,6 @@ typedef struct Sub_001F3630 {
 void func_002CFA30(void *, void *);
 
 void func_001F36E0(void *, void *);
-
-void func_001F4160();
 
 void func_00267808(void *);
 
@@ -229,6 +225,60 @@ s32 func_0026B448(s32);
 
 void *func_0029E380(s32);
 
+typedef struct Sub_001F4160 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ void **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_001F4160;
+
+typedef struct Obj_001F4160 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_001F4160 *unk_18;
+} Obj_001F4160;
+
+typedef struct Ctx_001F4160 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ s32 unk_4;
+} Ctx_001F4160;
+
+s32 func_0026A1E8(void *arg0);
+
+void func_0029E460(void *, s32);
+
+void func_00269FB0(void *);
+
+Obj_001F4160 *func_001F4160(Obj_001F4160 *arg0, Ctx_001F4160 *arg1);
+
+typedef struct Item_001F3850 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ char unk_10[0x20];
+} Item_001F3850;
+
+typedef struct Elem_001F3850 {
+    /* 0x0 */ Item_001F3850 *unk_0;
+} Elem_001F3850;
+
+typedef struct Sub_001F3850 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ Elem_001F3850 **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_001F3850;
+
+typedef struct Obj_001F3850 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_001F3850 *unk_18;
+} Obj_001F3850;
+
+extern f32 D_0051FA40[][4];
+
+extern f32 D_0051FA80[][4];
+
+void func_0026A8C0(void *, void *, void *);
+
+void func_00269BE0(void *, s32);
+
+Obj_001F3850 *func_001F3850(Obj_001F3850 *arg0);
+
 void func_001F3630(Obj_001F3630 *arg0, void *arg1)
 {
     s32 buf[2];
@@ -242,7 +292,7 @@ void func_001F3630(Obj_001F3630 *arg0, void *arg1)
         if (obj != 0) {
             buf[0] = 0;
             buf[1] = (s32)obj;
-            func_002B1E28(sub, func_001F4160, buf);
+            func_002B1E28(sub, (void *)func_001F4160, buf);
             if (arg1 != 0) {
                 func_002CFA30(obj->unk_20, arg1);
                 func_00268138(obj);
@@ -276,10 +326,62 @@ int func_001F37D0(const char *str, const char *suffix)
 
 void func_001F3830(Obj_001F3830 *arg0, s32 arg1)
 {
-    func_002B1E28((void *)arg0->unk_38, func_001F3850, 0);
+    func_002B1E28((void *)arg0->unk_38, (void *)func_001F3850, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F3850);
+// gives the materials of the atomic arg0 that move their texture the matrices D_0051FA80 and D_0051FA40; a material without an
+// effect whose texture's name ends in "_u" gets the effect 5 first
+Obj_001F3850 *func_001F3850(Obj_001F3850 *arg0)
+{
+    Sub_001F3850 *geo = arg0->unk_18;
+    s32 count = geo->unk_24;
+    Elem_001F3850 *mat;
+    Item_001F3850 *texture;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        mat = geo->unk_20[i];
+        if (mat == 0) {
+            continue;
+        }
+        texture = mat->unk_0;
+        if (texture == 0) {
+            continue;
+        }
+        switch (func_0026A1E8(mat)) {
+        case 1:
+
+        case 2:
+
+        case 3:
+
+        case 4:
+            break;
+
+        case 5:
+            func_0026A8C0(mat, D_0051FA80, 0);
+            break;
+
+        case 6:
+            func_0026A8C0(mat, D_0051FA80, D_0051FA40);
+            break;
+
+        case 0:
+            if (func_001F37D0(texture->unk_10, "u") != 0) {
+                func_00269BE0(mat, 5);
+                if (func_0029E380((s32)arg0->unk_18)) {
+                    func_0029E460(arg0, 2);
+                } else {
+                    func_00269FB0(arg0);
+                }
+                func_0026A8C0(mat, D_0051FA80, 0);
+            }
+            break;
+        }
+    }
+
+    return arg0;
+}
 
 /* sets the flag bits under 0x8000E000 from arg1; with bit 31 set the unk_190/unk_188
    handles are created first when missing, then func_001F3B60 runs over unk_38 */

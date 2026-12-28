@@ -211,6 +211,10 @@ extern u8 D_004D86D0[];
 
 void *func_002D41C0(void *, void *);
 
+void *func_002B1378(void *);
+
+void *func_002E30F0(void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE7F0);
@@ -355,9 +359,65 @@ void *func_001FEC10(char *arg0, void *arg1)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FED00);
+// reads one chunk of the type 0x10 from the file arg0, or, when arg0 is 0, from the memory at arg1; 0 when there is none
+void *func_001FED00(char *arg0, void *arg1)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FEB20 block;
+    char path[0x88];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEDF0);
+    if (arg0 != 0) {
+        strcpy(path, "host0:data/");
+        strcat(path, arg0);
+        func_002002E0(path, path, ".dff");
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = func_0020ECB0((s32)D_00522DB0, (s32)arg1);
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0x10, 0, 0) != 0) {
+            result = func_002B1378(stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
+
+// reads one chunk of the type 0x16 from the file arg0, or, when arg0 is 0, from the memory at arg1; 0 when there is none
+void *func_001FEDF0(char *arg0, void *arg1)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FEB20 block;
+    char path[0x88];
+
+    if (arg0 != 0) {
+        strcpy(path, "host0:data/");
+        strcat(path, arg0);
+        func_002002E0(path, path, ".txd");
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = func_0020ECB0((s32)D_00522DB0, (s32)arg1);
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0x16, 0, 0) != 0) {
+            result = func_002E30F0(stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
 
 s32 func_001FEEE0(void)
 {

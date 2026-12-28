@@ -627,7 +627,8 @@ void func_00184A90(Ctx_00184A90 *arg0, s32 *arg1, Elem_00184A90 *arg2, s32 arg3)
     memset(totals, 0, sizeof(totals));
     memset(members, 0xFF, sizeof(members));
     memset(used, 0, sizeof(used));
-    fx = arg0->unk_8; switch (fx->unk_0) {
+    fx = arg0->unk_8;
+    switch (fx->unk_0) {
     case 0:
         count = fx->unk_4;
         items = (Item_00184A90 **)&fx->unk_8;

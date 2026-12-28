@@ -71,7 +71,7 @@ extern int func_0020CE80(int v);
 /* Stores a new record and sets bit 0x800000, unless the bit is already set and the
    record it holds sums higher through func_0020E200 than the new pair does; probably
    keeps the stronger of two requests (func_0019B470 clears the same record). */
-extern float func_0020E200(int a, int b, int c, float x, float y);
+extern float func_0020E200(float a, float b, int i, int n, int k);
 
 void func_0019AFE0(Obj0051E444 *o);
 
@@ -528,8 +528,8 @@ void func_0019B180(Obj_0019B180 *arg0)
     func_0020CF00(vec2, 0, p);
     h = D_00522D98[(((s32)(arg0->unk_298 * 0x4D * 182.04445f) + 2) >> 2) & 0x3FFF];
     f = D_00522D98[(((s32)(arg0->unk_298 * 0x45 * 182.04445f) + 2) >> 2) & 0x3FFF];
-    f2 = h * func_0020E200(arg0->unk_298, arg0->unk_288, arg0->unk_294, arg0->unk_28C, 0.0f);
-    g = f * func_0020E200(arg0->unk_298, arg0->unk_288, arg0->unk_294, arg0->unk_290, 0.0f);
+    f2 = h * func_0020E200(arg0->unk_28C, 0.0f, arg0->unk_298, arg0->unk_288, arg0->unk_294);
+    g = f * func_0020E200(arg0->unk_290, 0.0f, arg0->unk_298, arg0->unk_288, arg0->unk_294);
     func_0016CFD0(vec2, vec2, f2);
     func_0016CFD0(vec, vec, g);
     func_0016E9E0((void *)func_0020CE80((s32)p), (void *)func_0020CE80((s32)p), vec2);
@@ -547,8 +547,8 @@ void func_0019B180(Obj_0019B180 *arg0)
 void func_0019B390(Obj0051E444 *p, int arg1, int arg2, float arg3, float arg4)
 {
     if (p->flags & 0x800000) {
-        if (arg3 + arg4 < func_0020E200(p->unk_298, p->unk_288, p->unk_294, p->unk_28C, 0.0f)
-                        + func_0020E200(p->unk_298, p->unk_288, p->unk_294, p->unk_290, 0.0f))
+        if (arg3 + arg4 < func_0020E200(p->unk_28C, 0.0f, p->unk_298, p->unk_288, p->unk_294)
+                        + func_0020E200(p->unk_290, 0.0f, p->unk_298, p->unk_288, p->unk_294))
             return;
     }
     p->flags |= 0x800000;

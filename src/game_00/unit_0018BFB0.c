@@ -31,12 +31,16 @@ typedef struct Elem_0018D000 {
     u8 unk_0[0x14];
     /* 0x14 */ s32 unk_14;
     u8 unk_18[0x4];
-    /* 0x1C */ s32 unk_1C;
+    /* 0x1C */ void *unk_1C;
+    /* 0x20 */ f32 unk_20[3];
+    /* 0x2C */ f32 unk_2C[3];
+    u8 unk_38[0x8];
+    /* 0x40 */ s32 unk_40;
 } Elem_0018D000;
 
-s32 func_001F4FA0();
+void *func_001F4FA0();
 
-s32 func_001F5AA0();
+void *func_001F5AA0();
 
 typedef struct Sub_0018E6D0 {
     /* 0x00 */ s32 unk_0;
@@ -139,6 +143,8 @@ void func_001795F0(Obj_0017A820 *, Obj_0017A820 *, u8 *);
 int func_0017A820(void *, int);
 
 int func_0019AE60(void);
+
+void func_0015F060();
 
 /* Swaps *a and *b with a difference and a sum, without a temporary. */
 static inline void inline_0018CE70(f32 *a, f32 *b)
@@ -264,7 +270,7 @@ void func_0018CE70(Obj_0018CE70 *arg0, f32 *arg1, f32 *arg2)
     func_0015D130(arg1, v);
 }
 
-s32 func_0018D000(Obj_0018D000 *arg0, Elem_0018D000 *arg1)
+void *func_0018D000(Obj_0018D000 *arg0, Elem_0018D000 *arg1)
 {
     if (arg0->flags & 0x400000) {
         if (arg0->flags & 0x800000) {
@@ -275,7 +281,44 @@ s32 func_0018D000(Obj_0018D000 *arg0, Elem_0018D000 *arg1)
     return arg1->unk_1C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018D060);
+// gives arg0 the place of the element arg1 of the object arg1: the one kept in unk_2C while the object holds still, else the
+// point unk_20 of the matrix the element hangs on, which is looked up first; bit 0x200000 keeps the place once
+void func_0018D060(f32 *arg0, Obj_0018D000 *arg1, Elem_0018D000 *arg2)
+{
+    void *matrix;
+
+    if (arg1->flags & 0x10000000) {
+        func_0015D130(arg0, arg2->unk_2C);
+        return;
+    }
+    if (arg1->flags & 0x40000000) {
+        func_0015D130(arg0, arg2->unk_2C);
+    } else {
+        if (arg1->flags & 0x400000) {
+            if (arg1->flags & 0x800000) {
+                matrix = func_001F5AA0(arg1->unk_1C->unk_40, arg1->unk_30, arg2->unk_14);
+            } else {
+                matrix = func_001F4FA0(arg1->unk_30, arg2->unk_14);
+            }
+            if (matrix != 0) {
+                arg2->unk_1C = matrix;
+            } else {
+                matrix = arg2->unk_1C;
+            }
+        } else {
+            matrix = arg2->unk_1C;
+        }
+        func_0015F060(arg0, matrix, arg2->unk_20);
+        if (arg1->flags & 0x200000) {
+            arg1->flags &= ~0x200000;
+            arg1->flags |= 0x10000000;
+            func_0015D130(arg2->unk_2C, arg0);
+        }
+    }
+    if (arg2->unk_40 == 7) {
+        arg0[1] = 0.05f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018BFB0", func_0018D1A0);
 

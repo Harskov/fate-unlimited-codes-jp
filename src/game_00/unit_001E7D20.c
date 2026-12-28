@@ -116,6 +116,24 @@ void func_001E8C60(s32 *arg0);
 
 void func_001E8E20(s32 *arg0, s32 arg1, s32 arg2);
 
+void *func_00204E10(void *arg0, s32 arg1);
+
+typedef struct Obj_001E8270 {
+    /* 0x00 */ u8 unk_0[0x48];
+    /* 0x48 */ void (*unk_48)(struct Obj_001E8270 *);
+} Obj_001E8270;
+
+typedef struct Elem_001E8270 {
+    /* 0x00 */ u8 unk_0[0xE0];
+    /* 0xE0 */ Obj_001E8270 *unk_E0;
+} Elem_001E8270;
+
+s32 func_001E83E0(Obj_001E83E0 *arg0);
+
+void func_001F47B0(int arg0);
+
+void func_002223E0(s32 *arg0, s32 arg1);
+
 void func_001E7D20(Obj_001E7D20 *arg0, s32 arg1, s32 arg2)
 {
     s32 v;
@@ -194,7 +212,46 @@ void func_001E8150(s32 *arg0, s32 arg1)
     func_001E8BC0(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8270);
+// like func_001E8700, for an object whose bones draw the things they carry: unk_48 of each bone's object at unk_E0 is called
+void func_001E8270(s32 *arg0, s32 arg1)
+{
+    Elem_001E8270 *bone;
+    s32 flags = *arg0;
+
+    void * clump = (void *) arg0[0x38 / 4];
+    s32 fog = 1;
+    u32 i;
+
+    if (flags & 0x400003) {
+        return;
+    }
+    if (clump == 0) {
+        return;
+    }
+    func_001E8C60(arg0);
+    if (!(D_00523AFC & 0x80) || (*arg0 & 0x10)) {
+        fog = 0;
+    }
+    func_001E8E20(arg0, fog, arg1);
+    if (*arg0 & 0x1000) {
+        func_00302160(1);
+        func_00302178(1);
+    }
+    for (i = 0; i < func_001E83E0((Obj_001E83E0 *)arg0); i++) {
+        bone = func_0016D020(arg0, i);
+        if (bone != 0 && bone->unk_E0 != 0) {
+            bone->unk_E0->unk_48(bone->unk_E0);
+        }
+    }
+    if (*arg0 & 0x1000) {
+        func_00302160(0);
+        func_00302178(0);
+    }
+    if (fog != 0) {
+        D_0052C158(0xE, 0);
+    }
+    func_001E8BC0(arg0);
+}
 
 s32 func_001E83E0(Obj_001E83E0 *arg0)
 {
@@ -208,9 +265,83 @@ s32 func_001E83E0(Obj_001E83E0 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8400);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8580);
+// like func_001E8700, with the clump drawn by func_002223E0 and the strips drawn only when arg1 is 1
+void func_001E8580(s32 *arg0, s32 arg1)
+{
+    void *clump = (void *)arg0[0x38 / 4];
+    void *strips = (void *)arg0[0x3C / 4];
+    s32 fog = 1;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8700);
+    if (*arg0 & 0x400003) {
+        return;
+    }
+    if (clump == 0 && strips == 0) {
+        return;
+    }
+    if (!(D_00523AFC & 0x80) || (*arg0 & 0x10)) {
+        fog = 0;
+    }
+    func_001E8E20(arg0, fog, arg1);
+    if (*arg0 & 0x1000) {
+        func_00302160(1);
+        func_00302178(1);
+    }
+    if (clump != 0) {
+        func_001E8C60(arg0);
+        func_002223E0(arg0, arg1);
+        func_001E8BC0(arg0);
+    }
+    if (strips != 0 && arg1 == 1) {
+        func_001F47B0((int)strips);
+        func_00204E10(strips, arg1);
+    }
+    if (*arg0 & 0x1000) {
+        func_00302160(0);
+        func_00302178(0);
+    }
+    if (fog != 0) {
+        D_0052C158(0xE, 0);
+    }
+}
+
+// draws the object arg0, its clump unk_38 and its strips unk_3C, unless one of the bits 0x400003 hides it; bit 0x1000 sets the
+// values of func_00302160 and func_00302178 for the time of the drawing
+void func_001E8700(s32 *arg0, s32 arg1)
+{
+    void *clump = (void *)arg0[0x38 / 4];
+    void *strips = (void *)arg0[0x3C / 4];
+    s32 fog = 1;
+
+    if (*arg0 & 0x400003) {
+        return;
+    }
+    if (clump == 0 && strips == 0) {
+        return;
+    }
+    if (!(D_00523AFC & 0x80) || (*arg0 & 0x10)) {
+        fog = 0;
+    }
+    func_001E8E20(arg0, fog, arg1);
+    if (*arg0 & 0x1000) {
+        func_00302160(1);
+        func_00302178(1);
+    }
+    if (clump != 0) {
+        func_001E8C60(arg0);
+        func_001E8AF0(arg0, (s32)clump, 0);
+        func_001E8BC0(arg0);
+    }
+    if (strips != 0) {
+        func_00204E10(strips, arg1);
+    }
+    if (*arg0 & 0x1000) {
+        func_00302160(0);
+        func_00302178(0);
+    }
+    if (fog != 0) {
+        D_0052C158(0xE, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8870);
 

@@ -155,6 +155,20 @@ void func_003110A0(s32 arg0);
 
 void func_003116A0(void);
 
+int func_002E6C08(void *);
+
+/* sets the drawing states 1, 6 and 8 to 0 */
+static inline void inline_00221C20(void)
+{
+    void (**const set)(s32, s32) = &D_0052C158;
+
+    (*set)(1, 0);
+    (*set)(6, 0);
+    (*set)(8, 0);
+}
+
+void *func_00221D60(void *arg0);
+
 /* sets a vertex's colour */
 static inline void inline_00221390_2(Obj24_00221390 *vert, const Obj4_00221390 *src)
 {
@@ -375,7 +389,32 @@ Obj_00221390 *func_00221390(Obj_00221390 *arg0)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00220FE0", func_00221C20);
+// draws the bones of the atomic arg0 as lines, in the colour D_003D7AA0 when it is the chosen one, D_005279F0, and in
+// D_003D7A98 when it is not
+Obj_00221390 *func_00221C20(Obj_00221390 *arg0)
+{
+    void *frame;
+
+    if (arg0->unk_18) {
+        frame = (void *)func_002E6C08(arg0->unk_4);
+        if (frame) {
+            if (D_005279F0 != arg0) {
+                D_005279F8.unk_0 = D_003D7A98.unk_0;
+                D_005279F8.unk_1 = D_003D7A98.unk_1;
+                D_005279F8.unk_2 = D_003D7A98.unk_2;
+                D_005279F8.unk_3 = D_003D7A98.unk_3;
+            } else {
+                D_005279F8.unk_0 = D_003D7AA0.unk_0;
+                D_005279F8.unk_1 = D_003D7AA0.unk_1;
+                D_005279F8.unk_2 = D_003D7AA0.unk_2;
+                D_005279F8.unk_3 = D_003D7AA0.unk_3;
+            }
+            inline_00221C20();
+            func_002E6908(frame, func_00221D60, 0);
+        }
+    }
+    return arg0;
+}
 
 void *func_00221D60(void *arg0)
 {

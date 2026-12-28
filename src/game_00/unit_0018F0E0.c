@@ -285,6 +285,7 @@ s32 func_00191CE0(Obj_00191CE0 *arg0, s32 arg1)
     f32 place[3];
     f32 origin[3];
     f32 speed;
+
     double scale;
 
     if (arg1 != 0) {
@@ -339,87 +340,87 @@ s32 func_00191CE0(Obj_00191CE0 *arg0, s32 arg1)
     }
     switch (arg0->unk_8) {
     case 0: {
-        Node_00191CE0 *node;
-        Elem_00191CE0 *blade;
+            Node_00191CE0 *node;
+            Elem_00191CE0 *blade;
 
-        arg0->unk_30 = memory = func_0020F180(D_00522DB0, arg0->unk_38 * 0x18 * arg0->unk_3A);
-        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
-            blade->unk_4C = func_0017A820(&memory, arg0->unk_3A * 0xC);
-            blade->unk_50 = func_0017A820(&memory, arg0->unk_3A * 0xC);
+            arg0->unk_30 = memory = func_0020F180(D_00522DB0, arg0->unk_38 * 0x18 * arg0->unk_3A);
+            for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+                blade->unk_4C = func_0017A820(&memory, arg0->unk_3A * 0xC);
+                blade->unk_50 = func_0017A820(&memory, arg0->unk_3A * 0xC);
+            }
+            arg0->unk_8 = 1;
         }
-        arg0->unk_8 = 1;
-    }
         /* fall through */
     case 1: {
-        Elem_00191CE0 *blade;
-        Node_00191CE0 *node;
-
-        if (arg0->unk_56 == 0) {
             Elem_00191CE0 *blade;
             Node_00191CE0 *node;
 
-            if (arg0->unk_0 & 0x200) {
-                if (arg0->unk_24 != 0) {
-                    speed = func_001A47A0(arg0->unk_24);
-                    if (speed == 0.0f) {
-                        speed = 0.0001f;
-                    }
-                    scale = 1.0 / speed;
-                    arg0->unk_3E = arg0->unk_3E * scale;
-                    arg0->unk_40 = arg0->unk_40 * scale;
-                }
-            }
-            for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
-                func_0015F060(blade->unk_1C, arg0->unk_34, blade->unk_10);
-                func_0015F060(blade->unk_28, arg0->unk_34, blade->unk_10);
-                func_0015D130(blade->unk_4C, blade->unk_1C);
-                func_0015D130(blade->unk_50, blade->unk_28);
-            }
-            arg0->unk_56++;
-        }
-        func_0015D130(origin, arg0->unk_34[3]);
-        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
-            func_0015F060(place, arg0->unk_34, blade->unk_10);
-            func_00165EA0(step, place, origin);
-            func_00165E40(way, step);
-            func_0016CFD0(step, way, blade->unk_54);
-            func_0015D130(blade->unk_34, blade->unk_1C);
-            func_0015D130(blade->unk_40, blade->unk_28);
-            func_0015D130(blade->unk_1C, place);
-            func_0016E9E0(blade->unk_28, step, place);
-        }
-        if (--arg0->unk_3E <= 0) {
-            arg0->unk_56 = 0;
-            arg0->unk_8 = 2;
-        }
-        break;
-    }
-    case 2: {
-        Elem_00191CE0 *blade;
-        Node_00191CE0 *node;
+            if (arg0->unk_56 == 0) {
+                Elem_00191CE0 *blade;
+                Node_00191CE0 *node;
 
-        func_00191940(arg0);
-        func_0015D130(origin, arg0->unk_34[3]);
-        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
-            func_0015F060(place, arg0->unk_34, blade->unk_10);
-            func_00165EA0(step, place, origin);
-            func_00165E40(way, step);
-            func_0016CFD0(step, way, blade->unk_54);
-            func_0015D130(blade->unk_34, blade->unk_1C);
-            func_0015D130(blade->unk_40, blade->unk_28);
-            func_0015D130(blade->unk_1C, place);
-            func_0016E9E0(blade->unk_28, step, place);
-        }
-        if (arg0->unk_40 > -1) {
-            arg0->unk_40--;
-        }
-        if (arg0->unk_40 == 0 || *arg0->unk_44 != 0) {
-            arg0->unk_8 = 0xEF;
-        }
-        if (arg0->unk_8 == 2) {
+                if (arg0->unk_0 & 0x200) {
+                    if (arg0->unk_24 != 0) {
+                        speed = func_001A47A0(arg0->unk_24);
+                        if (speed == 0.0f) {
+                            speed = 0.0001f;
+                        }
+                        scale = 1.0 / speed;
+                        arg0->unk_3E = arg0->unk_3E * scale;
+                        arg0->unk_40 = arg0->unk_40 * scale;
+                    }
+                }
+                for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+                    func_0015F060(blade->unk_1C, arg0->unk_34, blade->unk_10);
+                    func_0015F060(blade->unk_28, arg0->unk_34, blade->unk_10);
+                    func_0015D130(blade->unk_4C, blade->unk_1C);
+                    func_0015D130(blade->unk_50, blade->unk_28);
+                }
+                arg0->unk_56++;
+            }
+            func_0015D130(origin, arg0->unk_34[3]);
+            for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+                func_0015F060(place, arg0->unk_34, blade->unk_10);
+                func_00165EA0(step, place, origin);
+                func_00165E40(way, step);
+                func_0016CFD0(step, way, blade->unk_54);
+                func_0015D130(blade->unk_34, blade->unk_1C);
+                func_0015D130(blade->unk_40, blade->unk_28);
+                func_0015D130(blade->unk_1C, place);
+                func_0016E9E0(blade->unk_28, step, place);
+            }
+            if (--arg0->unk_3E <= 0) {
+                arg0->unk_56 = 0;
+                arg0->unk_8 = 2;
+            }
             break;
         }
-    }
+    case 2: {
+            Elem_00191CE0 *blade;
+            Node_00191CE0 *node;
+
+            func_00191940(arg0);
+            func_0015D130(origin, arg0->unk_34[3]);
+            for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+                func_0015F060(place, arg0->unk_34, blade->unk_10);
+                func_00165EA0(step, place, origin);
+                func_00165E40(way, step);
+                func_0016CFD0(step, way, blade->unk_54);
+                func_0015D130(blade->unk_34, blade->unk_1C);
+                func_0015D130(blade->unk_40, blade->unk_28);
+                func_0015D130(blade->unk_1C, place);
+                func_0016E9E0(blade->unk_28, step, place);
+            }
+            if (arg0->unk_40 > -1) {
+                arg0->unk_40--;
+            }
+            if (arg0->unk_40 == 0 || *arg0->unk_44 != 0) {
+                arg0->unk_8 = 0xEF;
+            }
+            if (arg0->unk_8 == 2) {
+                break;
+            }
+        }
         /* fall through */
     case 0xEF:
         arg0->unk_8 = 0xF0;

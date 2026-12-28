@@ -318,6 +318,7 @@ void func_001AE3A0(Obj_001AE2F0 *p)
 {
     Obj_001AE2F0_2 *s = &p->unk_184;
     int i;
+
     for (i = 0; i < 0x40; i++) {
         if (!p->field_44[i])
             break;
