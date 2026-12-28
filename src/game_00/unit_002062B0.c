@@ -109,9 +109,82 @@ void func_002062F0(s32 arg0, s32 arg1)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00206300);
+/* Looks the file name up on the disc and puts what the search finds into file, again and again until the drive reports no
+   error; returns the file's length rounded up to whole 2048-byte sectors. */
+s32 func_00206300(char *name, Obj24 *file)
+{
+    char path[256];
+    s32 missed;
+    s32 failed;
+    s32 n;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00206430);
+    func_00206AA0(path, name);
+    missed = 0;
+    failed = 0;
+    for (;;) {
+        if (func_00353FD0(file, path) == 0) {
+            if (missed == 0) {
+                missed = 1;
+            }
+            func_00206A10(1);
+            continue;
+        }
+        n = func_00206A80(file->unk_4);
+        if (sceCdGetError() == 0) {
+            break;
+        }
+        if (failed == 0) {
+            failed = 1;
+        }
+        while (!sceCdStandby()) {
+            func_00206A10(1);
+        }
+        while (sceCdSync(1)) {
+            func_00206A10(1);
+        }
+        sceCdDiskReady(0);
+    }
+    return n << 11;
+}
+
+/* Returns the length of the file name rounded up to whole 2048-byte sectors, or searches for ever when the disc does not
+   hold it; the search starts again after every error of the drive. */
+s32 func_00206430(char *name)
+{
+    char path[256];
+    Obj24 file;
+    s32 missed;
+    s32 failed;
+    s32 n;
+
+    func_00206AA0(path, name);
+    missed = 0;
+    failed = 0;
+    for (;;) {
+        if (func_00353FD0(&file, path) == 0) {
+            if (missed == 0) {
+                missed = 1;
+            }
+            func_00206A10(1);
+            continue;
+        }
+        n = func_00206A80(file.unk_4);
+        if (sceCdGetError() == 0) {
+            break;
+        }
+        if (failed == 0) {
+            failed = 1;
+        }
+        while (!sceCdStandby()) {
+            func_00206A10(1);
+        }
+        while (sceCdSync(1)) {
+            func_00206A10(1);
+        }
+        sceCdDiskReady(0);
+    }
+    return n << 11;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002062B0", func_00206550);
 

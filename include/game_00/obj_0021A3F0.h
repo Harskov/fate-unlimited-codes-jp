@@ -8,7 +8,8 @@ typedef struct Sub_0021A3F0 {
 } Sub_0021A3F0;
 
 typedef struct Obj_0021A3F0 {
-    u8 pad_0[8];
+    u8 pad_0[4];
+    /* 0x04 */ s32 unk_4;
     /* 0x08 */ s32 unk_8;
     u8 pad_C[4];
     /* 0x10 */ Sub_0021A3F0 unk_10;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game_00/obj_0019D1E0.h"
 #include "game_00/arr220.h"
+#include "libc.h"
 
 typedef struct Obj_001D7310 {
     u8 unk_0[0x88];
@@ -193,6 +194,121 @@ s32 func_001E1920(void *, void *);
 f32 func_00167D10(f32 *, f32 *);
 
 void func_001CA920(void *);
+
+typedef struct Sub_001D9B10 {
+    /* 0x000 */ u8 unk_0[0x20];
+    /* 0x020 */ u8 unk_20[0x114];
+    /* 0x134 */ f32 unk_134[3];
+    /* 0x140 */ f32 unk_140[3];
+} Sub_001D9B10;
+
+typedef struct Obj_001D9B10 {
+    /* 0x000 */ u8 unk_0[0x14];
+    /* 0x014 */ s32 unk_14;
+    /* 0x018 */ s32 unk_18;
+    /* 0x01C */ s32 unk_1C;
+    /* 0x020 */ u8 unk_20[8];
+    /* 0x028 */ s32 unk_28;
+    /* 0x02C */ u8 unk_2C[8];
+    /* 0x034 */ void *unk_34;
+    /* 0x038 */ u8 unk_38[0x1C];
+    /* 0x054 */ f32 unk_54;
+    /* 0x058 */ f32 unk_58;
+    /* 0x05C */ f32 unk_5C;
+    /* 0x060 */ f32 unk_60;
+    /* 0x064 */ s32 unk_64;
+    /* 0x068 */ u8 unk_68[4];
+    /* 0x06C */ f32 unk_6C;
+    /* 0x070 */ u8 unk_70[0x1C];
+    /* 0x08C */ s32 unk_8C;
+    /* 0x090 */ u8 unk_90[0xC0];
+    /* 0x150 */ s32 unk_150;
+    /* 0x154 */ u8 unk_154[0xC];
+    /* 0x160 */ s32 unk_160;
+    /* 0x164 */ u8 unk_164[0xC];
+    /* 0x170 */ s32 unk_170;
+    /* 0x174 */ u8 unk_174[0x1F8];
+    /* 0x36C */ s32 unk_36C;
+    /* 0x370 */ u8 unk_370[0x64];
+    /* 0x3D4 */ s32 unk_3D4;
+    /* 0x3D8 */ u8 unk_3D8[0x6F0];
+    /* 0xAC8 */ Sub_001D9B10 *unk_AC8;
+} Obj_001D9B10;
+
+typedef struct Node_001D9B10 {
+    /* 0x0 */ Obj_001D9B10 *unk_0;
+    /* 0x4 */ u8 unk_4[4];
+    /* 0x8 */ struct Node_001D9B10 *unk_8;
+} Node_001D9B10;
+
+typedef struct Ctx_001D9B10 {
+    /* 0x0000 */ u8 unk_0[0x1E4];
+    /* 0x01E4 */ s32 unk_1E4;
+    /* 0x01E8 */ u8 unk_1E8[0x2200];
+    /* 0x23E8 */ Node_001D9B10 *unk_23E8;
+} Ctx_001D9B10;
+
+typedef struct Elem_001D9B10 {
+    /* 0x00 */ u8 unk_0[0x2C];
+} Elem_001D9B10;
+
+typedef struct Rec_001D9B10 {
+    /* 0x000 */ u8 unk_0[0x1E4];
+    /* 0x1E4 */ s32 unk_1E4;
+    /* 0x1E8 */ u8 unk_1E8[0xA28];
+    /* 0xC10 */ s32 unk_C10;
+    /* 0xC14 */ u8 unk_C14[0x10];
+    /* 0xC24 */ s32 unk_C24;
+    /* 0xC28 */ u8 unk_C28[0x10];
+    /* 0xC38 */ s32 unk_C38;
+    /* 0xC3C */ u8 unk_C3C[0xC4];
+    /* 0xD00 */ s32 unk_D00;
+    /* 0xD04 */ u8 unk_D04[0xC];
+    /* 0xD10 */ s32 unk_D10;
+    /* 0xD14 */ u8 unk_D14[0x210];
+    /* 0xF24 */ s32 unk_F24;
+    /* 0xF28 */ u8 unk_F28[4];
+    /* 0xF2C */ Elem_001D9B10 unk_F2C[1];
+} Rec_001D9B10;
+
+typedef struct Item_001D9B10 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ f32 unk_4[3];
+    /* 0x10 */ f32 unk_10[3];
+    /* 0x1C */ u8 unk_1C[4];
+} Item_001D9B10;
+
+extern s32 D_0051D8A0;
+
+void func_0015F050(f32 *);
+
+void func_00165EF0(void *, s32, f32 *, f32 *, void *, s32, s32, s32);
+
+void func_0016CFD0(f32 *, f32 *, f32);
+
+void func_0016E9E0(f32 *, f32 *, f32 *);
+
+s32 func_001CAC30(void *, void *);
+
+void func_001CAFB0(void *, void *, s32);
+
+void func_001CB090(void *, void *, s32);
+
+s32 func_001CB1F0(void *, void *, s32);
+
+s32 func_001CB760(Item_001D9B10 *, void *, void *, void *, s32, s32);
+
+void func_001CBC70(void *);
+
+void func_001DECA0(Sub_001D9B10 *);
+
+void func_0020CF00(f32 *, s32, void *);
+
+void func_001D7330(Obj_001D9B10 *, Ctx_001D9B10 *, Rec_001D9B10 *, f32 *, f32 *);
+
+void func_001D7940(Obj_001D9B10 *, void *, s32, void *);
+
+f32 func_0020E570(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001D6EA0);
 
@@ -390,9 +506,304 @@ s32 func_001D9AE0(Obj_001D9AE0 *arg0)
     return arg0->unk_AA4 > 0 && !(arg0->flags & 0x80000000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001D9B10);
+// tests the attack arg1 against every flying object in the list of arg0: the places where the two touch give one middle
+// point and a direction for the spark, and func_001CAC30 says which of the two attacks ends, 2 and 3 being the object's
+s32 func_001D9B10(Ctx_001D9B10 *arg0, Rec_001D9B10 *arg1)
+{
+    f32 middle[3];
+    f32 way[3];
+    f32 sum[3];
+    Item_001D9B10 touches[16];
+    s32 hits[16];
+    Node_001D9B10 *node;
+    Obj_001D9B10 *o;
+    s32 count;
+    s32 found;
+    s32 winner;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DA0C0);
+    if (D_0051D8A0 & 0x400) {
+        return 0;
+    }
+    if (D_0051D8A0 & 8) {
+        return 0;
+    }
+    if (arg1->unk_C38 & 0x20) {
+        return 0;
+    }
+    for (node = arg0->unk_23E8; (o = node->unk_0) != (Obj_001D9B10 *)1; node = node->unk_8) {
+        if (func_001D9AE0((Obj_001D9AE0 *)o) == 1) {
+            continue;
+        }
+        if (o->unk_3D4 > 0) {
+            continue;
+        }
+        if (o->unk_1C & 0x40000) {
+            continue;
+        }
+        if (!(o->unk_14 & 0x400000)) {
+            continue;
+        }
+        if (o->unk_8C & 0x10000) {
+            continue;
+        }
+        if (o->unk_1C & 0x80000000) {
+            continue;
+        }
+        if (o->unk_64 & 8) {
+            continue;
+        }
+        if (o->unk_6C <= -1.0f) {
+            continue;
+        }
+        if (!(arg1->unk_C10 & 1)) {
+            continue;
+        }
+        if (o->unk_28 == 3) {
+            func_001DECA0(o->unk_AC8);
+        }
+        memset(touches, 0, sizeof(touches));
+        count = 0;
+        for (i = 0; i < arg1->unk_F24; i++) {
+            switch (o->unk_36C) {
+            case 1:
+                hits[i] = func_001CB760(&touches[i], &o->unk_64, &arg1->unk_F2C[i], arg1, 0, 0x8000);
+                break;
+            case 2:
+                hits[i] = func_001CB760(&touches[i], &o->unk_64, &arg1->unk_F2C[i], arg1, 0, 0x100);
+                break;
+            }
+            if (hits[i] != 0) {
+                count++;
+            }
+        }
+        if (count <= 0) {
+            continue;
+        }
+        func_0015F050(sum);
+        for (i = 0; i < 16; i++) {
+            if (hits[i] != 0) {
+                func_0016E9E0(sum, sum, touches[i].unk_4);
+            }
+        }
+        func_0016CFD0(middle, sum, 1.0f / (f32)count);
+        found = 0;
+        for (i = 0; i < 11; i++) {
+            if (hits[i] != 0 && (touches[i].unk_10[0] || touches[i].unk_10[1] || touches[i].unk_10[2])) {
+                func_0015D130(way, (s32)touches[i].unk_10);
+                found = 1;
+                break;
+            }
+        }
+        if (found == 0) {
+            func_0020CF00(way, 2, o->unk_AC8->unk_20);
+            func_00165E40(way, way);
+        }
+        func_0015D130(o->unk_AC8->unk_134, (s32)middle);
+        func_0015D130(o->unk_AC8->unk_140, (s32)way);
+        winner = func_001CAC30(&o->unk_64, &arg1->unk_C10);
+        if (o->unk_14 & 0x40000000) {
+            winner = 2;
+        }
+        switch (winner) {
+        case 0:
+            break;
+        case 1:
+            if (func_001CB1F0(&o->unk_64, arg1, 0) != 0) {
+                func_001CAFB0(&o->unk_64, arg1, 0);
+                func_00165EF0(o->unk_34, 0, middle, way, &o->unk_64, o->unk_160, o->unk_170, 0);
+            }
+            func_001CB090(&arg1->unk_C10, o, 1);
+            break;
+        case 2:
+            func_001D8E50((Obj_001D8E50 *)o, 0x102);
+            o->unk_1C |= 0x80000000;
+            if (func_001CB1F0(&arg1->unk_C10, o, 1) != 0) {
+                func_001CAFB0(&arg1->unk_C10, o, 1);
+                func_00165EF0(arg1, 0, middle, way, &arg1->unk_C10, arg1->unk_D00, arg1->unk_D10, 0);
+            }
+            func_001CBC70(&o->unk_64);
+            break;
+        case 3:
+            func_001D8E50((Obj_001D8E50 *)o, 0x108);
+            o->unk_1C |= 0x80000000;
+            if (func_001CB1F0(&arg1->unk_C10, o, 1) != 0) {
+                func_001CAFB0(&arg1->unk_C10, o, 1);
+                func_00165EF0(arg1, 0, middle, way, &arg1->unk_C10, arg1->unk_D00, arg1->unk_D10, 0);
+            }
+            func_001CBC70(&o->unk_64);
+            break;
+        }
+        if (arg1->unk_C24 > 1) {
+            func_001CAFB0(&arg1->unk_C10, arg0, 0);
+        } else {
+            func_001CBC70(&arg1->unk_C10);
+            arg1->unk_1E4 |= 0x10000000;
+        }
+    }
+    return 0;
+}
+
+// tests the attack arg1 against every solid object in the list of arg0, as func_001D9B10 does for the ones that fly by:
+// where the two touch, func_001CAC30 says whether the object is hit, the attack ends or both do. An object that is hit
+// slows down, and when it has lost more than unk_60 of its speed it ends
+s32 func_001DA0C0(Ctx_001D9B10 *arg0, Rec_001D9B10 *arg1)
+{
+    f32 middle[3];
+    f32 way[3];
+    f32 sum[3];
+    Item_001D9B10 touches[16];
+    s32 hits[16];
+    Node_001D9B10 *node;
+    Obj_001D9B10 *o;
+    s32 count;
+    s32 found;
+    s32 i;
+
+    if (D_0051D8A0 & 0x400) {
+        return 0;
+    }
+    if (D_0051D8A0 & 8) {
+        return 0;
+    }
+    if (!(arg1->unk_C38 & 0x8000)) {
+        return 0;
+    }
+    if (arg1->unk_C38 & 0x20) {
+        return 0;
+    }
+    for (node = arg0->unk_23E8; (o = node->unk_0) != (Obj_001D9B10 *)1; node = node->unk_8) {
+        if (func_001D9AE0((Obj_001D9AE0 *)o) == 1) {
+            continue;
+        }
+        if (o->unk_3D4 > 0) {
+            continue;
+        }
+        if (o->unk_1C & 0x40000) {
+            continue;
+        }
+        if (o->unk_14 & 0x400000) {
+            continue;
+        }
+        if (o->unk_8C & 0x10000) {
+            continue;
+        }
+        if (o->unk_1C & 0x80000000) {
+            continue;
+        }
+        if (o->unk_64 & 8) {
+            continue;
+        }
+        if (o->unk_6C <= -1.0f) {
+            continue;
+        }
+        if (!(arg1->unk_C10 & 1)) {
+            continue;
+        }
+        if (o->unk_18 & 0x4000) {
+            continue;
+        }
+        if (o->unk_28 == 3) {
+            func_001DECA0(o->unk_AC8);
+        }
+        memset(touches, 0, sizeof(touches));
+        count = 0;
+        for (i = 0; i < arg1->unk_F24; i++) {
+            switch (o->unk_36C) {
+            case 1:
+                hits[i] = func_001CB760(&touches[i], &o->unk_64, &arg1->unk_F2C[i], arg1, 0, 0x8000);
+                break;
+            case 2:
+                hits[i] = func_001CB760(&touches[i], &o->unk_64, &arg1->unk_F2C[i], arg1, 0, 0x100);
+                break;
+            }
+            if (hits[i] != 0) {
+                count++;
+            }
+        }
+        if (count <= 0) {
+            continue;
+        }
+        func_0015F050(sum);
+        for (i = 0; i < 16; i++) {
+            if (hits[i] != 0) {
+                func_0016E9E0(sum, sum, touches[i].unk_4);
+            }
+        }
+        func_0016CFD0(middle, sum, 1.0f / (f32)count);
+        found = 0;
+        for (i = 0; i < 11; i++) {
+            if (hits[i] != 0 && (touches[i].unk_10[0] || touches[i].unk_10[1] || touches[i].unk_10[2])) {
+                func_0015D130(way, (s32)touches[i].unk_10);
+                found = 1;
+                break;
+            }
+        }
+        if (found == 0) {
+            func_0020CF00(way, 2, o->unk_AC8->unk_20);
+            func_00165E40(way, way);
+        }
+        func_0015D130(o->unk_AC8->unk_134, (s32)middle);
+        func_0015D130(o->unk_AC8->unk_140, (s32)way);
+        switch (func_001CAC30(&o->unk_64, &arg1->unk_C10)) {
+        case 0:
+            break;
+        case 1:
+            func_001D7940(o, &o->unk_64, 0, &arg1->unk_C10);
+            if (o->unk_60 >= o->unk_5C && o->unk_5C >= 0.0f) {
+                func_001D8E50((Obj_001D8E50 *)o, 2);
+                o->unk_1C |= 0x80000000;
+            }
+            if (o->unk_54 > 0.0f) {
+                o->unk_58 = func_0020E570(o->unk_58, 1.0f, 0.0f, o->unk_54 - 1.0f);
+            }
+            if (func_001CB1F0(&o->unk_64, arg1, 0) != 0) {
+                func_001CAFB0(&o->unk_64, arg1, 0);
+                func_00165EF0(o->unk_34, 0, middle, way, &o->unk_64, o->unk_160, o->unk_170, 0);
+            }
+            func_001CBC70(&arg1->unk_C10);
+            arg1->unk_1E4 |= 0x10000000;
+            break;
+        case 2:
+            func_001D8E50((Obj_001D8E50 *)o, 0x102);
+            o->unk_1C |= 0x80000000;
+            if (func_001CB1F0(&arg1->unk_C10, o, 1) != 0) {
+                func_001CAFB0(&arg1->unk_C10, o, 1);
+                func_00165EF0(arg1, 0, middle, way, &arg1->unk_C10, arg1->unk_D00, arg1->unk_D10, 0);
+            }
+            func_001CBC70(&o->unk_64);
+            break;
+        case 3:
+            if (o->unk_150 == 0xA) {
+                func_001D8E50((Obj_001D8E50 *)o, 8);
+                if (o->unk_54 > 0.0f) {
+                    o->unk_58 = func_0020E570(o->unk_58, 1.0f, 0.0f, o->unk_54 - 1.0f);
+                }
+                if (o->unk_60 >= o->unk_5C && o->unk_5C >= 0.0f) {
+                    func_001D8E50((Obj_001D8E50 *)o, 8);
+                    o->unk_1C |= 0x80000000;
+                } else {
+                    func_001D8E50((Obj_001D8E50 *)o, 0x40);
+                    o->unk_1C |= 0x400;
+                }
+                o->unk_1C |= 0x4000;
+                if (arg0 != 0) {
+                    arg0->unk_1E4 |= 0x8000000;
+                }
+                func_001D7330(o, arg0, arg1, middle, way);
+            } else {
+                func_001D8E50((Obj_001D8E50 *)o, 0x108);
+                o->unk_1C |= 0x80000000;
+                func_001D7330(o, arg0, arg1, middle, way);
+                func_001CBC70(&o->unk_64);
+                func_001CBC70(&arg1->unk_C10);
+                arg1->unk_1E4 |= 0x10000000;
+            }
+            break;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001D6EA0", func_001DA7B0);
 

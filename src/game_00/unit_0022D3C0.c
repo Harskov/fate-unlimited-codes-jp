@@ -89,8 +89,6 @@ extern s32 D_00523DAC;
 
 extern u8 D_004D86D0[];
 
-void func_0022E120();
-
 void func_0015BC20(s32, s32);
 
 void func_0015BC60(s32);
@@ -153,9 +151,57 @@ void func_002D4AF0(void *, s32);
 
 s32 func_0037E710(s32, s32);
 
+typedef struct Sub_0022E120 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ void **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_0022E120;
+
+typedef struct Obj_0022E120 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_0022E120 *unk_18;
+} Obj_0022E120;
+
+void func_0020F230(s32 *, void *);
+
+void func_0026A918(void *, void **, void **);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022D3C0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0022D3C0", func_0022E120);
+// frees the two texture matrices of every material with the effect 5 or 6 that no animation moves, and clears them there
+Obj_0022E120 *func_0022E120(Obj_0022E120 *arg0)
+{
+    Sub_0022E120 *geo = arg0->unk_18;
+    void *mat;
+    void *base[4]; /* the length is a guess: only the first is read */
+    void *dual[4];
+    s32 count;
+    s32 i;
+
+    if (geo == 0) {
+        return arg0;
+    }
+    count = geo->unk_24;
+    for (i = 0; i < count; i++) {
+        mat = geo->unk_20[i];
+        if (func_002ADB48(mat) == 0) {
+            switch (func_0026A1E8(mat)) {
+            case 5:
+            case 6:
+                func_0026A918(mat, base, dual);
+                if (base[0] != 0) {
+                    func_0020F230(D_00522DB0, base[0]);
+                }
+                if (dual[0] != 0) {
+                    func_0020F230(D_00522DB0, dual[0]);
+                }
+                func_0026A8C0(mat, 0, 0);
+                break;
+            }
+        }
+    }
+    return arg0;
+}
 
 // for each entry of the list at +0x18 the check rejects, kind 5 gets one fresh 0x40-byte
 // block and kind 6 two, each cleared with 1.0 at words 0 and 5, handed to func_0026A8C0
@@ -385,7 +431,7 @@ u32 *func_0022E400(Obj_0022E400 *arg0, Obj_00225730 *arg1, u32 *pc)
         o = (Obj_0022E400_2 *)a->i0;
         if (o != 0) {
             if (o->flags & 2) {
-                func_002B1E28(o->unk_8->unk_38, func_0022E120, 0);
+                func_002B1E28(o->unk_8->unk_38, (void (*)())func_0022E120, 0);
             }
             func_001787E0(o);
         }

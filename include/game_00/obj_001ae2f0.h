@@ -8,6 +8,11 @@ typedef struct Node {
     int field_38;
 } Node;
 
+typedef struct Sub_001AE2F0 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ void *unk_4;
+} Sub_001AE2F0;
+
 typedef struct Obj_001AE2F0_2 {
     /* 0x00 */ int field_0;
     /* 0x04 */ int field_4;
@@ -18,8 +23,8 @@ typedef struct Obj_001AE2F0_2 {
     /* 0x18 */ int field_18;
     /* 0x1C */ int field_1C;
     /* 0x20 */ int field_20;
-    /* 0x24 */ char field_24[8];
-    /* 0x2C */ char field_2C[8];
+    /* 0x24 */ Sub_001AE2F0 field_24;
+    /* 0x2C */ Sub_001AE2F0 field_2C;
     /* 0x34 */ unsigned char pad[0x8];
     /* 0x3C */ int field_3C;
 } Obj_001AE2F0_2;

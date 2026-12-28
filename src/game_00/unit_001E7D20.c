@@ -104,6 +104,18 @@ s32 func_001E8DE0(s32 arg0, Obj_001E8DE0 *arg1);
 
 void func_002C4200(s32, s32);
 
+void func_001E8870(s32 *);
+
+s32 func_00302160(s32 arg0);
+
+s32 func_00302178(s32 arg0);
+
+void func_001E8BC0(s32 *arg0);
+
+void func_001E8C60(s32 *arg0);
+
+void func_001E8E20(s32 *arg0, s32 arg1, s32 arg2);
+
 void func_001E7D20(Obj_001E7D20 *arg0, s32 arg1, s32 arg2)
 {
     s32 v;
@@ -150,7 +162,37 @@ void func_001E7F00(Obj_001E7F00 *arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E7FA0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8150);
+// draws the object arg0 unless one of the bits 0x400003 hides it or it has no model; bit 0x1000 switches the two states of
+// func_00302160 and func_00302178 on while it is drawn
+void func_001E8150(s32 *arg0, s32 arg1)
+{
+    s32 lit = 1;
+
+    if (arg0[0] & 0x400003) {
+        return;
+    }
+    if (arg0[0xE] == 0) {
+        return;
+    }
+    func_001E8C60(arg0);
+    if (!(D_00523AFC & 0x80) || (arg0[0] & 0x10)) {
+        lit = 0;
+    }
+    func_001E8E20(arg0, lit, arg1);
+    if (arg0[0] & 0x1000) {
+        func_00302160(1);
+        func_00302178(1);
+    }
+    func_001E8870(arg0);
+    if (arg0[0] & 0x1000) {
+        func_00302160(0);
+        func_00302178(0);
+    }
+    if (lit != 0) {
+        D_0052C158(0xE, 0);
+    }
+    func_001E8BC0(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E7D20", func_001E8270);
 

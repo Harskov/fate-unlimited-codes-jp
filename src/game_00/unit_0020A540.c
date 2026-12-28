@@ -149,6 +149,110 @@ void func_0020B8E0(f32 *, void *);
 
 void func_0020BC10(f32 *arg0, f32 *arg1);
 
+extern s32 D_003DFE20[];
+
+extern s32 D_003DFEA8[];
+
+extern s32 D_003DFEC0[];
+
+extern s32 D_003DFED8[];
+
+extern s32 D_003DFF60[];
+
+extern s32 D_003DFFE8[];
+
+extern s32 D_003E0000[];
+
+extern s32 D_003E0290[];
+
+extern s32 D_003E0318[];
+
+extern s32 D_003E03A0[];
+
+extern s32 D_003E03B8[];
+
+extern s32 D_003E03D0[];
+
+extern s32 D_003E03E8[];
+
+extern s32 D_003E0420[];
+
+extern s32 D_003E04A8[];
+
+extern s32 D_003E0530[];
+
+extern s32 D_003E05B8[];
+
+extern s32 D_003E0640[];
+
+extern s32 D_003E0658[];
+
+extern s32 D_004B42C0[];
+
+extern s32 D_004B4348[];
+
+extern s32 D_004B4360[];
+
+extern s32 D_004B4388[];
+
+extern s32 D_004B4410[];
+
+extern s32 D_0050907C;
+
+extern u64 D_00522D60;
+
+s32 AddIntcHandler(s32, int (*)(int), s32);
+
+s32 EnableIntc(s32);
+
+s32 func_001F88C0(void);
+
+int func_001F91D0(void);
+
+int func_0020A4E0(int cause);
+
+s32 func_0025EBB8(void);
+
+s32 func_00268460(void);
+
+s32 func_00269AB0(void);
+
+s32 func_0026B318(s32);
+
+s32 func_0027D728(void);
+
+s32 func_0029E1C0(void);
+
+s32 func_002A1D28(void);
+
+s32 func_002A9C20(void);
+
+s32 func_002AB110(void);
+
+s32 func_002AD658(void);
+
+s32 func_002C2088(void);
+
+s32 func_002D0630(void);
+
+void func_002D3E98(void);
+
+s32 func_002E5B50(s32 *);
+
+s32 func_002E5CA0(s32 *, s32, s32);
+
+void func_002F6ED0(s32, s32, s32);
+
+void func_0020AD60(void);
+
+void func_0020AF60(void);
+
+void func_0020B280(void);
+
+void func_0020B5A0(void);
+
+void func_0020B5B0(void);
+
 // fills the four handler slots with the timer-0 callbacks and returns the first slot's address
 s32 *func_0020A540(void)
 {
@@ -198,7 +302,267 @@ void func_0020A650(void)
     func_002E5E40();
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0020A540", func_0020A690);
+// starts the graphics library: counts bus cycles in timer 0, registers the microprograms of the drawing pipelines under
+// the numbers 0x1001 to 0x11014 and attaches every plugin the game uses; a step that fails stops the program
+void func_0020A690(void)
+{
+    s32 device;
+    Obj_0020AD60 obj0;
+    Obj_0020AD60 obj1;
+    Obj_0020AD60 obj2;
+    Obj_0020AD60 obj3;
+    Obj_0020AD60 obj4;
+    Obj_0020AD60 obj5;
+    Obj_0020AD60 obj6;
+    Obj_0020AD60 obj7;
+    Obj_0020AD60 obj8;
+    Obj_0020AD60 obj9;
+    Obj_0020AD60 obj10;
+    Obj_0020AD60 obj11;
+    Obj_0020AD60 obj12;
+    Obj_0020AD60 obj13;
+    Obj_0020AD60 obj14;
+    Obj_0020AD60 obj15;
+    Obj_0020AD60 obj16;
+    Obj_0020AD60 obj17;
+    Obj_0020AD60 obj18;
+    Obj_0020AD60 obj19;
+    Obj_0020AD60 obj20;
+    Obj_0020AD60 obj21;
+    Obj_0020AD60 obj22;
+    Obj_0020AD60 obj23;
+
+    gHandlerId = AddIntcHandler(9, func_0020A4E0, 0);
+    D_00522D60 = 0;
+    *(volatile u32 *)0x10000000 = 0;
+    *(volatile u32 *)0x10000020 = 0;
+    *(volatile u32 *)0x10000030 = 0;
+    *(volatile u32 *)0x10000010 = 0x281;
+    EnableIntc(9);
+    D_0050907C = 0x4000;
+    func_002F6ED0(0x200000, 0x800, 0);
+    if (func_002E5CA0(func_0020A540(), 0, 0x4000) == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_0026B318(0x42) == 0) {
+        *(s64 *)1 = 0;
+    }
+
+    obj0.unk_0 = D_003DFE20;
+    obj0.unk_4 = 0;
+    obj0.unk_10 = 0;
+    obj0.unk_8 = 0x1001;
+    obj0.unk_C = 1;
+    func_0026B3F8(&obj0);
+
+    obj1.unk_0 = D_003DFEA8;
+    obj1.unk_10 = 0;
+    obj1.unk_8 = 0x1002;
+    obj1.unk_C = 2;
+    obj1.unk_4 = 0x1001;
+    func_0026B3F8(&obj1);
+
+    obj2.unk_0 = D_003DFEC0;
+    obj2.unk_10 = 0;
+    obj2.unk_8 = 0x1003;
+    obj2.unk_C = 2;
+    obj2.unk_4 = 0x1001;
+    func_0026B3F8(&obj2);
+
+    obj3.unk_0 = D_003DFED8;
+    obj3.unk_4 = 0;
+    obj3.unk_10 = 0;
+    obj3.unk_8 = 4;
+    obj3.unk_C = 1;
+    func_0026B3F8(&obj3);
+
+    obj4.unk_0 = D_003DFF60;
+    obj4.unk_4 = 0;
+    obj4.unk_10 = 0;
+    obj4.unk_8 = 5;
+    obj4.unk_C = 1;
+    func_0026B3F8(&obj4);
+
+    obj5.unk_0 = D_003DFFE8;
+    obj5.unk_10 = 0;
+    obj5.unk_8 = 6;
+    obj5.unk_C = 2;
+    obj5.unk_4 = 4;
+    func_0026B3F8(&obj5);
+
+    obj6.unk_0 = D_003E0000;
+    obj6.unk_10 = 0;
+    obj6.unk_8 = 7;
+    obj6.unk_C = 2;
+    obj6.unk_4 = 5;
+    func_0026B3F8(&obj6);
+
+    obj7.unk_0 = D_003E0290;
+    obj7.unk_4 = 0;
+    obj7.unk_10 = 0;
+    obj7.unk_8 = 0x1100B;
+    obj7.unk_C = 1;
+    func_0026B3F8(&obj7);
+
+    obj8.unk_0 = D_003E0318;
+    obj8.unk_4 = 0;
+    obj8.unk_10 = 0;
+    obj8.unk_8 = 0x1100C;
+    obj8.unk_C = 1;
+    func_0026B3F8(&obj8);
+
+    obj9.unk_0 = D_003E03A0;
+    obj9.unk_10 = 0;
+    obj9.unk_8 = 0x1100D;
+    obj9.unk_C = 2;
+    obj9.unk_4 = 0x1100B;
+    func_0026B3F8(&obj9);
+
+    obj10.unk_0 = D_003E03B8;
+    obj10.unk_10 = 0;
+    obj10.unk_8 = 0x1100E;
+    obj10.unk_C = 2;
+    obj10.unk_4 = 0x1100C;
+    func_0026B3F8(&obj10);
+
+    obj11.unk_0 = D_003E03D0;
+    obj11.unk_10 = 0;
+    obj11.unk_8 = 0x1100F;
+    obj11.unk_C = 2;
+    obj11.unk_4 = 0x1100B;
+    func_0026B3F8(&obj11);
+
+    obj12.unk_0 = D_003E03E8;
+    obj12.unk_10 = 0;
+    obj12.unk_8 = 0x11010;
+    obj12.unk_C = 2;
+    obj12.unk_4 = 0x1100C;
+    func_0026B3F8(&obj12);
+
+    obj13.unk_0 = D_003E0420;
+    obj13.unk_4 = 0;
+    obj13.unk_10 = 0;
+    obj13.unk_8 = 0x11001;
+    obj13.unk_C = 1;
+    func_0026B3F8(&obj13);
+
+    obj14.unk_0 = D_003E04A8;
+    obj14.unk_10 = 0;
+    obj14.unk_8 = 0x11002;
+    obj14.unk_C = 2;
+    obj14.unk_4 = 0x11001;
+    func_0026B3F8(&obj14);
+
+    obj15.unk_0 = D_003E0530;
+    obj15.unk_4 = 0;
+    obj15.unk_10 = 0;
+    obj15.unk_8 = 0x11011;
+    obj15.unk_C = 1;
+    func_0026B3F8(&obj15);
+
+    obj16.unk_0 = D_003E05B8;
+    obj16.unk_4 = 0;
+    obj16.unk_10 = 0;
+    obj16.unk_8 = 0x11012;
+    obj16.unk_C = 1;
+    func_0026B3F8(&obj16);
+
+    obj17.unk_0 = D_003E0640;
+    obj17.unk_10 = 0;
+    obj17.unk_8 = 0x11013;
+    obj17.unk_C = 2;
+    obj17.unk_4 = 0x11011;
+    func_0026B3F8(&obj17);
+
+    obj18.unk_0 = D_003E0658;
+    obj18.unk_10 = 0;
+    obj18.unk_8 = 0x11014;
+    obj18.unk_C = 2;
+    obj18.unk_4 = 0x11012;
+    func_0026B3F8(&obj18);
+
+    obj19.unk_0 = D_004B42C0;
+    obj19.unk_4 = 0;
+    obj19.unk_10 = 0;
+    obj19.unk_8 = 0x11006;
+    obj19.unk_C = 1;
+    func_0026B3F8(&obj19);
+
+    obj20.unk_0 = D_004B4348;
+    obj20.unk_10 = 0;
+    obj20.unk_8 = 0x11007;
+    obj20.unk_C = 2;
+    obj20.unk_4 = 0x11006;
+    func_0026B3F8(&obj20);
+
+    obj21.unk_0 = D_004B4360;
+    obj21.unk_10 = 0;
+    obj21.unk_8 = 0x11008;
+    obj21.unk_C = 2;
+    obj21.unk_4 = 0x11006;
+    func_0026B3F8(&obj21);
+
+    obj22.unk_0 = D_004B4388;
+    obj22.unk_4 = 0;
+    obj22.unk_10 = 0;
+    obj22.unk_8 = 0x11009;
+    obj22.unk_C = 1;
+    func_0026B3F8(&obj22);
+
+    obj23.unk_0 = D_004B4410;
+    obj23.unk_10 = 0;
+    obj23.unk_8 = 0x1100A;
+    obj23.unk_C = 2;
+    obj23.unk_4 = 0x11009;
+    func_0026B3F8(&obj23);
+
+    func_0020B5B0();
+    func_0020B5A0();
+    func_0020AD60();
+    func_0020B280();
+    func_0020AF60();
+    if (func_002D0630() == 0) {
+        *(s64 *)1 = 0;
+    }
+    func_002D3E98();
+    func_001F91D0();
+    func_001F88C0();
+    if (func_002C2088() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_00269AB0() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_0029E1C0() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_002A9C20() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_0027D728() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_0025EBB8() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_002A1D28() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_002AD658() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_002AB110() == 0) {
+        *(s64 *)1 = 0;
+    }
+    if (func_00268460() == 0) {
+        *(s64 *)1 = 0;
+    }
+    device = 0;
+    if (func_002E5B50(&device) == 0) {
+        func_002E5E40();
+        *(s64 *)1 = 0;
+    }
+}
 
 // hands func_0026B3F8 ten stack records in turn, each a data table, a 0x500xx id and a count of 1 or 2
 void func_0020AD60(void)

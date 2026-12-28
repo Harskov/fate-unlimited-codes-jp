@@ -162,6 +162,22 @@ typedef struct Sub_0035AE90 {
     /* 0x10 */ s32 unk_10;
 } Sub_0035AE90;
 
+typedef struct Obj_0035A940 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ f32 unk_10[3];
+    /* 0x1C */ u8 unk_1C[4];
+    /* 0x20 */ f32 unk_20[3];
+    /* 0x2C */ u8 unk_2C[4];
+    /* 0x30 */ f32 unk_30[3];
+    /* 0x3C */ u8 unk_3C[0x64];
+    /* 0xA0 */ f32 unk_A0[4][4];
+    /* 0xE0 */ u8 unk_E0[4];
+    /* 0xE4 */ s8 unk_E4;
+    /* 0xE5 */ u8 unk_E5[0xB];
+} Obj_0035A940;
+
+int func_002E6C10(void *);
+
 s32 func_0035A7B0(s32 arg0, Obj_0035A7B0 *arg1, Sub_0035A7B0 *arg2)
 {
     f32 mat[4][4];
@@ -205,7 +221,45 @@ s32 func_0035A7B0(s32 arg0, Obj_0035A7B0 *arg1, Sub_0035A7B0 *arg2)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035A940);
+// reads where the bone arg2 of the model arg0 stands: its matrix, its place, the scale 1 and its three angles in degrees,
+// taken in the order unk_E4 names; returns 0 when there is no such bone
+s32 func_0035A940(void *arg0, Obj_0035A940 *arg1, s32 arg2)
+{
+    Obj_0035A940 *bone;
+    void *frame;
+    void *matrix;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    if (arg2 < 0 || arg2 >= 0x100) {
+        return 0;
+    }
+    bone = (Obj_0035A940 *)func_0016D020(arg0, arg2);
+    if (bone == 0) {
+        return 0;
+    }
+    frame = (void *)func_00171E40(arg0, arg2);
+    if (frame == 0) {
+        return 0;
+    }
+    matrix = (void *)func_002E6C10(frame);
+    if (matrix == 0) {
+        return 0;
+    }
+    arg1->unk_E4 = bone->unk_E4;
+    func_0020D040(arg1->unk_A0, matrix);
+    func_0015D130(arg1->unk_10, arg1->unk_A0[3]);
+    func_0015EE20(arg1->unk_20, 1.0f, 1.0f, 1.0f);
+    func_0020C7B0(arg1->unk_30, arg1->unk_A0, arg1->unk_E4);
+    arg1->unk_30[0] = (f32)arg1->unk_30[0] * 57.295776f;
+    arg1->unk_30[1] = (f32)arg1->unk_30[1] * 57.295776f;
+    arg1->unk_30[2] = (f32)arg1->unk_30[2] * 57.295776f;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_02/unit_0035A7B0", func_0035AA70);
 
@@ -432,7 +486,7 @@ int func_0035B6B0(Obj_0035B6B0 *h, int i)
     int idx = func_001619C0(h, i);
     if (idx < 0)
         return 0;
-    return func_002E6C10(h->unk_6C[idx].unk_C->unk_C);
+    return func_002E6C10((void *)h->unk_6C[idx].unk_C->unk_C);
 }
 
 // Steps the state word at arg0[0]: state 0 clears arg0[1] and moves to state 1; state 1 walks

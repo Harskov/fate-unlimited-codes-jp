@@ -114,6 +114,10 @@ typedef struct Obj_001AD4C0 {
 
 void func_002B6D08(int arg0, int arg1);
 
+void func_00200650();
+
+int func_002ED6B0();
+
 void func_001AD300(int index)
 {
     Node0051C858 *n;
@@ -307,7 +311,47 @@ void func_001AE340(Obj_001AE2F0 *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001AD300", func_001AE3A0);
+/* Passes each buffer that func_001AE4D0 stored in field_44, field_144 and field_164 to func_00200650 and clears the slot;
+   each list stops at its first empty slot. Then it calls func_002ED6B0 on the second word of the field_24 and field_2C
+   records until that call returns non-zero, and clears the word; probably a wait for the load func_001AE6A0 started. */
+void func_001AE3A0(Obj_001AE2F0 *p)
+{
+    Obj_001AE2F0_2 *s = &p->unk_184;
+    int i;
+    for (i = 0; i < 0x40; i++) {
+        if (!p->field_44[i])
+            break;
+        func_00200650(p->field_44[i]);
+        p->field_44[i] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        if (!p->field_144[i])
+            break;
+        func_00200650(p->field_144[i]);
+        p->field_144[i] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        if (!p->field_164[i])
+            break;
+        func_00200650(p->field_164[i]);
+        p->field_164[i] = 0;
+    }
+
+    if (s->field_24.unk_4) {
+        while (!func_002ED6B0(s->field_24.unk_4)) {
+        }
+
+        s->field_24.unk_4 = 0;
+    }
+    if (s->field_2C.unk_4) {
+        while (!func_002ED6B0(s->field_2C.unk_4)) {
+        }
+
+        s->field_2C.unk_4 = 0;
+    }
+}
 
 void func_001AE4D0(Obj_001AE2F0 *p)
 {
@@ -323,11 +367,11 @@ void func_001AE4D0(Obj_001AE2F0 *p)
     s->field_14 = func_0020E850(0x3C, 0xB4);
     sprintf(buf, gFormat_4FEEA0);
     args[0] = buf;
-    args[1] = s->field_24;
+    args[1] = &s->field_24;
     func_002B1E28((void *)p->field_3C->field_38, (void (*)())func_001AE6A0, args);
     sprintf(buf, gFormat_4FEEA8);
     args[0] = buf;
-    args[1] = s->field_2C;
+    args[1] = &s->field_2C;
     func_002B1E28((void *)p->field_3C->field_38, (void (*)())func_001AE6A0, args);
 
     for (i = 0; i < 0x40; i++) {

@@ -145,6 +145,21 @@ void func_001E6960(void *, void *, void *);
 
 extern s32 D_0051E444;
 
+typedef struct Sub_00249C70 {
+    /* 0x00 */ u8 unk_0[0x20];
+    /* 0x20 */ void **unk_20;
+    /* 0x24 */ s32 unk_24;
+} Sub_00249C70;
+
+typedef struct Obj_00249C70 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_00249C70 *unk_18;
+} Obj_00249C70;
+
+void func_0020F230(s32 *, void *);
+
+void func_0026A8C0(void *, void *, void *);
+
 u32 *func_002468D0(void *arg0, Obj_00225730 *arg1, u32 *arg2)
 {
     Sub_00225730 *p;
@@ -479,7 +494,30 @@ Obj_00249AC0 *func_00249AC0(Obj_00249AC0 *arg0, Obj_00249AC4 *arg1)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249C70);
+// frees the matrix that each material with the effect 5 or 6 holds for its texture coordinates, and clears it there
+Obj_00249C70 *func_00249C70(Obj_00249C70 *arg0)
+{
+    Sub_00249C70 *geo = arg0->unk_18;
+    s32 count = geo->unk_24;
+    void *mat;
+    Obj_0026A918 *matrix[4]; /* the length is a guess: only the first is read */
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        mat = geo->unk_20[i];
+        switch (func_0026A1E8(mat)) {
+        case 5:
+        case 6:
+            func_0026A918(mat, matrix, 0);
+            if (matrix[0] != 0) {
+                func_0020F230(D_00522DB0, matrix[0]);
+            }
+            func_0026A8C0(mat, 0, 0);
+            break;
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_002468D0", func_00249D60);
 

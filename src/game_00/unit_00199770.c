@@ -42,7 +42,7 @@ extern int D_0052479C;
 
 extern void func_0015EE20(float *v, float x, float y, float z);
 
-extern void func_0019B090(Obj0051E444 *o);
+int func_0019B090(Obj0051E444 *o);
 
 extern void func_002C3E88(int a, int b);
 
@@ -234,6 +234,22 @@ void func_002E6D18(int);
 void func_002EA0B0(void *);
 
 void func_002EDCA8(s32, s32);
+
+typedef struct Sub_0019B090 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ s32 unk_10;
+} Sub_0019B090;
+
+s32 func_002E49A8(void);
+
+void func_002E4F30(s32, f32);
+
+void func_002E5000(s32, f32);
+
+s32 func_002E6CC0(void);
+
+s32 func_002E9FB0(s32, s32, s32, s32);
 
 void func_00199770(Obj0051E444 *o)
 {
@@ -475,7 +491,24 @@ void func_0019AFE0(Obj0051E444 *o)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00199770", func_0019B090);
+// makes a camera of the object's own, with a frame and two rasters: near clip plane 0.35, far clip plane 400, a view of
+// 38 degrees and the size of the main camera's raster
+int func_0019B090(Obj0051E444 *o)
+{
+    o->unk_32C = func_002E9FB0(0, 0, 0, 2);
+    o->unk_330 = func_002E9FB0(0, 0, 0, 1);
+    o->unk_334 = func_002E49A8();
+    ((Obj_00524798 *)o->unk_334)->unk_60 = o->unk_32C;
+    ((Obj_00524798 *)o->unk_334)->unk_64 = o->unk_330;
+    o->unk_338 = func_002E6CC0();
+    func_002EDCA8(o->unk_334, o->unk_338);
+    func_002E4F30(o->unk_334, 0.35f);
+    func_002E5000(o->unk_334, 400.0f);
+    o->unk_340[2] = ((Sub_0019B090 *)((Obj_00524798 *)D_00524798)->unk_60)->unk_C;
+    o->unk_340[3] = ((Sub_0019B090 *)((Obj_00524798 *)D_00524798)->unk_60)->unk_10;
+    func_0019ADE0(o, 3, 38.0f);
+    return o->unk_334;
+}
 
 void func_0019B180(Obj_0019B180 *arg0)
 {

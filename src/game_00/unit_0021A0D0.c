@@ -490,6 +490,16 @@ Sub_0021BFD0 *func_0021C920(Sub_0021BFD0 *arg0, Obj_0021C920 *arg1);
 
 Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1);
 
+extern s32 D_00525128;
+
+extern Obj_0021A3F0 *D_00525130;
+
+extern s32 D_00525140;
+
+extern void (*D_0052C158)(s32, s32);
+
+s32 func_00302240(void);
+
 // Points unk_1C at the entries that follow the header, then points each entry at its
 // run of records; the first run starts after the last entry.
 Obj_0021A0D0 *func_0021A0D0(void *arg0)
@@ -556,7 +566,33 @@ void func_0021A290(s32 arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021A0D0", func_0021A2F0);
+// makes arg0 the current texture and hands its raster to D_0052C158: -1 is none, -2 the raster func_00302240 returns, any
+// other number is looked up with func_0021A3F0. Nothing happens when arg0 is the current one already
+void func_0021A2F0(s32 arg0)
+{
+    Obj_0021A3F0 *texture;
+
+    if (D_00525128 != 0 && arg0 == D_00525140) {
+        return;
+    }
+    D_00525128 = 1;
+    if (arg0 == -1) {
+        texture = 0;
+        D_0052C158(1, 0);
+    } else if (arg0 == -2) {
+        texture = 0;
+        D_0052C158(1, func_00302240());
+    } else {
+        texture = func_0021A3F0(arg0);
+        if (texture != 0) {
+            D_0052C158(1, texture->unk_4);
+        } else {
+            D_0052C158(1, 0);
+        }
+    }
+    D_00525140 = arg0;
+    D_00525130 = texture;
+}
 
 // arg0 holds a slot's key in its high half and an index in its low half. Returns the 0x24-byte
 // element at that index of the slot's array, or 0.

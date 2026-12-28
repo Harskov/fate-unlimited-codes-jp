@@ -42,6 +42,10 @@ typedef struct Obj_0015D700 {
     /* 0xD8 */ Handler unk_D8;
 } Obj_0015D700;
 
+s32 func_0015DAF0(Obj_0015D700 *arg0);
+
+s32 func_0015D720(Obj_0015D700 *arg0);
+
 void func_0015E5C0();
 
 extern s32 D_0051A9B8;
@@ -131,7 +135,6 @@ s32 func_0015D500(Obj_0015D220 *arg0, f32 arg1);
 
 s32 func_0015D640(Obj_0015D700 *p);
 
-void func_0015D720();
 
 s32 func_0015D950(Obj_0015D700 *p);
 
@@ -160,7 +163,6 @@ s32 func_0015D9B0(Obj_0015D9B0 *arg0, f32 arg1);
 
 void func_0015DA30();
 
-void func_0015DAF0();
 
 extern Obj_0015E5F0 *D_0051AD48;
 
@@ -269,6 +271,23 @@ s32 func_002814B0(s32);
 s32 func_00281580(s32);
 
 s32 func_002E5148(s32, f32 *);
+
+typedef struct Node_0015D720 {
+    /* 0x00 */ u8 unk_0[0xC];
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ u8 unk_10[0x90];
+    /* 0xA0 */ s16 unk_A0;
+    /* 0xA2 */ s16 unk_A2;
+} Node_0015D720;
+
+typedef struct Sub_0015D720 {
+    /* 0x00 */ u8 unk_0[0x34];
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ u8 unk_38[4];
+    /* 0x3C */ s32 unk_3C;
+} Sub_0015D720;
+
+Link_0015D710 *func_0015D810(Link_0015D710 *head);
 
 // negates unk_54 and clears a negative unk_60.y when unk_60 lies between the two corners
 // func_001E3800 returns, then copies unk_60 into the next slot of the sub-object's ring
@@ -470,7 +489,35 @@ void func_0015D710(Link_0015D710 *head, Link_0015D710 *node)
     head->next = node;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015D720);
+// gives arg0 a free trail record of 12 points and the handler number 2; while bit 0 of flags is set it first takes ten of
+// what is left in unk_C8, and when no more than ten are left it puts the record back and returns 1
+s32 func_0015D720(Obj_0015D700 *arg0)
+{
+    Node_0015D720 *node;
+    Sub_0015D720 *store;
+
+    if ((node = (Node_0015D720 *)func_0015D810(D_0051A9C0))) {
+        if (arg0->flags & 1) {
+            store = (Sub_0015D720 *)arg0->unk_C8;
+            if (store->unk_3C - store->unk_34 <= 10) {
+                func_0015D710(D_0051A9C0, (Link_0015D710 *)node);
+                return 1;
+            }
+            node->unk_A0 = 12;
+            ((Sub_0015D720 *)arg0->unk_C8)->unk_34 += 10;
+        } else {
+            node->unk_A0 = 12;
+        }
+        func_0015D700(arg0, (s32)node);
+        arg0->flags |= 0x10000000;
+        arg0->unk_D8 = func_0015D2A0(2);
+        node->unk_A2 = 0;
+        node->unk_C = 0;
+    } else {
+        func_0015D700(arg0, 0);
+    }
+    return 0;
+}
 
 Link_0015D710 *func_0015D810(Link_0015D710 *head)
 {
@@ -555,7 +602,35 @@ s32 func_0015D9B0(Obj_0015D9B0 *arg0, f32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015DA30);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0015D010", func_0015DAF0);
+// gives arg0 a free trail record of 12 points and the handler number 0; while bit 0 of flags is set it first takes ten of
+// what is left in unk_C8, and when no more than ten are left it puts the record back and returns 1
+s32 func_0015DAF0(Obj_0015D700 *arg0)
+{
+    Node_0015D720 *node;
+    Sub_0015D720 *store;
+
+    if ((node = (Node_0015D720 *)func_0015D810(D_0051A9C0))) {
+        if (arg0->flags & 1) {
+            store = (Sub_0015D720 *)arg0->unk_C8;
+            if (store->unk_3C - store->unk_34 <= 10) {
+                func_0015D710(D_0051A9C0, (Link_0015D710 *)node);
+                return 1;
+            }
+            node->unk_A0 = 12;
+            ((Sub_0015D720 *)arg0->unk_C8)->unk_34 += 10;
+        } else {
+            node->unk_A0 = 12;
+        }
+        func_0015D700(arg0, (s32)node);
+        arg0->flags |= 0x10000000;
+        arg0->unk_D8 = func_0015D2A0(0);
+        node->unk_A2 = 0;
+        node->unk_C = 0;
+    } else {
+        func_0015D700(arg0, 0);
+    }
+    return 0;
+}
 
 s32 *func_0015DBE0(s32 arg0)
 {

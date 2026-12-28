@@ -213,6 +213,22 @@ void func_002C3E88(int, int);
 
 int func_001F4870(int arg0, int arg1);
 
+typedef struct Sub_001F4070 {
+    /* 0x00 */ u8 unk_0[8];
+    /* 0x08 */ s32 unk_8;
+} Sub_001F4070;
+
+typedef struct Obj_001F4070 {
+    /* 0x00 */ u8 unk_0[0x18];
+    /* 0x18 */ Sub_001F4070 *unk_18;
+    /* 0x1C */ u8 unk_1C[0x50];
+    /* 0x6C */ s32 unk_6C;
+} Obj_001F4070;
+
+s32 func_0026B448(s32);
+
+void *func_0029E380(s32);
+
 void func_001F3630(Obj_001F3630 *arg0, void *arg1)
 {
     s32 buf[2];
@@ -310,7 +326,34 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F3B60);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F3C70);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F3630", func_001F4070);
+// chooses the drawing pipeline of the atomic arg0 by whether its geometry has a skin and whether arg1 is set; arg2 is -1
+// for the toon pipeline, which a geometry without a skin has none of. Returns 1 when the geometry has bit 0x20
+s32 func_001F4070(Obj_001F4070 *arg0, s32 arg1, s32 arg2)
+{
+    void *skin = func_0029E380((s32)arg0->unk_18);
+    s32 format = arg0->unk_18->unk_8;
+    s32 result = 0;
+
+    if (arg2 == -1) {
+        if (skin != 0) {
+            arg0->unk_6C = func_0026B448(0x5004B);
+        } else {
+            *(s64 *)1 = 0;
+        }
+    } else if (format & 0x20) {
+        if (arg2 == 0) {
+            if (skin != 0) {
+                if (arg1 != 0) {
+                    arg0->unk_6C = func_0026B448(0x5000B);
+                }
+            } else if (arg1 != 0) {
+                arg0->unk_6C = func_0026B448(0x50001);
+            }
+        }
+        result = 1;
+    }
+    return result;
+}
 
 void func_001F4150(int v)
 {

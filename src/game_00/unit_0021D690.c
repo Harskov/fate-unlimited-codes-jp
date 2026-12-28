@@ -341,6 +341,14 @@ void func_00254520(s32);
 
 s32 sceMpegDemuxPssRing(Obj_0021DF50 *, u8 *, s32, u8 *, s32);
 
+extern s32 D_005279C0;
+
+s32 ChangeThreadPriority(s32 threadId, s32 priority);
+
+s32 GetThreadId(void);
+
+void func_0021E8E0(s32);
+
 /* 1 once the decoder holds no picture that is still to be shown, or 0 */
 static inline s32 inline_0021E340(Obj_0021DF50 *arg0)
 {
@@ -740,7 +748,25 @@ s32 func_0021E760(s32 arg0)
     return D_00527948;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E7B0);
+// plays the movie arg0 when all ten of its buffers could be taken, at the priority gChangeThreadPriorityResult, and gives
+// the buffers back
+void func_0021E7B0(s32 arg0)
+{
+    s32 priority;
+
+    func_0021E8E0(1);
+    if (D_005279E0 == 0 || D_005279D8 == 0 || D_005279D0 == 0 || D_005279C8 == 0 || D_005279C0 == 0 || D_00527998 == 0
+        || D_005279B8 == 0 || D_005279B0 == 0 || D_005279A8 == 0 || D_005279A0 == 0) {
+        func_0021E8E0(0);
+        return;
+    }
+    priority = ChangeThreadPriority(GetThreadId(), gChangeThreadPriorityResult);
+    func_0021E760(arg0);
+    if (priority != gChangeThreadPriorityResult) {
+        ChangeThreadPriority(GetThreadId(), priority);
+    }
+    func_0021E8E0(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0021D690", func_0021E8E0);
 

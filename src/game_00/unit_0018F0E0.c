@@ -88,6 +88,89 @@ void func_00190860(void);
 
 s32 *func_002112D0(s32 arg0, void (*arg1)(void), s32 arg2);
 
+typedef struct Sub_00191CE0 {
+    /* 0x000 */ u8 unk_0[0x53C];
+    /* 0x53C */ s32 unk_53C;
+} Sub_00191CE0;
+
+typedef struct Elem_00191CE0 {
+    /* 0x00 */ u8 unk_0[0x10];
+    /* 0x10 */ f32 unk_10[3];
+    /* 0x1C */ f32 unk_1C[3];
+    /* 0x28 */ f32 unk_28[3];
+    /* 0x34 */ f32 unk_34[3];
+    /* 0x40 */ f32 unk_40[3];
+    /* 0x4C */ f32 (*unk_4C)[3];
+    /* 0x50 */ f32 (*unk_50)[3];
+    /* 0x54 */ f32 unk_54;
+} Elem_00191CE0;
+
+typedef struct Node_00191CE0 {
+    /* 0x0 */ Elem_00191CE0 *unk_0;
+    /* 0x4 */ u8 unk_4[4];
+    /* 0x8 */ struct Node_00191CE0 *unk_8;
+} Node_00191CE0;
+
+typedef struct Obj_00191CE0 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ s32 unk_8;
+    /* 0x0C */ u8 unk_C[8];
+    /* 0x14 */ Node_00191CE0 *unk_14;
+    /* 0x18 */ u8 unk_18[0xC];
+    /* 0x24 */ Sub_00191CE0 *unk_24;
+    /* 0x28 */ u8 unk_28[4];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ void *unk_30;
+    /* 0x34 */ f32 (*unk_34)[4];
+    /* 0x38 */ s16 unk_38;
+    /* 0x3A */ s16 unk_3A;
+    /* 0x3C */ u8 unk_3C[2];
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ u8 unk_42[2];
+    /* 0x44 */ s32 *unk_44;
+    /* 0x48 */ u8 unk_48[4];
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ f32 unk_50;
+    /* 0x54 */ u8 unk_54[2];
+    /* 0x56 */ s16 unk_56;
+} Obj_00191CE0;
+
+extern s32 D_00523DAC;
+
+void func_0015D130(void *, void *);
+
+void func_0015F060(void *, void *, void *);
+
+void func_00165E40(f32 *, f32 *);
+
+void func_00165EA0(f32 *, f32 *, f32 *);
+
+void func_0016CFD0(void *, void *, f32);
+
+void func_0016E9E0(void *, void *, void *);
+
+void *func_0017A820(void **, s32);
+
+s32 func_00185740(s32);
+
+s32 func_00185890(s32, s32);
+
+s32 func_00185A20(Sub_00191CE0 *, Obj_00191CE0 *, s32);
+
+void func_00191800(Obj_00191CE0 *);
+
+void func_00191940(Obj_00191CE0 *);
+
+f32 func_001A47A0(Sub_00191CE0 *);
+
+void *func_0020F180(s32 *, s32);
+
+void func_00211170(void);
+
+void func_00192330(Obj_00192330 *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018F0E0", func_0018F0E0);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018F0E0", func_0018F230);
@@ -191,7 +274,173 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018F0E0", func_00191800);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018F0E0", func_00191940);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_0018F0E0", func_00191CE0);
+// one frame of a sword's trail, or, when arg1 is not 0, one message to it. State 0 takes the memory for the points, 1
+// waits, 2 adds a pair of points for each blade, 0xEF and 0xF0 let the trail fade and 0xF1 frees it; the two edge points
+// of a blade lie on the line from the matrix unk_34's origin through the blade's point
+s32 func_00191CE0(Obj_00191CE0 *arg0, s32 arg1)
+{
+    void *memory;
+    f32 step[3];
+    f32 way[3];
+    f32 place[3];
+    f32 origin[3];
+    f32 speed;
+    double scale;
+
+    if (arg1 != 0) {
+        if (arg1 & 1) {
+            arg0->unk_8 = 0xF1;
+            return 1;
+        }
+        if ((arg1 & 0x1F0) && (arg1 & arg0->unk_4)) {
+            if (func_00185740(arg1) == 0) {
+                return 0;
+            }
+            if (arg0->unk_8 >= 2) {
+                func_00191800(arg0);
+                return 1;
+            }
+            return 0;
+        }
+        if ((arg1 & 0x8000) && D_00523DAC == 0x3E9) {
+            arg0->unk_8 = 0xF1;
+            func_00211170();
+            return 1;
+        }
+        return 0;
+    }
+    switch (func_00185A20(arg0->unk_24, arg0, arg0->unk_8)) {
+    case 0:
+        if ((arg0->unk_0 & 0x80000) && arg0->unk_2C != arg0->unk_24->unk_53C) {
+            arg0->unk_0 &= ~0x80000;
+            if (arg0->unk_8 == 0) {
+                arg0->unk_8 = 0xF1;
+            } else {
+                arg0->unk_8 = 0xEF;
+            }
+        }
+        break;
+    case 1:
+        arg0->unk_8 = 0xEF;
+        break;
+    case 2:
+        arg0->unk_8 = 0xF1;
+        break;
+    }
+    switch (arg0->unk_8) {
+    case 1:
+    case 2:
+    case 0xEF:
+    case 0xF0:
+        if (func_00185890(0, arg0->unk_0) != 0) {
+            return 0;
+        }
+        break;
+    }
+    switch (arg0->unk_8) {
+    case 0: {
+        Node_00191CE0 *node;
+        Elem_00191CE0 *blade;
+
+        arg0->unk_30 = memory = func_0020F180(D_00522DB0, arg0->unk_38 * 0x18 * arg0->unk_3A);
+        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+            blade->unk_4C = func_0017A820(&memory, arg0->unk_3A * 0xC);
+            blade->unk_50 = func_0017A820(&memory, arg0->unk_3A * 0xC);
+        }
+        arg0->unk_8 = 1;
+    }
+        /* fall through */
+    case 1: {
+        Elem_00191CE0 *blade;
+        Node_00191CE0 *node;
+
+        if (arg0->unk_56 == 0) {
+            Elem_00191CE0 *blade;
+            Node_00191CE0 *node;
+
+            if (arg0->unk_0 & 0x200) {
+                if (arg0->unk_24 != 0) {
+                    speed = func_001A47A0(arg0->unk_24);
+                    if (speed == 0.0f) {
+                        speed = 0.0001f;
+                    }
+                    scale = 1.0 / speed;
+                    arg0->unk_3E = arg0->unk_3E * scale;
+                    arg0->unk_40 = arg0->unk_40 * scale;
+                }
+            }
+            for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+                func_0015F060(blade->unk_1C, arg0->unk_34, blade->unk_10);
+                func_0015F060(blade->unk_28, arg0->unk_34, blade->unk_10);
+                func_0015D130(blade->unk_4C, blade->unk_1C);
+                func_0015D130(blade->unk_50, blade->unk_28);
+            }
+            arg0->unk_56++;
+        }
+        func_0015D130(origin, arg0->unk_34[3]);
+        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+            func_0015F060(place, arg0->unk_34, blade->unk_10);
+            func_00165EA0(step, place, origin);
+            func_00165E40(way, step);
+            func_0016CFD0(step, way, blade->unk_54);
+            func_0015D130(blade->unk_34, blade->unk_1C);
+            func_0015D130(blade->unk_40, blade->unk_28);
+            func_0015D130(blade->unk_1C, place);
+            func_0016E9E0(blade->unk_28, step, place);
+        }
+        if (--arg0->unk_3E <= 0) {
+            arg0->unk_56 = 0;
+            arg0->unk_8 = 2;
+        }
+        break;
+    }
+    case 2: {
+        Elem_00191CE0 *blade;
+        Node_00191CE0 *node;
+
+        func_00191940(arg0);
+        func_0015D130(origin, arg0->unk_34[3]);
+        for (node = arg0->unk_14; (blade = node->unk_0) != (Elem_00191CE0 *)1; node = node->unk_8) {
+            func_0015F060(place, arg0->unk_34, blade->unk_10);
+            func_00165EA0(step, place, origin);
+            func_00165E40(way, step);
+            func_0016CFD0(step, way, blade->unk_54);
+            func_0015D130(blade->unk_34, blade->unk_1C);
+            func_0015D130(blade->unk_40, blade->unk_28);
+            func_0015D130(blade->unk_1C, place);
+            func_0016E9E0(blade->unk_28, step, place);
+        }
+        if (arg0->unk_40 > -1) {
+            arg0->unk_40--;
+        }
+        if (arg0->unk_40 == 0 || *arg0->unk_44 != 0) {
+            arg0->unk_8 = 0xEF;
+        }
+        if (arg0->unk_8 == 2) {
+            break;
+        }
+    }
+        /* fall through */
+    case 0xEF:
+        arg0->unk_8 = 0xF0;
+        arg0->unk_40 = arg0->unk_4C;
+        if (arg0->unk_40 == 0) {
+            arg0->unk_8 = 0xF1;
+            break;
+        }
+        /* fall through */
+    case 0xF0:
+        arg0->unk_50 = (f32)arg0->unk_40 / (f32)arg0->unk_4C;
+        if (--arg0->unk_40 < 0) {
+            arg0->unk_8 = 0xF1;
+        }
+        break;
+    case 0xF1:
+        func_00192330((Obj_00192330 *)arg0);
+        break;
+    }
+    return 0;
+}
 
 void func_00192330(Obj_00192330 *arg0)
 {

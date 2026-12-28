@@ -137,6 +137,48 @@ void func_002044A0(char *arg0);
 
 void func_00302020(Obj_00204420 *arg0, f32 arg1);
 
+typedef struct Obj_00204650 {
+    /* 0x00 */ s32 unk_0;
+    /* 0x04 */ u8 unk_4[0x34];
+    /* 0x38 */ void *unk_38;
+} Obj_00204650;
+
+extern char D_00501940[];
+
+s32 func_001FFDC0(char *);
+
+void func_002002E0(char *dst, char *src, char *ext);
+
+void *func_002004B0(char *arg0);
+
+void *func_00200580(char *arg0);
+
+void func_00204270(char *);
+
+void *func_002ED4C0(void);
+
+extern void *D_00522AF4;
+
+extern void *D_00522AF8;
+
+extern void *D_00522AFC;
+
+extern void *D_00522B00;
+
+extern void *D_00522B04;
+
+extern s32 D_00522DB0[];
+
+void func_00200BB0(void *, s32, s32);
+
+void func_0020F230(s32 *, void *);
+
+void func_002A7038(void *);
+
+void func_002A7C48(void *);
+
+void func_00204A10(void);
+
 // releases the handles func_00204090 sets up; the last one only while flag 0x800 is set
 void func_00204010(void)
 {
@@ -234,7 +276,35 @@ void *func_00204420(Obj_00204420 *arg0, void *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_002044A0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204650);
+// returns the texture dictionary for the file arg0, a new one that func_00204270 fills or the one that is loaded already,
+// and adds one to its count of users; bit 0x100000 of flags asks for a new one
+void *func_00204650(char *arg0, s32 flags)
+{
+    char path[0x100];
+    Obj_00204650 *res;
+    void *dict;
+
+    flags |= 4;
+    func_002002E0(path, arg0, D_00501940);
+    if (!(flags & 0x100000)) {
+        if ((res = func_002004B0(path))) {
+            func_002ED940(res->unk_38);
+            return res->unk_38;
+        }
+    }
+    if (!(flags & 0x20F7FFF)) {
+        flags |= func_001FFDC0(arg0);
+    }
+    dict = func_002ED4C0();
+    func_00204270(arg0);
+    res = func_00200580(path);
+    res->unk_38 = dict;
+    res->unk_0 = flags;
+    if (res->unk_38 != 0) {
+        func_002ED940(res->unk_38);
+    }
+    return res->unk_38;
+}
 
 void *func_00204730(void *arg0, s32 arg1)
 {
@@ -321,7 +391,40 @@ void func_00204860(Obj_00204860 *arg0, s32 arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_00204010", func_00204900);
+// undoes func_00204090: frees the font, its four textures' state and the buffer at D_00522B0C
+void func_00204900(void)
+{
+    func_00204A10();
+    if (D_00522B04 != 0) {
+        func_00200BB0(D_00522B04, 4, -1);
+        D_00522B04 = 0;
+    }
+    if (D_00522AF8 != 0) {
+        func_002A7C48(D_00522AF8);
+        D_00522AF8 = 0;
+    }
+    if (D_00522AF0 != 0) {
+        func_002A7038(D_00522AF0);
+        D_00522AF0 = 0;
+    }
+    if (D_00522AF4 != 0) {
+        func_002A7038(D_00522AF4);
+        D_00522AF4 = 0;
+    }
+    if (D_00522AFC != 0) {
+        func_002A7038(D_00522AFC);
+        D_00522AFC = 0;
+    }
+    if (D_00522B00 != 0) {
+        func_002A7038(D_00522B00);
+        D_00522B00 = 0;
+    }
+    D_00522B08 = 0;
+    if (D_00522B0C != 0) {
+        func_0020F230(D_00522DB0, D_00522B0C);
+        D_00522B0C = 0;
+    }
+}
 
 void func_00204A10(void)
 {

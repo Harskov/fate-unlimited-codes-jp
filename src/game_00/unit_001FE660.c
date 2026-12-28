@@ -66,7 +66,7 @@ typedef struct Obj_00200BB0 {
 
 extern char D_00501818[];
 
-void *func_002DF2F8(s32, s32, char *);
+void *func_002DF2F8(s32, s32, void *);
 
 s32 func_002D0C80(s32, void *);
 
@@ -151,11 +151,11 @@ void *func_001FE660();
 
 s32 func_001FE7F0();
 
-void *func_001FE8A0();
+void *func_001FE8A0(char *arg0, void *arg1);
 
-s32 func_001FEB20();
+void *func_001FEB20(char *arg0, void *arg1);
 
-void *func_001FEC10();
+void *func_001FEC10(char *arg0, void *arg1);
 
 void *func_001FED00();
 
@@ -179,11 +179,71 @@ void *func_002B2350();
 
 void *func_00200580(char *arg0);
 
+typedef struct Sub_001FEA40 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ s32 unk_4;
+} Sub_001FEA40;
+
+void *func_002CF6A0(void *);
+
+s32 func_002D9EB8(void *, s32, s32 *, s32 *);
+
+typedef struct Sub_001FEB20 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ s32 unk_4;
+} Sub_001FEB20;
+
+s32 func_0020ECB0(s32 arg0, s32 arg1);
+
+typedef struct Sub_001FEC10 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ s32 unk_4;
+} Sub_001FEC10;
+
+void *func_002AF460(void *);
+
+typedef struct Sub_001FE8A0 {
+    /* 0x0 */ void *unk_0;
+    /* 0x4 */ s32 unk_4;
+} Sub_001FE8A0;
+
+extern u8 D_004D86D0[];
+
+void *func_002D41C0(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE660);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE7F0);
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FE8A0);
+// reads one chunk of the type 0x2B from the file arg0, or, when arg0 is 0, from the memory at arg1; 0 when there is none
+void *func_001FE8A0(char *arg0, void *arg1)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FE8A0 block;
+    char path[0x88];
+
+    if (arg0 != 0) {
+        strcpy(path, D_00501818);
+        strcat(path, arg0);
+        func_002002E0(path, path, D_00501828);
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = func_0020ECB0((s32)D_00522DB0, (s32)arg1);
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0x2B, 0, 0) != 0) {
+            result = func_002D41C0(D_004D86D0, stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
 
 // Opens the path D_00501818 followed by arg0, passes the stream to func_002D0C80 and closes it;
 // returns 1 when func_002D0C80 answers other than 0
@@ -205,11 +265,95 @@ s32 func_001FE9A0(char *arg0, s32 arg1)
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEA40);
+// reads one chunk of the type 0x1B from the file arg0, or, when arg0 is 0, from the memory at arg1, arg2 bytes long,; 0 when there is none
+void *func_001FEA40(char *arg0, void *arg1, s32 arg2)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FEA40 block;
+    char path[0x88];
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEB20);
+    if (arg0 != 0) {
+        strcpy(path, D_00501818);
+        strcat(path, arg0);
+        func_002002E0(path, path, D_00501830);
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = arg2;
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0x1B, 0, 0) != 0) {
+            result = func_002CF6A0(stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FEC10);
+// reads one chunk of the type 0x1B from the file arg0, or, when arg0 is 0, from the memory at arg1; 0 when there is none
+void *func_001FEB20(char *arg0, void *arg1)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FEB20 block;
+    char path[0x88];
+
+    if (arg0 != 0) {
+        strcpy(path, D_00501818);
+        strcat(path, arg0);
+        func_002002E0(path, path, D_00501830);
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = func_0020ECB0((s32)D_00522DB0, (s32)arg1);
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0x1B, 0, 0) != 0) {
+            result = func_002CF6A0(stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
+
+// reads one chunk of the type 0xB from the file arg0, or, when arg0 is 0, from the memory at arg1; 0 when there is none
+void *func_001FEC10(char *arg0, void *arg1)
+{
+    void *result = 0;
+    void *stream;
+    Sub_001FEC10 block;
+    char path[0x88];
+
+    if (arg0 != 0) {
+        strcpy(path, D_00501818);
+        strcat(path, arg0);
+        func_002002E0(path, path, D_00501848);
+        stream = func_002DF2F8(2, 1, path);
+    } else {
+        if (arg1 == 0) {
+            return 0;
+        }
+        block.unk_0 = arg1;
+        block.unk_4 = func_0020ECB0((s32)D_00522DB0, (s32)arg1);
+        stream = func_002DF2F8(3, 1, &block);
+    }
+    if (stream != 0) {
+        if (func_002D9EB8(stream, 0xB, 0, 0) != 0) {
+            result = func_002AF460(stream);
+        }
+        func_002DF3A8(stream, 0);
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FE660", func_001FED00);
 
@@ -350,7 +494,7 @@ void *func_001FF000(void *arg0, s32 flags)
         func_002002E0(path, arg0, D_00501830);
         data = func_001FEF00(path, mode);
         if (data != 0) {
-            res->unk_3C = func_001FEB20(0, data);
+            res->unk_3C = (s32)func_001FEB20(0, data);
             func_0020F230(D_00522DB0, data);
         }
     } else if (flags & 2) {
@@ -393,7 +537,7 @@ void *func_001FF000(void *arg0, s32 flags)
             return 0;
         }
         res = func_00200580(path);
-        res->unk_3C = func_001FEB20(0, data);
+        res->unk_3C = (s32)func_001FEB20(0, data);
         func_0020F230(D_00522DB0, data);
         res->unk_0 = flags;
     } else if (flags & 4) {

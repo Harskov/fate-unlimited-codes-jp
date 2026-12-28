@@ -45,8 +45,6 @@ extern void func_001F9B10();
 
 extern void func_001F9F30();
 
-extern void func_001FA450();
-
 typedef struct Obj_001FAED0 {
     /* 0x00 */ f32 unk_0;
     /* 0x04 */ f32 unk_4;
@@ -142,6 +140,14 @@ s32 func_002DA3D0(s32 arg0, void *arg1, s32 arg2);
 s32 func_002DA420(s32 arg0, void *arg1, s32 arg2);
 
 Obj_001FA370 *func_001FA370(s32 arg0, Obj_001FA370 *arg1);
+
+extern s32 func_002DA298(s32 arg0, void *arg1, s32 arg2);
+
+extern s32 func_002DA330(s32 arg0, void *arg1, s32 arg2);
+
+s32 func_002DA358(s32 arg0, void *arg1, s32 arg2);
+
+s32 func_001FA450(Obj_001FA370 *arg0, s32 arg1);
 
 void func_001F8E30(Obj_001F8E30 *out, Obj_001F8E30 *a, Obj_001F8E30 *b, f32 t)
 {
@@ -254,7 +260,22 @@ Obj_001FA370 *func_001FA370(s32 arg0, Obj_001FA370 *arg1)
     return arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F8E30", func_001FA450);
+// writes the key frames of arg0 to the stream arg1, each one's link to an earlier key frame as an offset in bytes
+s32 func_001FA450(Obj_001FA370 *arg0, s32 arg1)
+{
+    s32 offset;
+    s32 i;
+    Elem_001FA370 *keys = arg0->unk_10;
+
+    for (i = 0; i < arg0->count; i++) {
+        offset = (s32)keys[i].link - (s32)keys;
+        if (func_002DA358(arg1, keys[i].unk_8, 0x10) == 0 || func_002DA298(arg1, &keys[i].unk_4, 4) == 0
+            || func_002DA330(arg1, &offset, 4) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_001FA530(int arg0, Obj_001FA530 *arg1, Obj_001FA530 *arg2, f32 arg3)
 {

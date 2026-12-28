@@ -231,6 +231,8 @@ void func_0020D040(void *, void *);
 
 void func_00210D60(void *);
 
+Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001768D0);
 
 int func_00176BC0(int *table, int i, int v)
@@ -603,7 +605,45 @@ void func_001787E0(Node *n)
     func_00177580(D_0051A908, (void **)n);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001768D0", func_001788E0);
+// makes the record of the parts of the object arg0 and fills it through func_00178A00, one part for each atomic; arg1 0
+// tells that function to leave the names alone. Bit 0x800 says that every part has the same bits 0x7E00
+Node *func_001788E0(Ent *arg0, s32 arg1)
+{
+    Node *n;
+    Sub_001777F0 *part;
+    s32 count;
+    s32 i;
+    s32 kind;
+
+    if ((n = func_00177B00((Node_00177B00 **)D_0051A908)) == 0) {
+        *(s64 *)1 = 0;
+    }
+    memset(n, 0, sizeof(Node));
+    n->flags |= 1;
+    n->unk_4 = arg0;
+    n->unk_8 = arg0;
+    if (arg1 == 0) {
+        n->flags |= 4;
+    }
+    func_002B1E28((void *)arg0->unk_38, (void (*)())func_00178A00, n);
+    if (n->flags & 0x400) {
+        count = n->count;
+        kind = 0;
+        for (i = 0; i < count; i++) {
+            part = n->unk_10[i];
+            if (i == 0) {
+                kind = part->unk_0 & 0x7E00;
+            } else if (kind != (part->unk_0 & 0x7E00)) {
+                kind = 0;
+                break;
+            }
+        }
+        if (kind != 0) {
+            n->flags |= 0x800;
+        }
+    }
+    return n;
+}
 
 // Builds the record of one model part and adds it to arg1's list. For each material it takes a
 // record of its own and, when the texture's name ends in _a, _na or _ua and two digits, looks up

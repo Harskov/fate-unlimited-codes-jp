@@ -144,7 +144,99 @@ typedef struct Obj_001FE570 {
     struct Obj_001FE570 *unk_C;
 } Obj_001FE570;
 
-INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB440);
+typedef struct Sub_001FB440 {
+    /* 0x0 */ s32 unk_0;
+} Sub_001FB440;
+
+typedef struct Obj_001FB440 {
+    /* 0x00 */ Sub_001FB440 *unk_0;
+    /* 0x04 */ s32 unk_4;
+    /* 0x08 */ u8 unk_8[8];
+    /* 0x10 */ u8 *unk_10;
+} Obj_001FB440;
+
+typedef struct Elem_001FB440 {
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ f32 unk_4;
+} Elem_001FB440;
+
+void *func_002D0DC8(s32, s32);
+
+// makes an interpolator for the animation arg0 and sets it to the animation: it has a slot for each key frame at the time
+// 0, which stand first, and the type of the animation says how large a slot is
+void *func_001FB440(Obj_001FB440 *arg0)
+{
+    s32 type = arg0->unk_0->unk_0;
+    union {
+        Elem_001FB440 *elem;
+        u8 *bytes;
+    } key;
+    s32 size;
+    s32 count;
+    void *interpolator;
+
+    switch (type) {
+    case 1:
+    default:
+        key.bytes = arg0->unk_10;
+        size = 0x24;
+        break;
+    case 2:
+        key.bytes = arg0->unk_10;
+        size = 0x24;
+        break;
+    case 0x400:
+    case 0x401:
+        key.bytes = arg0->unk_10;
+        size = 0x18;
+        break;
+    case 0x44A07195:
+        key.bytes = arg0->unk_10;
+        size = 0x30;
+        break;
+    }
+    switch (type) {
+    case 1:
+    default:
+        for (count = 0; count < arg0->unk_4; count++) {
+            if (key.elem->unk_4 != 0.0f) {
+                break;
+            }
+            key.bytes += 0x24;
+        }
+        break;
+    case 2:
+        for (count = 0; count < arg0->unk_4; count++) {
+            if (key.elem->unk_4 != 0.0f) {
+                break;
+            }
+            key.bytes += 0x24;
+        }
+        break;
+    case 0x400:
+    case 0x401:
+        for (count = 0; count < arg0->unk_4; count++) {
+            if (key.elem->unk_4 != 0.0f) {
+                break;
+            }
+            key.bytes += 0x18;
+        }
+        break;
+    case 0x44A07195:
+        for (count = 0; count < arg0->unk_4; count++) {
+            if (key.elem->unk_4 != 0.0f) {
+                break;
+            }
+            key.bytes += 0x30;
+        }
+        break;
+    }
+    interpolator = func_002D0DC8(count, size);
+    if (interpolator != 0) {
+        func_002CFA30(interpolator, arg0);
+    }
+    return interpolator;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001FB440", func_001FB630);
 

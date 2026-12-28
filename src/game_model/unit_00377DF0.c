@@ -255,6 +255,35 @@ void func_00378070(void *, void *, void *, void *, void *, f32);
 
 void func_00377F50(void *, void *, f32);
 
+typedef struct Obj_00377F50 {
+    /* 0x000 */ u8 unk_0[0x404];
+    /* 0x404 */ f32 unk_404[3];
+    /* 0x410 */ f32 unk_410;
+} Obj_00377F50;
+
+typedef struct Obj64_00377F50 {
+    /* 0x00 */ f32 unk_0;
+    /* 0x04 */ f32 unk_4;
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ s32 unk_C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+} Obj64_00377F50;
+
+void func_0020CFD0(void *, void *, void *);
+
+void func_002D8880(f32 *, f32 *, s32, f32);
+
 void func_00377DF0(Obj_00378F40 *arg0, Elem_00378F40 *arg1, f32 arg2)
 {
     Obj_00378F78 *sub;
@@ -293,7 +322,50 @@ void func_00377DF0(Obj_00378F40 *arg0, Elem_00378F40 *arg1, f32 arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00377F50);
+// turns the matrix arg0 about the axis unk_404 by unk_410 times arg2: func_002D8880 makes a quaternion of the axis and
+// the angle, which is written out as a matrix and multiplied with arg0
+void func_00377F50(void *arg0, void *arg1, f32 arg2)
+{
+    Obj_00377F50 *spin = arg1;
+    f32 quat[4];
+    Obj64_00377F50 turn;
+    f32 product[4][4];
+    f32 scale;
+    f32 xs, ys, zs;
+    f32 wx, wy, wz;
+    f32 xx, yy, zz;
+    f32 xy, yz, zx;
+
+    func_002D8880(quat, spin->unk_404, 0, spin->unk_410 * arg2);
+    turn.unk_30 = 0.0f;
+    turn.unk_34 = 0.0f;
+    turn.unk_38 = 0.0f;
+    scale = 2.0f / (quat[0] * quat[0] + quat[1] * quat[1] + quat[2] * quat[2] + quat[3] * quat[3]);
+    xs = quat[0] * scale;
+    ys = quat[1] * scale;
+    zs = quat[2] * scale;
+    wx = xs * quat[3];
+    wy = ys * quat[3];
+    wz = zs * quat[3];
+    xx = quat[0] * xs;
+    yy = quat[1] * ys;
+    zz = quat[2] * zs;
+    yz = quat[1] * zs;
+    zx = quat[2] * xs;
+    xy = quat[0] * ys;
+    turn.unk_0 = 1.0f - (yy + zz);
+    turn.unk_4 = xy + wz;
+    turn.unk_8 = zx - wy;
+    turn.unk_10 = xy - wz;
+    turn.unk_14 = 1.0f - (zz + xx);
+    turn.unk_18 = yz + wx;
+    turn.unk_20 = zx + wy;
+    turn.unk_24 = yz - wx;
+    turn.unk_28 = 1.0f - (xx + yy);
+    turn.unk_C = 3;
+    func_0020CFD0(product, &turn, arg0);
+    func_0020D040(arg0, (u8 *)product);
+}
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00377DF0", func_00378070);
 
