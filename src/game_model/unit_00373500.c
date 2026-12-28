@@ -9,8 +9,6 @@ extern s32 D_004DF1B0[];
 
 extern s32 D_004DF1C0[];
 
-extern s32 D_00507B80[];
-
 void func_0036DC20();
 
 typedef struct Elem_00373C80 {
@@ -106,5 +104,5 @@ void func_00373C80(Obj_00373C80 *arg0, Sub_00373C80 *arg1)
 
 void func_00373DA0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 3, 0xCF, D_004DCB60, D_004DF120, D_004DF1B0, D_004DF1C0, 0x10, D_00507B80);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 3, 0xCF, D_004DCB60, D_004DF120, D_004DF1B0, D_004DF1C0, 0x10, "hairr");
 }

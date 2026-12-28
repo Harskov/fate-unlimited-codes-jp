@@ -29,8 +29,6 @@ extern s32 D_005033B0[];
 
 extern s32 D_005033E0[];
 
-extern char D_00503410[];
-
 extern char D_00528B80[];
 
 extern s16 D_00528B86;
@@ -119,7 +117,7 @@ typedef struct Rec_00243DD0 {
 typedef struct Ent_00243DD0 {
     /* 0x00 */ Rec_00243DD0 unk_0;
     /* 0x08 */ Rec_00243DD0 unk_8;
-/* 0x10 */ s32 unk_10;
+    /* 0x10 */ u32 unk_10;
     /* 0x14 */ u8 unk_14[0x2C];
 } Ent_00243DD0;
 
@@ -517,7 +515,7 @@ u32 *func_00243DD0(void *arg0, Obj_00225730 *arg1, u32 *pc)
 void func_00244A90(char *arg0, u16 arg1, char *arg2, char *arg3, char *arg4)
 {
     memset(D_00528B80, 0, 0x3C4);
-    strcpy(D_00528B80, D_00503410);
+    strcpy(D_00528B80, "PS2D");
     strcpy(D_00528C40, arg0);
     D_00528B86 = arg1;
     D_00528B8C = 0x68;

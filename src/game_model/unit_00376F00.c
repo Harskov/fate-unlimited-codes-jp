@@ -9,8 +9,6 @@ extern s32 D_004E08F0[];
 
 extern s32 D_004E0900[];
 
-extern s32 D_00507D28[];
-
 void func_0036DC20();
 
 extern s32 D_004E0930[];
@@ -19,15 +17,11 @@ extern s32 D_004E0960[];
 
 extern s32 D_004E0968[];
 
-extern s32 D_00507D20[];
-
 extern s32 D_004E07F0[];
 
 extern s32 D_004E0850[];
 
 extern s32 D_004E0860[];
-
-extern s32 D_00507D30[];
 
 typedef struct Sub_00377630 {
     /* 0x000 */ u8 pad_0[0x1DC];
@@ -114,7 +108,7 @@ void func_00376F10(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00376F50(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCC, D_004DCB60, D_004E0930, D_004E0960, D_004E0968, 4, D_00507D20);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCC, D_004DCB60, D_004E0930, D_004E0960, D_004E0968, 4, "ribon");
 }
 
 s32 func_00376FB0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -137,7 +131,7 @@ void func_00376FC0(Obj_00376FC0 *arg0, Sub_00376FC0 *arg1)
 
 void func_00377080(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xC8, D_004DCB60, D_004E0890, D_004E08F0, D_004E0900, 0, D_00507D28);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xC8, D_004DCB60, D_004E0890, D_004E08F0, D_004E0900, 0, "hairr");
 }
 
 s32 func_003770E0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -166,7 +160,7 @@ void func_003770F0(Obj_003770F0 *arg0, Sub_003770F0 *arg1)
 
 void func_003771F0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCA, D_004DCB60, D_004E07F0, D_004E0850, D_004E0860, 0x10, D_00507D30);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCA, D_004DCB60, D_004E07F0, D_004E0850, D_004E0860, 0x10, "hairb");
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00376F00", func_00377250);

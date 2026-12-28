@@ -42,18 +42,6 @@ typedef struct Sub_001F3190 {
     /* 0x24 */ s32 count;
 } Sub_001F3190;
 
-extern char D_005015C8[];
-
-extern char D_005015D0[];
-
-extern char D_005015D8[];
-
-extern char D_005015E0[];
-
-extern char D_005015E8[];
-
-extern char D_005015F0[];
-
 s32 func_001F3470(Obj_001F2FB0 *arg0);
 
 s32 func_001F3510(Obj_001F2FB0 *arg0, const char *arg1);
@@ -160,7 +148,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
             if (func_001F35C0(arg0) != 0) {
                 e->unk_0 |= 4;
             }
-            v = func_001F3510(arg0, D_005015C8);
+            v = func_001F3510(arg0, "Lhand");
             if (v >= 0) {
                 e->unk_0 |= 0x40;
                 e->unk_4 = v;
@@ -168,7 +156,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
                     found = 1;
                 }
             }
-            v = func_001F3510(arg0, D_005015D0);
+            v = func_001F3510(arg0, "Rhand");
             if (v >= 0) {
                 e->unk_0 |= 0x80;
                 e->unk_4 = v;
@@ -176,7 +164,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
                     found = 1;
                 }
             }
-            v = func_001F3510(arg0, D_005015D8);
+            v = func_001F3510(arg0, "kao");
             if (v >= 0) {
                 e->unk_0 |= 0x100;
                 e->unk_4 = v;
@@ -184,7 +172,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
                     found = 1;
                 }
             }
-            v = func_001F3510(arg0, D_005015E0);
+            v = func_001F3510(arg0, "kami");
             if (v >= 0) {
                 e->unk_0 |= 0x200;
                 e->unk_4 = v;
@@ -192,7 +180,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
                     found = 1;
                 }
             }
-            v = func_001F3510(arg0, D_005015E8);
+            v = func_001F3510(arg0, "fuku");
             if (v >= 0) {
                 e->unk_0 |= 0x400;
                 e->unk_4 = v;
@@ -200,7 +188,7 @@ Obj_001F2FB0 *func_001F3190(Obj_001F2FB0 *arg0, s32 *arg1)
                     found = 1;
                 }
             }
-            v = func_001F3510(arg0, D_005015F0);
+            v = func_001F3510(arg0, "obj");
             if (v >= 0) {
                 e->unk_0 |= 0x800;
                 e->unk_4 = v;

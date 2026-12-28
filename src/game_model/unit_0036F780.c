@@ -9,8 +9,6 @@ extern s32 D_004DCEF0[];
 
 extern s32 D_004DCF00[];
 
-extern s32 D_005079D8[];
-
 void func_0036DC20();
 
 extern s32 D_004DCD70[];
@@ -18,8 +16,6 @@ extern s32 D_004DCD70[];
 extern s32 D_004DCDA0[];
 
 extern s32 D_004DCDA8[];
-
-extern s32 D_005079F0[];
 
 void func_0036CE00();
 
@@ -31,15 +27,11 @@ extern s32 D_004DCFE0[];
 
 extern s32 D_004DCFF0[];
 
-extern s32 D_005079D0[];
-
 extern s32 D_004DCE10[];
 
 extern s32 D_004DCE40[];
 
 extern s32 D_004DCE48[];
-
-extern s32 D_005079E0[];
 
 extern s32 D_004DCDC0[];
 
@@ -47,11 +39,9 @@ extern s32 D_004DCDF0[];
 
 extern s32 D_004DCDF8[];
 
-extern s32 D_005079E8[];
-
 void func_0036F780(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xCF, D_004DCB60, D_004DCF20, D_004DCFE0, D_004DCFF0, 0, D_005079D0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xCF, D_004DCB60, D_004DCF20, D_004DCFE0, D_004DCFF0, 0, "mantfl");
 }
 
 s32 func_0036F7E0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -72,7 +62,7 @@ void func_0036F7F0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
 
 void func_0036F870(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 3, 0xCC, D_004DCB60, D_004DCE60, D_004DCEF0, D_004DCF00, 0, D_005079D8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 3, 0xCC, D_004DCB60, D_004DCE60, D_004DCEF0, D_004DCF00, 0, "mantf");
 }
 
 s32 func_0036F8D0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -90,7 +80,7 @@ void func_0036F8E0(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_0036F920(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCA, D_004DCB60, D_004DCE10, D_004DCE40, D_004DCE48, 0, D_005079E0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCA, D_004DCB60, D_004DCE10, D_004DCE40, D_004DCE48, 0, "hairr");
 }
 
 s32 func_0036F980(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -108,7 +98,7 @@ void func_0036F990(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_0036F9D0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xC9, D_004DCB60, D_004DCDC0, D_004DCDF0, D_004DCDF8, 0, D_005079E8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xC9, D_004DCB60, D_004DCDC0, D_004DCDF0, D_004DCDF8, 0, "hairl");
 }
 
 s32 func_0036FA30(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -126,7 +116,7 @@ void func_0036FA40(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_0036FA80(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xC8, D_004DCB60, D_004DCD70, D_004DCDA0, D_004DCDA8, 0, D_005079F0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xC8, D_004DCB60, D_004DCD70, D_004DCDA0, D_004DCDA8, 0, "hood");
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_0036F780", func_0036FAE0);

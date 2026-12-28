@@ -9,8 +9,6 @@ extern s32 D_004DFA20[];
 
 extern s32 D_004DFA30[];
 
-extern s32 D_00507BC8[];
-
 void func_0036DC20();
 
 extern s32 D_004DF970[];
@@ -19,15 +17,11 @@ extern s32 D_004DF9A0[];
 
 extern s32 D_004DF9A8[];
 
-extern s32 D_00507BD0[];
-
 extern s32 D_004DF920[];
 
 extern s32 D_004DF950[];
 
 extern s32 D_004DF958[];
-
-extern s32 D_00507BD8[];
 
 void func_0036CE00();
 
@@ -37,15 +31,11 @@ extern s32 D_004DFB60[];
 
 extern s32 D_004DFB70[];
 
-extern s32 D_00507BB8[];
-
 extern s32 D_004DFA60[];
 
 extern s32 D_004DFAC0[];
 
 extern s32 D_004DFAD0[];
-
-extern s32 D_00507BC0[];
 
 typedef struct Elem_00374790 {
     /* 0x00 */ u8 unk_0[0x3C];
@@ -136,7 +126,7 @@ void func_00374610(Obj_00374610 *arg0, Sub_00374610 *arg1)
 
 void func_00374720(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xE1, D_004DCB60, D_004DFB00, D_004DFB60, D_004DFB70, 0, D_00507BB8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xE1, D_004DCB60, D_004DFB00, D_004DFB60, D_004DFB70, 0, "skirtbl");
 }
 
 s32 func_00374780(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -165,7 +155,7 @@ void func_00374790(Obj_00374790 *arg0, Sub_00374790 *arg1)
 
 void func_003748A0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDE, D_004DCB60, D_004DFA60, D_004DFAC0, D_004DFAD0, 0, D_00507BC0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDE, D_004DCB60, D_004DFA60, D_004DFAC0, D_004DFAD0, 0, "skirtfr");
 }
 
 s32 func_00374900(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -194,7 +184,7 @@ void func_00374910(Obj_00374910 *arg0, Sub_00374910 *arg1)
 
 void func_00374A20(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDB, D_004DCB60, D_004DF9C0, D_004DFA20, D_004DFA30, 0, D_00507BC8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xDB, D_004DCB60, D_004DF9C0, D_004DFA20, D_004DFA30, 0, "skirtfl");
 }
 
 s32 func_00374A80(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -212,7 +202,7 @@ void func_00374A90(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00374AD0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD8, D_004DCB60, D_004DF970, D_004DF9A0, D_004DF9A8, 0, D_00507BD0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD8, D_004DCB60, D_004DF970, D_004DF9A0, D_004DF9A8, 0, "ribbonr");
 }
 
 s32 func_00374B30(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -230,7 +220,7 @@ void func_00374B40(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00374B80(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD7, D_004DCB60, D_004DF920, D_004DF950, D_004DF958, 0, D_00507BD8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD7, D_004DCB60, D_004DF920, D_004DF950, D_004DF958, 0, "ribbonl");
 }
 
 s32 func_00374BE0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)

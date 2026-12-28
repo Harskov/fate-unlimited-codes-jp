@@ -2,7 +2,7 @@
 #include "libc.h"
 #include "game_00/unit_0015B6A0.h"
 
-/* 0x60 */ typedef struct Holder {
+    /* 0x60 */ typedef struct Holder {
     unsigned char pad[0x60];
     /* 0x60 */ short *unk_60;
     u8 pad_64[8];

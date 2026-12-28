@@ -15,24 +15,6 @@ typedef union Sub_00225730 {
     /* 0x00 */ s32 i0;
 } Sub_00225730;
 
-extern char D_00503548[];
-
-extern char D_00503550[];
-
-extern char D_00503558[];
-
-extern char D_00503560[];
-
-extern char D_00503590[];
-
-extern char D_005035C0[];
-
-extern char D_005035E0[];
-
-extern char D_00503610[];
-
-extern char D_00503630[];
-
 extern s32 D_00522DB0[];
 
 extern s32 D_00522DD0[];
@@ -263,15 +245,15 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
             break;
         case 1:
             pc = func_002235A0(arg0, arg1, &a, pc);
-            func_002052F0(D_00503548, a->i0);
+            func_002052F0("%d", a->i0);
             break;
         case 2:
             pc = func_002235A0(arg0, arg1, &a, pc);
-            func_002052F0(D_00503550, a->i0);
+            func_002052F0("%x", a->i0);
             break;
         case 3:
             pc = func_002235A0(arg0, arg1, &f, pc);
-            func_002052F0(D_00503558, f->f0);
+            func_002052F0("%f", f->f0);
             break;
         }
         break;
@@ -289,19 +271,19 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
         case 1:
             p = func_002235A0(arg0, arg1, &a, pc);
             word = p[0];
-            func_00205250(word, D_00503548, a->i0);
+            func_00205250(word, "%d", a->i0);
             pc = p + 1;
             break;
         case 2:
             p = func_002235A0(arg0, arg1, &a, pc);
             word = p[0];
-            func_00205250(word, D_00503550, a->i0);
+            func_00205250(word, "%x", a->i0);
             pc = p + 1;
             break;
         case 3:
             p = func_002235A0(arg0, arg1, &f, pc);
             word = p[0];
-            func_00205250(word, D_00503558, f->f0);
+            func_00205250(word, "%f", f->f0);
             pc = p + 1;
             break;
         }
@@ -322,21 +304,21 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
             p = func_002235A0(arg0, arg1, &a, pc);
             fa = ((f32 *)p)[0];
             fb = ((f32 *)p)[1];
-            func_002051C0((s32)fa, (s32)fb, D_00503548, a->i0);
+            func_002051C0((s32)fa, (s32)fb, "%d", a->i0);
             pc = p + 2;
             break;
         case 2:
             p = func_002235A0(arg0, arg1, &a, pc);
             fa = ((f32 *)p)[0];
             fb = ((f32 *)p)[1];
-            func_002051C0((s32)fa, (s32)fb, D_00503550, a->i0);
+            func_002051C0((s32)fa, (s32)fb, "%x", a->i0);
             pc = p + 2;
             break;
         case 3:
             p = func_002235A0(arg0, arg1, &f, pc);
             fa = ((f32 *)p)[0];
             fb = ((f32 *)p)[1];
-            func_002051C0((s32)fa, (s32)fb, D_00503558, f->f0);
+            func_002051C0((s32)fa, (s32)fb, "%f", f->f0);
             pc = p + 2;
             break;
         }
@@ -359,7 +341,7 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
             word = p[0];
             fa = ((f32 *)p)[1];
             fb = ((f32 *)p)[2];
-            func_00205120((s32)fa, (s32)fb, word, D_00503548, a->i0);
+            func_00205120((s32)fa, (s32)fb, word, "%d", a->i0);
             pc = p + 3;
             break;
         case 2:
@@ -367,7 +349,7 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
             word = p[0];
             fa = ((f32 *)p)[1];
             fb = ((f32 *)p)[2];
-            func_00205120((s32)fa, (s32)fb, word, D_00503550, a->i0);
+            func_00205120((s32)fa, (s32)fb, word, "%x", a->i0);
             pc = p + 3;
             break;
         case 3:
@@ -375,7 +357,7 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
             word = p[0];
             fa = ((f32 *)p)[1];
             fb = ((f32 *)p)[2];
-            func_00205120((s32)fa, (s32)fb, word, D_00503558, f->f0);
+            func_00205120((s32)fa, (s32)fb, word, "%f", f->f0);
             pc = p + 3;
             break;
         }
@@ -386,19 +368,19 @@ u32 *func_002475D0(void *arg0, Obj_00225730 *arg1, u32 *pc)
         pair = func_00207F80();
         slot = c->i0;
         func_002057D0(a->i0, b->i0, 0);
-        func_00205250(slot, D_00503560, func_0020EEF0(D_00522DD0) >> 10, func_0020EEE0(D_00522DD0) >> 10,
+        func_00205250(slot, "OSMEM  : %5d/%-5d [KB] (%d, %d)\n", func_0020EEF0(D_00522DD0) >> 10, func_0020EEE0(D_00522DD0) >> 10,
                       func_0020ED50(D_00522DD0), func_0020EDE0(D_00522DD0));
-        func_00205250(slot, D_00503590, func_0020EEF0(D_00522DB0) >> 10, func_0020EEE0(D_00522DB0) >> 10,
+        func_00205250(slot, "SYSMEM : %5d/%-5d [KB] (%d, %d)\n", func_0020EEF0(D_00522DB0) >> 10, func_0020EEE0(D_00522DB0) >> 10,
                       func_0020ED50(D_00522DB0), func_0020EDE0(D_00522DB0));
         /* SOUND: 0x1E0000 bytes less func_00254D30()'s count, against 0x780 KB, which is 0x1E0000 bytes */
-        func_00205250(slot, D_005035C0, (0x1E0000 - func_00254D30()) / 1024, 0x780);
-        func_00205250(slot, D_005035E0, pair[0], pair[1], (f32)func_00207F50() / 1024.0f, (f32)func_00207F70() / 1024.0f);
-        func_00205250(slot, D_00503610, func_00207690(), func_002076A0(), (f32)func_00207640() / 1024.0f);
+        func_00205250(slot, "SOUND  : %4d/%-4d [KB]\n", (0x1E0000 - func_00254D30()) / 1024, 0x780);
+        func_00205250(slot, "FDB    : %2d/%2d, %7.2f/%-0.2f [KB]\n", pair[0], pair[1], (f32)func_00207F50() / 1024.0f, (f32)func_00207F70() / 1024.0f);
+        func_00205250(slot, "FPACK  : %2d/%2d, %7.2f [KB]\n", func_00207690(), func_002076A0(), (f32)func_00207640() / 1024.0f);
         func_002057D0(0, 0, 1);
         break;
     case 9:
         pc = func_00223250(arg0, arg1, &a, &b, pc);
-        func_00205250(a->i0, D_00503630, func_001CDDB0(b->i0));
+        func_00205250(a->i0, "%s", func_001CDDB0(b->i0));
         break;
     default:
         func_00223240(arg0, arg1, pc);

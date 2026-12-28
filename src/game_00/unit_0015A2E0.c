@@ -35,8 +35,6 @@ typedef struct Obj_0015AA40 {
     /* 0x14 */ Sub_0015AA40 *unk_14;
 } Obj_0015AA40;
 
-extern s32 D_004EA660[];
-
 #include "game_00/tbl_0051D890.h"
 
 extern s32 D_0051FA30;
@@ -272,7 +270,7 @@ s32 func_0015AA40(s32 arg0)
     D_0051FAD0 = 0;
     func_00209B60();
     D_0051D890.unk_0[0].flags |= 0x20;
-    obj = func_00223CA0(D_004EA660, 0, 0);
+    obj = func_00223CA0("cmn/boot", 0, 0);
     if (obj != 0) {
         handle = obj->unk_14->unk_38;
         func_00223FD0(handle);

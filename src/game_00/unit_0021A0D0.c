@@ -172,10 +172,6 @@ void func_0020D0C0(f32 (*)[4]);
 
 char *strstr(const char *, const char *);
 
-extern char D_00501E08[];
-
-extern char D_00501E38[];
-
 s32 func_0026A1E8(Sub_0021BFD0 *arg0);
 
 Elem_0021BFD0 *func_0026A810(Sub_0021BFD0 *arg0);
@@ -402,8 +398,6 @@ typedef struct Unk_0021CA90 {
     /* 0x00 */ Obj96 *unk_0;
     /* 0x04 */ s32 counter;
 } Unk_0021CA90;
-
-extern char D_00501E40[];
 
 typedef struct Sub_0021A0D0 {
     u8 unk_0[0x3C];
@@ -1162,13 +1156,13 @@ void func_0021C360(Obj_0021BFD0 *arg0, Obj_0021B140 *arg1, char *arg2)
                 switch (func_0026A1E8(arg0->unk_1690[i].unk_40)) {
                 case 6:
                     elem = func_0026A810(arg0->unk_1690[i].unk_40);
-                    if (strstr(elem->unk_10, D_00501E38) != 0)
+                    if (strstr(elem->unk_10, "_u") != 0)
                         arg0->unk_1690[i].unk_54 = arg1;
                     else if (strcmp(arg2, elem->unk_10) == 0)
                         arg0->unk_1690[i].unk_54 = arg1;
                     break;
                 case 2:
-                    if (strstr(func_0026A590(arg0->unk_1690[i].unk_40)->unk_10, D_00501E08) != 0)
+                    if (strstr(func_0026A590(arg0->unk_1690[i].unk_40)->unk_10, "_a") != 0)
                         arg0->unk_1690[i].unk_54 = arg1;
                     break;
                 }
@@ -1299,11 +1293,11 @@ Obj_0021CA90 *func_0021CA90(Obj_0021CA90 *arg0, Unk_0021CA90 *arg1)
                     func_0026A8C0(ent, arg1->unk_0[arg1->counter].unk_0[0], 0);
                     break;
                 case 6:
-                    if (strstr(elem->unk_10, D_00501E38)) {
+                    if (strstr(elem->unk_10, "_u")) {
                         func_0026A8C0(ent, arg1->unk_0[arg1->counter].unk_0[0], 0);
                         break;
                     }
-                    strstr(elem->unk_10, D_00501E40);
+                    strstr(elem->unk_10, "_du");
                     func_0026A8C0(ent, 0, arg1->unk_0[arg1->counter].unk_0[0]);
                     func_0026A810(ent);
                     break;

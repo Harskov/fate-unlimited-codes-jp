@@ -1,8 +1,6 @@
 #include "common.h"
 #include "game_00/unit_001FE660.h"
 
-extern s32 D_00501678[];
-
 extern s32 D_0051FA30;
 
 extern s32 D_00522DB0[];
@@ -363,7 +361,7 @@ void func_001F5A00(s32 arg0)
 
 void func_001F5A30(void)
 {
-    D_0051FA30 = (s32)func_001FF000(D_00501678, 0x04000040);
+    D_0051FA30 = (s32)func_001FF000("chr/cmn/rottbl", 0x04000040);
 }
 
 void func_001F5A60(void)

@@ -46,24 +46,6 @@ typedef struct Obj_001E5860 {
     f32 unk_5C;
 } Obj_001E5860;
 
-extern char D_005014B0[];
-
-extern char D_005014C0[];
-
-extern char D_005014E0[];
-
-extern char D_00501500[];
-
-extern char D_00501530[];
-
-extern char D_00501550[];
-
-extern char D_00501570[];
-
-extern char D_00501590[];
-
-extern char D_005015B0[];
-
 extern u16 *D_00522D90;
 
 void func_0015EE20(Vec4 *v, f32 x, f32 y, f32 z);
@@ -83,8 +65,6 @@ void func_0020BC70(void *p);
 s32 func_00310B00(s32 n);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
-
-extern char D_00501458[];
 
 void func_002002E0();
 
@@ -156,8 +136,6 @@ void *func_0020EC40(s32, s32);
 
 void func_0020F230(void *, void *);
 
-extern char D_00501460[];
-
 void func_002CFA30(void *, void *);
 
 typedef struct Obj_001E5EF0 {
@@ -169,12 +147,6 @@ typedef struct Obj_001E5EF0 {
 void func_002E4DB8(s32 arg0, f32 *arg1);
 
 extern s32 D_0051F250;
-
-extern char D_00501470[];
-
-extern char D_00501488[];
-
-extern char D_00501490[];
 
 s32 func_001E57F0(s32 arg0);
 
@@ -256,7 +228,7 @@ int func_001E5350(Obj_001E5320 *arg0, void *arg1)
     return 0;
 }
 
-int func_001E53C0(char *arg0, int arg1, int arg2)
+int func_001E53C0(char *arg0, int arg1, char *arg2)
 {
     char buf[128];
     int result;
@@ -274,7 +246,7 @@ void func_001E5430(char *arg0, s32 arg1)
 {
     char buf[256];
 
-    func_002002E0(buf, arg0, D_00501458);
+    func_002002E0(buf, arg0, ".anm");
     func_00200A90(buf, 8, 0x04000000, -1);
 }
 
@@ -288,7 +260,7 @@ s32 func_001E5470(char *arg0, s32 arg1)
         return 0;
     }
     obj = func_001FF000(arg0, flags);
-    func_001E53C0(arg0, obj->unk_3C, (int)D_00501460);
+    func_001E53C0(arg0, obj->unk_3C, "_cmp.anm");
     return obj->unk_3C;
 }
 
@@ -309,16 +281,16 @@ INCLUDE_ASM("asm/nonmatchings/game_00/unit_001E51D0", func_001E5510);
 void func_001E5740(Obj_001E5860 *o)
 {
     D_0051F250 = 0;
-    func_002052F0(D_00501470);
+    func_002052F0("ClumpsInFrustum\n");
     func_002C3CD0(o->unk_C, 0);
     if (D_0051F250 != 0) {
-        func_002052F0(D_00501488);
+        func_002052F0("\n");
     }
     D_0051F250 = 0;
-    func_002052F0(D_00501490);
+    func_002052F0("SectorsInFrustum\n");
     func_002C4630(o->unk_C, func_001E57F0, 0);
     if (D_0051F250 != 0) {
-        func_002052F0(D_00501488);
+        func_002052F0("\n");
     }
 }
 
@@ -344,17 +316,17 @@ void func_001E5860(Obj_001E5860 *arg0)
     v.x = func_0020CE90(p)->x;
     v.y = func_0020CE90(p)->y;
     v.z = func_0020CE90(p)->z;
-    func_002052F0(D_005014B0);
-    func_002052F0(D_005014C0, arg0->unk_2C, arg0->unk_30, arg0->unk_34);
-    func_002052F0(D_005014E0, arg0->unk_44, arg0->unk_48, arg0->unk_4C);
+    func_002052F0("\n\n");
+    func_002052F0("Pos(%6.4f,%6.4f,%6.4f)", arg0->unk_2C, arg0->unk_30, arg0->unk_34);
+    func_002052F0("Tar(%6.4f,%6.4f,%6.4f)", arg0->unk_44, arg0->unk_48, arg0->unk_4C);
     func_0015EE20(&axis, 0.0f, 1.0f, 0.0f);
     i = CLAMP((s32)(8192.0f * (1.0f + (f32)(s32)(10430.378f * func_0016E8F0(&v, &axis)))), 0, 0x4001);
     ang = 57.295776f * (s32)D_00522D90[i] - 90.0f;
     dir = 57.295776f * (0.0000958738f * func_0020DBB0(-v.z, v.x));
     dist = func_001E6C10(arg0);
-    func_002052F0(D_00501500, ang, dir, dist, arg0->unk_54);
+    func_002052F0("ANG%4.2f DIR%4.2f DIST%4.2f FOV%4.2f\n", ang, dir, dist, arg0->unk_54);
     if (arg0->unk_8 >= 2) {
-        func_002052F0(D_00501530, arg0->unk_5C, arg0->unk_18);
+        func_002052F0("roll%4.2f aspect%4.2f\n", arg0->unk_5C, arg0->unk_18);
         func_0020BC70(p);
         func_0020BC70(arg0->unk_C->unk_20);
     }
@@ -362,11 +334,11 @@ void func_001E5860(Obj_001E5860 *arg0)
         c = arg0->unk_C;
         raster = c->unk_60;
         zraster = c->unk_64;
-        func_002052F0(D_00501550, c->unk_78, c->unk_7C);
+        func_002052F0("ViewOffset %4.2f,%4.2f\n", c->unk_78, c->unk_7C);
         c = arg0->unk_C;
-        func_002052F0(D_00501570, c->unk_68, c->unk_6C);
-        func_002052F0(D_00501590, raster, func_00310B00(raster));
-        func_002052F0(D_005015B0, zraster, func_00310B00(zraster));
+        func_002052F0("ViewWindow %4.2f,%4.2f\n", c->unk_68, c->unk_6C);
+        func_002052F0("Raster  %08x %08x\n", raster, func_00310B00(raster));
+        func_002052F0("ZRaster %08x %08x\n", zraster, func_00310B00(zraster));
     }
     if (arg0->unk_8 >= 4) {
         func_001E5740(arg0);

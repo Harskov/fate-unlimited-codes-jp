@@ -27,19 +27,19 @@ You need Linux x86-64 (WSL2 on Windows works), Python 3.9 or newer, git, and you
 
 ## Progress
 
-**2610 of 3745 game functions are matched** (92,712 of 366,070 instructions, 25.33 %). 9 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 1792 types, 586 of 5705 members the matched code reaches, 28 of 1437 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**2611 of 3745 game functions are matched** (92,803 of 366,070 instructions, 25.35 %). 9 of the matched and 9 of all game functions carry a name whose evidence a script checked; so do 4 of 1792 types, 586 of 5708 members the matched code reaches, 28 of 1186 globals the matched code reaches; 3745 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
 | M1 Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
 | M2 Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
-| M3 Platform boundary | current | 352/468 platform functions matched; PLATFORM.md present |
+| M3 Platform boundary | current | 353/468 platform functions matched; PLATFORM.md present |
 | M4 Core | later | 72/86 core functions matched; FORMATS.md missing |
 | M5 Gameplay | later | 2186/3191 gameplay functions matched |
-| M6 Complete | later | 2610/3745 game functions matched; check ok=True |
-| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2610 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
+| M6 Complete | later | 2611/3745 game functions matched; check ok=True |
+| M7 Documented | later | docs.py check on the tree as it stands: 48 gap(s), first: 2611 matched function(s) without a purpose line: ['func_001598C8', '_dpfgt', '_dpflt', '_dpfne', 'func_001599B0'] and...; last recorded ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | later | names without checked evidence: 1; matches since the last name pass: 55; named types with two layouts: 0 |
+| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 56; named types with two layouts: 0 |
 | M10 Designed | later | no design document yet |
 | M11 Finished | later | not finished: no finishing run has sealed the game |
 

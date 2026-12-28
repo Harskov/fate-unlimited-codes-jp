@@ -58,7 +58,7 @@ void func_00210D90(Obj_00210E10 *);
 
 typedef struct Node_00210C10 {
     /* 0x00 */ u8 unk_0[0x10];
-    /* 0x10 */ u8 unk_10[4];
+    /* 0x10 */ char unk_10[4];
 } Node_00210C10;
 
 typedef struct Sub_00210C10 {
@@ -81,11 +81,11 @@ typedef struct Obj_00210C10 {
     /* 0x2C */ struct Elem_00210C10 *unk_2C;
 } Obj_00210C10;
 
-char *strstr(void *, void *);
+char *strstr(const char *, const char *);
 
 void *func_00210CA0(Obj_00210CA0 *p);
 
-void *func_00210C10(Obj_00210C10 *arg0, s8 *arg1)
+void *func_00210C10(Obj_00210C10 *arg0, const char *arg1)
 {
     Obj_00210C10 *p;
 

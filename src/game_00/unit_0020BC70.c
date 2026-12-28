@@ -19,15 +19,11 @@ void func_0020D070(f32 (*arg0)[4]);
 
 void func_0020D0C0(f32 (*arg0)[4]);
 
-extern s32 D_00501A80[];
-
 void func_002052F0();
 
 void func_0020CFD0(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
 extern f32 *D_00522D98;
-
-extern char D_00501A60[];
 
 void *func_0020CE80(Obj_0020CE80 *o);
 
@@ -60,10 +56,10 @@ typedef struct Obj_0020C1B0 {
 // prints the first three floats of each row of a 4x4 matrix, one "[%4.2f,%4.2f,%4.2f]" line a row
 void func_0020BC70(Obj_0020CE80 *arg0)
 {
-    func_002052F0(D_00501A60, ((Vec4 *)func_0020CEB0(arg0))->x, ((Vec4 *)func_0020CEB0(arg0))->y, ((Vec4 *)func_0020CEB0(arg0))->z);
-    func_002052F0(D_00501A60, ((Vec4 *)func_0020CEA0(arg0))->x, ((Vec4 *)func_0020CEA0(arg0))->y, ((Vec4 *)func_0020CEA0(arg0))->z);
-    func_002052F0(D_00501A60, func_0020CE90(arg0)->x, func_0020CE90(arg0)->y, func_0020CE90(arg0)->z);
-    func_002052F0(D_00501A60, ((Vec4 *)func_0020CE80(arg0))->x, ((Vec4 *)func_0020CE80(arg0))->y, ((Vec4 *)func_0020CE80(arg0))->z);
+    func_002052F0("[%4.2f,%4.2f,%4.2f]\n", ((Vec4 *)func_0020CEB0(arg0))->x, ((Vec4 *)func_0020CEB0(arg0))->y, ((Vec4 *)func_0020CEB0(arg0))->z);
+    func_002052F0("[%4.2f,%4.2f,%4.2f]\n", ((Vec4 *)func_0020CEA0(arg0))->x, ((Vec4 *)func_0020CEA0(arg0))->y, ((Vec4 *)func_0020CEA0(arg0))->z);
+    func_002052F0("[%4.2f,%4.2f,%4.2f]\n", func_0020CE90(arg0)->x, func_0020CE90(arg0)->y, func_0020CE90(arg0)->z);
+    func_002052F0("[%4.2f,%4.2f,%4.2f]\n", ((Vec4 *)func_0020CE80(arg0))->x, ((Vec4 *)func_0020CE80(arg0))->y, ((Vec4 *)func_0020CE80(arg0))->z);
 }
 
 void func_0020BDE0(s32 arg0)
@@ -72,7 +68,7 @@ void func_0020BDE0(s32 arg0)
 
 void func_0020BDF0(f32 *arg0)
 {
-    func_002052F0(D_00501A80, arg0[0], arg0[1], arg0[2]);
+    func_002052F0("(%4.2f,%4.2f,%4.2f)\n", arg0[0], arg0[1], arg0[2]);
 }
 
 void func_0020BE50(s32 arg0)

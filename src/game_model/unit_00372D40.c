@@ -9,8 +9,6 @@ extern s32 D_004DE9F0[];
 
 extern s32 D_004DEA00[];
 
-extern s32 D_00507B08[];
-
 void func_0036DC20();
 
 extern s32 D_004DEA30[];
@@ -21,8 +19,6 @@ extern s32 D_004DEB40[];
 
 extern s32 D_004DEB60[];
 
-extern s32 D_00507B00[];
-
 void func_0036D890();
 
 extern s32 D_004DE8C0[];
@@ -31,15 +27,11 @@ extern s32 D_004DE980[];
 
 extern s32 D_004DE990[];
 
-extern s32 D_00507B10[];
-
 extern s32 D_004DE7C0[];
 
 extern s32 D_004DE880[];
 
 extern s32 D_004DE890[];
-
-extern s32 D_00507B18[];
 
 typedef struct Elem_00373020 {
     /* 0x00 */ u8 unk_0[0x3C];
@@ -171,7 +163,7 @@ void func_00372D50(Obj_00372D50 *arg0, Sub_00372D50 *arg1)
 
 void func_00372E60(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036D890(arg0, arg1, arg0->unk_4->unk_3C, 5, D_004DEA30, D_004DCB60, D_004DEA50, D_004DEB40, D_004DEB60, 0x40, D_00507B00);
+    func_0036D890(arg0, arg1, arg0->unk_4->unk_3C, 5, D_004DEA30, D_004DCB60, D_004DEA50, D_004DEB40, D_004DEB60, 0x40, "hairbsl");
 }
 
 s32 func_00372ED0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -198,7 +190,7 @@ void func_00372EE0(Obj_00372EE0 *arg0, Sub_00372EE0 *arg1)
 
 void func_00372FB0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD0, D_004DCB60, D_004DE9C0, D_004DE9F0, D_004DEA00, 0, D_00507B08);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xD0, D_004DCB60, D_004DE9C0, D_004DE9F0, D_004DEA00, 0, "hairbp");
 }
 
 s32 func_00373010(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -225,7 +217,7 @@ void func_00373020(Obj_00373020 *arg0, Sub_00373020 *arg1)
 
 void func_00373120(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xCC, D_004DCB60, D_004DE8C0, D_004DE980, D_004DE990, 0, D_00507B10);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xCC, D_004DCB60, D_004DE8C0, D_004DE980, D_004DE990, 0, "hairfr");
 }
 
 s32 func_00373180(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -252,7 +244,7 @@ void func_00373190(Obj_00373190 *arg0, Sub_00373190 *arg1)
 
 void func_00373290(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xC8, D_004DCB60, D_004DE7C0, D_004DE880, D_004DE890, 0, D_00507B18);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 4, 0xC8, D_004DCB60, D_004DE7C0, D_004DE880, D_004DE890, 0, "hairfl");
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00372D40", func_003732F0);

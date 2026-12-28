@@ -78,8 +78,6 @@ s32 func_00220440(Obj_00220440 *arg0);
 
 void func_00220640(u64 *arg0, u32 arg1, u32 arg2, u32 arg3);
 
-extern char D_00501F10[];
-
 void func_0021E030(char *);
 
 void func_0021FC00(Obj0021FC00 *obj)
@@ -221,7 +219,7 @@ s32 func_002200E0(Obj0021FC00 *o)
     wrote_tail = 0;
     WaitSema(o->semaId);
     if (o->unk_44 == 0) {
-        func_0021E030(D_00501F10);
+        func_0021E030("DMA ADD not active\n");
         SignalSema(o->semaId);
         return 0;
     }

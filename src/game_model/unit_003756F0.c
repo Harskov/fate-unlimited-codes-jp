@@ -57,12 +57,6 @@ extern s32 D_004E07B0[];
 
 extern s32 D_004E07C0[];
 
-extern s32 D_00507C08[];
-
-extern s32 D_00507C10[];
-
-extern s32 D_00507C20[];
-
 void func_0036DC20();
 
 typedef struct Sub_003757C0 {
@@ -95,12 +89,6 @@ extern s32 D_004E06B0[];
 
 extern s32 D_004E06E0[];
 
-extern s32 D_00507C30[];
-
-extern s32 D_00507C38[];
-
-extern s32 D_00507C48[];
-
 typedef struct Sub_00375A70 {
     /* 0x00 */ u8 pad_0[0x10];
     /* 0x10 */ s32 unk_10;
@@ -131,12 +119,6 @@ extern s32 D_004E04E0[];
 
 extern s32 D_004E0500[];
 
-extern s32 D_00507C58[];
-
-extern s32 D_00507C60[];
-
-extern s32 D_00507C70[];
-
 typedef struct Obj_00375DA8 {
     /* 0x00 */ u8 pad_0[0x10];
     /* 0x10 */ s32 unk_10;
@@ -158,12 +140,6 @@ extern s32 D_004E0300[];
 extern s32 D_004E0330[];
 
 extern s32 D_004E0340[];
-
-extern s32 D_00507C80[];
-
-extern s32 D_00507C88[];
-
-extern s32 D_00507C98[];
 
 typedef struct Sub_00375F90 {
     /* 0x00 */ u8 pad_0[0x10];
@@ -195,12 +171,6 @@ extern s32 D_004E0230[];
 
 extern s32 D_004E0260[];
 
-extern s32 D_00507CA8[];
-
-extern s32 D_00507CB0[];
-
-extern s32 D_00507CC0[];
-
 typedef struct Obj_00376240_B {
     /* 0x00 */ u8 pad_0[0x10];
     /* 0x10 */ s32 unk_10;
@@ -230,12 +200,6 @@ extern s32 D_004E0030[];
 extern s32 D_004E0060[];
 
 extern s32 D_004E0080[];
-
-extern s32 D_00507CD0[];
-
-extern s32 D_00507CD8[];
-
-extern s32 D_00507CE8[];
 
 typedef struct Sub_00376580 {
     /* 0x00 */ u8 pad_0[0x10];
@@ -275,13 +239,13 @@ void func_003757C0(Obj_003757C0 *arg0, s32 arg1)
     case 0:
     case 1:
     default:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0720, D_004E07B0, D_004E07C0, 0, D_00507C08);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0720, D_004E07B0, D_004E07C0, 0, "skirtr");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0750, D_004E07B0, D_004E07C0, 0, D_00507C10);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0750, D_004E07B0, D_004E07C0, 0, "skirtr_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0780, D_004E07B0, D_004E07C0, 0, D_00507C20);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xE0, D_004DCB60, D_004E0780, D_004E07B0, D_004E07C0, 0, "skirtr_4p");
         break;
     }
 }
@@ -302,13 +266,13 @@ void func_00375A70(Obj_00375A70 *arg0, s32 arg1)
     case 0:
     default:
     case 1:
-        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E0530, D_004E0650, D_004E0670, 0, D_00507C30);
+        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E0530, D_004E0650, D_004E0670, 0, "skirtbr");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E0590, D_004E0658, D_004E06B0, 0, D_00507C38);
+        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E0590, D_004E0658, D_004E06B0, 0, "skirtbr_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E05F0, D_004E0660, D_004E06E0, 0, D_00507C48);
+        func_0036DC20(arg0, arg1, v, 2, 0xDB, D_004DCB60, D_004E05F0, D_004E0660, D_004E06E0, 0, "skirtbr_4p");
         break;
     }
 }
@@ -324,13 +288,13 @@ void func_00375DA0(Obj_00375DA0 *arg0, s32 arg1)
     case 0:
     case 1:
     default:
-        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E0370, D_004E0490, D_004E04B0, 0, D_00507C58);
+        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E0370, D_004E0490, D_004E04B0, 0, "skirtfr");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E03D0, D_004E0498, D_004E04E0, 0, D_00507C60);
+        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E03D0, D_004E0498, D_004E04E0, 0, "skirtfr_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E0430, D_004E04A0, D_004E0500, 0, D_00507C70);
+        func_0036DC20(arg0, arg1, v, 2, 0xD5, D_004DCB60, D_004E0430, D_004E04A0, D_004E0500, 0, "skirtfr_4p");
         break;
     }
 }
@@ -366,13 +330,13 @@ void func_00375F90(Obj_00375F90 *arg0, s32 arg1)
     case 0:
     case 1:
     default:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E02A0, D_004E0330, D_004E0340, 0, D_00507C80);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E02A0, D_004E0330, D_004E0340, 0, "skirtl");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E02D0, D_004E0330, D_004E0340, 0, D_00507C88);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E02D0, D_004E0330, D_004E0340, 0, "skirtl_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E0300, D_004E0330, D_004E0340, 0, D_00507C98);
+        func_0036DC20(arg0, arg1, arg2, 1, 0xDE, D_004DCB60, D_004E0300, D_004E0330, D_004E0340, 0, "skirtl_4p");
         break;
     }
 }
@@ -393,13 +357,13 @@ void func_00376240(Obj_00376240_A *arg0, s32 arg1)
     case 0:
     default:
     case 1:
-        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E00B0, D_004E01D0, D_004E01F0, 0, D_00507CA8);
+        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E00B0, D_004E01D0, D_004E01F0, 0, "skirtbl");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E0110, D_004E01D8, D_004E0230, 0, D_00507CB0);
+        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E0110, D_004E01D8, D_004E0230, 0, "skirtbl_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E0170, D_004E01E0, D_004E0260, 0, D_00507CC0);
+        func_0036DC20(arg0, arg1, v, 2, 0xD8, D_004DCB60, D_004E0170, D_004E01E0, D_004E0260, 0, "skirtbl_4p");
         break;
     }
 }
@@ -420,13 +384,13 @@ void func_00376580(Obj_00376580 *arg0, s32 arg1)
     case 0:
     case 1:
     default:
-        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFEF0, D_004E0010, D_004E0030, 0, D_00507CD0);
+        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFEF0, D_004E0010, D_004E0030, 0, "skirtfl");
         break;
     case 2:
-        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFF50, D_004E0018, D_004E0060, 0, D_00507CD8);
+        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFF50, D_004E0018, D_004E0060, 0, "skirtfl_3p");
         break;
     case 3:
-        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFFB0, D_004E0020, D_004E0080, 0, D_00507CE8);
+        func_0036DC20(arg0, arg1, arg2, 2, 0xD2, D_004DCB60, D_004DFFB0, D_004E0020, D_004E0080, 0, "skirtfl_4p");
         break;
     }
 }

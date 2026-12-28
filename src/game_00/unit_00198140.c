@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* the flag words func_001990C0 tests */
-/* 0x00 */ typedef struct Flags { int flags; unsigned char pad[0xC]; int unk_10; } Flags;
+    /* 0x00 */ typedef struct Flags { int flags; unsigned char pad[0xC]; int unk_10; } Flags;
 
 extern s32 D_0051C270[];
 

@@ -164,17 +164,7 @@ typedef struct Obj_00178A00 {
     Sub_00178A00 *unk_18;
 } Obj_00178A00;
 
-extern const char D_004FEA78[];
-
-extern const char D_004FEA80[];
-
-extern const char D_004FEA88[];
-
 extern const char gFormat_4FEA90[];
-
-extern const char D_004FEA98[];
-
-extern const char D_004FEAA0[];
 
 extern char D_00523DB4[];
 
@@ -753,7 +743,7 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
                 memset(base, 0, sizeof(base));
                 memset(file, 0, sizeof(file));
                 memset((void *)elem->unk_24, 0, 0x40);
-                sscanf(name + (strlen(name) - 2), D_004FEA88, &frame);
+                sscanf(name + (strlen(name) - 2), "%d", &frame);
                 strncpy(base, name, strlen(name) - 2);
                 for (j = 0;; j++) {
                     if (j == 16) {
@@ -781,12 +771,12 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
 
                 if (strlen(label) >= 4) {
                     end = label + (strlen(label) - 2);
-                    p = strstr(label, D_004FEA78);
+                    p = strstr(label, "_a");
                     if (p != 0 && p < end && IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
                         arg1->flags |= 8;
-                        sscanf(p + 2, D_004FEA80, &index, D_00523DB4);
+                        sscanf(p + 2, "%d%s", &index, D_00523DB4);
                     }
-                    p = strstr(label, D_004FEA98);
+                    p = strstr(label, "_r");
                     if (p != 0 && p < end) {
                         p += 2;
                         if ((*p == 'z' || *p == 'b' || *p >= 'c') && IS_DIGIT(p[1])) {
@@ -794,17 +784,17 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
                             for (k = 0; k < 3; k++) {
                                 switch (*p) {
                                 case 'z':
-                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    sscanf(p + 1, "%d%s", &value, rest);
                                     p += 2;
                                     sub->unk_0 = (sub->unk_0 & ~0x600) | (value << 9) | 0x40;
                                     break;
                                 case 'b':
-                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    sscanf(p + 1, "%d%s", &value, rest);
                                     p += 2;
                                     sub->unk_0 = (sub->unk_0 & ~0x1800) | (value << 11) | 0x80;
                                     break;
                                 case 'c':
-                                    sscanf(p + 1, D_004FEA80, &value, rest);
+                                    sscanf(p + 1, "%d%s", &value, rest);
                                     p += 2;
                                     sub->unk_0 = (sub->unk_0 & ~0x6000) | (value << 13) | 0x100;
                                     break;
@@ -815,10 +805,10 @@ Obj_00178A00 *func_00178A00(Obj_00178A00 *arg0, Node *arg1)
                             }
                         }
                     }
-                    p = strstr(label, D_004FEAA0);
+                    p = strstr(label, "_o");
                     if (p != 0 && p < end && IS_DIGIT(p[2]) && IS_DIGIT(p[3])) {
                         arg1->flags |= 0x10;
-                        sscanf(p + 2, D_004FEA80, &value, D_00523DB4);
+                        sscanf(p + 2, "%d%s", &value, D_00523DB4);
                         sub->unk_0 = (sub->unk_0 & ~0x3E) | (value << 1) | 1;
                         if (((arg1->flags >> 4) & 0x1F) < value) {
                             arg1->flags = (arg1->flags & ~(value << 4)) | (value << 4);

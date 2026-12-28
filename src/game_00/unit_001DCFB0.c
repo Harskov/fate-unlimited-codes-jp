@@ -186,8 +186,6 @@ extern u16 *D_00522D90;
 
 f32 fabsf(f32);
 
-void func_0015EE20(void *, f32, f32, f32);
-
 void func_0015EFF0(void *, s32, void *);
 
 void func_0015F060(void *, s32, void *);
@@ -206,8 +204,6 @@ void func_0016E9E0(void *, void *, void *);
 
 void func_001D6EA0(Sub_001DF420 *, Obj_001DF420 *);
 
-void func_001D7090(Sub_001DF420 *);
-
 void func_001DC110(Sub_001DF420 *);
 
 void func_001DE170(f32 (*)[4], s32, s32, f32 *);
@@ -221,8 +217,6 @@ void func_0020CC60(f32 (*)[4], s32, f32 (*)[4], s32);
 void *func_0020CE80(void *);
 
 void *func_0020CE90(void *);
-
-void func_0020CF00(void *, s32, void *);
 
 void func_0020D070(f32 (*)[4]);
 

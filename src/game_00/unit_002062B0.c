@@ -53,8 +53,6 @@ s32 func_00206B90();
 
 s32 func_00207010(char *arg0);
 
-extern char D_00501958[];
-
 char *strcat(char *, const char *);
 
 int sceOpen(void *, int);
@@ -64,8 +62,6 @@ int sceLseek(int, int, int);
 int sceWrite(int fd, void *buf, int nbyte);
 
 int sceClose(int);
-
-extern char D_00501948[];
 
 int sceRead(int fd, void *buf, int nbyte);
 
@@ -339,7 +335,7 @@ s32 func_00206B90(char *name)
     s32 fd;
     s32 size;
 
-    strcpy(path, D_00501948);
+    strcpy(path, "host0:data/");
     strcat(path, name);
     fd = sceOpen(path, 1);
     if (fd < 0) {
@@ -374,7 +370,7 @@ s32 func_00206D20(char *name, void *buf, s32 size)
     s32 fd;
     s32 written;
 
-    strcpy(path, D_00501958);
+    strcpy(path, "host0:");
     strcat(path, name);
     fd = sceOpen(path, 0x602);
     sceLseek(fd, 0, 0);
@@ -392,7 +388,7 @@ s32 func_00206ED0(const char *name, void *buf, s32 offset, s32 size)
     s32 fd;
     s32 result;
 
-    strcpy(path, D_00501948);
+    strcpy(path, "host0:data/");
     strcat(path, name);
     fd = sceOpen(path, 1);
     sceLseek(fd, offset, 0);
@@ -472,7 +468,7 @@ s32 func_002071B0(char *name, void *buf)
     s32 fd;
     s32 size;
 
-    strcpy(path, D_00501948);
+    strcpy(path, "host0:data/");
     strcat(path, name);
     fd = sceOpen(path, 1);
     size = sceLseek(fd, 0, 2);

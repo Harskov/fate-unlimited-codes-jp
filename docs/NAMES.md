@@ -13,9 +13,9 @@ Classes of evidence:
 |---|---|
 | Game functions | 9 of 3745 (3736 placeholders, 0 awaiting evidence) |
 | Functions, library included | 940 of 8234 (7294 placeholders, 0 awaiting evidence) |
-| Types | 4 of 1792 (1787 placeholders, 1 awaiting evidence) |
-| Members the matched code reaches | 586 of 5705 (5119 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 28 of 1437 (1409 placeholders, 0 awaiting evidence) |
+| Types | 4 of 1792 (1788 placeholders, 0 awaiting evidence) |
+| Members the matched code reaches | 586 of 5708 (5122 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 28 of 1186 (1158 placeholders, 0 awaiting evidence) |
 
 ## Functions
 
@@ -1598,11 +1598,3 @@ Classes of evidence:
 | `gSemaId` | 0x003DF8F0 | anchored | prototype — checked: func_00252B80 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252B80 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252B80 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
 | `gSemaId_3DF8F8` | 0x003DF8F8 | anchored | prototype — checked: func_00252A60 passes it as argument 0 of PollSema (s32 PollSema(s32 sema_id)); func_00252A60 passes it as argument 0 of WaitSema (s32 WaitSema(s32 sema_id)); func_00252A60 passes it as argument 0 of SignalSema (s32 SignalSema(s32 sema_id)) |
 | `gThreadId` | 0x00527988 | anchored | prototype — checked: func_0021E040 passes it as argument 0 of DeleteThread (s32 DeleteThread(s32 thread_id)) |
-
-## Names awaiting their evidence
-
-Names given before the writer checked evidence, or whose facts it has not yet verified. The next name pass confirms each with a checked fact or returns it to its placeholder.
-
-| Kind | Name | Recorded |
-|---|---|---|
-| type | `Part_001D9B10` | no checked fact recorded |

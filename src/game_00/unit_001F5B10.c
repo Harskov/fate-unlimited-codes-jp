@@ -7,10 +7,6 @@ typedef struct Obj_001F5EE0 {
     u8 *unk_34;
 } Obj_001F5EE0;
 
-extern char D_005017A0[];
-
-extern char D_005017B0[];
-
 s32 func_00205390(const char *);
 
 void func_0020BC70();
@@ -35,13 +31,7 @@ extern s32 D_003D7690[];
 
 extern s32 D_003D7750[];
 
-extern s32 D_003D7810[];
-
-extern s32 D_00501788[];
-
-extern s32 D_00501790[];
-
-extern s32 D_00501798[];
+extern const char *D_003D7810[];
 
 void func_002052F0();
 
@@ -201,12 +191,6 @@ typedef struct Obj_001F5F40_A {
     /* 0x1C */ s32 unk_1C;
 } Obj_001F5F40_A;
 
-extern s32 D_005017C0[];
-
-extern s32 D_005017F0[];
-
-extern s32 D_00501810[];
-
 s32 func_00175B10(f32);
 
 INCLUDE_ASM("asm/nonmatchings/game_00/unit_001F5B10", func_001F5B10);
@@ -230,28 +214,28 @@ void func_001F5E40(u32 *arg0)
 {
     u32 flags;
     u32 i;
-    s32 *p;
+    const char **p;
 
-    func_002052F0(D_00501788);
+    func_002052F0("MOTF");
     flags = *arg0;
     p = D_003D7810;
     for (i = 0; i < 0x20; i++) {
         if (flags & 1) {
-            func_002052F0(D_00501798, *p);
+            func_002052F0(" %s", *p);
         }
         p++;
         flags >>= 1;
     }
-    func_002052F0(D_00501790);
+    func_002052F0("\n");
 }
 
 void func_001F5EE0(Obj_001F5EE0 *arg0)
 {
     if (arg0->unk_18 == 0)
         return;
-    func_00205390(D_005017A0);
+    func_00205390("base_lm\n");
     func_0020BC70(arg0->unk_34 + 0xF0);
-    func_00205390(D_005017B0);
+    func_00205390("root_lm\n");
     func_0020BC70(arg0->unk_34 + 0x130);
 }
 
@@ -265,16 +249,16 @@ void func_001F5F40(Obj_001F5F40_A *arg0)
         return;
     }
     func_001F5E40((u32 *)arg0);
-    func_002052F0(D_005017C0, arg0->unk_0, arg0->unk_1C, arg0->unk_8, arg0->unk_C);
-    func_002052F0(D_005017F0, func_00175B10(arg0->unk_8), func_00175B10(arg0->unk_18->unk_8), arg0->unk_18->unk_8, func_00175B10(arg0->unk_18->unk_C - 0.016666668f), arg0->unk_18->unk_C - 0.016666668f);
+    func_002052F0("flag%04x act_no%04x time%4.3f fps%4.3f\n", arg0->unk_0, arg0->unk_1C, arg0->unk_8, arg0->unk_C);
+    func_002052F0("%3d (%3d:%4.3f)-(%3d:%4.3f)\n", func_00175B10(arg0->unk_8), func_00175B10(arg0->unk_18->unk_8), arg0->unk_18->unk_8, func_00175B10(arg0->unk_18->unk_C - 0.016666668f), arg0->unk_18->unk_C - 0.016666668f);
     c = arg0->unk_18->unk_4;
     p = c->unk_10;
     if (c->unk_4 < 0) {
         for (i = 0; i < c->unk_6; i++) {
-            func_002052F0(D_00501810, func_00175B10(*p));
+            func_002052F0("%d ", func_00175B10(*p));
             p++;
         }
-        func_002052F0(D_00501790);
+        func_002052F0("\n");
     }
 }
 

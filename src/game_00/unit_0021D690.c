@@ -166,14 +166,7 @@ typedef struct Obj_0021DC80 {
     /* 0x08 */ u8 pad_8[8];
 } Obj_0021DC80;
 
-typedef union Sub_0021DC80 {
-    u64 w0[2];
-    u128 q0;
-} Sub_0021DC80;
-
 extern Sub_00527620 D_00527620;
-
-extern u64 D_003DF5E0[2];
 
 extern s32 D_00527630[];
 
@@ -251,8 +244,6 @@ typedef struct Obj_0021DF50 {
 
 s32 func_0021E340(Obj_0021DF50 *arg0, Obj_0021F0A0 *arg1, s32 *arg2);
 
-extern char D_00501ED0[];
-
 f32 func_0020A3D0(s64 *, s32);
 
 void sceMpegGetPictureAbort(Obj_0021DF50 *);
@@ -278,14 +269,6 @@ void func_0021F5E0(s32 *);
 void func_00220E50(s32 *);
 
 void func_002211A0(s32 *);
-
-extern u64 D_003DF5F0;
-
-extern u64 D_003DF5F8;
-
-extern u64 D_003DF600;
-
-extern u64 D_003DF608;
 
 void func_0011D400(Obj_0021DC80 *, s32, s32, s32);
 
@@ -424,8 +407,8 @@ void func_0021D890(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 columns = arg3 >> 4;
     s32 rows = arg4 >> 4;
     Obj_0021DC80 pk;
-    Sub_0021DC80 loadTag;
-    Sub_0021DC80 drawTag;
+    u64 loadTag[2] = { (u64)1 << 60, 0xE };
+    u64 drawTag[2] = { (u64)0x8000 | ((u64)1 << 60), 0xE };
     u64 *header;
     u32 base;
     s32 texture;
@@ -434,24 +417,19 @@ void func_0021D890(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 i;
     s32 j;
 
-    // !FAKE: probably two local u64 giftags initialised in place; the initialisers compile to constants of their own, not these
-    loadTag.w0[0] = D_003DF5F0;
-    loadTag.w0[1] = D_003DF5F8;
-    drawTag.w0[0] = D_003DF600;
-    drawTag.w0[1] = D_003DF608;
     func_0011D388(&pk, (void *)func_0021D870(arg0));
     func_0011D398(&pk);
     if (arg2 == 0) {
         base = (D_005275B8 + 0x1F) / 32 * 0xA000 / 64;
         func_0011D400(&pk, 0, 0, 0);
-        sceGifPkOpenGifTag(&pk, loadTag.q0);
+        sceGifPkOpenGifTag(&pk, *(u128 *)loadTag);
         sceGifPkAddGsAD(&pk, 0x50, ((u64)base << 32) | ((u64)10 << 48));
         sceGifPkAddGsAD(&pk, 0x52, (u64)0x10 | ((u64)0x10 << 32));
         sceGifPkCloseGifTag(&pk);
         for (i = 0; i < columns; i++) {
             for (j = 0; j < rows; j++) {
                 func_0011D400(&pk, 0, 0, 0);
-                sceGifPkOpenGifTag(&pk, loadTag.q0);
+                sceGifPkOpenGifTag(&pk, *(u128 *)loadTag);
                 sceGifPkAddGsAD(&pk, 0x51, ((u64)(u32)(i * 16) << 32) | ((u64)(u32)(j * 16) << 48));
                 sceGifPkAddGsAD(&pk, 0x53, 0);
                 sceGifPkCloseGifTag(&pk);
@@ -466,7 +444,7 @@ void func_0021D890(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4)
     top = (0x800 - D_005275C0 / 2) * 16;
     height = D_005275C0 * 16;
     func_0011D510(&pk, 0, 0, 0);
-    sceGifPkOpenGifTag(&pk, drawTag.q0);
+    sceGifPkOpenGifTag(&pk, *(u128 *)drawTag);
     sceGifPkAddGsAD(&pk, 0x3F, 0);
     sceGifPkAddGsAD(&pk, 0x14, 0x60);
     texture = (D_005275B8 + 0x1F) / 32 * 0xA000 / 64;
@@ -487,14 +465,11 @@ u32 func_0021DC70(u32 arg0)
 
 void func_0021DC80(s32 r, s32 g, s32 b, s32 w, s32 h)
 {
-    Sub_0021DC80 tag;
+    u64 tag[2] = { (u64)0x8000 | ((u64)1 << 60), 0xE };
     Obj_0021DC80 pk;
     void *buf;
     void *chan;
 
-    // !FAKE: probably a local u64 giftag[2] initialised in place; the initialiser compiles to a constant of its own, not this one
-    tag.w0[0] = D_003DF5E0[0];
-    tag.w0[1] = D_003DF5E0[1];
     buf = func_00120950(0x10, 0x60);
     chan = sceDmaGetChan(2);
 
@@ -515,7 +490,7 @@ void func_0021DC80(s32 r, s32 g, s32 b, s32 w, s32 h)
     func_0011D388(&pk, buf);
     func_0011D398(&pk);
     func_0011D510(&pk, 0, 0, 0);
-    sceGifPkOpenGifTag(&pk, tag.q0);
+    sceGifPkOpenGifTag(&pk, *(u128 *)tag);
     sceGifPkAddGsAD(&pk, 0, 6);
     sceGifPkAddGsAD(&pk, 1, (u64)r | ((u64)g << 8) | ((u64)b << 16));
     sceGifPkAddGsAD(&pk, 5, 0);
@@ -544,7 +519,7 @@ void func_0021DF50(Obj_0021DF50 *arg0)
 {
     if (arg0->unk_B4 > 0x400) {
         if (func_0020A3D0(&arg0->unk_B8, 1) > 3000000.0f) {
-            func_0021E030(D_00501ED0);
+            func_0021E030("Nodata GetPictureAbort\n");
             sceMpegGetPictureAbort(arg0);
             func_00220E40(D_00527880);
             arg0->unk_B4 = 0;

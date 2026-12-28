@@ -22,33 +22,6 @@ extern s32 D_00520078;
 
 extern s32 D_0052007C;
 
-extern f32 D_003D7AD0;
-
-extern f32 D_003D7AD4;
-
-extern f32 D_003D7AD8;
-
-extern f32 D_003D7ADC;
-
-extern f32 D_003D7AE0;
-
-extern f32 D_003D7AE4;
-
-extern f32 D_003D7AE8;
-
-extern f32 D_003D7AF0;
-
-extern f32 D_003D7AF4;
-
-extern f32 D_003D7AF8;
-
-extern f32 D_003D7B00;
-
-extern f32 D_003D7B04;
-
-extern f32 D_003D7B08;
-
-
 void func_00178060(s32 *arg0);
 
 s32 func_002B5D58(s32 arg0);
@@ -143,8 +116,6 @@ typedef struct Obj_00204650 {
     /* 0x38 */ void *unk_38;
 } Obj_00204650;
 
-extern char D_00501940[];
-
 s32 func_001FFDC0(char *);
 
 void func_002002E0(char *dst, char *src, char *ext);
@@ -208,10 +179,6 @@ void func_00204010(void)
 void func_00204090(void)
 {
     f32 extent[6];
-    f32 init[4];
-    f32 vecA[3];
-    f32 vecB[3];
-    f32 vecC[3];
 
     memset(D_00520060, 0, 0x24);
     func_00178060(D_00520064);
@@ -219,19 +186,11 @@ void func_00204090(void)
     D_00520060[0] = 0;
     D_00520074 = func_002B5D58(1);
     if (D_00520074 != 0) {
-        init[0] = D_003D7AD0;
-        init[1] = D_003D7AD4;
-        init[2] = D_003D7AD8;
-        init[3] = D_003D7ADC;
-        vecA[0] = D_003D7AE0;
-        vecA[1] = D_003D7AE4;
-        vecA[2] = D_003D7AE8;
-        vecB[0] = D_003D7AF0;
-        vecB[1] = D_003D7AF4;
-        vecB[2] = D_003D7AF8;
-        vecC[0] = D_003D7B00;
-        vecC[1] = D_003D7B04;
-        vecC[2] = D_003D7B08;
+        f32 init[4] = { 255.0f, 255.0f, 255.0f, 255.0f };
+        f32 vecA[3] = { 0.0f, 5.0f, 0.0f };
+        f32 vecB[3] = { 1.0f, 0.0f, 0.0f };
+        f32 vecC[3] = { 0.0f, 1.0f, 0.0f };
+
         D_00520078 = func_002E6CC0();
         func_002E66E0(D_00520078);
         func_002E6460(D_00520078, vecA, 0);
@@ -335,7 +294,7 @@ void *func_00204650(char *arg0, s32 flags)
     void *dict;
 
     flags |= 4;
-    func_002002E0(path, arg0, D_00501940);
+    func_002002E0(path, arg0, ".txd");
     if (!(flags & 0x100000)) {
         if ((res = func_002004B0(path))) {
             func_002ED940(res->unk_38);

@@ -14,8 +14,6 @@ extern s32 D_004E1A30[];
 
 extern s32 D_004E1A38[];
 
-extern s32 D_005083B0[];
-
 void func_0036DC20();
 
 extern s32 D_004E1960[];
@@ -24,25 +22,17 @@ extern s32 D_004E19C0[];
 
 extern s32 D_004E19D0[];
 
-extern s32 D_005083B8[];
-
 extern s32 D_004E18E0[];
 
 extern s32 D_004E1940[];
 
 extern s32 D_004E1948[];
 
-extern s32 D_005083C0[];
-
 extern s32 D_004E1860[];
 
 extern s32 D_004E18C0[];
 
 extern s32 D_004E18C8[];
-
-extern s32 D_005083C8[];
-
-extern s8 D_004E1E10[];
 
 s32 func_00384430(s8 *, s32 *);
 
@@ -90,7 +80,7 @@ void func_00383E20(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00383E60(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCE, D_004DCB60, D_004E1A00, D_004E1A30, D_004E1A38, 0, D_005083B0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 1, 0xCE, D_004DCB60, D_004E1A00, D_004E1A30, D_004E1A38, 0, "necktie");
 }
 
 s32 func_00383EC0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -119,7 +109,7 @@ void func_00383ED0(Obj_00383ED0 *arg0, Sub_00383ED0 *arg1)
 
 void func_00383FD0(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCC, D_004DCB60, D_004E1960, D_004E19C0, D_004E19D0, 0, D_005083B8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCC, D_004DCB60, D_004E1960, D_004E19C0, D_004E19D0, 0, "hairb");
 }
 
 s32 func_00384030(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -137,7 +127,7 @@ void func_00384040(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00384080(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCA, D_004DCB60, D_004E18E0, D_004E1940, D_004E1948, 0, D_005083C0);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xCA, D_004DCB60, D_004E18E0, D_004E1940, D_004E1948, 0, "hairr");
 }
 
 s32 func_003840E0(Obj_0036EBE0_A *arg0, Obj_0036F7F0 *arg1)
@@ -155,7 +145,7 @@ void func_003840F0(Obj_0036EBE0_A *arg0, s32 *arg1)
 
 void func_00384130(Obj_0036EBE0_A *arg0, s32 arg1)
 {
-    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xC8, D_004DCB60, D_004E1860, D_004E18C0, D_004E18C8, 0, D_005083C8);
+    func_0036DC20(arg0, arg1, arg0->unk_4->unk_3C, 2, 0xC8, D_004DCB60, D_004E1860, D_004E18C0, D_004E18C8, 0, "hairl");
 }
 
 INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383E10", func_00384190);
@@ -168,20 +158,8 @@ INCLUDE_ASM("asm/nonmatchings/game_model/unit_00383E10", func_00384430);
 
 s32 func_003844F0(void)
 {
-    s8 buf[23];
-    s8 *src;
-    s8 *dst;
-    s32 n;
+    s8 buf[] = "_CAPCOM_CAPCOM_CAPCOM_";
 
-    src = D_004E1E10;
-    dst = buf;
-    n = 23;
-    do {
-        n--;
-        *dst = *src;
-        src++;
-        dst++;
-    } while (n > 0);
     return (func_00384430(buf, D_005361E0) != 0) ^ 1;
 }
 

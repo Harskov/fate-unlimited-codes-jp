@@ -195,10 +195,10 @@ f32 func_00167D10(f32 *, f32 *);
 
 void func_001CA920(void *);
 
-typedef struct Part_001D9B10 {
+typedef struct Blk_001D9B10 {
     /* 0x00 */ u8 unk_0[0x28];
     /* 0x28 */ f32 unk_28;
-} Part_001D9B10;
+} Blk_001D9B10;
 
 typedef struct Sub_001D9B10 {
     /* 0x000 */ u8 unk_0[0x20];
@@ -287,7 +287,7 @@ typedef struct Obj_001D9B10 {
     /* 0x30C */ u8 unk_30C[0x40];
     /* 0x34C */ u8 unk_34C[0x20];
     /* 0x36C */ s32 unk_36C;
-    /* 0x370 */ Part_001D9B10 *unk_370;
+    /* 0x370 */ Blk_001D9B10 *unk_370;
     /* 0x374 */ u8 unk_374[0x60];
     /* 0x3D4 */ s32 unk_3D4;
     /* 0x3D8 */ u8 unk_3D8[0x6F0];

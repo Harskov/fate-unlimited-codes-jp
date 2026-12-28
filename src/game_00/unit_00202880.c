@@ -68,8 +68,6 @@ typedef struct Obj_00203F50 {
 
 s32 func_00203F50(Obj_00203F50 *arg0, s32 arg1);
 
-extern char D_00501918[];
-
 s32 func_002AB3B0(s32, s32);
 
 s32 func_002AB3E0(void *);
@@ -712,7 +710,7 @@ s32 func_00203F50(Obj_00203F50 *arg0, s32 arg1)
         }
     } else {
         if (func_002AB3E0(sub) != 0 &&
-            strstr((char *)func_002ABCA0(func_002AB3B0((s32)sub, 0), 0), D_00501918) != 0) {
+            strstr((char *)func_002ABCA0(func_002AB3B0((s32)sub, 0), 0), "KAGEShape") != 0) {
             return 1;
         }
     }

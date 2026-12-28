@@ -18,10 +18,6 @@ typedef struct Slot {
 
 extern Slot D_003D5AD0[];
 
-extern s32 D_004FE1D0[];
-
-extern s32 D_004FE1D8[];
-
 extern s32 D_0051A500[];
 
 extern s32 D_0051A510[];
@@ -29,7 +25,7 @@ extern s32 D_0051A510[];
 extern s32 D_0051A520[];
 
 typedef struct Obj_0051A550 {
-    /* 0x00 */ s32 *unk_0;
+    /* 0x00 */ char *unk_0;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
@@ -37,7 +33,7 @@ typedef struct Obj_0051A550 {
 } Obj_0051A550;
 
 typedef struct Obj_0051A564 {
-    /* 0x00 */ s32 *unk_0;
+    /* 0x00 */ char *unk_0;
     /* 0x04 */ s32 unk_4;
     /* 0x08 */ s32 unk_8;
     /* 0x0C */ s32 unk_C;
@@ -137,13 +133,13 @@ void func_0015B6E0(void)
     s32 v;
 
     memset(&D_0051A530, 0, sizeof(D_0051A530));
-    D_0051A530.unk_20.unk_0 = D_004FE1D0;
+    D_0051A530.unk_20.unk_0 = "";
     D_0051A530.unk_20.unk_4 = 0;
     D_0051A530.unk_20.unk_8 = 0;
     D_0051A530.unk_20.unk_C = 0;
     D_0051A530.unk_20.unk_10 = 0;
     func_00142D10(&D_0051A530.unk_20);
-    D_0051A530.unk_34.unk_0 = D_004FE1D8;
+    D_0051A530.unk_34.unk_0 = "0flist.dir";
     D_0051A530.unk_34.unk_4 = 0x20;
     D_0051A530.unk_34.unk_C = (D_0051A530.unk_34.unk_4 + 1) * 64 + 0x200;
     D_0051A530.unk_34.unk_8 = func_0020F180(D_00522DB0, D_0051A530.unk_34.unk_C);

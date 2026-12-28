@@ -14,18 +14,6 @@ void func_0020EE60();
 
 s64 GetTimerSystemTime(void);
 
-extern char D_005019A0[];
-
-extern char D_005019C0[];
-
-extern char D_005019E0[];
-
-extern char D_00501A00[];
-
-extern char D_00501A20[];
-
-extern char D_00501A40[];
-
 void func_001069A8();
 
 s32 sceCdInit(s32 mode);
@@ -129,7 +117,7 @@ void func_00209FD0(void)
 {
     func_001069A8(0);
     sceCdInit(0);
-    while (!sceSifRebootIop(D_005019A0)) {
+    while (!sceSifRebootIop("cdrom0:\\MODULES\\IOPRP310.IMG;1")) {
     }
     while (!sceSifSyncIop()) {
     }
@@ -139,15 +127,15 @@ void func_00209FD0(void)
     sceCdMmode(2);
     sceFsReset();
     sceSifInitIopHeap();
-    while (sceSifLoadModule(D_005019C0, 0, 0) < 0) {
+    while (sceSifLoadModule("cdrom0:\\MODULES\\SIO2MAN.IRX;1", 0, 0) < 0) {
     }
-    while (sceSifLoadModule(D_005019E0, 0, 0) < 0) {
+    while (sceSifLoadModule("cdrom0:\\MODULES\\MCMAN.IRX;1", 0, 0) < 0) {
     }
-    while (sceSifLoadModule(D_00501A00, 0, 0) < 0) {
+    while (sceSifLoadModule("cdrom0:\\MODULES\\MCSERV.IRX;1", 0, 0) < 0) {
     }
-    while (sceSifLoadModule(D_00501A20, 0, 0) < 0) {
+    while (sceSifLoadModule("cdrom0:\\MODULES\\PADMAN.IRX;1", 0, 0) < 0) {
     }
-    while (sceSifLoadModule(D_00501A40, 0, 0) < 0) {
+    while (sceSifLoadModule("cdrom0:\\MODULES\\CDVDSTM.IRX;1", 0, 0) < 0) {
     }
 }
 

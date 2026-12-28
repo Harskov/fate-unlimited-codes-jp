@@ -120,8 +120,6 @@ typedef struct Obj_00522C60 {
     /* 0x04 */ s32 unk_4[3];
 } Obj_00522C60;
 
-extern char D_00501998[];
-
 extern s32 D_00522C50;
 
 char *strcat(char *, const char *);
@@ -291,7 +289,7 @@ s32 func_00207CE0(char *arg0, s32 arg1)
         func_00207700(buf);
     }
     strcat(buf, arg0);
-    func_002002E0(buf, buf, D_00501998);
+    func_002002E0(buf, buf, ".fpk");
     if ((p = (s32)func_00208200(buf)) != 0) {
         p = func_002084D0((void *)p);
         kind = 15;

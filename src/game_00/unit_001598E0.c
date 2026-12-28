@@ -117,14 +117,6 @@ typedef struct Obj_00159E40 {
     /* 0x0 */ s32 unk_0;
 } Obj_00159E40;
 
-extern char D_004EA5F0[];
-
-extern char D_004EA600[];
-
-extern char D_004EA610[];
-
-extern char D_004EA620[];
-
 extern Obj_00159E40 *D_005183F0;
 
 extern Obj_00159E40 *D_005183F8;
@@ -411,12 +403,12 @@ s32 func_00159E40(void)
     func_00219330(0x18000, 0x14, 0);
     func_0015AA30(0);
     func_00200630(0x4100000);
-    D_005183F0 = func_002521E0(D_004EA5F0, 0, 0);
-    D_005183F8 = func_00252220(D_004EA600, 0x1D, 0);
+    D_005183F0 = func_002521E0("cmn/0000", 0, 0);
+    D_005183F8 = func_00252220("cmn/coin", 0x1D, 0);
     func_00211190(D_005183F8);
-    D_00518400 = func_00252220(D_004EA610, 0x1D, 0);
+    D_00518400 = func_00252220("cmn/joinin", 0x1D, 0);
     func_00211190(D_00518400);
-    D_00518408 = func_00252220(D_004EA620, 0x1D, 0);
+    D_00518408 = func_00252220("cmn/fade", 0x1D, 0);
     func_00211190(D_00518408);
     func_00200630(0);
     D_00523DA4 = 0;

@@ -131,8 +131,6 @@ extern const Obj4_00221390 D_003D7A98;
 
 extern const Obj4_00221390 D_003D7AA0;
 
-extern const char D_00501F78[];
-
 Obj24_00221390 *func_00202050(void);
 
 s32 func_002AB3E0(Sub_00221390 *arg0);
@@ -302,7 +300,7 @@ Obj_00221390 *func_00221390(Obj_00221390 *arg0)
         s = 0.0f;
         t = 1.0f;
         tris = geo->count;
-        if (func_002AB3E0(geo) != 0 && strcmp(func_002ABCA0(func_002AB3B0(geo, 0), 0), D_00501F78) == 0) {
+        if (func_002AB3E0(geo) != 0 && strcmp(func_002ABCA0(func_002AB3B0(geo, 0), 0), "msh_KAGE") == 0) {
             return arg0;
         }
         count = tris * 3 * 2;

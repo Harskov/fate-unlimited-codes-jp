@@ -64,8 +64,6 @@ typedef struct Obj_00200BB0 {
     /* 0x3C */ s32 unk_3C;
 } Obj_00200BB0;
 
-extern char D_00501818[];
-
 void *func_002DF2F8(s32, s32, void *);
 
 s32 func_002D0C80(s32, void *);
@@ -90,58 +88,6 @@ typedef struct Sub_001FF000 {
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
 } Sub_001FF000;
-
-extern char D_00501828[];
-
-extern char D_00501830[];
-
-extern char D_00501838[];
-
-extern char D_00501848[];
-
-extern char D_00501850[];
-
-extern char D_00501860[];
-
-extern char D_00501868[];
-
-extern char D_00501878[];
-
-extern char D_00501880[];
-
-extern char D_00501888[];
-
-extern char D_00501890[];
-
-extern char D_00501898[];
-
-extern char D_005018A0[];
-
-extern char D_005018A8[];
-
-extern char D_005018B0[];
-
-extern char D_005018B8[];
-
-extern char D_005018C0[];
-
-extern char D_005018C8[];
-
-extern char D_005018D0[];
-
-extern char D_005018D8[];
-
-extern char D_005018E0[];
-
-extern char D_005018E8[];
-
-extern char D_005018F0[];
-
-extern char D_00501900[];
-
-extern char D_00501908[];
-
-extern char D_00501910[];
 
 void *func_001EC130();
 
@@ -228,9 +174,9 @@ void *func_001FE8A0(char *arg0, void *arg1)
     char path[0x88];
 
     if (arg0 != 0) {
-        strcpy(path, D_00501818);
+        strcpy(path, "host0:data/");
         strcat(path, arg0);
-        func_002002E0(path, path, D_00501828);
+        func_002002E0(path, path, ".uva");
         stream = func_002DF2F8(2, 1, path);
     } else {
         if (arg1 == 0) {
@@ -257,7 +203,7 @@ s32 func_001FE9A0(char *arg0, s32 arg1)
     void *stream;
     s32 result = 0;
 
-    strcpy(path, D_00501818);
+    strcpy(path, "host0:data/");
     strcat(path, arg0);
     stream = func_002DF2F8(2, 2, path);
     if (stream != 0) {
@@ -278,9 +224,9 @@ void *func_001FEA40(char *arg0, void *arg1, s32 arg2)
     char path[0x88];
 
     if (arg0 != 0) {
-        strcpy(path, D_00501818);
+        strcpy(path, "host0:data/");
         strcat(path, arg0);
-        func_002002E0(path, path, D_00501830);
+        func_002002E0(path, path, ".anm");
         stream = func_002DF2F8(2, 1, path);
     } else {
         if (arg1 == 0) {
@@ -308,9 +254,9 @@ void *func_001FEB20(char *arg0, void *arg1)
     char path[0x88];
 
     if (arg0 != 0) {
-        strcpy(path, D_00501818);
+        strcpy(path, "host0:data/");
         strcat(path, arg0);
-        func_002002E0(path, path, D_00501830);
+        func_002002E0(path, path, ".anm");
         stream = func_002DF2F8(2, 1, path);
     } else {
         if (arg1 == 0) {
@@ -338,9 +284,9 @@ void *func_001FEC10(char *arg0, void *arg1)
     char path[0x88];
 
     if (arg0 != 0) {
-        strcpy(path, D_00501818);
+        strcpy(path, "host0:data/");
         strcat(path, arg0);
-        func_002002E0(path, path, D_00501848);
+        func_002002E0(path, path, ".bsp");
         stream = func_002DF2F8(2, 1, path);
     } else {
         if (arg1 == 0) {
@@ -464,43 +410,43 @@ void *func_001FF000(void *arg0, s32 flags)
     flags |= D_0051FDE0.unk_0;
 
     if (flags & 1) {
-        func_002002E0(path, arg0, D_00501860);
+        func_002002E0(path, arg0, ".dff");
     } else if (flags & 2) {
-        func_002002E0(path, arg0, D_00501848);
+        func_002002E0(path, arg0, ".bsp");
     } else if (flags & 8) {
-        func_002002E0(path, arg0, D_00501830);
+        func_002002E0(path, arg0, ".anm");
     } else if (flags & 4) {
-        func_002002E0(path, arg0, D_00501878);
+        func_002002E0(path, arg0, ".txd");
     } else if (flags & 0x10) {
-        func_002002E0(path, arg0, D_00501880);
+        func_002002E0(path, arg0, ".mot");
     } else if (flags & 0x20) {
-        func_002002E0(path, arg0, D_00501888);
+        func_002002E0(path, arg0, "ptl");
     } else if (flags & 0x40) {
-        func_002002E0(path, arg0, D_00501890);
+        func_002002E0(path, arg0, ".seq");
     } else if (flags & 0x80) {
-        func_002002E0(path, arg0, D_00501898);
+        func_002002E0(path, arg0, ".tmo");
     } else if (flags & 0x100) {
-        func_002002E0(path, arg0, D_005018A0);
+        func_002002E0(path, arg0, ".fld");
     } else if (flags & 0x200) {
-        func_002002E0(path, arg0, D_00501828);
+        func_002002E0(path, arg0, ".uva");
     } else if (flags & 0x400) {
-        func_002002E0(path, arg0, D_005018A8);
+        func_002002E0(path, arg0, ".tcg");
     } else if (flags & 0x800) {
-        func_002002E0(path, arg0, D_005018B0);
+        func_002002E0(path, arg0, ".col");
     } else if (flags & 0x1000) {
-        func_002002E0(path, arg0, D_005018B8);
+        func_002002E0(path, arg0, ".fan");
     } else if (flags & 0x2000) {
-        func_002002E0(path, arg0, D_005018C0);
+        func_002002E0(path, arg0, ".bpo");
     } else if (flags & 0x4000) {
-        func_002002E0(path, arg0, D_005018C8);
+        func_002002E0(path, arg0, ".amo");
     } else if (flags & 0x10000) {
-        func_002002E0(path, arg0, D_005018D0);
+        func_002002E0(path, arg0, ".bd");
     } else if (flags & 0x20000) {
-        func_002002E0(path, arg0, D_005018D8);
+        func_002002E0(path, arg0, ".hd");
     } else if (flags & 0x40000) {
-        func_002002E0(path, arg0, D_005018E0);
+        func_002002E0(path, arg0, ".tq");
     } else if (flags & 0x80000) {
-        func_002002E0(path, arg0, D_005018E8);
+        func_002002E0(path, arg0, ".mil");
     } else if (!(flags & 0x20F7FFF)) {
         strcpy(path, arg0);
     }
@@ -531,7 +477,7 @@ void *func_001FF000(void *arg0, s32 flags)
         if (D_003D7A90 & 1) {
             char altPath[256];
 
-            func_002002E0(altPath, arg0, D_00501850);
+            func_002002E0(altPath, arg0, "_ps2.dff");
             mode = flags & 0x200000;
             if ((data = func_001FEF00(altPath, mode)) == 0 && (data = func_001FEF00(path, mode)) == 0) {
                 return 0;
@@ -541,7 +487,7 @@ void *func_001FF000(void *arg0, s32 flags)
             if ((data = func_001FEF00(path, mode)) == 0) {
                 char altPath[256];
 
-                func_002002E0(altPath, arg0, D_00501850);
+                func_002002E0(altPath, arg0, "_ps2.dff");
                 if ((data = func_001FEF00(altPath, mode)) == 0) {
                     return 0;
                 }
@@ -551,7 +497,7 @@ void *func_001FF000(void *arg0, s32 flags)
         res->unk_38 = func_001FED00(0, data);
         func_0020F230(D_00522DB0, data);
         res->unk_0 = flags;
-        func_002002E0(path, arg0, D_00501830);
+        func_002002E0(path, arg0, ".anm");
         data = func_001FEF00(path, mode);
         if (data != 0) {
             res->unk_3C = (s32)func_001FEB20(0, data);
@@ -561,7 +507,7 @@ void *func_001FF000(void *arg0, s32 flags)
         if (D_003D7A90 & 1) {
             char altPath[256];
 
-            func_002002E0(altPath, arg0, D_00501838);
+            func_002002E0(altPath, arg0, "_ps2.bsp");
             mode = flags & 0x200000;
             file = func_001FEF00(altPath, mode);
             if (file == 0) {
@@ -586,7 +532,7 @@ void *func_001FF000(void *arg0, s32 flags)
         if (flags & 0x20000000) {
             char altPath[256];
 
-            func_002002E0(altPath, arg0, D_005018F0);
+            func_002002E0(altPath, arg0, "_cmp.anm");
             data = func_001FEF00(altPath, flags & 0x200000);
         }
         if (data == 0) {
@@ -604,7 +550,7 @@ void *func_001FF000(void *arg0, s32 flags)
         if (D_003D7A90 & 0x10) {
             char altPath[256];
 
-            func_002002E0(altPath, arg0, D_00501868);
+            func_002002E0(altPath, arg0, "_ps2.txd");
             mode = flags & 0x200000;
             file2 = func_001FEF00(altPath, mode);
             if (file2 == 0) {
@@ -639,11 +585,11 @@ void *func_001FF000(void *arg0, s32 flags)
         if (set == 0) {
             return 0;
         }
-        func_002002E0(path, arg0, D_00501878);
+        func_002002E0(path, arg0, ".txd");
         if (D_003D7A90 & 0x10) {
             char altPath[256];
 
-            func_002002E0(altPath, arg0, D_00501868);
+            func_002002E0(altPath, arg0, "_ps2.txd");
             data = func_001FEF00(altPath, mode);
             if (data == 0) {
                 data = func_001FEF00(path, mode);
@@ -661,15 +607,15 @@ void *func_001FF000(void *arg0, s32 flags)
         }
         set->unk_0 = func_001FEDF0(0, data);
         func_0020F230(D_00522DB0, data);
-        func_002002E0(path, arg0, D_00501900);
+        func_002002E0(path, arg0, ".par");
         set->unk_4 = func_001FEF00(path, mode);
         if (set->unk_4 == 0) {
             func_0020F230(D_00522DB0, set);
             return 0;
         }
-        set->unk_8 = func_001FE7F0(set->unk_4, D_00501888);
-        set->unk_10 = func_001FE7F0(set->unk_4, D_00501908);
-        set->unk_C = func_001FE7F0(set->unk_4, D_00501910);
+        set->unk_8 = func_001FE7F0(set->unk_4, "ptl");
+        set->unk_10 = func_001FE7F0(set->unk_4, "txg");
+        set->unk_C = func_001FE7F0(set->unk_4, "ref");
         set->unk_14 = 0;
         if (set->unk_8 == 0 || set->unk_10 == 0 || set->unk_C == 0) {
             func_0020F230(D_00522DB0, set->unk_4);
@@ -688,7 +634,7 @@ void *func_001FF000(void *arg0, s32 flags)
         res->unk_38 = data;
         res->unk_0 = flags;
     } else if (flags & 0x80) {
-        func_002002E0(path, arg0, D_00501898);
+        func_002002E0(path, arg0, ".tmo");
         cached = func_002004B0(path);
         if (cached != 0) {
             res = func_00200580(path);
