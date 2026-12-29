@@ -1378,8 +1378,12 @@ CALL_SHAPE_USED = re.compile(r"(?:=|\breturn|[(!,&|+\-*/<>?%^~])\s*$")
 
 
 def call_shape_code(text):
-    """C text with comments, string and character contents and preprocessor lines blanked; the line numbers stay."""
-    blanked = CALL_SHAPE_BLANKS.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    """C text with comments, string and character contents and preprocessor lines blanked; the line numbers stay, and so do a
+    literal's quotes, since `f("text")` passes an argument."""
+    def blank(m):
+        s = m.group(0)
+        return s[0] + " " * (len(s) - 2) + s[-1] if s[0] in "\"'" else re.sub(r"[^\n]", " ", s)
+    blanked = CALL_SHAPE_BLANKS.sub(blank, text)
     out, more = [], False
     for ln in blanked.split("\n"):
         hit = more or ln.lstrip().startswith("#")

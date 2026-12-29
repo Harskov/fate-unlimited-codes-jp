@@ -9,7 +9,7 @@ extern int D_0051C830;
 
 #include "libc.h"
 
-extern void func_0019ADE0(Obj0051E444 *o, int mode, float value);
+void func_0019ADE0(Obj0051E444 *o, int mode, float value);
 
 typedef struct Obj0019D040 {
     unsigned char unk_0[0x3C];

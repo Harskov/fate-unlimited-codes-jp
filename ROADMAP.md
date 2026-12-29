@@ -16,6 +16,6 @@ The project serves four purposes — preservation, recompilation, porting and le
 | M10 | Designed | later | no design document yet |
 | M11 | Finished | later | not finished: no finishing run has sealed the game |
 
-Readability debt: 1 function(s) carry a `// !FAKE:` body and 4 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.
+Readability debt: 1 function(s) carry a `// !FAKE:` body and 0 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.
 
 Reverse-engineering debt: 0 name(s) wait for a fact a script can check (M9); [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence.

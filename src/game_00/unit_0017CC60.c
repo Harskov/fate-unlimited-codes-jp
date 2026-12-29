@@ -3,13 +3,9 @@
 #include "libc.h"
 
 #include "game_00/obj_0017E940.h"
+#include "game_00/obj_0017E770.h"
 
 extern int D_0051AE60;
-
-typedef struct Obj_0017E770 {
-    u8 pad_0[0xB8];
-    f32 unk_B8;
-} Obj_0017E770;
 
 f32 func_0015DED0(void);
 

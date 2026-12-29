@@ -142,7 +142,7 @@ void func_001EB7F0(Obj_001EB6C0 *arg0, s32 arg1)
 
 // sets up the bones of the model arg0: with a hierarchy at unk_50 each bone gets its matrix and its node, bit 0x100 when
 // its rest matrix is more than 0.00001 away from the identity's scale and place, and the parts that belong to it
-void func_001EB830(Obj_001EB830 *arg0)
+void func_001EB830(Obj_001EB830 *arg0, s32 arg1)
 {
     f32 (*matrices)[4][4];
     Node_001EB830 *nodes;

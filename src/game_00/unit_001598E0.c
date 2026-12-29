@@ -387,7 +387,7 @@ void func_00159E30(void)
 
 // the game's main loop: sets the systems up, loads the files used throughout, then runs one frame after another until
 // D_00523DA0 is negative; returns D_00523DA0
-s32 func_00159E40(void)
+s32 func_00159E40(s32 arg0)
 {
     func_0020A380(0);
     func_001C85B0();

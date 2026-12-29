@@ -283,7 +283,7 @@ void *func_0018D000(Obj_0018D000 *arg0, Elem_0018D000 *arg1)
 
 // gives arg0 the place of the element arg1 of the object arg1: the one kept in unk_2C while the object holds still, else the
 // point unk_20 of the matrix the element hangs on, which is looked up first; bit 0x200000 keeps the place once
-void func_0018D060(f32 *arg0, Obj_0018D000 *arg1, Elem_0018D000 *arg2)
+void func_0018D060(f32 *arg0, Obj_0018D000 *arg1, Elem_0018D000 *arg2, s32 arg3)
 {
     void *matrix;
 
